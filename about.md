@@ -10,6 +10,13 @@ permalink: /about/
   <p class="lede">Newest first: the moves, people and decisions along the way.</p>
 </header>
 
+<ul class="facts reveal" aria-label="At a glance">
+  <li><span class="tile tile-sm tile-about">{% include icon.html name="pin" %}</span><span><strong>Madhya Pradesh</strong>Born and raised</span></li>
+  <li><span class="tile tile-sm tile-about">{% include icon.html name="school" %}</span><span><strong>IIT Bombay</strong>B.Tech, Chemical Engineering</span></li>
+  <li><span class="tile tile-sm tile-about">{% include icon.html name="briefcase" %}</span><span><strong>Analyst to strategist</strong>Data, consulting, strategy</span></li>
+  <li><span class="tile tile-sm tile-about">{% include icon.html name="home" %}</span><span><strong>Melbourne</strong>Home since 2023</span></li>
+</ul>
+
 <div class="timeline" markdown="1">
 ### 2023  
 Moved to Melbourne when my wife began her master’s. The shift in geography also presented opportunities to explore new things professionally. Joined a strategy and planning role at a tech company. Loving the city—great quality of life (infrastructure, pace, culture, things to do) and warm, welcoming people. Loving the work—aligned to my interests and past experience, surrounded by very smart colleagues, in a high-growth environment.  

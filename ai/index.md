@@ -18,24 +18,47 @@ width: home
 <p class="note reveal" style="max-width: 44rem">The original tools contain personal information and keep changing as the decisions change. So this is a portfolio of what became possible, how I approached it, and what I learnt along the way. The dates are also a useful record of how my use of AI is changing.</p>
 
 <div class="filters" data-filters role="group" aria-label="Filter experiments by format">
-  <button class="chip" type="button" data-filter="all" aria-pressed="true">All<span class="count">{{ site.data.ai_experiments | size }}</span></button>
+  <button class="chip" type="button" data-filter="all" aria-pressed="true">{% include icon.html name="list" %}All<span class="count">{{ site.data.ai_experiments | size }}</span></button>
   {%- for f in site.data.ai_formats -%}
   {%- assign n = site.data.ai_experiments | where: "format", f.key | size -%}
   {%- if n > 0 %}
-  <button class="chip" type="button" data-filter="{{ f.key }}" aria-pressed="false">{{ f.plural }}<span class="count">{{ n }}</span></button>
+  <button class="chip" type="button" data-filter="{{ f.key }}" aria-pressed="false">{% include icon.html name=f.icon %}{{ f.plural }}<span class="count">{{ n }}</span></button>
   {%- endif -%}
   {%- endfor %}
 </div>
 
-<div class="experiments grid-2 grid stagger">
+<div class="experiments">
 {%- for x in site.data.ai_experiments -%}
-  {%- assign fmt = site.data.ai_formats | where: "key", x.format | first %}
-  <article class="card experiment-card reveal" data-format="{{ x.format }}">
-    <span class="eyebrow">{{ x.date }} · {{ fmt.label }}{% if x.detail %} · {{ x.detail }}{% endif %}</span>
-    <h2><a class="card-link" href="{{ x.url | relative_url }}">{{ x.title }}</a></h2>
-    <p>{{ x.summary | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
-    <span class="card-arrow">Open {% include icon.html name="arrow" %}</span>
+  {%- assign fmt = site.data.ai_formats | where: "key", x.format | first -%}
+  {%- assign summary = x.summary | markdownify | remove: '<p>' | remove: '</p>' | strip -%}
+  {%- if forloop.first %}
+  <article class="featured reveal" data-format="{{ x.format }}">
+    <div class="featured-art" aria-hidden="true">
+      <span class="featured-icon">{% include icon.html name=fmt.icon %}</span>
+      <span class="featured-badge">Latest</span>
+    </div>
+    <div class="featured-body">
+      <span class="eyebrow"><span class="fmt">{% include icon.html name=fmt.icon %}{{ fmt.label }}</span> · {{ x.date }}{% if x.detail %} · {{ x.detail }}{% endif %}</span>
+      <h2><a class="card-link" href="{{ x.url | relative_url }}">{{ x.title }}</a></h2>
+      <p>{{ summary }}</p>
+      <span class="card-arrow">Open {% include icon.html name="arrow" %}</span>
+    </div>
   </article>
+  <ol class="rows stagger" reversed>
+  {%- else %}
+    <li class="row reveal" data-format="{{ x.format }}">
+      <div class="row-meta">
+        <span class="fmt">{% include icon.html name=fmt.icon %}{{ fmt.label }}</span>
+        <time>{{ x.date }}</time>
+      </div>
+      <div class="row-body">
+        <h2><a class="card-link" href="{{ x.url | relative_url }}">{{ x.title }}</a></h2>
+        <p>{{ summary }}</p>
+      </div>
+      {% include icon.html name="arrow" %}
+    </li>
+  {%- endif -%}
 {%- endfor %}
+  </ol>
 </div>
 <p class="experiments-empty" hidden>Nothing here yet.</p>
