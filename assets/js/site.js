@@ -1,0 +1,87 @@
+/* Site-wide behaviour: theme toggle, header border on scroll, gentle reveals, AI filters. */
+(function () {
+  var root = document.documentElement;
+
+  /* Theme toggle. The initial theme is set inline in <head> to avoid a flash. */
+  var toggle = document.querySelector('.theme-toggle');
+  function label() {
+    if (!toggle) return;
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    toggle.setAttribute('aria-label', 'Switch to ' + next + ' theme');
+    toggle.setAttribute('title', 'Switch to ' + next + ' theme');
+  }
+  if (toggle) {
+    label();
+    toggle.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      label();
+    });
+  }
+  /* Follow system changes unless the visitor picked a theme themselves. */
+  if (window.matchMedia) {
+    var mq = matchMedia('(prefers-color-scheme: dark)');
+    var onChange = function (e) {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (err) {}
+      if (!saved) { root.setAttribute('data-theme', e.matches ? 'dark' : 'light'); label(); }
+    };
+    if (mq.addEventListener) mq.addEventListener('change', onChange);
+  }
+
+  /* Hairline under the sticky header once the page scrolls. */
+  var header = document.querySelector('.site-header');
+  if (header) {
+    var onScroll = function () { header.classList.toggle('is-scrolled', window.scrollY > 8); };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+
+  /* Reveal on scroll. Elements with .reveal fade up once; siblings stagger slightly. */
+  var items = document.querySelectorAll('.reveal');
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!('IntersectionObserver' in window) || reduce) {
+    items.forEach(function (el) { el.classList.add('is-visible'); });
+  } else {
+    items.forEach(function (el) {
+      var i = Array.prototype.indexOf.call(el.parentNode.children, el);
+      if (el.parentNode.classList.contains('stagger')) el.style.setProperty('--delay', Math.min(i, 6) * 0.07 + 's');
+    });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) { entry.target.classList.add('is-visible'); io.unobserve(entry.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+    items.forEach(function (el) { io.observe(el); });
+  }
+
+  /* AI experiments: filter chips. State lives in the URL hash (e.g. /ai/#deck). */
+  var filters = document.querySelector('[data-filters]');
+  if (filters) {
+    var chips = filters.querySelectorAll('.chip');
+    var cards = document.querySelectorAll('[data-format]');
+    var empty = document.querySelector('.experiments-empty');
+    var apply = function (key) {
+      var valid = false;
+      chips.forEach(function (c) { if (c.dataset.filter === key) valid = true; });
+      if (!valid) key = 'all';
+      var shown = 0;
+      chips.forEach(function (c) { c.setAttribute('aria-pressed', c.dataset.filter === key ? 'true' : 'false'); });
+      cards.forEach(function (card) {
+        var on = key === 'all' || card.dataset.format === key;
+        card.hidden = !on;
+        if (on) { shown++; card.classList.add('is-visible'); }
+      });
+      if (empty) empty.hidden = shown > 0;
+    };
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        var key = chip.dataset.filter;
+        history.replaceState(null, '', key === 'all' ? location.pathname : '#' + key);
+        apply(key);
+      });
+    });
+    apply(location.hash.slice(1) || 'all');
+  }
+})();

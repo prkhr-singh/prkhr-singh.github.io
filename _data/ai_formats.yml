@@ -1,0 +1,16 @@
+# Filter chips on /ai/, in display order. key matches `format` in ai_experiments.yml.
+- key: deck
+  label: Slide deck
+  plural: Slide decks
+- key: tool
+  label: Interactive tool
+  plural: Interactive tools
+- key: web
+  label: Web page
+  plural: Web pages
+- key: writing
+  label: Writing
+  plural: Writing
+- key: notes
+  label: Notes
+  plural: Notes
