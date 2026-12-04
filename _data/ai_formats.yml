@@ -1,0 +1,22 @@
+# Filter chips on /ai/, in display order. key matches `format` in ai_experiments.yml.
+# icon is a name from _includes/icon.html.
+- key: deck
+  icon: deck
+  label: Slide deck
+  plural: Slide decks
+- key: tool
+  icon: tool
+  label: Interactive tool
+  plural: Interactive tools
+- key: web
+  icon: web
+  label: Web page
+  plural: Web pages
+- key: writing
+  icon: writing
+  label: Writing
+  plural: Writing
+- key: notes
+  icon: notes
+  label: Notes
+  plural: Notes

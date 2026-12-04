@@ -4,6 +4,20 @@ title: About
 permalink: /about/
 ---
 
+<header class="page-head reveal">
+  <span class="eyebrow">About</span>
+  <h1>The path so far</h1>
+  <p class="lede">Newest first: the moves, people and decisions along the way.</p>
+</header>
+
+<ul class="facts reveal" aria-label="At a glance">
+  <li><span class="tile tile-sm tile-about">{% include icon.html name="pin" %}</span><span><strong>Madhya Pradesh</strong>Born and raised</span></li>
+  <li><span class="tile tile-sm tile-about">{% include icon.html name="school" %}</span><span><strong>IIT Bombay</strong>B.Tech, Chemical Engineering</span></li>
+  <li><span class="tile tile-sm tile-about">{% include icon.html name="briefcase" %}</span><span><strong>Analyst to strategist</strong>Data, consulting, strategy</span></li>
+  <li><span class="tile tile-sm tile-about">{% include icon.html name="home" %}</span><span><strong>Melbourne</strong>Home since 2023</span></li>
+</ul>
+
+<div class="timeline" markdown="1">
 ### 2023  
 Moved to Melbourne when my wife began her master’s. The shift in geography also presented opportunities to explore new things professionally. Joined a strategy and planning role at a tech company. Loving the city—great quality of life (infrastructure, pace, culture, things to do) and warm, welcoming people. Loving the work—aligned to my interests and past experience, surrounded by very smart colleagues, in a high-growth environment.  
 
@@ -44,3 +58,5 @@ Born and brought up in Madhya Pradesh, India, in a family of four— Dad, Mom, m
 Dad worked in Indian Railways. He started as a humble technician and had an unassuming integrity (hard for someone in a government job) and an unassuming dedication to the job— he went over and above (without doing calculations on how that would benefit him materially, etc.). It worked out well for him— he retired as a fairly senior officer (possibly a p99 outcome among his batchmates). It worked out well for the family— his integrity and hard work rubbed off on us, and fairly significant career progression came with right and measured capital infusion for the education of the kids.
 
 Mom had the typical sacrificing attitude, coupled with intellectual depth (she had a PhD, back in the 90s, in India), upon which my (and my brother's) academic successes were built. Parents cared about us doing well, but they were so non-prescriptive about anything in our lives— which was liberating.
+
+</div>

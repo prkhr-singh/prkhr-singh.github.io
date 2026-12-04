@@ -9,12 +9,11 @@ lang: "en-AU"
 logo: "/assets/og.png"
 favicon: "/assets/og.png"  # temporary; replace with your photo at /assets/favicon.png and update this path
 
-# Theme
-remote_theme: pages-themes/minimal@v0.2.0
+# Theme: none. Layouts, styles and scripts all live in this repo
+# (_layouts/, _includes/, assets/css/site.css, assets/js/site.js).
 
 # Plugins supported by GitHub Pages
 plugins:
-  - jekyll-remote-theme
   - jekyll-feed
   - jekyll-seo-tag
   - jekyll-sitemap
@@ -26,22 +25,22 @@ exclude:
 markdown: kramdown
 permalink: pretty
 
-# Author block (used by SEO tag)
+# Author block (used by SEO tag). links[].icon is a name from _includes/icon.html
 author:
   name: "Prakhar Singh"
   email: "prkhr.singh+website@gmail.com"
   links:
   - label: "LinkedIn"
-    icon: "fab fa-linkedin"
+    icon: "linkedin"
     url: "https://www.linkedin.com/in/prkhrsingh"
   - label: "X"
-    icon: "fab fa-twitter"
+    icon: "x"
     url: "https://x.com/prkhr"
   - label: "Instagram"
-    icon: "fab fa-instagram"
+    icon: "instagram"
     url: "https://www.instagram.com/prakhar_singh/"
   - label: "Substack"
-    icon: "fas fa-newspaper"
+    icon: "substack"
     url: "https://substack.com/@prakharsingh"
 
 # SEO Tag settings

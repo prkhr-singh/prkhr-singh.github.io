@@ -1,6 +1,6 @@
-# Prakhar Singh — Personal Website (Jekyll + Minimal)
+# Prakhar Singh — Personal Website (Jekyll)
 
-This is a minimal, fast, and low-maintenance personal site using **GitHub Pages** and the **Minimal** theme.
+This is a minimal, fast, and low-maintenance personal site using **GitHub Pages** with its own lightweight layouts and styles (no theme). See `AGENTS.md` for the structure.
 
 ## Quick Deploy (no local Ruby setup needed)
 
