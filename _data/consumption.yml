@@ -1,0 +1,43 @@
+# Books shown as cards on /personal/consumption/. Newest first.
+# format: what I actually used (Audiobook, Book, Graphic novel). when: year or rough period.
+books:
+  - title: The Spy and the Traitor
+    author: Ben Macintyre
+    format: Audiobook
+    when: "2026"
+    note: "I haven’t read anything as good in a long time. A Cold War story that reads like a thriller and is true."
+  - title: Poor Charlie’s Almanack
+    author: Charlie Munger
+    format: Audiobook
+    when: "2025"
+    note: "Listening to Munger’s talks rekindled an old aspiration from my Quora days: to be a bit of a polymath."
+  - title: What I Learned About Investing from Darwin
+    author: Pulak Prasad
+    format: Audiobook
+    when: "2024"
+    note: "Evolutionary biology as a lens on patient investing. I was tempted to write a sequel: what I learned about living from it."
+  - title: What I Talk About When I Talk About Running
+    author: Haruki Murakami
+    format: Book
+    when: Favourite
+    note: "Running, writing and routine, in plain, unornamented prose. The kind of writing I keep coming back to."
+  - title: The Gene
+    author: Siddhartha Mukherjee
+    format: Book
+    when: Favourite
+    note: "Mukherjee makes hard science feel like a family history. Insightful and easy to follow at the same time."
+  - title: From Plassey to Partition
+    author: Sekhar Bandyopadhyay
+    format: Book
+    when: Favourite
+    note: "The standard history of modern India, from my UPSC preparation days. Dense, but it rewards a re-read."
+  - title: How to Solve It
+    author: George Pólya
+    format: Book
+    when: "2015"
+    note: "“If you can’t solve a problem, then there is an easier problem you can’t solve: find it.” Still my favourite line on problem solving."
+  - title: Maus
+    author: Art Spiegelman
+    format: Graphic novel
+    when: "2013"
+    note: "Read both volumes in a single day during a literature course at IIT Bombay, the course that got me reading seriously."

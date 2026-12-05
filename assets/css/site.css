@@ -658,3 +658,14 @@ html:not(.js) .filters { display: none; }
   .pursuits > .card { grid-column: span 2; }
   .pursuits > .card:nth-child(-n+2) { grid-column: span 3; }
 }
+
+/* ---------- Consumption ---------- */
+.shelf .card { padding-top: 1.15rem; }
+.shelf .eyebrow { color: var(--hue-personal); }
+.shelf h3 { margin: .35rem 0 .15rem; font-size: 1.18rem; line-height: 1.25; }
+.shelf .by { color: var(--faint); font-size: .86rem; margin: 0 0 .7rem; }
+.shelf .card p:last-child { font-size: .95rem; }
+.consumption .split { margin-top: clamp(2.5rem, 6vw, 4rem); }
+.consumption .split-body li { font-size: 1.02rem; }
+.consumption .split-body h4 { font-family: var(--sans); font-size: .78rem; font-weight: 650; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); margin: 1.4rem 0 .5rem; }
+.consumption .split-body h4:first-child { margin-top: 0; }
