@@ -43,10 +43,10 @@ width: home
   </article>
   <article class="card reveal">
     <span class="tile tile-personal">{% include icon.html name="book" %}</span>
-    <span class="eyebrow">Coming soon</span>
+    <span class="eyebrow">Books · podcasts · columns</span>
     <h2><a class="card-link" href="{{ '/personal/consumption/' | relative_url }}">Consumption</a></h2>
-    <p>Books, articles, podcasts, and tools I found useful — with short notes.</p>
-    <span class="card-arrow">Peek {% include icon.html name="arrow" %}</span>
+    <p>What I read, listen to and watch, mostly by ear: audiobooks, long-form podcasts, columnists and newsletters.</p>
+    <span class="card-arrow">Browse {% include icon.html name="arrow" %}</span>
   </article>
 </div>
 
