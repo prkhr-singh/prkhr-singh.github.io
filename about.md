@@ -6,7 +6,7 @@ permalink: /about/
 
 <header class="page-head reveal">
   <span class="eyebrow">About</span>
-  <h1>The path so far</h1>
+  <h1>The path <span class="soft">so far</span></h1>
   <p class="lede">Newest first: the moves, people and decisions along the way.</p>
 </header>
 

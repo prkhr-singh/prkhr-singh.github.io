@@ -65,7 +65,9 @@ Local preview (optional):
 - Motion: add `class="reveal"` to fade an element in on scroll; a parent with `stagger` staggers its children. Everything respects `prefers-reduced-motion`.
 - Nav (in `default.html`): `About`, `Work`, `Personal`, `AI` (Home via the name). The current section is highlighted via `aria-current`.
   - If you change permalinks, update the nav links accordingly.
-- Home (`index.md`): hero, Explore cards, Latest experiments (from data), Now (Markdown, edit freely), contact card. Tagline comes from `site.tagline` (footer); SEO description remains in `site.description`.
+- Home (`index.md`): hero, Explore cards, navy contact band. Kept deliberately minimal: don't add sections just to fill space, and don't overlay text pills on photos. The hero eyebrow omits the employer on purpose (visitors find it via Work/About).
+- Card illustrations: `{% include card-art.html name="..." hue="work" %}` as the first child of a `.card.has-art` gives a tinted illustrated band (names: about, work, map, deck, trail, pulse, pen, books, research, insight, strategy, gantt, grid, doc). Put the tile inside the title: `<h2 class="card-title"><span class="tile tile-xs tile-…">…</span>…</h2>`.
+- Two-tone headings: wrap the second half of an `h1` in `<span class="soft">`; the gradient follows the page's section (`sec-*` body class set in the layout). Tagline comes from `site.tagline` (footer); SEO description remains in `site.description`.
 
 ## Content Model
 - Homepage (`index.md`) links to sections; copy may change freely.

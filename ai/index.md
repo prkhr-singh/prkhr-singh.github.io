@@ -11,7 +11,7 @@ width: home
 
 <header class="page-head reveal">
   <span class="eyebrow">AI · {{ site.data.ai_experiments | size }} experiments</span>
-  <h1>Experiments with AI</h1>
+  <h1>Experiments <span class="soft">with AI</span></h1>
   <p class="lede">I tend to understand a new technology by giving it a real problem. These are a few cases where I used AI to make sense of decisions I was actually facing—not demos built in search of a use.</p>
 </header>
 
