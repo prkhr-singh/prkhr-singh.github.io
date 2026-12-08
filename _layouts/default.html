@@ -23,7 +23,9 @@
   {%- if page.sublease_page or page.work_nri_page or page.work_explorer_page or page.travel_map_page -%}{%- assign width = 'wide' -%}{%- endif -%}
   {%- if is_home -%}{%- assign width = 'home' -%}{%- endif -%}
   {%- assign u = page.url -%}
-  <body class="{% if is_home %}home{% else %}subpage{% endif %} width-{{ width }}{% if page.sublease_page %} has-sublease{% endif %}{% if page.work_nri_page or page.work_explorer_page %} has-nri-work{% endif %}{% if page.travel_map_page %} has-travel-map{% endif %}{% if page.body_class %} {{ page.body_class }}{% endif %}">
+  {%- assign sec = 'about' -%}
+  {%- if u contains '/work/' -%}{%- assign sec = 'work' -%}{%- elsif u contains '/personal/' or u contains '/writing/' or page.layout == 'post' -%}{%- assign sec = 'personal' -%}{%- elsif u contains '/ai/' -%}{%- assign sec = 'ai' -%}{%- endif -%}
+  <body class="{% if is_home %}home{% else %}subpage sec-{{ sec }}{% endif %} width-{{ width }}{% if page.sublease_page %} has-sublease{% endif %}{% if page.work_nri_page or page.work_explorer_page %} has-nri-work{% endif %}{% if page.travel_map_page %} has-travel-map{% endif %}{% if page.body_class %} {{ page.body_class }}{% endif %}">
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="container header-inner">
