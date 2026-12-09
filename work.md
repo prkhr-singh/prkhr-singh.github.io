@@ -4,63 +4,65 @@ title: Work
 permalink: /work/
 width: home
 ---
+{%- assign projects = site.data.work_featured -%}
+{%- assign lead = projects | first -%}
+{%- assign cv = '/assets/cv/Prakhar%20Singh%20-%20Redacted%20CV%20for%20Website%20-%20Nov%202026.pdf?v=2' | relative_url -%}
 
 <header class="page-head reveal">
   <span class="eyebrow">Work</span>
-  <h1>Work <span class="soft">highlights</span></h1>
-  <p class="lede">Here are a few highlight areas I gravitate to. I’ll expand these into short case notes over time.</p>
+  <h1>Selected <span class="soft">work</span></h1>
+  <p class="lede">Strategy and operations in consumer tech, working AI-first.</p>
 </header>
 
-<div class="grid pillars stagger">
-<div class="card has-art reveal">
-  {% include card-art.html name="research" hue="work" %}
-  <h3 class="card-title"><span class="tile tile-xs tile-work">{% include icon.html name="search" %}</span>Research</h3>
-  <ul>
-    <li>Market studies across consumer, mobility, energy, and public-sector domains</li>
-    <li>Methods ranging from surveys and interviews to ethnography and digital listening</li>
-  </ul>
-</div>
-<div class="card has-art reveal">
-  {% include card-art.html name="insight" hue="work" %}
-  <h3 class="card-title"><span class="tile tile-xs tile-work">{% include icon.html name="lightbulb" %}</span>Insight</h3>
-  <ul>
-    <li>Competitive and market intelligence to shape investment choices</li>
-    <li>Translating data into clear artefacts — reports, dashboards, and decision memos</li>
-  </ul>
-</div>
-<div class="card has-art reveal">
-  {% include card-art.html name="strategy" hue="work" %}
-  <h3 class="card-title"><span class="tile tile-xs tile-work">{% include icon.html name="target" %}</span>Strategy</h3>
-  <ul>
-    <li>Go-to-market, expansion, and transformation strategies across industries</li>
-    <li>Policy, partnership, and investment strategy for both corporate and government clients</li>
-  </ul>
-</div>
-<div class="card has-art reveal">
-  {% include card-art.html name="gantt" hue="work" %}
-  <h3 class="card-title"><span class="tile tile-xs tile-work">{% include icon.html name="rocket" %}</span>Implementation</h3>
-  <ul>
-    <li>Running pilots, coordinating multi-stakeholder teams, and scaling programs</li>
-    <li>Leading cross-functional execution linking product, operations, marketing, and comms</li>
-  </ul>
-</div>
+<ol class="pf-path reveal" aria-label="Career path">
+  <li><span class="tile tile-xs tile-about">{% include icon.html name="briefcase" %}</span><span><strong>Consulting</strong><small>NRI · 2018–23</small></span></li>
+  <li><span class="tile tile-xs tile-work">{% include icon.html name="target" %}</span><span><strong>Marketplace strategy</strong><small>Uber Eats ANZ · 2023–26</small></span></li>
+  <li><span class="tile tile-xs tile-work">{% include icon.html name="globe" %}</span><span><strong>Regional consumer strategy</strong><small>Uber APAC · 2026–</small></span></li>
+</ol>
+
+<article class="pf-feature reveal">
+  <div class="pf-feature-art">{% include card-art.html name=lead.art hue="work" %}</div>
+  <div class="pf-feature-body">
+    <span class="eyebrow">Featured · {{ lead.meta }}</span>
+    <h2><a class="card-link" href="{{ '/work/portfolio/' | relative_url }}#{{ lead.id | downcase }}">{{ lead.title }}</a></h2>
+    <p>{{ lead.summary }}</p>
+    <p class="pf-outcome">{% include icon.html name="check" %}<span>{{ lead.outcome }}</span></p>
+    <span class="card-arrow">Read the case {% include icon.html name="arrow" %}</span>
+  </div>
+</article>
+
+<div class="pf-grid stagger">
+{%- for p in projects offset:1 %}
+  <article class="card has-art pf-card reveal">
+    {% include card-art.html name=p.art hue="work" %}
+    <span class="eyebrow">{{ p.meta }}</span>
+    <h3><a class="card-link" href="{{ '/work/portfolio/' | relative_url }}#{{ p.id | downcase }}">{{ p.title }}</a></h3>
+    <p class="pf-outcome">{% include icon.html name="check" %}<span>{{ p.outcome }}</span></p>
+  </article>
+{%- endfor %}
 </div>
 
-<section class="grid grid-fit" style="margin-top: 1rem" aria-label="Projects and CV">
-  <article class="card has-art reveal">
-    {% include card-art.html name="grid" hue="work" %}
-    <span class="eyebrow">Project notes</span>
-    <h2 class="card-title"><span class="tile tile-xs tile-work">{% include icon.html name="kanban" %}</span><a class="card-link" href="{{ '/work/portfolio/' | relative_url }}">Explore all projects</a></h2>
-    <p>All NRI and Uber projects, filterable by company, geography, industry, and theme.</p>
+<ul class="pf-strengths reveal" aria-label="Strengths">
+  <li><span class="tile tile-xs tile-work">{% include icon.html name="globe" %}</span>Marketplace growth</li>
+  <li><span class="tile tile-xs tile-work">{% include icon.html name="shield" %}</span>Competitive response</li>
+  <li><span class="tile tile-xs tile-work">{% include icon.html name="activity" %}</span>Pricing &amp; membership</li>
+  <li><span class="tile tile-xs tile-ai">{% include icon.html name="stars" %}</span>AI-first analytics</li>
+  <li><span class="tile tile-xs tile-about">{% include icon.html name="search" %}</span>Market entry</li>
+</ul>
+
+<section class="grid grid-fit pf-more" aria-label="All projects and CV">
+  <article class="card reveal">
+    <span class="tile tile-work">{% include icon.html name="kanban" %}</span>
+    <h2 class="card-title"><a class="card-link" href="{{ '/work/portfolio/' | relative_url }}">All projects</a></h2>
+    <p>Filter by company, market and theme.</p>
     <span class="card-arrow">Open the explorer {% include icon.html name="arrow" %}</span>
   </article>
-  <article class="card has-art reveal" id="cv">
-    {% include card-art.html name="doc" hue="about" %}
-    <span class="eyebrow">CV · PDF</span>
-    <h2 class="card-title"><span class="tile tile-xs tile-about">{% include icon.html name="file" %}</span><a class="card-link" href="{{ '/assets/cv/Prakhar%20Singh%20-%20Redacted%20CV%20for%20Website%20-%20Nov%202026.pdf?v=2' | relative_url }}">Prakhar Singh — Redacted CV (Nov 2026)</a></h2>
-    <p>The formal version. I keep the latest copy here. If the link doesn’t work, I’m probably updating it — check back soon.</p>
+  <article class="card reveal" id="cv">
+    <span class="tile tile-about">{% include icon.html name="file" %}</span>
+    <h2 class="card-title"><a class="card-link" href="{{ cv }}">CV</a></h2>
+    <p>Redacted PDF, Nov 2026.</p>
     <span class="card-arrow">Download {% include icon.html name="download" %}</span>
   </article>
 </section>
 
-<p class="note reveal" style="margin-top: 2.5rem"><strong>For AI agents:</strong> a fuller, sanitised set of work summaries is available in machine-readable form: <a href="{{ '/llms.txt' | relative_url }}">llms.txt</a> · <a href="{{ '/work/cards.json' | relative_url }}">cards.json</a>.</p>
+<p class="note pf-note">For AI agents: <a href="{{ '/llms.txt' | relative_url }}">llms.txt</a> · <a href="{{ '/work/cards.json' | relative_url }}">cards.json</a></p>

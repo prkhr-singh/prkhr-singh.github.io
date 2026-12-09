@@ -116,7 +116,12 @@ description: "Filter Prakhar Singh's project cards by company, geography, indust
   fetch('{{ "/work/cards.json" | relative_url }}').then(function (r) { return r.json(); }).then(function (d) {
     cards = d.cards.map(function (c) { c._t = JSON.stringify(c).toLowerCase(); return c; });
     sortCards();
-    readHash(); sync();
+    var open = /^#c\d+$/i.test(location.hash) ? location.hash.slice(1).toLowerCase() : null;
+    if (!open) readHash();
+    sync();
+    // Deep link from the Work page (e.g. #c20): open that card and bring it into view.
+    var el = open && document.getElementById(open);
+    if (el) { el.open = true; history.replaceState(null, '', '#' + open); el.scrollIntoView({ block: 'start' }); }
   }).catch(function () { $('px-list').innerHTML = '<p>Could not load projects. The full list is available as <a href="{{ "/llms.txt" | relative_url }}">plain text</a>.</p>'; });
 })();
 </script>
