@@ -3,7 +3,7 @@ layout: default
 title: "Sukoon: A Memory for Every Home"
 permalink: /ai/sukoon/
 # Set to the app's public Vercel address to show the "Open the app" button.
-app_url: ""
+app_url: "https://sukoon-app-rho.vercel.app/model.html"
 ---
 
 # Sukoon: A Memory for Every Home
