@@ -343,3 +343,26 @@
 /* Sublease template uses Tailwind + Inter; keep site heading/link styles out of it */
 #sublease-root :is(h1, h2, h3, h4) { font-family: inherit; letter-spacing: inherit; margin: 0; }
 #sublease-root :is(h1, h2, h3, h4) a { background-image: none; }
+
+/* Phone screenshots on AI experiment pages */
+.phone-shots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  max-width: 34rem;
+  margin: 1.5rem auto;
+}
+.phone-shots figure { margin: 0; }
+.phone-shots img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.phone-shots figcaption {
+  margin-top: .5rem;
+  color: var(--muted);
+  font-size: .82rem;
+  text-align: center;
+}

@@ -2,6 +2,13 @@
 # format: one of the keys in ai_formats below. It drives the filter chips on /ai/.
 # summary: Markdown is allowed (inline links work).
 
+- title: "Sukoon: A Memory for Every Home"
+  url: /ai/sukoon/
+  date: December 2026
+  format: tool
+  detail: Phone app · pitch deck
+  summary: "My first home came with a 200-page inspection report and no plan. I built a phone app that turns the report into priced jobs, a 3D house and a yearly care plan, and a pitch deck for the business behind it."
+
 - title: "How I AI: A Self-Audit"
   url: /ai/how-i-ai/
   date: December 2026
