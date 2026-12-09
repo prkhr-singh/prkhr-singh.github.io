@@ -44,6 +44,7 @@ Local preview (optional):
   - `personal.md`: Personal Pursuits hub with five linked subsections (brief overviews only):
     - Writing → `/writing/`
     - Travel & Photography → `/personal/travel-photography/` (map + list built from `_data/travel_places.json`, one place per line; countries in `_data/travel_countries.yml`. To refresh, run `_tools/places-diff.js` on photos.google.com/places: it returns only labels added or removed since the live list. Add each as one JSON line; counts, filter, lists and the text download update automatically)
+      - Photo gallery (`_includes/travel-gallery.html`, `assets/js/travel-gallery.js`): data in `_data/travel_photos.yml` (category, file, title, place, date, `highlight`, w/h). Images in `assets/img/travel/<category>/<file>-{600,1000,1600}.webp`, longest side in px, EXIF/GPS stripped. To add one: save the three WebP sizes (e.g. Pillow `thumbnail((n, n))`, quality ~75), add a YAML entry with the 1600 version's w/h. Captions name the city/region only. Default view shows `highlight: true` photos; chips switch theme.
     - Fitness → `/personal/fitness/`
     - Hikes → `/personal/hikes/` (Leaflet map; data in `_data/hikes.json`, script `assets/js/hikes-map.js`; shows season + year only, never exact dates)
     - Consumption → `/personal/consumption/`
