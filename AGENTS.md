@@ -13,23 +13,28 @@ Single‑file context to work effectively on this site.
 
 ## Tech Stack
 - Static site: Jekyll (GitHub Pages build)
-- Theme: `pages-themes/minimal@v0.2.0` (remote theme)
-- Plugins: `jekyll-remote-theme`, `jekyll-feed`, `jekyll-seo-tag`, `jekyll-sitemap`
+- Theme: none (own layouts and CSS since Dec 2026; the old remote Minimal theme was removed)
+- Plugins: `jekyll-feed`, `jekyll-seo-tag`, `jekyll-sitemap`
+- Fonts: Inter + Source Serif 4, self-hosted in `assets/fonts/` (SIL OFL)
 - Domain: `CNAME` → `prakharsingh.com`
 
 Local preview (optional):
 - `Gemfile` pins `github-pages` for local parity. Run `bash bin/serve` (requires Ruby + Bundler) to preview at `http://127.0.0.1:4000`.
+- If the old Gemfile.lock fails on a newer Ruby, build with a scratch Gemfile (`jekyll ~> 4.3` + feed/seo/sitemap); no theme gem is needed.
 
 ## Structure Overview
 - `_config.yml`: Site metadata, theme, plugins, SEO/analytics tokens, social links, `logo`, `favicon`.
 - `_layouts/`
-  - `default.html`: Base layout, header + nav + content section + footer.
-  - `post.html`: Post layout (title, date, content).
+  - `default.html`: Base layout: sticky top header (avatar + name, nav, theme toggle), `<main>`, footer with social links.
+  - `post.html`: Post layout (eyebrow, title, date, content).
 - `_includes/`
-  - `head-custom.html`: Font Awesome, favicon tags, verification + analytics snippets.
+  - `head-custom.html`: llms.txt links, favicon tags, verification + analytics snippets.
+  - `icon.html`: Inline SVG icons (Bootstrap Icons, MIT). Names are listed in the file's `when` clauses (social, arrows, section and format icons). Usage `{% include icon.html name="arrow" %}`.
   - `digital_self_bio.md`: Long include used by `ai/the-digital-self.md`.
 - `assets/`
-  - `css/overrides.css`: Light typography + two‑column rules + subpage header compacting.
+  - `css/site.css`: Design tokens (light + dark colours, fonts), base typography, layout, header/footer, shared components (`.card`, `.button`, `.eyebrow`, `.grid`, `.entry-list`, `.chip`, `.timeline`).
+  - `css/overrides.css`: Page-specific components (AI experiment pages, portfolio explorer, travel atlas, hikes). Uses the tokens from site.css; don't hard-code colours, or dark mode breaks.
+  - `js/site.js`: Theme toggle, header hairline on scroll, `.reveal` fade-ins, AI page filter chips.
   - `og.png`: Current Open Graph image; also used as default favicon.
   - `cv/Prakhar Singh - Redacted CV for Website - Nov 2026.pdf`: CV file linked from Work page.
 - Pages
@@ -39,11 +44,12 @@ Local preview (optional):
   - `personal.md`: Personal Pursuits hub with five linked subsections (brief overviews only):
     - Writing → `/writing/`
     - Travel & Photography → `/personal/travel-photography/` (map + list built from `_data/travel_places.json`, one place per line; countries in `_data/travel_countries.yml`. To refresh, run `_tools/places-diff.js` on photos.google.com/places: it returns only labels added or removed since the live list. Add each as one JSON line; counts, filter, lists and the text download update automatically)
+      - Photo gallery (`_includes/travel-gallery.html`, `assets/js/travel-gallery.js`): data in `_data/travel_photos.yml` (category, file, title, place, date, `highlight`, w/h). Images in `assets/img/travel/<category>/<file>-{600,1000,1600}.webp`, longest side in px, EXIF/GPS stripped. To add one: save the three WebP sizes (e.g. Pillow `thumbnail((n, n))`, quality ~75), add a YAML entry with the 1600 version's w/h. Captions name the city/region only. Default view shows `highlight: true` photos; chips switch theme.
     - Fitness → `/personal/fitness/`
     - Hikes → `/personal/hikes/` (Leaflet map; data in `_data/hikes.json`, script `assets/js/hikes-map.js`; shows season + year only, never exact dates)
     - Consumption → `/personal/consumption/`
   - `writing.md`: All posts list (not in top nav, still useful as an archive).
-  - `ai/index.md`: AI Projects landing (links to subpages).
+  - `ai/index.md`: AI Experiments landing. Cards + filter chips are generated from `_data/ai_experiments.yml` (newest first; `format` must match a key in `_data/ai_formats.yml`). The home page shows the first three.
   - `ai/how-this-site-was-built.md`: Details on the site build workflow.
   - `ai/the-digital-self.md`: The AI autobiography project.
   - `404.md`: Friendly not‑found page.
@@ -51,15 +57,18 @@ Local preview (optional):
 - Root extras: `robots.txt`, `sitemap.xml` (see note below), `google82a9247e862f3f74.html` (verification).
 
 ## Layout & Presentation
-- Two‑column layout on desktop (header left, content right) with explicit CSS in `assets/css/overrides.css` to prevent overlap.
-- Left column content is center‑aligned.
-- Mobile stacks naturally.
-- Homepage‑only hero: The logo, tagline, and social links are rendered only on `/`.
-  - Implementation: `default.html` sets `is_home = page.url == '/'` and conditionally renders hero blocks.
-  - Tagline comes from `site.tagline`; SEO description remains in `site.description`.
-  - Non‑home pages add `body.subpage` class for compact header; CSS hides hero bits defensively.
-- Nav (in `default.html`): `About`, `Work`, `Personal`, `AI` (Home via the site title).
+- Single column under a sticky top nav. Page width comes from front matter `width:` — `text` (default, ~44rem prose), `home` (~72rem, used by home, work, personal, ai), or `wide` (~80rem; set automatically for travel, hikes, portfolio and sublease pages).
+- Colour theme: follows the visitor's system setting; the header toggle saves a choice in localStorage. The initial theme is set by an inline script in `<head>` to avoid a flash.
+- Palette: mist blue background (`--bg #f2f5f9`), white cards, CV navy accent (`#1f3a5f`). Tokens at the top of site.css.
+- Icon tiles: `<span class="tile tile-ai">{% include icon.html name="stars" %}</span>`. Hues per section: `tile-about` (navy), `tile-work` (teal), `tile-personal` (terracotta), `tile-ai` (violet); add `tile-sm` for the small size.
+- AI page: the first entry in `_data/ai_experiments.yml` becomes the featured card; the rest are list rows. Each format has an icon in `_data/ai_formats.yml`.
+- Typography: serif (Source Serif 4) for headings, Inter for text. Use `<span class="eyebrow">` for small uppercase labels and `<p class="lede">` for intro paragraphs.
+- Motion: add `class="reveal"` to fade an element in on scroll; a parent with `stagger` staggers its children. Everything respects `prefers-reduced-motion`.
+- Nav (in `default.html`): `About`, `Work`, `Personal`, `AI` (Home via the name). The current section is highlighted via `aria-current`.
   - If you change permalinks, update the nav links accordingly.
+- Home (`index.md`): hero, Explore cards, navy contact band. Kept deliberately minimal: don't add sections just to fill space, and don't overlay text pills on photos. The hero eyebrow omits the employer on purpose (visitors find it via Work/About).
+- Card illustrations: `{% include card-art.html name="..." hue="work" %}` as the first child of a `.card.has-art` gives a tinted illustrated band (names: about, work, map, deck, trail, pulse, pen, books, research, insight, strategy, gantt, grid, doc). Put the tile inside the title: `<h2 class="card-title"><span class="tile tile-xs tile-…">…</span>…</h2>`.
+- Two-tone headings: wrap the second half of an `h1` in `<span class="soft">`; the gradient follows the page's section (`sec-*` body class set in the layout). Tagline comes from `site.tagline` (footer); SEO description remains in `site.description`.
 
 ## Content Model
 - Homepage (`index.md`) links to sections; copy may change freely.
@@ -79,9 +88,7 @@ Local preview (optional):
 
 ## Social & Favicon
 - Social links are configured in `_config.yml` under `author.links`.
-  - Example entries use Font Awesome 5 classes (linked in `head-custom.html`).
-  - X/Twitter icon uses `fab fa-twitter` for FA5 compatibility.
-  - Substack uses `fas fa-newspaper`.
+  - `icon` is a name from `_includes/icon.html` (linkedin, x, instagram, substack). Add new SVGs there; there is no icon font.
 - Favicon: `_config.yml` `favicon` → defaults to `site.logo` if missing.
   - To use a photo: add `assets/favicon.png` (prefer square 32–64px) and set `favicon: "/assets/favicon.png"`.
 
@@ -106,7 +113,7 @@ Local preview (optional):
 - Update the nav in `_layouts/default.html` if it should be top‑level.
 
 3) Update social links
-- Edit `_config.yml` → `author.links` (label, icon, url). Use FA5 icon classes.
+- Edit `_config.yml` → `author.links` (label, icon, url). `icon` is a name from `_includes/icon.html`.
 
 4) Change favicon / OG image
 - Replace `assets/og.png` (OG) and/or add `assets/favicon.png`. Update `_config.yml` `logo` and `favicon`.
@@ -128,12 +135,11 @@ Local preview (optional):
 - Front matter must be wrapped with `---` at both start and end; missing the opening `---` will render YAML as page text.
 - Nav is hard‑coded in `default.html`. Ensure links reflect actual permalinks.
 - `page.url == '/'` logic controls homepage‑only elements; keep this in mind when changing permalinks of `index.md`.
-- Font Awesome 5 is loaded via CDN in `head-custom.html`; use FA5 icon names.
-- Keep CSS tweaks lightweight in `assets/css/overrides.css` to preserve theme simplicity.
+- No icon font: use `_includes/icon.html`.
+- Use the CSS custom properties (`var(--text)`, `var(--muted)`, `var(--line)`, `var(--surface)`, `var(--accent)`, `var(--warm)`…) for any new colour so dark mode keeps working. Check new pages in both themes.
 
 ## Open TODOs / Decisions
 - Sitemap duplication: choose either `jekyll-sitemap` plugin or the custom `sitemap.xml` file.
-- Optional footer polish: Replace the theme boilerplate with a minimal personalized footer and RSS link.
 - Optional redirects: If `/writing/` should redirect to `/personal/#writing`, add a redirect solution (`jekyll-redirect-from` or manual meta refresh).
 
 ## Quick Commands (local)

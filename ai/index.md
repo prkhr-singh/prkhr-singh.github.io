@@ -2,46 +2,63 @@
 layout: default
 title: Experiments with AI
 permalink: /ai/
+width: home
 ---
+{%- comment -%}
+  The list is built from _data/ai_experiments.yml (newest first). Add a new experiment there;
+  the filter chips come from _data/ai_formats.yml and count themselves.
+{%- endcomment -%}
 
-# Experiments with AI
+<header class="page-head reveal">
+  <span class="eyebrow">AI · {{ site.data.ai_experiments | size }} experiments</span>
+  <h1>Experiments <span class="soft">with AI</span></h1>
+  <p class="lede">I tend to understand a new technology by giving it a real problem. These are a few cases where I used AI to make sense of decisions I was actually facing—not demos built in search of a use.</p>
+</header>
 
-I tend to understand a new technology by giving it a real problem. These are a few cases where I used AI to make sense of decisions I was actually facing—not demos built in search of a use.
+<p class="note reveal" style="max-width: 44rem">The original tools contain personal information and keep changing as the decisions change. So this is a portfolio of what became possible, how I approached it, and what I learnt along the way. The dates are also a useful record of how my use of AI is changing.</p>
 
-The original tools contain personal information and keep changing as the decisions change. So this is a portfolio of what became possible, how I approached it, and what I learnt along the way. The dates are also a useful record of how my use of AI is changing.
+<div class="filters" data-filters role="group" aria-label="Filter experiments by format">
+  <button class="chip" type="button" data-filter="all" aria-pressed="true">{% include icon.html name="list" %}All<span class="count">{{ site.data.ai_experiments | size }}</span></button>
+  {%- for f in site.data.ai_formats -%}
+  {%- assign n = site.data.ai_experiments | where: "format", f.key | size -%}
+  {%- if n > 0 %}
+  <button class="chip" type="button" data-filter="{{ f.key }}" aria-pressed="false">{% include icon.html name=f.icon %}{{ f.plural }}<span class="count">{{ n }}</span></button>
+  {%- endif -%}
+  {%- endfor %}
+</div>
 
-<p class="experiment-date">December 2026 · Slide deck, updated monthly</p>
-## [How I AI: A Self-Audit]({{ '/ai/how-i-ai/' | relative_url }})
-When AI carries the production, a strategy lead's job changes. This deck shows how I redesigned eight leadership responsibilities around that, from sensing and diagnosis to making the case to leadership. It compares how each was done before AI with how it's done now, scores where the approach is working and where it falls short, and sets out what I'm changing next. I re-issue it monthly as my use of AI changes, and every earlier edition stays one click away.
-
-<p class="experiment-date">November 2026 · Series of two</p>
-## [After AI: Reasoning from History]({{ '/ai/after-ai/' | relative_url }})
-I asked AI to reason from first principles and from earlier technological revolutions before projecting what comes next. Two 100-slide perspectives so far: [The Next Jobs]({{ '/ai/the-next-jobs/' | relative_url }}), on which work AI will create, and [The Next Republic]({{ '/ai/the-next-republic/' | relative_url }}), on how people should organise and govern themselves after AI.
-
-<p class="experiment-date">August 2026</p>
-## [Wheel or Wire: Total Cost of Ownership]({{ '/ai/wheel-or-wire-tco/' | relative_url }})
-A car's price is obvious. Its cost is not. I built an interactive model for comparing used versus new, petrol versus EV, finance offers, running costs, resale and the opportunity cost of taking money out of a home-loan offset account.
-
-<p class="experiment-date">July 2026</p>
-## [Waurnvale Interiors]({{ '/ai/waurnvale-interiors/' | relative_url }})
-I knew when I liked a sofa or a rug in a shop. I had almost no idea whether they would like each other—or my house. This became a way to test colours, proportions and complete rooms before buying anything.
-
-<p class="experiment-date">May 2026</p>
-## [Home Buying Command Center]({{ '/ai/home-buying-command-center/' | relative_url }})
-I had to compare property types, suburbs, contracts, valuations, inspections, personal taste and finances—often all at once. I built one working system to hold the research and still help me make a decision.
-
-<p class="experiment-date">October 2025</p>
-## [Abbotsford Sublease Landing Page]({{ '/abbotsford-sublease.html' | relative_url }})
-A rapid Airbnb-style listing generated with AI prompts, then tuned with real photos, pricing, and context to market our Abbotsford apartment sublease.
-
-<p class="experiment-date">September 2025</p>
-## [How this site was built]({{ '/ai/how-this-site-was-built/' | relative_url }})
-How a coding assistant and an LLM help me build and maintain a minimal Jekyll site: small, auditable changes; simple CSS; and GitHub Pages for deployment.
-
-<p class="experiment-date">September 2025</p>
-## [The Digital Self — An AI Autobiography]({{ '/ai/the-digital-self/' | relative_url }})
-An AI‑generated autobiography from my tweet export (5,384 tweets, 2011–2025). A creative reconstruction exploring how narrative and “voice” emerge from a long public feed.
-
-<p class="experiment-date">September 2025</p>
-## [Mercor Rubrics Bootcamp — Notes]({{ '/ai/mercor-rubrics/' | relative_url }})
-Field notes from a data‑labeling “rubrics bootcamp”: where labeling fits in the AI value chain, limits of binary rubrics, and small evaluation experiments to try.
+<div class="experiments">
+{%- for x in site.data.ai_experiments -%}
+  {%- assign fmt = site.data.ai_formats | where: "key", x.format | first -%}
+  {%- assign summary = x.summary | markdownify | remove: '<p>' | remove: '</p>' | strip -%}
+  {%- if forloop.first %}
+  <article class="featured reveal" data-format="{{ x.format }}">
+    <div class="featured-art" aria-hidden="true">
+      <span class="featured-icon">{% include icon.html name=fmt.icon %}</span>
+      <span class="featured-badge">Latest</span>
+    </div>
+    <div class="featured-body">
+      <span class="eyebrow"><span class="fmt">{% include icon.html name=fmt.icon %}{{ fmt.label }}</span> · {{ x.date }}{% if x.detail %} · {{ x.detail }}{% endif %}</span>
+      <h2><a class="card-link" href="{{ x.url | relative_url }}">{{ x.title }}</a></h2>
+      <p>{{ summary }}</p>
+      <span class="card-arrow">Open {% include icon.html name="arrow" %}</span>
+    </div>
+  </article>
+  <ol class="rows stagger" reversed>
+  {%- else %}
+    <li class="row reveal" data-format="{{ x.format }}">
+      <div class="row-meta">
+        <span class="fmt">{% include icon.html name=fmt.icon %}{{ fmt.label }}</span>
+        <time>{{ x.date }}</time>
+      </div>
+      <div class="row-body">
+        <h2><a class="card-link" href="{{ x.url | relative_url }}">{{ x.title }}</a></h2>
+        <p>{{ summary }}</p>
+      </div>
+      {% include icon.html name="arrow" %}
+    </li>
+  {%- endif -%}
+{%- endfor %}
+  </ol>
+</div>
+<p class="experiments-empty" hidden>Nothing here yet.</p>
