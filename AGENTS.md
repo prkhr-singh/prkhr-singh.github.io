@@ -61,7 +61,8 @@ Local preview (optional):
 - Colour theme: follows the visitor's system setting; the header toggle saves a choice in localStorage. The initial theme is set by an inline script in `<head>` to avoid a flash.
 - Palette: mist blue background (`--bg #f2f5f9`), white cards, CV navy accent (`#1f3a5f`). Tokens at the top of site.css.
 - Icon tiles: `<span class="tile tile-ai">{% include icon.html name="stars" %}</span>`. Hues per section: `tile-about` (navy), `tile-work` (teal), `tile-personal` (terracotta), `tile-ai` (violet); add `tile-sm` for the small size.
-- AI page: the first entry in `_data/ai_experiments.yml` becomes the featured card; the rest are list rows. Each format has an icon in `_data/ai_formats.yml`.
+- AI page: the first entry in `_data/ai_experiments.yml` becomes the featured card; the rest are art-led cards. Each entry needs a short `tagline` (under ~10 words, shown on /ai/); `art` optionally picks the card-art.
+- Visual-first rule (Dec 2026): landing pages (home, About, Personal, AI) lead with visuals and keep copy minimal: cards are art + title (+ a short eyebrow), no paragraphs. About's timeline is a list of one-line milestones; each opens (`<details>`) to the full story. Each format has an icon in `_data/ai_formats.yml`.
 - Typography: serif (Source Serif 4) for headings, Inter for text. Use `<span class="eyebrow">` for small uppercase labels and `<p class="lede">` for intro paragraphs.
 - Motion: add `class="reveal"` to fade an element in on scroll; a parent with `stagger` staggers its children. Everything respects `prefers-reduced-motion`.
 - Nav (in `default.html`): `About`, `Work`, `Personal`, `AI` (Home via the name). The current section is highlighted via `aria-current`.
