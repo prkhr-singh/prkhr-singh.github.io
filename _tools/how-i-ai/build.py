@@ -577,6 +577,7 @@ def render():
   <div class="toc-ft"><span id="pg">1 / {n}</span><span class="nav-btns"><button id="prev" aria-label="Previous slide">←</button><button id="next" aria-label="Next slide">→</button></span></div>
 </nav>
 <button class="toc-toggle" id="toc-toggle" aria-label="Toggle contents">☰ Contents <span style="opacity:.6">[</span></button>
+<nav class="mnav" id="mnav" aria-label="Slide navigation"><button class="mprev" aria-label="Previous slide">←</button><span class="mpg">1 / {n}</span><button class="mnext" aria-label="Next slide">→</button></nav>
 <main class="deck">
 {chr(10).join(out)}
 </main></div>
