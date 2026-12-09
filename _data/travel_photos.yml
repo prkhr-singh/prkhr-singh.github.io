@@ -1,0 +1,529 @@
+# Photo gallery on the Travel & Photography page. Order here = order on the page.
+# Images live in assets/img/travel/<category>/<file>-{600,1000,1600}.webp (longest side in px, metadata stripped).
+# w/h are the 1600 version's size. highlight: true puts a photo in the default 'Highlights' view.
+# Captions name the city or region only, never an exact spot.
+categories:
+  - key: architecture
+    name: "Architecture"
+  - key: cities
+    name: "Cities & streets"
+  - key: mountains
+    name: "Mountains & snow"
+  - key: water
+    name: "Water"
+  - key: nature
+    name: "Forests, gardens & desert"
+  - key: skies
+    name: "Skies & weather"
+  - key: people
+    name: "Strangers"
+  - key: activities
+    name: "Activities"
+  - key: markets
+    name: "Markets & food"
+  - key: objects
+    name: "Objects & animals"
+photos:
+  - category: architecture
+    file: golden-temple-at-night-amritsar
+    title: "Golden Temple at night"
+    place: "Amritsar, India"
+    date: "Mar 2022"
+    highlight: true
+  - category: architecture
+    file: painted-dome-mexico-city
+    title: "Painted dome"
+    place: "Mexico City, Mexico"
+    date: "Jan 2026"
+  - category: architecture
+    file: mosque-dome-istanbul
+    title: "Mosque dome"
+    place: "Istanbul, Türkiye"
+    date: "Feb 2026"
+  - category: architecture
+    file: ben-youssef-madrasa-ceiling-marrakesh
+    title: "Ben Youssef Madrasa ceiling"
+    place: "Marrakesh, Morocco"
+    date: "Feb 2026"
+    highlight: true
+  - category: architecture
+    file: palace-gate-jaipur
+    title: "Palace gate"
+    place: "Jaipur, India"
+    date: "Aug 2022"
+  - category: architecture
+    file: haveli-bikaner
+    title: "Haveli"
+    place: "Bikaner, India"
+    date: "Mar 2022"
+  - category: architecture
+    file: green-hall-lucknow
+    title: "Green hall"
+    place: "Lucknow, India"
+    date: "Oct 2019"
+  - category: architecture
+    file: pagoda-tokyo
+    title: "Pagoda"
+    place: "Tokyo, Japan"
+    date: "Dec 2025"
+  - category: architecture
+    file: the-oculus-new-york
+    title: "The Oculus"
+    place: "New York, USA"
+    date: "Jul 2024"
+  - category: architecture
+    file: galata-tower-istanbul
+    title: "Galata Tower"
+    place: "Istanbul, Türkiye"
+    date: "Feb 2026"
+  - category: cities
+    file: manhattan-from-above-new-york
+    title: "Manhattan from above"
+    place: "New York, USA"
+    date: "Jul 2024"
+  - category: cities
+    file: sunday-cyclists-on-reforma-mexico-city
+    title: "Sunday cyclists on Reforma"
+    place: "Mexico City, Mexico"
+    date: "Jan 2026"
+    highlight: true
+  - category: cities
+    file: hill-street-san-francisco
+    title: "Hill street"
+    place: "San Francisco, USA"
+    date: "Jun 2024"
+  - category: cities
+    file: heritage-street-at-night-amritsar
+    title: "Heritage Street at night"
+    place: "Amritsar, India"
+    date: "Mar 2022"
+  - category: cities
+    file: gion-at-night-kyoto
+    title: "Gion at night"
+    place: "Kyoto, Japan"
+    date: "Dec 2025"
+  - category: cities
+    file: istiklal-tram-istanbul
+    title: "Istiklal tram"
+    place: "Istanbul, Türkiye"
+    date: "Feb 2026"
+    highlight: true
+  - category: cities
+    file: the-ghats-varanasi
+    title: "The ghats"
+    place: "Varanasi, India"
+    date: "Oct 2019"
+  - category: cities
+    file: souk-lane-marrakesh
+    title: "Souk lane"
+    place: "Marrakesh, Morocco"
+    date: "Feb 2026"
+  - category: cities
+    file: transamerica-from-north-beach-san-francisco
+    title: "Transamerica from North Beach"
+    place: "San Francisco, USA"
+    date: "Jun 2024"
+  - category: cities
+    file: central-park-skyline-new-york
+    title: "Central Park skyline"
+    place: "New York, USA"
+    date: "Jul 2024"
+  - category: mountains
+    file: fuji-through-a-torii-mount-fuji
+    title: "Fuji through a torii"
+    place: "Mount Fuji, Japan"
+    date: "Dec 2025"
+    highlight: true
+  - category: mountains
+    file: atlas-mountains-at-dusk-morocco
+    title: "Atlas Mountains at dusk"
+    place: "Morocco"
+    date: "Feb 2026"
+  - category: mountains
+    file: canyon-in-snow
+    title: "Canyon in snow"
+    date: "Mar 2023"
+  - category: mountains
+    file: glacier-lake-aoraki-mount-cook
+    title: "Glacier lake"
+    place: "Aoraki/Mount Cook, New Zealand"
+    date: "Nov 2026"
+  - category: mountains
+    file: mount-cook-in-cloud-aoraki-mount-cook
+    title: "Mount Cook in cloud"
+    place: "Aoraki/Mount Cook, New Zealand"
+    date: "Nov 2026"
+  - category: mountains
+    file: tunnel-view-yosemite
+    title: "Tunnel View"
+    place: "Yosemite, USA"
+    date: "Jun 2024"
+    highlight: true
+  - category: mountains
+    file: himalayan-snow
+    title: "Himalayan snow"
+    date: "May 2012"
+  - category: mountains
+    file: himalayan-stream
+    title: "Himalayan stream"
+    date: "Oct 2015"
+  - category: mountains
+    file: waimea-canyon-kauai
+    title: "Waimea Canyon"
+    place: "Kauai, USA"
+    date: "Dec 2025"
+  - category: mountains
+    file: atlas-foothills-morocco
+    title: "Atlas foothills"
+    place: "Morocco"
+    date: "Feb 2026"
+  - category: water
+    file: falls-near-kuranda-queensland
+    title: "Falls near Kuranda"
+    place: "Queensland, Australia"
+    date: "Jan 2025"
+  - category: water
+    file: kempty-falls-mussoorie
+    title: "Kempty Falls"
+    place: "Mussoorie, India"
+    date: "Aug 2019"
+  - category: water
+    file: waterfall-in-black-and-white
+    title: "Waterfall in black and white"
+    date: "Sep 2020"
+  - category: water
+    file: horseshoe-falls-niagara-falls
+    title: "Horseshoe Falls"
+    place: "Niagara Falls"
+    date: "Jul 2024"
+  - category: water
+    file: that-wanaka-tree
+    title: "That Wānaka tree"
+    place: "Wānaka, New Zealand"
+    date: "Nov 2026"
+    highlight: true
+  - category: water
+    file: lan-ha-bay-vietnam
+    title: "Lan Ha Bay"
+    place: "Vietnam"
+    date: "Nov 2022"
+  - category: water
+    file: milford-sound-fiordland
+    title: "Milford Sound"
+    place: "Fiordland, New Zealand"
+    date: "Oct 2026"
+  - category: water
+    file: geker-sinying-lake-arunachal-pradesh
+    title: "Geker Sinying lake"
+    place: "Arunachal Pradesh, India"
+    date: "Jan 2023"
+  - category: water
+    file: na-pali-coast-kauai
+    title: "Nā Pali coast"
+    place: "Kauai, USA"
+    date: "Dec 2025"
+    highlight: true
+  - category: water
+    file: tulum-ruins-and-beach
+    title: "Tulum ruins and beach"
+    place: "Tulum, Mexico"
+    date: "Jan 2026"
+  - category: nature
+    file: saguaros-sabino-canyon-tucson
+    title: "Saguaros, Sabino Canyon"
+    place: "Tucson, USA"
+    date: "Jun 2024"
+  - category: nature
+    file: desert-garden-tucson
+    title: "Desert garden"
+    place: "Tucson, USA"
+    date: "Jun 2024"
+  - category: nature
+    file: badlands-cappadocia
+    title: "Badlands"
+    place: "Cappadocia, Türkiye"
+    date: "Feb 2026"
+  - category: nature
+    file: palms-oahu
+    title: "Palms"
+    place: "Oahu, USA"
+    date: "Dec 2025"
+  - category: nature
+    file: rainforest-ferns-cairns
+    title: "Rainforest ferns"
+    place: "Cairns, Australia"
+    date: "Jan 2025"
+  - category: nature
+    file: bamboo-grove-kyoto
+    title: "Bamboo grove"
+    place: "Kyoto, Japan"
+    date: "May 2019"
+    highlight: true
+  - category: nature
+    file: majorelle-garden-marrakesh
+    title: "Majorelle Garden"
+    place: "Marrakesh, Morocco"
+    date: "Feb 2026"
+  - category: nature
+    file: tea-garden-meghalaya
+    title: "Tea garden"
+    place: "Meghalaya, India"
+    date: "Jun 2026"
+  - category: nature
+    file: hydrangeas-shillong
+    title: "Hydrangeas"
+    place: "Shillong, India"
+    date: "Jun 2026"
+  - category: nature
+    file: living-root-bridge-meghalaya
+    title: "Living root bridge"
+    place: "Meghalaya, India"
+    date: "Dec 2022"
+  - category: skies
+    file: sunset-bhopal
+    title: "Sunset"
+    place: "Bhopal, India"
+    date: "Feb 2019"
+  - category: skies
+    file: sunset-clouds
+    title: "Sunset clouds"
+    date: "Jun 2020"
+  - category: skies
+    file: rainbow-at-vernal-fall-yosemite
+    title: "Rainbow at Vernal Fall"
+    place: "Yosemite, USA"
+    date: "Jun 2024"
+    highlight: true
+  - category: skies
+    file: balloon-silhouettes-cappadocia
+    title: "Balloon silhouettes"
+    place: "Cappadocia, Türkiye"
+    date: "Feb 2026"
+  - category: skies
+    file: sahara-sunset-morocco
+    title: "Sahara sunset"
+    place: "Morocco"
+    date: "Feb 2026"
+  - category: skies
+    file: morning-rain-over-waikiki-honolulu
+    title: "Morning rain over Waikiki"
+    place: "Honolulu, USA"
+    date: "Dec 2025"
+  - category: skies
+    file: sunset-on-the-niagara-river-niagara-falls
+    title: "Sunset on the Niagara River"
+    place: "Niagara Falls"
+    date: "Jul 2024"
+  - category: skies
+    file: monsoon-waterfall-pune
+    title: "Monsoon waterfall"
+    place: "Pune, India"
+    date: "Jul 2018"
+  - category: skies
+    file: birds-over-cappadocia
+    title: "Birds over Cappadocia"
+    place: "Cappadocia, Türkiye"
+    date: "Feb 2026"
+  - category: skies
+    file: snow-clouds
+    title: "Snow clouds"
+    date: "Dec 2020"
+  - category: people
+    file: boatman-on-the-hooghly-kolkata
+    title: "Boatman on the Hooghly"
+    place: "Kolkata, India"
+    date: "Jul 2019"
+  - category: people
+    file: market-morning-pune
+    title: "Market morning"
+    place: "Pune, India"
+    date: "Sep 2022"
+  - category: people
+    file: flower-stall-pune
+    title: "Flower stall"
+    place: "Pune, India"
+    date: "Sep 2022"
+  - category: people
+    file: grocer-kanazawa
+    title: "Grocer"
+    place: "Kanazawa, Japan"
+    date: "Dec 2025"
+  - category: people
+    file: spice-bazaar-istanbul
+    title: "Spice Bazaar"
+    place: "Istanbul, Türkiye"
+    date: "Feb 2026"
+  - category: people
+    file: grand-bazaar-istanbul
+    title: "Grand Bazaar"
+    place: "Istanbul, Türkiye"
+    date: "Feb 2026"
+  - category: people
+    file: night-market-istanbul
+    title: "Night market"
+    place: "Istanbul, Türkiye"
+    date: "Feb 2026"
+  - category: people
+    file: orlim-beach-goa
+    title: "Orlim beach"
+    place: "Goa, India"
+    date: "Dec 2021"
+  - category: people
+    file: ganga-aarti-varanasi
+    title: "Ganga aarti"
+    place: "Varanasi, India"
+    date: "Oct 2019"
+    highlight: true
+  - category: people
+    file: balloon-crew-cappadocia
+    title: "Balloon crew"
+    place: "Cappadocia, Türkiye"
+    date: "Feb 2026"
+  - category: activities
+    file: balloons-lighting-up-cappadocia
+    title: "Balloons lighting up"
+    place: "Cappadocia, Türkiye"
+    date: "Feb 2026"
+    highlight: true
+  - category: activities
+    file: fishing-lines-galata-bridge-istanbul
+    title: "Fishing lines, Galata Bridge"
+    place: "Istanbul, Türkiye"
+    date: "Feb 2026"
+  - category: activities
+    file: balloon-filled-sky-cappadocia
+    title: "Balloon-filled sky"
+    place: "Cappadocia, Türkiye"
+    date: "Feb 2026"
+  - category: activities
+    file: galata-bridge-anglers-istanbul
+    title: "Galata Bridge anglers"
+    place: "Istanbul, Türkiye"
+    date: "Feb 2026"
+  - category: activities
+    file: fishing-boat-vijayawada
+    title: "Fishing boat"
+    place: "Vijayawada, India"
+    date: "Dec 2022"
+  - category: activities
+    file: reef-boat-great-barrier-reef
+    title: "Reef boat"
+    place: "Great Barrier Reef, Australia"
+    date: "Jan 2025"
+  - category: activities
+    file: ferry-and-gulls-istanbul
+    title: "Ferry and gulls"
+    place: "Istanbul, Türkiye"
+    date: "Feb 2026"
+  - category: activities
+    file: sailing-at-sunset-honolulu
+    title: "Sailing at sunset"
+    place: "Honolulu, USA"
+    date: "Dec 2025"
+  - category: activities
+    file: boat-ride-below-the-falls-niagara-falls
+    title: "Boat ride below the falls"
+    place: "Niagara Falls"
+    date: "Jul 2024"
+  - category: activities
+    file: punting-on-the-avon-christchurch
+    title: "Punting on the Avon"
+    place: "Christchurch, New Zealand"
+    date: "Nov 2026"
+  - category: markets
+    file: fruit-stall
+    title: "Fruit stall"
+    date: "Jan 2012"
+  - category: markets
+    file: market-arunachal-pradesh
+    title: "Market"
+    place: "Arunachal Pradesh, India"
+    date: "Dec 2022"
+  - category: markets
+    file: saturday-market-lyttelton
+    title: "Saturday market"
+    place: "Lyttelton, New Zealand"
+    date: "Nov 2026"
+  - category: markets
+    file: market-mexico-city
+    title: "Market"
+    place: "Mexico City, Mexico"
+    date: "Jan 2026"
+  - category: markets
+    file: lamps-istanbul
+    title: "Lamps"
+    place: "Istanbul, Türkiye"
+    date: "Feb 2026"
+  - category: markets
+    file: ramen-japan
+    title: "Ramen"
+    place: "Japan"
+    date: "Dec 2025"
+  - category: markets
+    file: dinner
+    title: "Dinner"
+    date: "Jan 2026"
+  - category: markets
+    file: moroccan-feast-morocco
+    title: "Moroccan feast"
+    place: "Morocco"
+    date: "Feb 2026"
+  - category: markets
+    file: wagashi-japan
+    title: "Wagashi"
+    place: "Japan"
+    date: "Dec 2025"
+  - category: markets
+    file: market-crowd-lyttelton
+    title: "Market crowd"
+    place: "Lyttelton, New Zealand"
+    date: "Nov 2026"
+  - category: objects
+    file: street-mural-delhi
+    title: "Street mural"
+    place: "Delhi, India"
+    date: "Mar 2019"
+  - category: objects
+    file: hammock-with-a-view-ladakh
+    title: "Hammock with a view"
+    place: "Ladakh, India"
+    date: "Jul 2021"
+  - category: objects
+    file: painted-boat-jabalpur
+    title: "Painted boat"
+    place: "Jabalpur, India"
+    date: "Jul 2022"
+  - category: objects
+    file: alpacas-new-zealand
+    title: "Alpacas"
+    place: "New Zealand"
+    date: "Nov 2026"
+  - category: objects
+    file: cat-in-a-window-istanbul
+    title: "Cat in a window"
+    place: "Istanbul, Türkiye"
+    date: "Feb 2026"
+  - category: objects
+    file: street-cat-istanbul
+    title: "Street cat"
+    place: "Istanbul, Türkiye"
+    date: "Feb 2026"
+  - category: objects
+    file: bench-and-ducks
+    title: "Bench and ducks"
+    date: "Jan 2026"
+  - category: objects
+    file: music-shop-istanbul
+    title: "Music shop"
+    place: "Istanbul, Türkiye"
+    date: "Feb 2026"
+  - category: objects
+    file: balloon-fabric-cappadocia
+    title: "Balloon fabric"
+    place: "Cappadocia, Türkiye"
+    date: "Feb 2026"
+  - category: objects
+    file: pinata-mexico
+    title: "Piñata"
+    place: "Mexico"
+    date: "Jan 2026"

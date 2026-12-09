@@ -15,12 +15,12 @@ For a new country, also add it to _data/travel_countries.yml. Counts, filters an
 <div class="travel-page">
   <p class="travel-eyebrow">Personal pursuits / an evolving atlas</p>
   <h1>Travel & Photography</h1>
-  <p class="travel-intro">Travel started early for me, with railway journeys across India. This map is a first look through the geography of my photo library: cities, small towns, neighbourhoods, and the occasional mountain or beach. Selected photographs and stories will grow from here.</p>
+  <p class="travel-intro">Travel started early for me, with railway journeys across India. This map is a first look through the geography of my photo library: cities, small towns, neighbourhoods, and the occasional mountain or beach. Below it are a hundred favourite photographs from those places, grouped by theme.</p>
 
   <div class="travel-stats" aria-label="Map summary">
     <div><strong>{{ travel_places.size }}</strong><span>place labels</span></div>
     <div><strong>{{ travel_countries.size }}</strong><span>countries &amp; territories</span></div>
-    <div><strong>1</strong><span>point per label</span></div>
+    <a href="#photos"><strong>{{ site.data.travel_photos.photos.size }}</strong><span>selected photos</span></a>
   </div>
 
   <div class="travel-toolbar">
@@ -42,6 +42,8 @@ For a new country, also add it to _data/travel_countries.yml. Counts, filters an
     </div>
     <figcaption>Each glow represents the density of distinct place labels in Google Photos, <strong>not</strong> photo volume, time spent, or number of trips. Hover for names, or choose a region above.</figcaption>
   </figure>
+
+  {% include travel-gallery.html %}
 
   <div class="travel-list-heading">
     <div>
@@ -74,3 +76,4 @@ For a new country, also add it to _data/travel_countries.yml. Counts, filters an
 </div>
 <script id="travel-place-data" type="application/json">{{ travel_places | jsonify }}</script>
 <script defer src="{{ '/assets/js/travel-map.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/travel-gallery.js' | relative_url }}"></script>
