@@ -124,3 +124,9 @@ td .tag { margin-top:1px; }
 .sfoot-link a { color:var(--base-blue); text-decoration:none; }
 .sfoot-link a:hover { text-decoration:underline; }
 @media (max-width: 1120px) { .cycle { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+
+/* Edition change markers in the contents */
+.toc-items a .chg { margin-left:auto; flex:none; font:600 12px/1 var(--font-t); padding:2px 5px; border-radius:4px; background:var(--base-tint2); color:var(--base-ink2); }
+.toc-items a .chg.new { background:var(--base-blue-tint); color:var(--base-blue); }
+.card .go { display:inline-block; margin-top:8px; font:600 12px/1.3 var(--font-t); color:var(--base-blue); text-decoration:none; }
+.card .go:hover { text-decoration:underline; }

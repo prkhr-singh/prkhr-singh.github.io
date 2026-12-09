@@ -8,8 +8,17 @@ slide/scroll views, depth filter), with neutral system fonts for the public site
 Public-safety rules: no colleague names, no internal tool or project names,
 no business figures. The only numbers are counts of my own work.
 
+Editions: the deck is re-issued monthly. Each edition is frozen at
+ai/how-i-ai/<id>/index.html and the latest lives at ai/how-i-ai/index.html.
+A shared switcher (versions.js + editions.json) lets readers open any edition.
+To start a new edition: append it to EDITIONS, mark changed slides with
+chg="new" or chg="upd", update the "changes" slide, then build. The build
+freezes the previous latest automatically before overwriting it.
+
 Usage: python3 _tools/how-i-ai/build.py [--check]
 """
+import json
+import shutil
 import html
 import os
 import re
@@ -18,10 +27,23 @@ from html.parser import HTMLParser
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-OUT = os.path.join(ROOT, "ai", "how-i-ai", "index.html")
+DECK_DIR = os.path.join(ROOT, "ai", "how-i-ai")
+OUT = os.path.join(DECK_DIR, "index.html")
+BASE_URL = "/ai/how-i-ai/"
 TITLE = "How I AI"
 AUTHOR = "Prakhar Singh"
 DATE = "December 2026"
+
+# Oldest first. The last entry is the latest edition.
+EDITIONS = [
+    dict(id="2026-12-02", n=1, label="2 Dec 2026", note="First edition."),
+    dict(id="2026-12-09", n=2, label="9 Dec 2026",
+         note="Radar acts on a reply, deck scoring, planning analysis, commentary live."),
+]
+EDITION = EDITIONS[-1]
+for _e in EDITIONS:
+    _e["url"] = BASE_URL if _e is EDITION else f"{BASE_URL}{_e['id']}/"
+SWITCHER = f"<script src='{BASE_URL}versions.js' data-edition='{{id}}'></script>"
 
 GOVERNING = ("AI now carries the production in strategy work, so I redesigned my role around judgement: "
              "sensing, deciding, aligning and setting standards, and I rebuild the system whenever better tools arrive.")
@@ -84,9 +106,10 @@ def matrix(title, sub, y, x, quads, dots, note=""):
 S = []  # dicts: key, sec, toc, depth, kind, body, eyebrow, head, sub
 
 
-def slide(key, sec, toc, depth, body, kind="", eyebrow="", head="", sub=""):
+def slide(key, sec, toc, depth, body, kind="", eyebrow="", head="", sub="", chg=""):
+    """chg: "new" or "upd" marks the slide as changed in this edition (shown in the contents)."""
     S.append(dict(key=key, sec=sec, toc=toc, depth=depth, body=body, kind=kind,
-                  eyebrow=eyebrow, head=head, sub=sub))
+                  eyebrow=eyebrow, head=head, sub=sub, chg=chg))
 
 
 def divider(sec, head, sub, items):
@@ -107,7 +130,7 @@ COVER_KPIS = [
 ]
 
 # Cover
-slide("cover", "00", "Cover", "summary", "", kind="brk cover", eyebrow="How I AI · a self-audit · " + DATE,
+slide("cover", "00", "Cover", "summary", "", kind="brk cover", eyebrow=f"How I AI · a self-audit · Edition {EDITION['n']} · {EDITION['label']}",
       head="AI hasn't made my job faster. It has changed what the job is.", sub=GOVERNING)
 
 # Executive summary
@@ -126,9 +149,34 @@ slide("exec", "00", "Executive summary", "summary", """
     <div><span class='num'>04</span><span class='v'><b>Bring AI preparation to the human-led work:</b> partner negotiations, leadership one-to-ones and coaching.</span></div>
   </div></div>
 </div>
-<div class='jump'><a href='#@sec01'>01 The thesis</a><a href='#@sec02'>02 The role, redesigned</a><a href='#@sec03'>03 Then vs now</a><a href='#@sec04'>04 Pushing the boundary</a><a href='#@sec05'>05 Self-audit</a><a href='#@next'>06 What's next</a></div>
+<div class='jump'><a href='#@changes'>What changed in this edition</a><a href='#@sec01'>01 The thesis</a><a href='#@sec02'>02 The role, redesigned</a><a href='#@sec03'>03 Then vs now</a><a href='#@sec04'>04 Pushing the boundary</a><a href='#@sec05'>05 Self-audit</a><a href='#@next'>06 What's next</a></div>
 """, eyebrow="Executive summary",
       head="AI has changed what a strategy lead spends time on; my next step is changing how the whole function works.")
+
+# Since the last edition
+slide("changes", "00", "Since the last edition", "summary", """
+<div class='grid3'>
+  <div class='card line'><div class='clbl blue'>New</div><h3>Deck scoring tool</h3>
+    <p>Scores every deck against my leadership standard, with the judge checked against my own review comments. Fixes I approve update the skill, so one correction improves every future deck.</p>
+    <a class='go' href='#@comms'>Leadership material →</a></div>
+  <div class='card line'><div class='clbl blue'>New</div><h3>Company-wide planning analysis</h3>
+    <p>Grouped a year of company planning requests into themes with embedding models, then matched them against hackathon ideas to show which themes nobody was tackling.</p>
+    <a class='go' href='#@inventory'>Project inventory →</a></div>
+  <div class='card line'><div class='clbl blue'>Upgraded</div><h3>The radar acts on a reply</h3>
+    <p>Replying to the weekly brief with bet numbers starts one agent per bet, and the answers come back in the same thread. The weekly check now also watches for definition changes.</p>
+    <a class='go' href='#@agents'>Agents →</a></div>
+  <div class='card line'><div class='clbl pos'>Now live</div><h3>Weekly commentary</h3>
+    <p>AI-drafted commentary moved from pilot to live for five markets, with every figure checked automatically before sign-off.</p>
+    <a class='go' href='#@rhythm'>Operating rhythm →</a></div>
+  <div class='card line'><div class='clbl pos'>Adoption</div><h3>Teaching, not just building</h3>
+    <p>A talk at a company-wide AI showcase, a show-and-tell on the data workspace, and an access guide written after access blocked colleagues.</p>
+    <a class='go' href='#@score'>Scorecard →</a></div>
+  <div class='card line'><div class='clbl neg'>Not yet</div><h3>Still falling short</h3>
+    <p>No system has a team owner. Returning use of the evidence system has slipped towards my stop threshold. Agents' read-only limits are written rules, not technical locks.</p>
+    <a class='go' href='#@mx2'>Ambition vs adoption →</a></div>
+</div>""", eyebrow="What changed · Edition 2",
+      head="A week on: two new systems, an agent that acts on a reply, commentary live, and a first push on adoption.",
+      sub="Compared with edition 1 of 2 December 2026. Use the edition menu in the contents to open earlier editions.", chg="new")
 
 # ---- 01 The thesis
 divider("01", "The thesis",
@@ -178,13 +226,14 @@ slide("loop", "01", "How I adopt new capability", "detail", """
     <div class='ex'><b>Example:</b> a request for a better tracker became one evidence system for five markets.</div></div>
   <div class='arr'>→</div>
   <div class='step'><div class='sn'>03</div><h3>Discard</h3><p>Retire last month's approach the moment a better one exists, however much effort it took.</p>
-    <div class='ex'><b>Example:</b> my standard for leadership material went through seven versions in eight weeks.</div></div>
+    <div class='ex'><b>Example:</b> one investment audit went through fourteen versions in three weeks, each scored against my standard.</div></div>
   <div class='arr'>→</div>
   <div class='step blue'><div class='sn'>04</div><h3>Institutionalise</h3><p>Write it down as a standard, skill or playbook, so it works without me and others can build on it.</p>
-    <div class='ex'><b>Example:</b> the standard now runs as a reusable skill, and about 30 written rules steer every AI tool I use.</div></div>
+    <div class='ex'><b>Example:</b> the standard runs as a reusable skill with a scoring tool, and about 30 written rules steer every AI tool I use.</div></div>
 </div>
 <div class='loopback'><span>↺ back to Try when a better model or tool lands</span></div>
-""", eyebrow="01 · The thesis",
+<div class='action-strip'><div class='al'>How I get better</div><p>More reps. Keep trying new things. Audit my own use. Link each use to business impact. Iterate. There is no other way to get better.</p></div>
+""", eyebrow="01 · The thesis", chg="upd",
       head="Every new capability goes through the same loop: try it on live work, redesign around it, discard the old way, make it the standard.",
       sub="The loop is deliberately short. Models improve faster than annual plans, so most cycles take weeks.")
 
@@ -200,34 +249,34 @@ slide("rolemap", "02", "Eight responsibilities", "detail", table(
         ["Set direction and priorities", "<span class='then'>Plans built on static models</span>",
          "Simulators test scenarios live in the review", "The trade-offs and the recommendation"],
         ["Sense the market and the organisation", "<span class='then'>Reading channels when time allowed</span>",
-         "Weekly radar turns signals into three bets with first moves", "Which bets to back"],
+         "Weekly radar turns signals into three bets; a reply starts the deep dive", "Which bets to back"],
         ["Diagnose performance", "<span class='then'>Analyst queue; answers in days</span>",
          "One evidence system across five markets; answers the same day", "What the numbers mean"],
         ["Steward investment in pricing and promos", "<span class='then'>Reviewed at market totals</span>",
          "Cohort-level audit of spend against strategy intent", "Where money should move"],
         ["Run the operating rhythm", "<span class='then'>Weekly commentary written by hand</span>",
-         "AI drafts; market owners confirm causes", "Which issues reach leadership"],
+         "AI drafts for five markets weekly; every figure checked automatically", "Which issues reach leadership"],
         ["Make the case to leadership", "<span class='then'>Decks built slide by slide</span>",
-         "One written standard, run as a skill; every figure traced", "The argument and the ask"],
+         "One written standard, run as a skill and scored automatically", "The argument and the ask"],
         ["Align cross-functional partners", "<span class='then'>Manual preparation and follow-up</span>",
          "Daily agent prepares meetings and tracks actions", "Relationships and negotiation"],
         ["Build team capability", "<span class='then'>One-to-one advice, repeated</span>",
-         "Playbooks and skills others run without me", "Coaching and judgement"],
-    ], dense=True, foot="December 2026. The right-hand column is the point: each redesign frees time for it."),
-      eyebrow="02 · The role, redesigned",
+         "Playbooks, walk-throughs and access guides others use without me", "Coaching and judgement"],
+    ], dense=True, foot="9 December 2026. The right-hand column is the point: each redesign frees time for it."),
+      eyebrow="02 · The role, redesigned", chg="upd",
       head="I redesigned each of eight leadership responsibilities so AI carries the production and I keep the judgement.",
       sub="The test for every redesign: does it give me more time for the right-hand column?")
 
 slide("mx1", "02", "2x2: where AI sits", "summary", f"""
 <div class='split'>
   <div class='min0'>{matrix(
-      "Eight responsibilities, placed by judgement needed and by how far AI runs them", "Position reflects December 2026",
+      "Eight responsibilities, placed by judgement needed and by how far AI runs them", "Position reflects 9 December 2026",
       ("AI prepares", "How far AI runs it", "AI runs it"), ("Low", "Judgement needed", "High"),
       [("Delegated", "AI runs it end to end; I audit.", True),
        ("Co-pilot", "AI drafts and simulates; I decide.", False),
        ("Next to automate", "Kept close to empty: anything that lands here is redesigned next.", False),
        ("Human-led", "AI prepares the ground; I lead.", False)],
-      [("Diagnose performance", 10, 76, "blue"), ("Operating rhythm", 16, 62, "blue"),
+      [("Diagnose performance", 10, 76, "blue"), ("Operating rhythm", 16, 68, "blue"),
        ("Sense the market", 92, 84, "l"), ("Make the case", 58, 72, ""), ("Steward investment", 92, 60, "l"),
        ("Set direction", 58, 40, ""), ("Align partners", 92, 34, "l"), ("Build capability", 92, 22, "l")])}</div>
   {rail([stat("2 of 8", "delegated to AI", "Evidence and the weekly rhythm. I audit; I don't produce.", "blue"),
@@ -250,16 +299,16 @@ slide("rhythm", "03", "Operating rhythm", "summary", f"""
       ["Question to evidence", "<span class='then'>Request to an offshore analyst; days</span>", "Asked and answered the same day"],
       ["Coverage", "<span class='then'>One market, one spreadsheet tracker</span>", "Five markets, one set of definitions"],
       ["Trust", "<span class='then'>Gaps found when someone spotted them</span>", "Matched to official figures before launch; checked weekly by an agent"],
-      ["Narrative", "<span class='then'>Weekly commentary written by hand</span>", "AI draft; market owners confirm causes and steer in plain English"],
+      ["Narrative", "<span class='then'>Weekly commentary written by hand</span>", "Live AI drafts for five markets; every figure checked before sign-off"],
       ["Changes", "<span class='then'>Raised in a twice-weekly sync</span>", "Shipped the same day"],
       ["Who built it", "<span class='then'>Analyst queries plus my spreadsheet</span>", "Me, on my own time, alongside the day job"],
   ], dense=True)}</div>
   {rail([stat("Same day", "from leadership question to evidence", "No analysis queue between the question and the answer", "blue"),
          stat("5", "markets on one standard", "So markets are compared like for like"),
-         stat("70%", "of early users came back", "About 20 users in the first five weeks")],
+         stat("Live", "weekly commentary in five markets", "Anything that fails the figure check falls back to plain data")],
         "Re-wire the regional business review to run from this system, with a team as owner.")}
 </div>
-<div class='sfoot-link'><a href='#@proof'>How it was built: see appendix A1 →</a></div>""", eyebrow="03 · Then vs now",
+<div class='sfoot-link'><a href='#@proof'>How it was built: see appendix A1 →</a></div>""", eyebrow="03 · Then vs now", chg="upd",
       head="Leadership questions that once waited on an analyst queue now get answered the same day, across five markets.")
 
 slide("invest", "03", "Investment stewardship", "detail", f"""
@@ -282,7 +331,8 @@ slide("invest", "03", "Investment stewardship", "detail", f"""
 slide("comms", "03", "Leadership material", "detail", f"""
 <div class='split top'>
   <div class='min0'>{table(["", "Then", "Now"], [
-      ["Decision papers", "<span class='then'>Quality varied with the week</span>", "One standard of 10 rules and 7 steps, run as a reusable skill"],
+      ["Decision papers", "<span class='then'>Quality varied with the week</span>", "One standard of eight principles, run as a reusable skill"],
+      ["Getting better", "<span class='then'>The same flaws fixed by hand each week</span>", "A scoring tool learns from my review comments and proposes rule changes I approve"],
       ["Numbers", "<span class='then'>Proofread by eye</span>", "Every figure traced to source before it reaches leadership"],
       ["Explaining a new system", "<span class='then'>Repeated live demos</span>", "Narrated 3-minute video, generated in 2 days"],
       ["Review", "<span class='then'>Comments by email on static slides</span>", "Leaders comment on the page, line by line"],
@@ -290,10 +340,10 @@ slide("comms", "03", "Leadership material", "detail", f"""
   ], dense=True)}</div>
   {rail([stat("7", "versions of the standard in 8 weeks", "Each round of leadership feedback became a written rule", "blue"),
          stat("178 / 178", "figures traced in one audit", "Nothing reaches leadership without a source"),
-         stat("2 days", "to a narrated explainer video", "Script, voice and screen capture, all generated")],
-        "Make the standard the team default for anything that reaches regional leadership.")}
-</div>""", eyebrow="03 · Then vs now",
-      head="Leadership material now meets one written standard, so my time goes into the argument rather than the slides.")
+         stat("+27 pts", "deck quality across iterations", "Scored out of 100 on the eight principles by the new tool")],
+        "Make the standard and its scoring tool the team default for anything that reaches regional leadership.")}
+</div>""", eyebrow="03 · Then vs now", chg="upd",
+      head="Leadership material now meets one written standard that is scored automatically, so my time goes into the argument.")
 
 # ---- 04 Pushing the boundary
 divider("04", "Pushing the boundary",
@@ -305,7 +355,7 @@ slide("agents", "04", "Agents in my operating rhythm", "detail", """
   <div class='card line'><div class='clbl blue'>Weekly · sets the agenda</div><h3>Strategy radar</h3>
     <ul><li><b>Reads</b> leadership discussion, team channels and data movements.</li>
         <li><b>Proposes</b> three bets, each with a first move of two to four hours.</li>
-        <li><b>Tracks</b> weak signals on a watchlist until they matter.</li></ul></div>
+        <li><b>Acts on a reply:</b> bet numbers start one agent per bet, with answers in the thread.</li></ul></div>
   <div class='card line'><div class='clbl blue'>Daily · runs the stakeholder rhythm</div><h3>Chief of staff</h3>
     <ul><li><b>Builds</b> my agenda from calendar, messages and documents.</li>
         <li><b>Prepares</b> context for each meeting and tracks the actions that come out.</li>
@@ -313,15 +363,15 @@ slide("agents", "04", "Agents in my operating rhythm", "detail", """
   <div class='card line'><div class='clbl blue'>Weekly · protects trust</div><h3>Evidence self-check</h3>
     <ul><li><b>Compares</b> what leaders see against the source data.</li>
         <li><b>Alerts</b> me only when something is off, with the likely cause.</li>
-        <li><b>Catches</b> drift before a leader does, not after.</li></ul></div>
+        <li><b>Watches</b> for definition changes in the source reports, not just mismatched numbers.</li></ul></div>
 </div>
 <div class='grid2'>
   <div class='action-strip'><div class='al'>What makes it compound</div><p>All three share one memory: a role brief, a handoff log and about 30 rules from past corrections. A correction made once applies everywhere.</p></div>
   <div class='action-strip'><div class='al'>Fixing friction at source</div><p>When leaders' review comments got lost in email, I wrote the fix in the company's main codebase myself. It is proposed and awaiting review.</p></div>
 </div>
 """, eyebrow="04 · Pushing the boundary",
-      head="Three agents now run parts of my operating rhythm, from setting the weekly agenda to keeping the numbers honest.",
-      sub="Guardrails: agents read widely but send nothing to other people. Every output reaches me first.")
+      head="Three agents now run parts of my operating rhythm, and the radar now acts on my reply rather than only reporting.",
+      sub="Guardrails: agents read widely but send nothing to other people, and every output reaches me first. Read-only is a written rule they follow, not yet a technical lock.", chg="upd")
 
 # ---- 05 Self-audit
 divider("05", "Self-audit",
@@ -332,38 +382,40 @@ divider("05", "Self-audit",
 slide("mx2", "05", "2x2: ambition vs adoption", "summary", f"""
 <div class='split'>
   <div class='min0'>{matrix(
-      "My AI work, placed by ambition and by who relies on it", "Position reflects December 2026. Hollow dots are retired or not yet live.",
+      "My AI work, placed by ambition and by who relies on it", "Position reflects 9 December 2026. Hollow dots are retired or not yet live.",
       ("Just me", "Who relies on it", "Teams and leaders"), ("Speeds up old work", "Ambition", "Changes how we work"),
       [("Efficiency at scale", "Old work done faster, used widely.", False),
        ("Changed operating model", "New ways of working others rely on. The goal.", True),
        ("Personal productivity", "Saves me time; nobody else sees it.", False),
        ("Ambitious but mine", "New capability that mostly I use.", False)],
-      [("AI-drafted reporting, 2024–25", 8, 62, "lt"), ("Pricing simulators", 52, 66, ""),
-       ("Evidence system", 92, 76, "blue l"), ("AI commentary", 92, 60, "l"), ("Leadership standard", 20, 34, ""),
-       ("Chief-of-staff agent", 54, 40, ""), ("Strategy radar", 92, 32, "l"), ("Codebase fix (not yet live)", 92, 22, "lt l")])}</div>
-  {rail([stat("1", "in the goal quadrant", "The evidence system: about 20 users, 70% returning", "blue"),
-         stat("4", "still rely mainly on me", "Agents, the leadership standard and the codebase fix"),
+      [("AI-drafted reporting, 2024–25", 8, 62, "lt"), ("Pricing simulators", 52, 70, ""),
+       ("Evidence system", 92, 76, "blue l"), ("AI commentary", 92, 62, "l"), ("Leadership standard", 20, 34, ""),
+       ("Chief-of-staff agent", 54, 40, ""), ("Strategy radar", 92, 32, "l"), ("Codebase fix (not yet live)", 92, 22, "lt l"),
+       ("Deck scoring", 54, 13, ""), ("Planning analysis", 76, 54, "l")])}</div>
+  {rail([stat("1", "in the goal quadrant", "The evidence system, used across five markets; returning use has slipped since launch", "blue"),
+         stat("5", "still rely mainly on me", "Agents, the leadership standard and its scoring tool, and the codebase fix"),
          stat("0", "with a team owner yet", "Every system still depends on me", "neg")],
         "Spend the next quarter on adoption, meaning forums, owners and standards, rather than new builds.")}
 </div>""", eyebrow="05 · Self-audit",
-      head="The constraint has moved from capacity to adoption: the next gains need the organisation to change, not more tools.")
+      head="The constraint has moved from capacity to adoption: the next gains need the organisation to change, not more tools.", chg="upd")
 
 slide("score", "05", "Scorecard", "detail", """
 <div class='grid3'>
   <div class='card line'><div class='clbl pos'>Working</div><h3>Keep doing</h3>
     <ul><li><b>Time for judgement.</b> Production no longer crowds out sensing, deciding and aligning.</li>
         <li><b>Trust in the numbers.</b> Every figure traced, every system matched to official figures before leaders see it.</li>
-        <li><b>Speed to capability.</b> Weeks from idea to something leaders use.</li></ul></div>
+        <li><b>Corrections compound.</b> A scoring tool turns my review comments into rules every future deck follows.</li></ul></div>
   <div class='card line'><div class='clbl neg'>Not yet</div><h3>Falling short</h3>
     <ul><li><b>Institutionalised.</b> The systems still depend on me, not on a team.</li>
         <li><b>Forums re-wired.</b> Leadership reviews have not yet been redesigned around the new evidence.</li>
-        <li><b>Building ahead of demand.</b> I sometimes build before the decision owner is engaged.</li></ul></div>
+        <li><b>Building ahead of demand.</b> Two new systems this month, still no team owner for any of them.</li>
+        <li><b>Technical guardrails.</b> Agents' read-only limits are written rules, not locks.</li></ul></div>
   <div class='card line'><div class='clbl blue'>Changing</div><h3>Doing differently</h3>
     <ul><li><b>Owner first.</b> Agree who will own and use a system before I build it.</li>
         <li><b>Measure decisions, not output.</b> Track adoption and the calls it informs.</li>
-        <li><b>Propose operating models, not tools.</b> Pitch the new rhythm, with the tool as proof.</li></ul></div>
+        <li><b>Teach as I build.</b> Walk-throughs and access guides, so others can use what I build.</li></ul></div>
 </div>""", eyebrow="05 · Self-audit",
-      head="Time for judgement and trust in the numbers have improved; institutionalising the change is where I still fall short.")
+      head="Time for judgement and trust in the numbers have improved; institutionalising the change is where I still fall short.", chg="upd")
 
 slide("rules", "05", "Five principles", "detail", """
 <div class='hl'>
@@ -380,14 +432,14 @@ slide("rules", "05", "Five principles", "detail", """
 slide("next", "06", "What I'm doing next", "summary", """
 <div class='hl'>
   <div><span class='num'>01</span><div><div class='dec-t'>Re-wire the regional business review around one evidence system</div>
-    <div class='dec-d'>Hand it to a team owner with a named owner per market. Stop if returning use falls below half for a month.</div></div></div>
+    <div class='dec-d'>Hand it to a team owner with a named owner per market. Stop if returning use falls below half for a month. <b>Progress:</b> an access guide now clears the first blocker for new users; no owner yet.</div></div></div>
   <div><span class='num'>02</span><div><div class='dec-t'>Propose an AI-native operating model for strategy work</div>
     <div class='dec-d'>Roles, rhythms and standards for a team where AI carries the production. Pilot it in one forum before scaling.</div></div></div>
   <div><span class='num'>03</span><div><div class='dec-t'>Turn the leadership standard and strategy radar into team tools</div>
-    <div class='dec-d'>Package both so peers run them without me. Target three regular users next quarter.</div></div></div>
+    <div class='dec-d'>Package both so peers run them without me. Target three regular users next quarter. <b>Progress:</b> the standard now has a scoring tool; no peer users yet.</div></div></div>
   <div><span class='num'>04</span><div><div class='dec-t'>Bring AI preparation to the human-led work</div>
     <div class='dec-d'>Partner negotiations, leadership one-to-ones and coaching. Stop if the preparation is worse than what I would write myself.</div></div></div>
-</div>""", kind="dark", eyebrow="06 · What's next",
+</div>""", kind="dark", eyebrow="06 · What's next", chg="upd",
       head="Next I turn a personal operating model into the team's, and keep the loop running.")
 
 # ---- Appendix
@@ -396,17 +448,17 @@ slide("proof", "A", "A1 · How the evidence system was built", "appendix", f"""
   <div class='min0'>{table(["Aspect", "Detail"], [
       ["Build", "About 420 commits over ten weeks, on my own time alongside the day job"],
       ["Time to live", "Two weeks from first commit, including data pipeline and deploys"],
-      ["Quality", "61 test files, checks before every deploy, and a weekly automated audit against source"],
+      ["Quality", "About 515 tests, a rehearsal deploy before every release, and a weekly automated check against the official reports"],
       ["Refresh", "Automatic, four times a day, across five markets"],
       ["Commentary", "One model with another as automatic backup; reviewers steer the drafts in plain English"],
       ["Feedback loop", "A change to the company's main codebase so review comments reach the fix automatically; proposed, not yet merged"],
       ["Onboarding", "Written guide, contribution notes and a generated 3-minute video"],
   ], dense=True)}</div>
   {rail([stat("~420", "commits in ten weeks", "Built solo with coding agents", "blue"),
-         stat("61", "test files", "The discipline of a production tool"),
+         stat("~515", "automated tests", "The discipline of a production tool"),
          stat("4×", "refreshes a day", "No one runs it by hand")],
         "Move the code to a team-owned repository with contribution notes.")}
-</div>""", eyebrow="Appendix A1",
+</div>""", eyebrow="Appendix A1", chg="upd",
       head="Built on my own time in ten weeks, the evidence system has the engineering discipline of a production tool.")
 
 slide("inventory", "A", "A2 · Project inventory", "appendix", table(
@@ -421,28 +473,34 @@ slide("inventory", "A", "A2 · Project inventory", "appendix", table(
         ["Narrated explainer video", "Oct 2026", "Build capability", tag("pos", "Delivered")],
         ["Review-comment fix in the main codebase", "Oct 2026", "Make the case", tag("warn", "Proposed")],
         ["Leadership-material standard, seven versions, and skill", "Oct – Nov 2026", "Make the case", tag("pos", "Live")],
-        ["AI-drafted weekly commentary", "Oct – Dec 2026", "Operating rhythm", tag("blue", "Pilot")],
+        ["AI-drafted weekly commentary", "Oct 2026 →", "Operating rhythm", tag("pos", "Live")],
         ["Five-market pricing and promo audit", "Nov 2026", "Steward investment", tag("pos", "Delivered")],
         ["Weekly evidence self-check", "Nov 2026 →", "Diagnose performance", tag("pos", "Live")],
-        ["Weekly strategy radar", "Late 2026 →", "Sense the market", tag("pos", "Live, private")],
+        ["Weekly strategy radar, now acting on a reply", "Late 2026 →", "Sense the market", tag("pos", "Live, private")],
+        ["Company planning requests matched to hackathon ideas", "Dec 2026", "Sense the market", tag("pos", "Delivered")],
+        ["Deck scoring and skill-improvement tool", "Dec 2026 →", "Make the case", tag("pos", "Live, private")],
+        ["Walk-throughs and an access guide for the evidence system", "Dec 2026", "Build capability", tag("pos", "Delivered")],
     ], dense=True, foot="Work projects are described by approach only. Personal projects are linked from the AI page of this site."),
-      eyebrow="Appendix A2", head="Thirteen projects in two years, with ten of them in the last six months.")
+      eyebrow="Appendix A2", head="Sixteen projects in two years, with thirteen of them in the last six months.", chg="upd")
 
 slide("stack", "A", "A3 · Tool stack", "appendix", table(
     ["Layer", "What I use", "What it does for me"],
     [
-        ["Models", "Claude, Gemini and GPT models", "Reasoning, writing and code; I switch as new versions land"],
+        ["Models", "Claude, Gemini and GPT models, plus embedding models", "Reasoning, writing, code, and grouping text by meaning; I switch as new versions land"],
         ["Coding agents", "Claude Code, Codex and Cursor", "Build and maintain systems and decks from plain-English specs"],
         ["Connectors", "MCP servers for documents, chat, calendar and data", "Let agents read the sources I would otherwise copy and paste"],
-        ["Quality", "Test suites, screenshot checks, a figure-tracing script", "Catch errors before a leader does"],
+        ["Quality", "Test suites, screenshot checks, a figure-tracing script, a vision-model deck judge", "Catch errors before a leader does"],
         ["Media", "Text-to-speech and automated screen capture", "Explainer videos without a recording session"],
         ["Memory", "Shared role brief, handoff log, about 30 written rules", "Every tool starts from the same context and past corrections"],
         ["Scheduling", "Timed jobs on a cloud workspace", "Agents run weekly or daily without me starting them"],
     ], foot="Named tools are public products. Internal platforms are described generically."),
-      eyebrow="Appendix A3", head="The stack is layered so that I can swap any one tool without rebuilding the rest.")
+      eyebrow="Appendix A3", head="The stack is layered so that I can swap any one tool without rebuilding the rest.", chg="upd")
 
 
 # ---------- render ----------
+CHG = {"new": "<span class='chg new'>New</span>", "upd": "<span class='chg'>Updated</span>"}
+
+
 def render():
     n = len(S)
     sec_name = dict(SECTIONS)
@@ -458,7 +516,7 @@ def render():
         if k not in groups:
             continue
         items = "".join(
-            f"<li data-depth='{s['depth']}'><a href='#{s['id']}'><span class='pn'>{int(s['id'][1:]):02d}</span>{html.escape(s['toc'])}</a></li>"
+            f"<li data-depth='{s['depth']}'><a href='#{s['id']}'><span class='pn'>{int(s['id'][1:]):02d}</span>{html.escape(s['toc'])}{CHG.get(s.get('chg', ''), '')}</a></li>"
             for s in groups[k])
         head = "Overview" if k == "00" else sec_name[k]
         num = "" if k == "00" else f"<span class='sn'>{k}</span>"
@@ -510,7 +568,7 @@ def render():
 <!-- Generated by _tools/how-i-ai/build.py. Edit the source, not this file. -->
 <div class="app">
 <nav class="toc" aria-label="Slides">
-  <div class="toc-hd"><div class="toc-brand">{TITLE}</div><div class="toc-meta">{AUTHOR} · {DATE}</div><a class="toc-back" href="/ai/">← Back to AI experiments</a></div>
+  <div class="toc-hd"><div class="toc-brand">{TITLE}</div><div class="toc-meta">{AUTHOR} · Edition {EDITION['n']} · {EDITION['label']}</div><a class="toc-back" href="/ai/">← Back to AI experiments</a></div>
   <div class="toc-controls">
     <div class="seg-ctrl two" id="view" role="group" aria-label="View"><button data-view="slide" class="on">Slide view</button><button data-view="scroll">Scroll view</button></div>
     <div class="seg-ctrl" id="depth" role="group" aria-label="Depth"><button data-d="summary">Summary</button><button data-d="core">Core</button><button data-d="all" class="on">All + Apx</button></div>
@@ -525,6 +583,8 @@ def render():
 <script>
 {js}
 </script>
+<script>window.HOWIAI_EDITIONS = {json.dumps([{k: e[k] for k in ("id", "n", "label", "note", "url")} for e in EDITIONS])};</script>
+{SWITCHER.format(id=EDITION['id'])}
 </body></html>
 """
 
@@ -623,10 +683,40 @@ def main():
     if errs:
         sys.exit(1)
     if "--check" not in sys.argv:
-        os.makedirs(os.path.dirname(OUT), exist_ok=True)
+        freeze_previous()
+        os.makedirs(DECK_DIR, exist_ok=True)
         with open(OUT, "w") as f:
             f.write(doc)
-        print(f"\nwrote {os.path.relpath(OUT, ROOT)} ({len(doc) // 1024} KB, {len(S)} slides)")
+        shutil.copyfile(os.path.join(HERE, "versions.js"), os.path.join(DECK_DIR, "versions.js"))
+        manifest = {"editions": [{k: e[k] for k in ("id", "n", "label", "note", "url")} for e in EDITIONS]}
+        with open(os.path.join(DECK_DIR, "editions.json"), "w") as f:
+            json.dump(manifest, f, indent=1)
+            f.write("\n")
+        print(f"\nwrote {os.path.relpath(OUT, ROOT)} ({len(doc) // 1024} KB, {len(S)} slides), "
+              f"edition {EDITION['n']} · {EDITION['label']}; {len(EDITIONS)} editions in editions.json")
+
+
+def freeze_previous():
+    """Before overwriting the latest page, copy it to its own dated folder if that edition isn't frozen yet."""
+    if not os.path.exists(OUT):
+        return
+    doc = open(OUT).read()
+    m = re.search(r"data-edition='([\w-]+)'", doc)
+    # The first edition was published before the switcher existed.
+    old_id = m.group(1) if m else EDITIONS[0]["id"]
+    if old_id == EDITION["id"]:
+        return
+    dest = os.path.join(DECK_DIR, old_id, "index.html")
+    if os.path.exists(dest):
+        return
+    if old_id not in {e["id"] for e in EDITIONS}:
+        sys.exit(f"ERROR: the current page is edition {old_id}, which isn't in EDITIONS")
+    if not m:
+        doc = doc.replace("</body>", SWITCHER.format(id=old_id) + "\n</body>", 1)
+    os.makedirs(os.path.dirname(dest), exist_ok=True)
+    with open(dest, "w") as f:
+        f.write(doc)
+    print(f"froze edition {old_id} at {os.path.relpath(dest, ROOT)}")
 
 
 if __name__ == "__main__":
