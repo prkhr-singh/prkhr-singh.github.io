@@ -12,10 +12,8 @@ width: home
 <header class="page-head reveal">
   <span class="eyebrow">AI · {{ site.data.ai_experiments | size }} experiments</span>
   <h1>Experiments <span class="soft">with AI</span></h1>
-  <p class="lede">I tend to understand a new technology by giving it a real problem. These are a few cases where I used AI to make sense of decisions I was actually facing—not demos built in search of a use.</p>
+  <p class="lede">Real problems I gave AI, and what came of it.</p>
 </header>
-
-<p class="note reveal" style="max-width: 44rem">The original tools contain personal information and keep changing as the decisions change. So this is a portfolio of what became possible, how I approached it, and what I learnt along the way. The dates are also a useful record of how my use of AI is changing.</p>
 
 <div class="filters" data-filters role="group" aria-label="Filter experiments by format">
   <button class="chip" type="button" data-filter="all" aria-pressed="true">{% include icon.html name="list" %}All<span class="count">{{ site.data.ai_experiments | size }}</span></button>
@@ -30,7 +28,7 @@ width: home
 <div class="experiments">
 {%- for x in site.data.ai_experiments -%}
   {%- assign fmt = site.data.ai_formats | where: "key", x.format | first -%}
-  {%- assign summary = x.summary | markdownify | remove: '<p>' | remove: '</p>' | strip -%}
+  {%- assign summary = x.tagline | default: x.summary | markdownify | strip_html | strip -%}
   {%- if forloop.first %}
   <article class="featured reveal" data-format="{{ x.format }}">
     <div class="featured-art" aria-hidden="true">
@@ -44,21 +42,17 @@ width: home
       <span class="card-arrow">Open {% include icon.html name="arrow" %}</span>
     </div>
   </article>
-  <ol class="rows stagger" reversed>
+  <div class="grid vf-tiles ai-grid stagger">
   {%- else %}
-    <li class="row reveal" data-format="{{ x.format }}">
-      <div class="row-meta">
-        <span class="fmt">{% include icon.html name=fmt.icon %}{{ fmt.label }}</span>
-        <time>{{ x.date }}</time>
-      </div>
-      <div class="row-body">
-        <h2><a class="card-link" href="{{ x.url | relative_url }}">{{ x.title }}</a></h2>
-        <p>{{ summary }}</p>
-      </div>
-      {% include icon.html name="arrow" %}
-    </li>
+    {%- case x.format -%}{%- when "deck" -%}{%- assign art = "deck" -%}{%- when "tool" -%}{%- assign art = "insight" -%}{%- when "web" -%}{%- assign art = "grid" -%}{%- when "writing" -%}{%- assign art = "pen" -%}{%- else -%}{%- assign art = "doc" -%}{%- endcase -%}{%- if x.art -%}{%- assign art = x.art -%}{%- endif %}
+    <article class="card has-art reveal" data-format="{{ x.format }}">
+      {% include card-art.html name=art hue="ai" %}
+      <span class="eyebrow"><span class="fmt">{% include icon.html name=fmt.icon %}{{ fmt.label }}</span> · {{ x.date | split: " " | last }}</span>
+      <h2 class="card-title"><a class="card-link" href="{{ x.url | relative_url }}">{{ x.title }}</a><span class="card-arrow" aria-hidden="true">{% include icon.html name="arrow" %}</span></h2>
+      <p>{{ summary }}</p>
+    </article>
   {%- endif -%}
 {%- endfor %}
-  </ol>
+  </div>
 </div>
 <p class="experiments-empty" hidden>Nothing here yet.</p>

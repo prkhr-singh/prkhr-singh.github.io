@@ -652,13 +652,6 @@ html:not(.js) .filters { display: none; }
   .section-head h2 .tile { display: none; }
 }
 
-/* Personal: two featured pursuits on top, three below */
-@media (min-width: 900px) {
-  .pursuits { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .pursuits > .card { grid-column: span 2; }
-  .pursuits > .card:nth-child(-n+2) { grid-column: span 3; }
-}
-
 /* ---------- Consumption ---------- */
 .shelf .card { padding-top: 1.15rem; }
 .shelf .eyebrow { color: var(--hue-personal); }
@@ -772,3 +765,96 @@ body::before {
   .pillars .card-art { height: 4.5rem; }
 }
 @media (max-width: 600px) { .pursuits .card-art { height: 4.25rem; } }
+
+/* visual-first (Dec 2026): art-led tiles with a title only, short heads, collapsible About path */
+.vf-tiles .card { padding-bottom: 1.15rem; }
+.vf-tiles .card-art { height: 10.5rem; margin-bottom: 1rem; }
+.vf-tiles .card-title { margin: 0; font-size: 1.3rem; }
+.vf-tiles .card-title .card-arrow { margin: 0 0 0 auto; padding: 0; font-size: 1.05rem; color: var(--faint); transition: color .3s var(--ease); }
+.vf-tiles .card:has(a.card-link:hover) .card-title .card-arrow { color: var(--accent); }
+.home .hero h1 { margin-bottom: .2rem; }
+.home .hero .button-row { margin-top: 2rem; }
+.explore.vf-tiles { margin-top: clamp(2.5rem, 6vw, 4.5rem); }
+
+/* Contact: one line and two buttons, side by side on wide screens */
+.vf-contact { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem 2rem; }
+.vf-contact h2 { margin: 0; font-size: clamp(1.8rem, 1.4rem + 1.6vw, 2.6rem); }
+.vf-contact .button-row { margin: 0; }
+
+/* Personal: bento with a photo-led travel card */
+.pursuits.vf-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.pursuits .vf-feature { grid-column: span 2; grid-row: span 2; }
+.pursuits.vf-tiles .card-art { height: 8rem; }
+.vf-mosaic {
+  flex: 1 1 0; min-height: 16rem; margin: 0 calc(-1 * var(--pad)) 1rem;
+  display: grid; grid-template-columns: 1.4fr 1fr; grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 3px;
+  background: var(--line); overflow: hidden;
+}
+.vf-mosaic img { width: 100%; height: 100%; min-height: 0; object-fit: cover; display: block; transition: transform .8s var(--ease); }
+.vf-mosaic img:first-child { grid-row: span 2; }
+.vf-mosaic img:nth-child(4) { display: none; }
+.card:has(a.card-link:hover) .vf-mosaic img { transform: scale(1.04); }
+@media (max-width: 900px) {
+  .pursuits.vf-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pursuits .vf-feature { grid-row: auto; }
+  .vf-mosaic { flex: none; height: 18rem; }
+}
+@media (max-width: 600px) {
+  .vf-tiles .card-art { height: 6.5rem; }
+  .vf-tiles .card-title { font-size: 1.05rem; }
+  .explore.vf-tiles .grid, .pursuits.vf-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+  .vf-tiles .card { --pad: .9rem; padding-bottom: .9rem; }
+  .vf-tiles .card .eyebrow { font-size: .62rem; }
+  .vf-tiles .card-title .tile { display: none; }
+  .pursuits.vf-tiles .card-art { height: 5rem; }
+  .vf-mosaic { height: 13rem; min-height: 0; }
+}
+
+/* About: the path as a scannable list; each year opens to the full story */
+.path { list-style: none; padding: 0; margin: 0; position: relative; }
+.path::before { content: ""; position: absolute; left: calc(4.5rem + 1.05rem); top: 1.5rem; bottom: 1.5rem; width: 1px; background: var(--line-strong); }
+.path li { margin: 0; }
+.path summary {
+  list-style: none; cursor: pointer; position: relative;
+  display: grid; grid-template-columns: 4.5rem auto minmax(0, 1fr) auto; align-items: center; gap: 1.1rem;
+  padding: .8rem .5rem .8rem 0; border-radius: var(--radius-sm);
+  transition: background-color .25s var(--ease), padding .3s var(--ease);
+}
+.path summary::-webkit-details-marker { display: none; }
+.path summary:hover { background: var(--surface); padding-left: .75rem; }
+.path-year { font: 600 .82rem var(--sans); letter-spacing: .08em; color: var(--muted); text-align: right; }
+.path .tile { position: relative; z-index: 1; box-shadow: 0 0 0 4px var(--bg); }
+.path-title { font-family: var(--serif); font-size: clamp(1.15rem, 1.05rem + .4vw, 1.35rem); font-weight: 560; color: var(--text); }
+.path-toggle { width: 1.6rem; height: 1.6rem; border-radius: 50%; border: 1px solid var(--line-strong); position: relative; color: var(--muted); }
+.path-toggle::before, .path-toggle::after { content: ""; position: absolute; left: 50%; top: 50%; width: .6rem; height: 1.5px; background: currentColor; transform: translate(-50%, -50%); transition: transform .3s var(--ease); }
+.path-toggle::after { transform: translate(-50%, -50%) rotate(90deg); }
+.path details[open] .path-toggle::after { transform: translate(-50%, -50%) rotate(0deg); }
+.path details[open] .path-title { color: var(--hue-about); }
+.path-body { margin: 0 0 1rem calc(4.5rem + 1.1rem + 2.1rem + 1.1rem); max-width: 42rem; color: var(--muted); }
+.path-body > :first-child { margin-top: .2rem; }
+@media (max-width: 600px) {
+  .path::before { left: calc(3rem + .7rem + 1.05rem); }
+  .path summary { grid-template-columns: 3rem auto minmax(0, 1fr) auto; gap: .7rem; padding: .65rem .25rem .65rem 0; }
+  .path summary:hover { padding-left: 0; background: none; }
+  .path-year { font-size: .72rem; letter-spacing: .04em; }
+  .path-body { margin-left: 0; font-size: .97rem; }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* AI: experiments as art-led cards under the featured one */
+.ai-grid { margin-top: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
+.ai-grid .card[hidden] { display: none; }
+.ai-grid .card-art { height: 7.5rem; }
+.ai-grid .eyebrow { margin-bottom: .45rem; }
+.ai-grid .card-title { font-size: 1.15rem; line-height: 1.25; align-items: flex-start; margin-bottom: .35rem; }
+.ai-grid .card-title .card-arrow { margin-top: .15rem; }
+.ai-grid .card p { font-size: .92rem; margin: 0; }
+@media (max-width: 600px) {
+  .ai-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ai-grid .card-art { height: 4.5rem; }
+  .ai-grid .card-title { font-size: .98rem; }
+  .ai-grid .card p, .ai-grid .card-title .card-arrow { display: none; }
+  .ai-grid .fmt .icon { display: none; }
+}
+.home .hero h1 .soft { display: block; }
+@media (max-width: 600px) { .facts { display: none; } }

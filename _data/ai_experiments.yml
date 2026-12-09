@@ -1,6 +1,8 @@
 # AI experiments shown on /ai/ (newest first) and the home page (first three).
 # format: one of the keys in ai_formats below. It drives the filter chips on /ai/.
 # summary: Markdown is allowed (inline links work).
+# art: optional card-art name for the /ai/ card (defaults by format).
+# tagline: one short line (under ~10 words) shown on /ai/. Keep it short; the page is meant to be skimmed.
 
 - title: "Sukoon: A Memory for Every Home"
   url: /ai/sukoon/
@@ -11,6 +13,7 @@
 
 - title: "How I AI: A Self-Audit"
   url: /ai/how-i-ai/
+  tagline: "Eight leadership jobs, redesigned around AI. Re-issued monthly."
   date: December 2026
   format: deck
   detail: 24 slides · updated monthly
@@ -18,6 +21,7 @@
 
 - title: "After AI: Reasoning from History"
   url: /ai/after-ai/
+  tagline: "What comes after AI, reasoned from history."
   date: November 2026
   format: deck
   detail: Series of two
@@ -25,42 +29,53 @@
 
 - title: "Wheel or Wire: Total Cost of Ownership"
   url: /ai/wheel-or-wire-tco/
+  art: insight
+  tagline: "The true cost of a car, new or used, petrol or EV."
   date: August 2026
   format: tool
   summary: "A car's price is obvious. Its cost is not. I built an interactive model for comparing used versus new, petrol versus EV, finance offers, running costs, resale and the opportunity cost of taking money out of a home-loan offset account."
 
 - title: "Waurnvale Interiors"
   url: /ai/waurnvale-interiors/
+  art: strategy
+  tagline: "Testing whole rooms before buying a thing."
   date: July 2026
   format: tool
   summary: "I knew when I liked a sofa or a rug in a shop. I had almost no idea whether they would like each other—or my house. This became a way to test colours, proportions and complete rooms before buying anything."
 
 - title: "Home Buying Command Center"
   url: /ai/home-buying-command-center/
+  art: research
+  tagline: "One system for buying a home."
   date: May 2026
   format: tool
   summary: "I had to compare property types, suburbs, contracts, valuations, inspections, personal taste and finances—often all at once. I built one working system to hold the research and still help me make a decision."
 
 - title: "Abbotsford Sublease Landing Page"
   url: /abbotsford-sublease.html
+  tagline: "A listing page for our sublease, built in an evening."
   date: October 2025
   format: web
   summary: "A rapid Airbnb-style listing generated with AI prompts, then tuned with real photos, pricing, and context to market our Abbotsford apartment sublease."
 
 - title: "How this site was built"
   url: /ai/how-this-site-was-built/
+  art: gantt
+  tagline: "How AI helps me build and run this site."
   date: September 2025
   format: notes
   summary: "How a coding assistant and an LLM help me build and maintain a minimal Jekyll site: small, auditable changes; simple CSS; and GitHub Pages for deployment."
 
 - title: "The Digital Self — An AI Autobiography"
   url: /ai/the-digital-self/
+  tagline: "An autobiography written from 5,384 tweets."
   date: September 2025
   format: writing
   summary: "An AI‑generated autobiography from my tweet export (5,384 tweets, 2011–2025). A creative reconstruction exploring how narrative and “voice” emerge from a long public feed."
 
 - title: "Mercor Rubrics Bootcamp — Notes"
   url: /ai/mercor-rubrics/
+  tagline: "Notes on how AI gets graded."
   date: September 2025
   format: notes
   summary: "Field notes from a data‑labeling “rubrics bootcamp”: where labeling fits in the AI value chain, limits of binary rubrics, and small evaluation experiments to try."
