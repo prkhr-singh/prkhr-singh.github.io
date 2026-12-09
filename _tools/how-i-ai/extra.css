@@ -130,3 +130,25 @@ td .tag { margin-top:1px; }
 .toc-items a .chg.new { background:var(--base-blue-tint); color:var(--base-blue); }
 .card .go { display:inline-block; margin-top:8px; font:600 12px/1.3 var(--font-t); color:var(--base-blue); text-decoration:none; }
 .card .go:hover { text-decoration:underline; }
+
+/* Phone page turns: swipe between slides + a bottom bar with prev / page / next */
+.mnav { display:none; }
+@media (max-width: 860px) {
+  body.present-mode .deck { position:relative; justify-content:flex-start; padding-bottom:calc(84px + env(safe-area-inset-bottom)); touch-action:pan-y pinch-zoom; }
+  body.present-mode .slide.peek { display:flex; position:absolute; margin:0; z-index:1; pointer-events:none; }
+  body.present-mode .slide.cur, body.present-mode .slide.peek { will-change:transform; backface-visibility:hidden; }
+  body.present-mode .mnav {
+    display:flex; align-items:center; justify-content:space-between; gap:8px;
+    position:fixed; left:50%; transform:translateX(-50%); bottom:calc(12px + env(safe-area-inset-bottom)); z-index:40;
+    padding:5px; border:1px solid var(--base-line); border-radius:999px; background:var(--base-bg);
+    box-shadow:0 4px 16px rgba(0,0,0,.12);
+  }
+  .mnav button {
+    width:44px; height:44px; border:0; border-radius:50%; background:var(--base-tint); color:var(--base-ink);
+    font:600 18px/1 var(--font-t); cursor:pointer; -webkit-tap-highlight-color:transparent;
+  }
+  .mnav button:active { background:var(--base-tint2); }
+  .mnav button:disabled { opacity:.35; }
+  .mnav .mpg { min-width:64px; text-align:center; font:500 13px/1 var(--font-m); color:var(--base-ink2); }
+  body.toc-open-mob .mnav { display:none; }
+}
