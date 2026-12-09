@@ -10,9 +10,9 @@ I tend to understand a new technology by giving it a real problem. These are a f
 
 The original tools contain personal information and keep changing as the decisions change. So this is a portfolio of what became possible, how I approached it, and what I learnt along the way. The dates are also a useful record of how my use of AI is changing.
 
-<p class="experiment-date">December 2026 · Slide deck</p>
+<p class="experiment-date">December 2026 · Slide deck, updated monthly</p>
 ## [How I AI: A Self-Audit]({{ '/ai/how-i-ai/' | relative_url }})
-When AI carries the production, a strategy lead's job changes. This 23-slide deck shows how I redesigned eight leadership responsibilities around that, from sensing and diagnosis to making the case to leadership. It compares how each was done before AI with how it's done now, scores where the approach is working and where it falls short, and sets out what I'm changing next.
+When AI carries the production, a strategy lead's job changes. This deck shows how I redesigned eight leadership responsibilities around that, from sensing and diagnosis to making the case to leadership. It compares how each was done before AI with how it's done now, scores where the approach is working and where it falls short, and sets out what I'm changing next. I re-issue it monthly as my use of AI changes, and every earlier edition stays one click away.
 
 <p class="experiment-date">November 2026 · Series of two</p>
 ## [After AI: Reasoning from History]({{ '/ai/after-ai/' | relative_url }})
