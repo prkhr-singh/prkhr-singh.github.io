@@ -40,7 +40,7 @@ Local preview (optional):
 - Pages
   - `index.md`: Home (links to About, Work, Personal, AI).
   - `about.md`: About page.
-  - `work.md`: Work highlights + CV subsection linking to the PDF.
+  - `work.md`: Work page: career strip, four skill chapters of project cards, a "Before Uber" NRI line, All projects + CV cards.
   - `personal.md`: Personal Pursuits hub with five linked subsections (brief overviews only):
     - Writing → `/writing/`
     - Travel & Photography → `/personal/travel-photography/` (map + list built from `_data/travel_places.json`, one place per line; countries in `_data/travel_countries.yml`. To refresh, run `_tools/places-diff.js` on photos.google.com/places: it returns only labels added or removed since the live list. Add each as one JSON line; counts, filter, lists and the text download update automatically)
@@ -68,7 +68,7 @@ Local preview (optional):
 - Nav (in `default.html`): `About`, `Work`, `Personal`, `AI` (Home via the name). The current section is highlighted via `aria-current`.
   - If you change permalinks, update the nav links accordingly.
 - Home (`index.md`): hero, Explore cards (result-band style, see above), navy contact band. Kept deliberately minimal: don't add sections just to fill space, and don't overlay text pills on photos. The hero eyebrow omits the employer on purpose (visitors find it via Work/About).
-- Result cards (style A, Dec 2026): `{% include stat-band.html value="…" label="…" chart="…" %}` as the first child of a `.card.has-stat` gives a teal band with one big figure and a small schematic chart (charts and options listed in the include). Used by the Work project cards (figures in `_data/work_featured.yml`: `stat`, `stat_label`, `chart`, `chart_opts`; only figures cards.json already publishes) and the home Explore cards (figures computed from `_data/`, plus a one-line description under each title).
+- Result cards (style A, Dec 2026): `{% include stat-band.html value="…" label="…" chart="…" %}` as the first child of a `.card.has-stat` gives a teal band with one big figure and a small schematic chart (charts and options listed in the include). Used by the Work page (`_data/work_featured.yml`: four skill chapters (`icon`, `title`, `sub`, `layout` grid|wide) holding projects with `stat`, `stat_label`, `chart`, `chart_opts`; only figures cards.json already publishes; styles `.ch`, `.ch-head`, `.ch-grid`, `.pf-before` in overrides.css) and the home Explore cards (figures computed from `_data/`, plus a one-line description under each title).
 - Card illustrations: `{% include card-art.html name="..." hue="work" %}` as the first child of a `.card.has-art` gives a tinted illustrated band (names: about, work, map, deck, trail, pulse, pen, books, research, insight, strategy, gantt, grid, doc). Put the tile inside the title: `<h2 class="card-title"><span class="tile tile-xs tile-…">…</span>…</h2>`.
 - Two-tone headings: wrap the second half of an `h1` in `<span class="soft">`; the gradient follows the page's section (`sec-*` body class set in the layout). Tagline comes from `site.tagline` (footer); SEO description remains in `site.description`.
 

@@ -18,7 +18,7 @@ title: Home
 </section>
 
 {%- comment -%} Explore cards lead with a figure (teal band, same style as /work/). Figures come from the site's data. {%- endcomment -%}
-{%- assign lead = site.data.work_featured | first -%}
+{%- assign lead = site.data.work_featured.first.projects.first -%}
 {%- assign years = site.time | date: "%Y" | minus: 2015 -%}
 {%- assign countries = site.data.travel_countries -%}
 {%- assign places = site.data.travel_places -%}
