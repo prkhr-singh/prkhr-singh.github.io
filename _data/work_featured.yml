@@ -1,6 +1,11 @@
 # Featured projects on /work/. Short, redacted versions of cards in work/cards.json
 # (keep `id` matching a card there; "Read the case" opens that card in the explorer).
-# Rules: no exact figures, nothing sensitive, outcomes described in words.
+# Rules: nothing sensitive; outcomes described in words.
+# Each card leads with one figure in a teal band (_includes/stat-band.html):
+#   stat / stat_label: the figure and a few words. Use only a figure that
+#     work/cards.json already publishes for that card, as a percentage, time or
+#     count of markets/cities/months; never money, Uber counts or share levels.
+#   chart: a chart name from stat-band.html, plus its options under chart_opts.
 - id: C20
   title: Growing Uber Eats in regional Australia and New Zealand
   meta: Uber Eats ANZ · 2024–26
@@ -8,39 +13,65 @@
   summary: Turned “grow regional” into a ranked city plan that seven teams ran from.
   outcome: Became a named priority in the annual plan; regional share and trips rose sharply within a year.
   tags: [Strategy, Project management]
+  stat: "~50%"
+  stat_label: regional trips growth in a year
+  chart: rise
+  chart_opts: { from: 100, to: 150 }
 - id: C23
   title: Responding to a rival’s exit
   meta: Uber Eats ANZ · 2024–26
   art: radar
   outcome: Playbook ready months ahead; captured most of the share left behind.
   tags: [Strategy, Execution]
+  stat: 48h
+  stat_label: from the exit news to live offers
+  chart: clock
 - id: C33
   title: Membership price changes in Japan and Taiwan
   meta: Uber One APAC · 2026
   art: tiers
   outcome: Full Japan member base moved on schedule, with no incidents.
   tags: [Measurement, Execution]
+  stat: 100%
+  stat_label: of Japan members moved on the planned date
+  chart: full
 - id: C80
   title: An APAC consumer dashboard, built with AI
   meta: Uber APAC · 2026
   art: dash
   outcome: Five markets, one governed view, built solo with AI coding tools.
   tags: [Analysis, AI-first]
+  stat: "5"
+  stat_label: markets in one governed view
+  chart: converge
+  chart_opts: { count: 5 }
 - id: C06
   title: Diagnosing growth city by city
   meta: Uber Eats ANZ · 2023–26
   art: insight
   outcome: Shifted Sydney from broad promos to targeted offers.
   tags: [Analysis, Strategy]
+  stat: "3"
+  stat_label: customer groups targeted, not everyone
+  chart: segments
+  chart_opts: { count: 8, "on": "2,4,7" }
 - id: C02
   title: Rebuilding market intelligence
   meta: Uber Eats ANZ · 2023–26
   art: research
   outcome: Leadership’s source of truth; a method adopted globally.
   tags: [Research, Analysis]
+  stat: 2.5 yrs
+  stat_label: of monthly reports to leadership
+  chart: months
+  chart_opts: { count: 30 }
 - id: C50
   title: EV battery-swapping entry in India
   meta: NRI Consulting · India
   art: strategy
   outcome: Led to the pilot that enabled the client’s launch.
   tags: [Strategy, Research]
+  stat: 40+
+  stat_label: cities in the entry plan
+  chart: dots
+  chart_opts: { count: 40, "on": 10 }

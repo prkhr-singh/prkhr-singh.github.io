@@ -726,6 +726,30 @@ body::before {
 :root[data-theme="dark"] .card-art-map { filter: invert(.9) hue-rotate(180deg) brightness(.9); opacity: .7; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme]) .card-art-map { filter: invert(.9) hue-rotate(180deg) brightness(.9); opacity: .7; } }
 
+/* Result band (style A, Dec 2026): one big figure + a small chart in a teal band
+   across the top of a card. Markup: _includes/stat-band.html inside .card.has-stat. */
+.card.has-stat { padding-top: 0; overflow: hidden; }
+.stat-band {
+  position: relative; flex: none;
+  display: flex; align-items: flex-end; justify-content: space-between; gap: .75rem;
+  min-height: 8.5rem; margin: 0 calc(-1 * var(--pad)) 1.1rem;
+  padding: 1.1rem var(--pad) .9rem;
+  background: var(--tint); color: var(--ink);
+  border-bottom: 1px solid var(--line);
+}
+.stat-figure { display: flex; flex-direction: column; gap: .3rem; min-width: 0; }
+.stat-value {
+  font-family: var(--serif); font-weight: 600; font-size: clamp(2.6rem, 2rem + 1.6vw, 3.35rem);
+  line-height: .95; letter-spacing: -.02em; color: var(--ink);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.stat-label { font-size: .82rem; line-height: 1.3; font-weight: 500; color: color-mix(in srgb, var(--ink) 62%, var(--text)); max-width: 13rem; }
+.stat-chart { flex: 0 1 8.75rem; min-width: 4.5rem; height: auto; overflow: visible; transition: transform .6s var(--ease); transform-origin: 100% 100%; }
+.stat-chart text { font: 500 11px var(--sans); fill: currentColor; fill-opacity: .85; }
+.card:has(a.card-link:hover) .stat-chart { transform: scale(1.05); }
+.card.has-stat .eyebrow { color: var(--hue-work); margin-bottom: .4rem; }
+.card.has-stat > p { font-size: .92rem; line-height: 1.5; }
+
 .card-title { display: flex; align-items: center; gap: .6rem; }
 .tile.tile-xs { width: 1.9rem; height: 1.9rem; border-radius: 8px; font-size: .95rem; margin: 0; flex: none; }
 .card .card-title .tile { margin: 0; }
@@ -858,3 +882,16 @@ body::before {
 }
 .home .hero h1 .soft { display: block; }
 @media (max-width: 600px) { .facts { display: none; } }
+
+/* Home explore cards with a result band (style A) */
+.vf-stats .card { padding-bottom: 1.2rem; }
+.vf-stats .stat-band { min-height: 9.5rem; }
+.vf-stats .card > p { margin: .35rem 0 0; }
+.vf-stats .stat-chart text { display: none; }
+@media (max-width: 600px) {
+  .vf-stats .stat-band { min-height: 6.75rem; flex-direction: column; align-items: stretch; justify-content: flex-end; gap: .45rem; padding: .8rem var(--pad) .7rem; margin-bottom: .8rem; }
+  .vf-stats .stat-value { font-size: 2rem; }
+  .vf-stats .stat-label { font-size: .7rem; }
+  .vf-stats .stat-chart { order: -1; flex: none; width: 4.75rem; min-width: 0; align-self: flex-end; }
+  .explore.vf-stats .card > p { display: block; font-size: .78rem; line-height: 1.35; margin-top: .25rem; }
+}
