@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+{%- comment -%}
+  Home page layout (Dec 2026): tabs on the left, rows of cards on the right.
+  The tabs and rows are built in index.md; this file is the frame around them.
+  Every other page keeps the default layout with the top nav.
+{%- endcomment %}
+<html lang="{{ site.lang | default: "en-US" }}">
+  <head>
+{% include site-head.html %}
+    <link rel="stylesheet" href="{{ "/assets/css/home.css?v=" | append: site.github.build_revision | relative_url }}">
+  </head>
+  <body class="home home-tabs" data-sec="about">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <div class="h-top">
+      <a class="h-top-name" href="#about">
+        <img src="{{ site.logo | relative_url }}" alt="" width="32" height="32">
+        <span><b>{{ site.title }}</b><small data-h-label>About me</small></span>
+      </a>
+      <button class="h-menu-btn" type="button" aria-expanded="false" aria-controls="h-side">Menu <i aria-hidden="true"></i></button>
+    </div>
+
+    <div class="h-app">
+      <aside class="h-side" id="h-side" aria-label="Sections">
+        <button class="h-close" type="button" aria-label="Close menu">&times;</button>
+        <a class="h-name" href="#about">
+          <img src="{{ site.logo | relative_url }}" alt="" width="56" height="56">
+          <span><span>Prakhar</span> <span>Singh</span></span>
+        </a>
+        <nav class="h-tabs" aria-label="Sections">
+          {% include home-nav.html %}
+        </nav>
+        <div class="h-reach">
+          <span class="h-reach-label">Reach me</span>
+          <div>
+            <a href="mailto:{{ site.author.email }}">{% include icon.html name="email" %}<span>Email</span></a>
+            <a href="https://www.linkedin.com/in/prkhrsingh" rel="me">{% include icon.html name="linkedin" %}<span>LinkedIn</span></a>
+            <button class="theme-toggle" type="button" aria-label="Switch colour theme" title="Switch colour theme">
+              <span class="theme-icon theme-icon-sun">{% include icon.html name="sun" %}</span>
+              <span class="theme-icon theme-icon-moon">{% include icon.html name="moon" %}</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <main id="main" class="h-stage">
+        {{ content }}
+
+        <footer class="h-footer">
+          <ul class="footer-links">
+            {% for link in site.author.links %}
+            <li><a href="{{ link.url }}" rel="me">{% include icon.html name=link.icon %}<span>{{ link.label }}</span></a></li>
+            {% endfor %}
+          </ul>
+          <div class="footer-meta">
+            <span>&copy; {{ site.time | date: "%Y" }} {{ site.title }} &middot; Melbourne</span>
+            <span><a href="{{ '/writing/' | relative_url }}">Writing</a> &middot; <a href="{{ '/feed.xml' | relative_url }}">RSS</a> &middot; <a href="#main" class="to-top">Back to top &uarr;</a></span>
+          </div>
+        </footer>
+      </main>
+    </div>
+
+    <script src="{{ "/assets/js/site.js?v=" | append: site.github.build_revision | relative_url }}" defer></script>
+    <script src="{{ "/assets/js/home.js?v=" | append: site.github.build_revision | relative_url }}" defer></script>
+  </body>
+</html>

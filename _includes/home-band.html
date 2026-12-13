@@ -1,0 +1,11 @@
+{%- comment -%}
+  Home page card band for items without a chart: a short value, a label and an icon,
+  tinted with the section's hue. Same size and place as stat-band.html, so every
+  card in a row starts with the same kind of picture.
+  Usage, as the first child of a `.card.has-stat`:
+    {% include home-band.html value="2011–15" label="Chapter 2" icon="school" hue="about" %}
+{%- endcomment -%}
+<div class="stat-band home-band tile-{{ include.hue | default: 'work' }}">
+  <div class="stat-figure"><span class="stat-value">{{ include.value }}</span>{% if include.label %}<span class="stat-label">{{ include.label }}</span>{% endif %}</div>
+  <span class="home-band-icon" aria-hidden="true">{% include icon.html name=include.icon %}</span>
+</div>
