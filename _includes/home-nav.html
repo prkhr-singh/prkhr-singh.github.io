@@ -1,0 +1,25 @@
+{%- comment -%} Left tabs on the home page. Each tab opens its sub-rows; ids match the sections in index.md. {%- endcomment -%}
+<a class="h-tab tile-about" href="#about" data-sec="about"><span class="tile tile-xs tile-about">{% include icon.html name="person" %}</span><span><b>About me</b><small>My path, in four chapters</small></span></a>
+
+<a class="h-tab tile-work" href="#work-1" data-sec="work"><span class="tile tile-xs tile-work">{% include icon.html name="briefcase" %}</span><span><b>Work</b><small>What I do, with cases</small></span></a>
+<div class="h-subs" data-sec="work"><div>
+  {%- for ch in site.data.work_featured %}
+  <a class="h-sub" href="#work-{{ forloop.index }}">{{ ch.title }}</a>
+  {%- endfor %}
+</div></div>
+
+<a class="h-tab tile-ai" href="#build-{{ site.data.home.building.first.key }}" data-sec="ai"><span class="tile tile-xs tile-ai">{% include icon.html name="stars" %}</span><span><b>Things I’m building</b><small>Experiments with AI</small></span></a>
+<div class="h-subs" data-sec="ai"><div>
+  {%- for b in site.data.home.building %}
+  <a class="h-sub" href="#build-{{ b.key }}">{{ b.short }}</a>
+  {%- endfor %}
+  <a class="h-sub" href="#build-more">More experiments</a>
+</div></div>
+
+<a class="h-tab tile-personal" href="#personal-travel" data-sec="personal"><span class="tile tile-xs tile-personal">{% include icon.html name="compass" %}</span><span><b>Personal</b><small>Travel, hikes, fitness, reading</small></span></a>
+<div class="h-subs" data-sec="personal"><div>
+  <a class="h-sub" href="#personal-travel">Travel &amp; photography</a>
+  <a class="h-sub" href="#personal-hikes">Hikes</a>
+  <a class="h-sub" href="#personal-fitness">Fitness</a>
+  <a class="h-sub" href="#personal-reading">Reading and writing</a>
+</div></div>
