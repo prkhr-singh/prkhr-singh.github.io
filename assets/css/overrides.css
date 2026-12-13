@@ -355,6 +355,11 @@
 .pf-feature { position: relative; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(1.25rem, 4vw, 2.75rem); align-items: center; padding: .75rem; margin-bottom: 1.25rem; background: var(--surface); border: 1px solid var(--line); border-radius: calc(var(--radius) + 6px); transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .35s var(--ease); }
 .pf-feature:has(a.card-link:hover) { transform: translateY(-3px); box-shadow: var(--shadow-lift); border-color: var(--line-strong); }
 .pf-feature-art .card-art { height: clamp(11rem, 24vw, 17rem); margin: 0; border: 0; border-radius: var(--radius); }
+.pf-feature-art .stat-band { --pad: clamp(1.25rem, 3vw, 2rem); margin: 0; border: 0; border-radius: var(--radius); min-height: clamp(11rem, 24vw, 17rem); align-items: flex-end; }
+.pf-feature-art .stat-value { font-size: clamp(3.4rem, 2.4rem + 3.2vw, 5.4rem); }
+.pf-feature-art .stat-label { font-size: .95rem; max-width: 15rem; }
+.pf-feature-art .stat-chart { flex-basis: 13rem; }
+.pf-feature:has(a.card-link:hover) .stat-chart { transform: scale(1.05); }
 .pf-feature:has(a.card-link:hover) .card-art svg { transform: scale(1.04); }
 .pf-feature-body { padding: .75rem clamp(.25rem, 2vw, 1.5rem) .75rem 0; }
 .pf-feature .eyebrow { color: var(--hue-work); }
@@ -375,6 +380,7 @@
 .pf-card .eyebrow { font-size: .72rem; }
 .pf-card h3 { font-size: 1.2rem; line-height: 1.25; margin: .25rem 0 .7rem; }
 .pf-card .pf-outcome { margin: auto 0 0; padding-top: .7rem; border-top: 1px solid var(--line); font-size: .9rem; }
+.pf-card.has-stat > p { margin: 0 0 .2rem; }
 
 .pf-strengths { list-style: none; padding: 0; margin: clamp(2rem, 5vw, 3rem) 0; display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; }
 .pf-strengths li { margin: 0; display: inline-flex; align-items: center; gap: .55rem; padding: .35rem .95rem .35rem .4rem; background: var(--surface); border: 1px solid var(--line); border-radius: 99px; font-size: .92rem; font-weight: 520; }
@@ -401,6 +407,15 @@
   .pf-card h3 { font-size: 1.02rem; margin: 0 0 .35rem; }
   .pf-card .pf-outcome { border: 0; padding: 0 0 .8rem; font-size: .84rem; }
   .pf-card .card-art svg { width: 17rem; max-width: none; left: 50%; margin-left: -8.5rem; }
+  .pf-card.has-stat { display: flex; padding: 0 1rem 1rem; }
+  .pf-card.has-stat .stat-band { min-height: 7rem; margin-bottom: .8rem; }
+  .pf-card.has-stat .stat-value { font-size: 2.4rem; }
+  .pf-card.has-stat .stat-chart { flex-basis: 7rem; }
+  .pf-card.has-stat .eyebrow { margin: 0 0 .2rem; }
+  .pf-card.has-stat > p { font-size: .86rem; }
+  .pf-feature-art .stat-band { min-height: 8.5rem; }
+  .pf-feature-art .stat-value { font-size: 3rem; }
+  .pf-feature-art .stat-chart { flex-basis: 8.5rem; }
   .pf-strengths { justify-content: flex-start; gap: .4rem; margin: 1.75rem 0; }
   .pf-strengths li { font-size: .76rem; gap: .4rem; padding: .25rem .65rem .25rem .3rem; white-space: nowrap; }
   .pf-strengths .tile.tile-xs { width: 1.45rem; height: 1.45rem; font-size: .75rem; }

@@ -20,8 +20,8 @@ width: home
   <li><span class="tile tile-xs tile-work">{% include icon.html name="globe" %}</span><span><strong>Regional consumer strategy</strong><small>Uber APAC · 2026–</small></span></li>
 </ol>
 
-<article class="pf-feature reveal">
-  <div class="pf-feature-art">{% include card-art.html name=lead.art hue="work" %}</div>
+<article class="pf-feature has-stat reveal">
+  <div class="pf-feature-art">{% include stat-band.html value=lead.stat label=lead.stat_label chart=lead.chart from=lead.chart_opts.from to=lead.chart_opts.to count=lead.chart_opts.count on=lead.chart_opts.on %}</div>
   <div class="pf-feature-body">
     <span class="eyebrow">Featured · {{ lead.meta }}</span>
     <h2><a class="card-link" href="{{ '/work/portfolio/' | relative_url }}#{{ lead.id | downcase }}">{{ lead.title }}</a></h2>
@@ -33,11 +33,12 @@ width: home
 
 <div class="pf-grid stagger">
 {%- for p in projects offset:1 %}
-  <article class="card has-art pf-card reveal">
-    {% include card-art.html name=p.art hue="work" %}
+  <article class="card has-stat pf-card reveal">
+    {% include stat-band.html value=p.stat label=p.stat_label chart=p.chart from=p.chart_opts.from to=p.chart_opts.to count=p.chart_opts.count on=p.chart_opts.on %}
     <span class="eyebrow">{{ p.meta }}</span>
     <h3><a class="card-link" href="{{ '/work/portfolio/' | relative_url }}#{{ p.id | downcase }}">{{ p.title }}</a></h3>
-    <p class="pf-outcome">{% include icon.html name="check" %}<span>{{ p.outcome }}</span></p>
+    <p>{{ p.outcome }}</p>
+    <span class="card-arrow">Read the case {% include icon.html name="arrow" %}</span>
   </article>
 {%- endfor %}
 </div>
