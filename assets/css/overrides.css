@@ -363,7 +363,7 @@
 .pf-feature:has(a.card-link:hover) .card-art svg { transform: scale(1.04); }
 .pf-feature-body { padding: .75rem clamp(.25rem, 2vw, 1.5rem) .75rem 0; }
 .pf-feature .eyebrow { color: var(--hue-work); }
-.pf-feature h2 { margin: .35rem 0 .7rem; font-size: clamp(1.55rem, 1.2rem + 1.3vw, 2.2rem); line-height: 1.12; }
+.pf-feature h2, .pf-feature h3 { margin: .35rem 0 .7rem; font-size: clamp(1.55rem, 1.2rem + 1.3vw, 2.2rem); line-height: 1.12; }
 .pf-feature p { color: var(--muted); margin: 0 0 1rem; }
 .pf-feature a.card-link { color: var(--text); text-decoration: none; background-image: none; }
 .pf-feature a.card-link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
@@ -382,9 +382,18 @@
 .pf-card .pf-outcome { margin: auto 0 0; padding-top: .7rem; border-top: 1px solid var(--line); font-size: .9rem; }
 .pf-card.has-stat > p { margin: 0 0 .2rem; }
 
-.pf-strengths { list-style: none; padding: 0; margin: clamp(2rem, 5vw, 3rem) 0; display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; }
-.pf-strengths li { margin: 0; display: inline-flex; align-items: center; gap: .55rem; padding: .35rem .95rem .35rem .4rem; background: var(--surface); border: 1px solid var(--line); border-radius: 99px; font-size: .92rem; font-weight: 520; }
-.pf-strengths .tile.tile-xs { width: 1.7rem; height: 1.7rem; border-radius: 99px; font-size: .85rem; }
+/* Chapters: one skill each, with its proof cards (Dec 2026) */
+.pf-chapter { margin: 0 0 clamp(2rem, 5vw, 3rem); }
+.pf-chapter-head { display: flex; gap: .8rem; align-items: center; margin: 0 0 1rem; }
+.pf-chapter-head .tile { margin: 0; flex: none; }
+.pf-chapter-head h2 { margin: 0; font-size: clamp(1.25rem, 1.1rem + .6vw, 1.6rem); line-height: 1.2; }
+.pf-chapter-head p { margin: .15rem 0 0; color: var(--muted); font-size: .95rem; }
+.pf-chapter .pf-feature { margin-bottom: 0; }
+.pf-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pf-before { display: flex; gap: .9rem; align-items: flex-start; padding: 1rem 1.1rem; margin: 0 0 clamp(2rem, 5vw, 3rem); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.pf-before .tile { margin: 0; flex: none; }
+.pf-before p { margin: 0; color: var(--muted); }
+.pf-before strong { color: var(--text); }
 .pf-more { margin-top: 0; }
 .pf-more .card { padding-top: 1.35rem; }
 .pf-more .card .tile { margin-bottom: .9rem; }
@@ -416,9 +425,8 @@
   .pf-feature-art .stat-band { min-height: 8.5rem; }
   .pf-feature-art .stat-value { font-size: 3rem; }
   .pf-feature-art .stat-chart { flex-basis: 8.5rem; }
-  .pf-strengths { justify-content: flex-start; gap: .4rem; margin: 1.75rem 0; }
-  .pf-strengths li { font-size: .76rem; gap: .4rem; padding: .25rem .65rem .25rem .3rem; white-space: nowrap; }
-  .pf-strengths .tile.tile-xs { width: 1.45rem; height: 1.45rem; font-size: .75rem; }
+  .pf-pair { grid-template-columns: 1fr; }
+  .pf-before { padding: .9rem; gap: .7rem; }
   .pf-more { grid-template-columns: 1fr 1fr; gap: .7rem; }
   .pf-more .card { padding: 1rem; }
   .pf-more .card .tile { width: 2.2rem; height: 2.2rem; font-size: 1rem; margin-bottom: .6rem; }

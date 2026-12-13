@@ -1,77 +1,77 @@
-# Featured projects on /work/. Short, redacted versions of cards in work/cards.json
-# (keep `id` matching a card there; "Read the case" opens that card in the explorer).
+# Featured projects on /work/, grouped into four chapters (one skill each).
+# Short, redacted versions of cards in work/cards.json (keep `id` matching a
+# card there; "Read the case" opens that card in the explorer). Every other
+# card lives only in the explorer (/work/portfolio/).
 # Rules: nothing sensitive; outcomes described in words.
-# Each card leads with one figure in a teal band (_includes/stat-band.html):
+# Each project leads with one figure in a teal band (_includes/stat-band.html):
 #   stat / stat_label: the figure and a few words. Use only a figure that
 #     work/cards.json already publishes for that card, as a percentage, time or
 #     count of markets/cities/months; never money, Uber counts or share levels.
 #   chart: a chart name from stat-band.html, plus its options under chart_opts.
-- id: C20
-  title: Growing Uber Eats in regional Australia and New Zealand
-  meta: Uber Eats ANZ · 2024–26
-  art: hex
-  summary: Turned “grow regional” into a ranked city plan that seven teams ran from.
-  outcome: Became a named priority in the annual plan; regional share and trips rose sharply within a year.
-  tags: [Strategy, Project management]
-  stat: "~50%"
-  stat_label: regional trips growth in a year
-  chart: rise
-  chart_opts: { from: 100, to: 150 }
-- id: C23
-  title: Responding to a rival’s exit
-  meta: Uber Eats ANZ · 2024–26
-  art: radar
-  outcome: Playbook ready months ahead; captured most of the share left behind.
-  tags: [Strategy, Execution]
-  stat: 48h
-  stat_label: from the exit news to live offers
-  chart: clock
-- id: C33
-  title: Membership price changes in Japan and Taiwan
-  meta: Uber One APAC · 2026
-  art: tiers
-  outcome: Full Japan member base moved on schedule, with no incidents.
-  tags: [Measurement, Execution]
-  stat: 100%
-  stat_label: of Japan members moved on the planned date
-  chart: full
-- id: C80
-  title: An APAC consumer dashboard, built with AI
-  meta: Uber APAC · 2026
-  art: dash
-  outcome: Five markets, one governed view, built solo with AI coding tools.
-  tags: [Analysis, AI-first]
-  stat: "5"
-  stat_label: markets in one governed view
-  chart: converge
-  chart_opts: { count: 5 }
-- id: C06
-  title: Diagnosing growth city by city
-  meta: Uber Eats ANZ · 2023–26
-  art: insight
-  outcome: Shifted Sydney from broad promos to targeted offers.
-  tags: [Analysis, Strategy]
-  stat: "3"
-  stat_label: customer groups targeted, not everyone
-  chart: segments
-  chart_opts: { count: 8, "on": "2,4,7" }
-- id: C02
-  title: Rebuilding market intelligence
-  meta: Uber Eats ANZ · 2023–26
-  art: research
-  outcome: Leadership’s source of truth; a method adopted globally.
-  tags: [Research, Analysis]
-  stat: 2.5 yrs
-  stat_label: of monthly reports to leadership
-  chart: months
-  chart_opts: { count: 30 }
-- id: C50
-  title: EV battery-swapping entry in India
-  meta: NRI Consulting · India
-  art: strategy
-  outcome: Led to the pilot that enabled the client’s launch.
-  tags: [Strategy, Research]
-  stat: 40+
-  stat_label: cities in the entry plan
-  chart: dots
-  chart_opts: { count: 40, "on": 10 }
+# A chapter with one project shows it as a wide feature (needs `summary`);
+# with two, as a pair of cards. The first project of the first chapter is the
+# page's "Featured" card and also feeds the home page's Work card.
+- title: Turn a vague problem into a decision
+  sub: Where to grow, and how hard to respond.
+  icon: target
+  projects:
+    - id: C20
+      title: Choosing which regional cities Uber Eats should win
+      meta: Uber Eats ANZ · 2024–26
+      outcome: Became a named priority in the annual plan; regional share and trips rose sharply within a year.
+      stat: "~50%"
+      stat_label: regional trips growth in a year
+      chart: rise
+      chart_opts: { from: 100, to: 150 }
+    - id: C45
+      title: Answering McDonald’s $0.99 delivery fee without a blanket fee cut
+      meta: Uber Eats Australia · 2026
+      outcome: The targeted trial went live, and the broad fee cut was never needed.
+      stat: 6 months
+      stat_label: targeted member trial, not a fee cut for everyone
+      chart: months
+      chart_opts: { count: 6 }
+- title: Run planning and leadership reporting
+  sub: Getting many asks into one plan that gets funded.
+  icon: calendar
+  projects:
+    - id: C28
+      title: Turning five markets’ requests into one funded plan
+      meta: Uber One APAC · 2026
+      summary: Merged eight market requests into seven regional asks, wrote the priorities memo for leadership planning, and ran a decision-focused product and operations review.
+      outcome: At the funding review, 4 of the 7 regional asks were funded or part-funded in the next year’s product plan.
+      stat: 4 of 7
+      stat_label: regional asks funded in next year’s plan
+      chart: segments
+      chart_opts: { count: 7, "on": "1,2,3,4" }
+- title: Get many teams to deliver under pressure
+  sub: Launches with named owners, on a fixed date.
+  icon: rocket
+  projects:
+    - id: C23
+      title: Six teams live within 48 hours of a rival’s exit
+      meta: Uber Eats ANZ · 2025
+      outcome: Playbook ready months ahead; captured most of the share left behind.
+      stat: 48h
+      stat_label: from the exit news to live offers
+      chart: clock
+    - id: C33
+      title: Moving Japan’s Uber One members to a new price, on schedule
+      meta: Uber One APAC · 2026
+      outcome: Full Japan member base moved on the planned date, with no incidents.
+      stat: 100%
+      stat_label: of Japan members moved on the planned date
+      chart: full
+- title: Build the analysis myself, with AI
+  sub: Production-grade numbers, from one person.
+  icon: stars
+  projects:
+    - id: C80
+      title: One dashboard for five markets, built solo with AI
+      meta: Uber APAC · 2026
+      summary: Wrote the governed SQL, the app and the daily checks with AI coding tools, and reconciled every number to finance before anyone saw it.
+      outcome: Five markets, one governed view, built solo with AI coding tools.
+      stat: "5"
+      stat_label: markets in one governed view
+      chart: converge
+      chart_opts: { count: 5 }

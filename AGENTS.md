@@ -40,7 +40,7 @@ Local preview (optional):
 - Pages
   - `index.md`: Home (links to About, Work, Personal, AI).
   - `about.md`: About page.
-  - `work.md`: Work highlights + CV subsection linking to the PDF.
+  - `work.md`: Work highlights in four skill chapters (from `_data/work_featured.yml`: each chapter has `title`, `sub`, `icon`, `projects`; one project shows as a wide feature, two as a pair), a one-line NRI note, then All projects + CV. Other cards live only in the explorer.
   - `personal.md`: Personal Pursuits hub with five linked subsections (brief overviews only):
     - Writing → `/writing/`
     - Travel & Photography → `/personal/travel-photography/` (map + list built from `_data/travel_places.json`, one place per line; countries in `_data/travel_countries.yml`. To refresh, run `_tools/places-diff.js` on photos.google.com/places: it returns only labels added or removed since the live list. Add each as one JSON line; counts, filter, lists and the text download update automatically)
@@ -68,7 +68,7 @@ Local preview (optional):
 - Nav (in `default.html`): `About`, `Work`, `Personal`, `AI` (Home via the name). The current section is highlighted via `aria-current`.
   - If you change permalinks, update the nav links accordingly.
 - Home (`index.md`): hero, Explore cards (result-band style, see above), navy contact band. Kept deliberately minimal: don't add sections just to fill space, and don't overlay text pills on photos. The hero eyebrow omits the employer on purpose (visitors find it via Work/About).
-- Result cards (style A, Dec 2026): `{% include stat-band.html value="…" label="…" chart="…" %}` as the first child of a `.card.has-stat` gives a teal band with one big figure and a small schematic chart (charts and options listed in the include). Used by the Work project cards (figures in `_data/work_featured.yml`: `stat`, `stat_label`, `chart`, `chart_opts`; only figures cards.json already publishes) and the home Explore cards (figures computed from `_data/`, plus a one-line description under each title).
+- Result cards (style A, Dec 2026): `{% include stat-band.html value="…" label="…" chart="…" %}` as the first child of a `.card.has-stat` gives a teal band with one big figure and a small schematic chart (charts and options listed in the include). Used by the Work project cards (figures in `_data/work_featured.yml` under each chapter's `projects`: `stat`, `stat_label`, `chart`, `chart_opts`; only figures cards.json already publishes) and the home Explore cards (figures computed from `_data/`, plus a one-line description under each title).
 - Card illustrations: `{% include card-art.html name="..." hue="work" %}` as the first child of a `.card.has-art` gives a tinted illustrated band (names: about, work, map, deck, trail, pulse, pen, books, research, insight, strategy, gantt, grid, doc). Put the tile inside the title: `<h2 class="card-title"><span class="tile tile-xs tile-…">…</span>…</h2>`.
 - Two-tone headings: wrap the second half of an `h1` in `<span class="soft">`; the gradient follows the page's section (`sec-*` body class set in the layout). Tagline comes from `site.tagline` (footer); SEO description remains in `site.description`.
 
@@ -129,7 +129,7 @@ Local preview (optional):
 
 ## Work portfolio cards
 - Source of truth: `work/cards.json` (top-level `profile` plus `cards`). The explorer page `work/portfolio.md` renders it client-side; `llms.txt` is generated from it.
-- After any card edit, run `python3 bin/build-portfolio.py`. It validates the schema, runs the confidentiality checks and regenerates `llms.txt`; fix every error before committing. `--figures` lists every number for review.
+- After any card edit, run `python3 bin/build-portfolio.py`. It validates the schema, runs the confidentiality checks and regenerates `llms.txt` and `_data/portfolio_counts.yml` (card counts per company, used on /work/); fix every error before committing. `--figures` lists every number for review.
 - Confidentiality: the site is public. No absolute financials, Uber counts, share levels, plan targets, experiment or membership metrics, names, vendor or partner names, internal codenames, or unlaunched plans. Write a withheld figure as `<redacted>`. The private term blocklist lives outside this repo at `~/.config/prakhar-portfolio/blocklist.txt` and must never be committed here.
 - Card fields: `headline` (one resume-ready sentence), `what_i_did` (3–4 `{summary, detail}` bullets), `outcome` + `outcome_status`, `learning`, `role_fit`, `tools`, `related`, `merged_from`. Uber roles use exactly two labels: "Uber Eats — ANZ Strategy & Planning" and "Uber — APAC Consumer Strategy".
 
