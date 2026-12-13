@@ -363,7 +363,7 @@
 .pf-feature:has(a.card-link:hover) .card-art svg { transform: scale(1.04); }
 .pf-feature-body { padding: .75rem clamp(.25rem, 2vw, 1.5rem) .75rem 0; }
 .pf-feature .eyebrow { color: var(--hue-work); }
-.pf-feature h2 { margin: .35rem 0 .7rem; font-size: clamp(1.55rem, 1.2rem + 1.3vw, 2.2rem); line-height: 1.12; }
+.pf-feature h2, .pf-feature h3 { margin: .35rem 0 .7rem; font-size: clamp(1.55rem, 1.2rem + 1.3vw, 2.2rem); line-height: 1.12; }
 .pf-feature p { color: var(--muted); margin: 0 0 1rem; }
 .pf-feature a.card-link { color: var(--text); text-decoration: none; background-image: none; }
 .pf-feature a.card-link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
@@ -390,6 +390,20 @@
 .pf-more .card .tile { margin-bottom: .9rem; }
 .pf-more .card h2 { font-size: 1.3rem; }
 .pf-note { margin-top: 2rem; text-align: center; font-size: .82rem; }
+
+/* Work chapters (Dec 2026): a skill heading over its project cards */
+.ch { margin: 0 0 clamp(2rem, 5vw, 3rem); }
+.ch-head { display: flex; gap: .8rem; align-items: center; margin: 0 0 1rem; }
+.ch-head .tile { margin: 0; flex: none; }
+.ch-head h2 { margin: 0; font-size: clamp(1.25rem, 1.1rem + .6vw, 1.6rem); line-height: 1.2; }
+.ch-head p { margin: .15rem 0 0; color: var(--muted); font-size: .95rem; }
+.pf-grid.ch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ch .pf-feature { margin-bottom: 0; }
+.pf-before { display: flex; gap: .9rem; align-items: flex-start; padding: 1rem 1.1rem; margin: 0 0 clamp(2rem, 5vw, 3rem); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.pf-before .tile { margin: 0; flex: none; }
+.pf-before p { margin: 0; color: var(--muted); }
+.pf-before strong { color: var(--text); }
+@media (max-width: 640px) { .pf-grid.ch-grid { grid-template-columns: 1fr; } }
 
 @media (max-width: 900px) { .pf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 700px) {
