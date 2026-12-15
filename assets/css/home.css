@@ -24,6 +24,7 @@
 /* ---------- Frame ---------- */
 .h-app {
   display: grid; grid-template-columns: var(--side-w) minmax(0, 1fr);
+  width: 100%; min-width: 0; /* body is a flex column: without this the page grows to the rails' width on phones */
   max-width: 92rem; margin: 0 auto;
 }
 .h-top { display: none; }
@@ -53,6 +54,7 @@
 }
 .h-tab .tile { grid-row: span 2; background: var(--surface); border: 1px solid var(--line); color: var(--muted); transition: background-color .25s var(--ease), color .25s var(--ease), transform .35s var(--ease); }
 .h-tab b { font-weight: 600; font-size: .98rem; line-height: 1.2; }
+.h-tab > span:last-child { display: flex; flex-direction: column; min-width: 0; }
 .h-tab small { color: var(--muted); font-size: .78rem; line-height: 1.3; }
 .h-tab:hover { background: color-mix(in srgb, var(--surface) 70%, transparent); }
 .h-tab:hover .tile { transform: rotate(-6deg); }
@@ -117,6 +119,7 @@
   color: var(--hue-work);
   background: linear-gradient(90deg, var(--hue-work), var(--hue-about) 55%, var(--hue-ai));
   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  padding-bottom: .12em; margin-bottom: -.12em; /* keep descenders (the y in strategy) inside the clipped gradient */
 }
 
 .h-meta { display: flex; flex-wrap: wrap; gap: .6rem 2rem; margin: 1.2rem 0 0; }
@@ -174,6 +177,7 @@
 
 /* A band with a figure and a large icon (home-band.html). */
 .home-band .stat-value { font-size: clamp(1.9rem, 1.6rem + .8vw, 2.3rem); }
+.h-rail .stat-value { white-space: nowrap; } /* "6 months" wrapped and its first line was cut off by the band */
 .home-band .stat-label { max-width: 10rem; }
 .home-band-icon { flex: none; display: grid; place-items: center; width: 3.6rem; height: 3.6rem; border-radius: 14px; font-size: 1.7rem; color: var(--ink); background: color-mix(in srgb, var(--surface) 55%, transparent); transition: transform .45s var(--ease); }
 .h-card:has(a.card-link:hover) .home-band-icon { transform: rotate(-6deg) scale(1.06); }
