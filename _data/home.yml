@@ -10,6 +10,7 @@ about_chapters:
   - years: "1990s–2009"
     title: A railway childhood
     icon: globe
+    art: railway
     milestones:
       - { year: "1990s", title: Born in Madhya Pradesh }
       - { year: "2000s", title: A railway childhood }
@@ -17,6 +18,7 @@ about_chapters:
   - years: "2011–15"
     title: IIT Bombay to a first job
     icon: school
+    art: campus
     milestones:
       - { year: "2011", title: IIT Bombay }
       - { year: "2014", title: Internship at Goldman Sachs }
@@ -24,12 +26,14 @@ about_chapters:
   - years: "2016–17"
     title: Looking for impact
     icon: rocket
+    art: crossroads
     milestones:
       - { year: "2016", title: Building a startup with friends }
       - { year: "2017", title: A shot at the civil services }
   - years: "2018–23"
     title: Consulting, then Melbourne
     icon: home
+    art: melbourne
     milestones:
       - { year: "2018", title: Management consulting }
       - { year: "2019", title: Met Cearet }
@@ -37,53 +41,90 @@ about_chapters:
 
 # Work: extra cases per chapter, shown after the chapter's featured projects
 # (same order as work_featured.yml). Short versions of cards in work/cards.json;
-# `id` opens that card in the explorer. `art` is a card-art.html name.
+# `id` opens that card in the explorer. `stat`/`stat_label`/`chart`/`chart_opts` draw the
+# result band (stat-band.html; figures must already be public in cards.json); `art` is the fallback.
 work_more:
   - - id: C06
       title: Diagnosing growth by city, category and brand
       meta: Uber Eats ANZ · 2023–26
       outcome: A Sydney diagnosis moved the team from broad promotions to targeted offers for new, infrequent and lapsed customers.
       art: research
+      stat: "3"
+      stat_label: customer groups targeted with offers
+      chart: segments
+      chart_opts: { count: 6, "on": "2,4,5" }
     - id: C50
       title: Battery-swapping market entry in India for a Japan-based multinational
       meta: NRI · 2018–23
       outcome: From consumer surveys in 10+ cities to an entry plan for 40+ cities and partnership talks with 50+ firms.
       art: strategy
+      stat: "40+"
+      stat_label: cities in the roll-out plan, from 10+ surveyed
+      chart: rise
+      chart_opts: { from: 10, to: 40, from_label: "Surveyed", to_label: "Planned" }
   - - id: C02
       title: Rebuilding the ANZ market-intelligence report
       meta: Uber Eats ANZ · 2023–26
       outcome: Ran monthly for about 2.5 years as a single source of truth for leadership; the global strategy team adopted its margin-of-error rule.
       art: insight
+      stat: "~30"
+      stat_label: monthly editions for leadership
+      chart: months
+      chart_opts: { count: 30 }
     - id: C24
       title: Writing the business-trends story for the ANZ leadership offsite
       meta: Uber Eats ANZ · 2024–26
       outcome: A 17-slide, 60-minute session for the country GM and direct reports, framing the second-half priorities.
       art: deck
+      stat: "60 min"
+      stat_label: leadership session, 17 slides
+      chart: milestones
+      chart_opts: { count: 6 }
   - - id: C51
       title: Running an electric three-wheeler battery-swap pilot end to end
       meta: NRI · 2020–21
       outcome: Led a five-person PMO across eight partners; the pilot enabled the client’s business launch.
       art: gantt
+      stat: "8"
+      stat_label: partners kept on one plan
+      chart: converge
+      chart_opts: { count: 8 }
     - id: C36
       title: Bringing a global member-retention test to APAC markets
       meta: Uber APAC · 2026
       outcome: Japan, Taiwan and Sri Lanka were all recommended to keep the winning offer.
       art: tiers
+      stat: "3 of 3"
+      stat_label: markets kept the winning offer
+      chart: segments
+      chart_opts: { count: 3, "on": "1,2,3" }
   - - id: C30
       title: Modelling the economics of a tiered membership
       meta: Uber APAC · 2026
       outcome: I built the budget simulator myself with AI; it became the working budget tool in weekly cross-functional reviews.
       art: dash
+      stat: "15"
+      stat_label: versions of the budget simulator
+      chart: milestones
+      chart_opts: { count: 15 }
     - id: C83
       title: An executive-ready analysis playbook and AI deck-quality guide
       meta: Uber APAC · 2026
       outcome: Twelve rules, an 8-step process, a starter kit, a reusable Claude skill and a 12-check quality gate.
       art: doc
+      stat: "178 of 178"
+      stat_label: deck figures traced to a source
+      chart: full
+      chart_opts: {}
     - id: C22
       title: Bringing AI into market-intelligence reporting
       meta: Uber Eats ANZ · 2024–26
       outcome: Scripted the monthly report refresh and set the metric definitions for an AI analyst bot.
       art: radar
+      stat: "3–4h"
+      stat_label: to add a new metric to the bot
+      chart: milestones
+      chart_opts: { count: 4 }
 
 # Things I'm building: one row each for the newest experiments. `url` must match an
 # entry in ai_experiments.yml (title and date come from there). The rest of the
@@ -93,7 +134,7 @@ building:
   - key: sukoon
     url: /ai/sukoon/
     short: Sukoon
-    lead: My first home came with a 200-page inspection report and no plan. Sukoon turns the report into one.
+    lead: Every Australian home comes with a long inspection report and no plan. Sukoon turns that report into one.
     meta:
       - { k: Made, v: Phone app and pitch deck }
       - { k: Built with, v: Claude }
@@ -126,6 +167,17 @@ building:
         text: A yearly plan for the house, delivered by vetted local tradies.
         url: https://claude.ai/artifact/LQcLFMdJNoau3GVgxKiYaX
         more: See the pitch deck
+  - key: after-ai
+    url: /ai/after-ai/
+    short: After AI
+    lead: What comes after AI, reasoned from history. Rules from earlier revolutions first, predictions last.
+    meta:
+      - { k: Made, v: Two perspective decks }
+      - { k: Size, v: 100 slides each }
+    cards:
+      - { icon: search, value: "4", label: "steps, evidence first", eyebrow: The method, title: Look back before looking forward, text: "State beliefs as hypotheses, extract rules from history, test them on AI so far, then predict.", url: /ai/after-ai/ }
+      - { icon: deck, value: "13", label: predictions for work to 2040, eyebrow: Part 1, title: "The Next Jobs: Work After AI", text: "Seven rules from the industrial and computer revolutions, tested against four years of AI evidence.", url: /ai/the-next-jobs/, more: Read the write-up }
+      - { icon: deck, value: "5,000", label: years of evidence, eyebrow: Part 2, title: The Next Republic, text: "An eight-part design for a republic in which people’s voice no longer depends on being needed.", url: /ai/the-next-republic/, more: Read the write-up }
   - key: how-i-ai
     url: /ai/how-i-ai/
     short: How I AI
@@ -138,33 +190,3 @@ building:
       - { icon: deck, value: "02", label: the role, eyebrow: Finding, title: Eight leadership responsibilities, redesigned, text: "AI carries the production; I keep the judgement.", url: /ai/how-i-ai/ }
       - { icon: deck, value: "5", label: markets in one evidence system, eyebrow: Finding, title: Answers the same day, text: "One evidence system across five markets, where it once came through an analyst queue.", url: /ai/how-i-ai/ }
       - { icon: deck, value: "05", label: self-audit, eyebrow: Finding, title: Institutionalising the change is where I still fall short, text: "Time for judgement and trust in the numbers have improved.", url: /ai/how-i-ai/ }
-  - key: after-ai
-    url: /ai/after-ai/
-    short: After AI
-    lead: What comes after AI, reasoned from history. Rules from earlier revolutions first, predictions last.
-    meta:
-      - { k: Made, v: Two perspective decks }
-      - { k: Size, v: 100 slides each }
-    cards:
-      - { icon: search, value: "4", label: "steps, evidence first", eyebrow: The method, title: Look back before looking forward, text: "State beliefs as hypotheses, extract rules from history, test them on AI so far, then predict.", url: /ai/after-ai/ }
-      - { icon: deck, value: "13", label: predictions for work to 2040, eyebrow: Part 1, title: "The Next Jobs: Work After AI", text: "Seven rules from the industrial and computer revolutions, tested against four years of AI evidence.", url: /ai/the-next-jobs/, more: Read the write-up }
-      - { icon: deck, value: "5,000", label: years of evidence, eyebrow: Part 2, title: The Next Republic, text: "An eight-part design for a republic in which people’s voice no longer depends on being needed.", url: /ai/the-next-republic/, more: Read the write-up }
-  - key: wheel-or-wire
-    url: /ai/wheel-or-wire-tco/
-    short: Wheel or Wire
-    lead: A car’s price is obvious. Its cost is not. An interactive model for used or new, petrol or EV.
-    meta:
-      - { k: Made, v: Interactive model }
-      - { k: Walkthrough, v: 5 pages }
-    cards:
-      - { icon: tool, value: Finance, label: "rate, term, deposit and fees", eyebrow: Input, title: What a better finance offer is worth, text: "Not just the monthly repayment.", url: /ai/wheel-or-wire-tco/ }
-      - { icon: tool, value: Ownership, label: "energy, service, insurance and rego", eyebrow: Input, title: What it costs to run, text: "Annual kilometres, fuel or electricity, and an EV charger.", url: /ai/wheel-or-wire-tco/ }
-      - { icon: tool, value: Capital, label: resale and mortgage-offset cost, eyebrow: Input, title: What the cash would have saved, text: "Cash paid upfront is no longer reducing home-loan interest.", url: /ai/wheel-or-wire-tco/ }
-      - { icon: tool, value: 5 years, label: "total cost, year by year", eyebrow: Result, title: Under what conditions each car makes sense, text: "Change the assumptions and see the result by year.", url: /assets/ai/walkthroughs/wheel-or-wire-tco.pdf, more: Open the walkthrough }
-
-# Personal: Fitness cards (figures from personal/fitness.md).
-fitness:
-  - { icon: activity, value: "~120", label: minutes of zone-2 a week, eyebrow: Cardio, title: "Plus one VO₂ max session", text: "Usually a Norwegian run." }
-  - { icon: heart, value: "2×", label: strength sessions a week, eyebrow: Strength, title: Major muscle groups, text: "At the apartment gym, self-taught." }
-  - { icon: heart, value: "2×", label: yoga sessions a week, eyebrow: Conditioning, title: Plus a stretch after every workout, text: "A game-changer for recovery and consistency." }
-  - { icon: moon, value: "8 h", label: of sleep a night, eyebrow: The basics, title: "Sleep, protein-first meals, creatine", text: "No other supplements unless a test shows a deficiency." }

@@ -177,7 +177,7 @@
 
 /* A band with a figure and a large icon (home-band.html). */
 .home-band .stat-value { font-size: clamp(1.9rem, 1.6rem + .8vw, 2.3rem); }
-.h-rail .stat-value { white-space: nowrap; } /* "6 months" wrapped and its first line was cut off by the band */
+.h-rail .stat-band:not(.home-band) .stat-value { white-space: nowrap; } /* "6 months" wrapped and its first line was cut off by the band */
 .home-band .stat-label { max-width: 10rem; }
 .home-band-icon { flex: none; display: grid; place-items: center; width: 3.6rem; height: 3.6rem; border-radius: 14px; font-size: 1.7rem; color: var(--ink); background: color-mix(in srgb, var(--surface) 55%, transparent); transition: transform .45s var(--ease); }
 .h-card:has(a.card-link:hover) .home-band-icon { transform: rotate(-6deg) scale(1.06); }
