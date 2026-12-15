@@ -111,6 +111,10 @@
 .h-title { display: flex; align-items: center; gap: .75rem; margin: 0; font-size: var(--fs-h2); }
 .h-title .tile { margin: 0; }
 
+/* About pane: the hero intro first, then "About me" labels the chapter row */
+.h-intro { margin-bottom: 1.5rem; }
+.h-rail-label { display: block; margin-bottom: .75rem; color: var(--hue-about); }
+
 .h-hello { display: flex; align-items: center; gap: 1.5rem; }
 .h-hello img { width: 6.5rem; height: 8.1rem; flex: none; border-radius: var(--radius); object-fit: cover; border: 1px solid var(--line); box-shadow: var(--shadow); }
 .h-hello h1 { margin: 0; font-size: var(--fs-h1); line-height: 1.08; }
