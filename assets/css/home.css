@@ -85,8 +85,8 @@
 .h-reach-label { display: block; margin-bottom: .5rem; color: var(--faint, var(--muted)); font-size: var(--fs-label); font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
 .h-reach > div { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
 .h-reach a {
-  display: inline-flex; align-items: center; gap: .5rem;
-  padding: .5rem .75rem; border-radius: 99px; border: 1px solid var(--line);
+  display: inline-flex; align-items: center; gap: .25rem;
+  padding: .5rem .75rem .5rem .5rem; border-radius: 99px; border: 1px solid var(--line);
   background: var(--surface); color: var(--muted); font-size: var(--fs-small); text-decoration: none; background-image: none;
 }
 .h-reach a:hover { color: var(--text); border-color: var(--line-strong); }
