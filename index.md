@@ -44,10 +44,9 @@ title: Home
   <div class="h-rail-wrap">
     <div class="h-rail" aria-label="My path, in four chapters">
       {%- for c in home.about_chapters %}
-      {%- capture steps_label -%}{{ c.milestones.size }} steps{%- endcapture %}
-      <article class="card has-stat h-card">
-        {% include home-band.html value=c.years label=steps_label icon=c.icon hue="about" %}
-        <span class="eyebrow">Chapter {{ forloop.index }}</span>
+      <article class="card has-art h-card">
+        {% include card-art.html name=c.art hue="about" %}
+        <span class="eyebrow">Chapter {{ forloop.index }} · {{ c.years }}</span>
         <h3><a class="card-link" href="{{ '/about/' | relative_url }}">{{ c.title }}</a></h3>
         <ol class="h-steps">
           {%- for m in c.milestones %}
@@ -100,8 +99,13 @@ title: Home
       </article>
       {%- endfor %}
       {%- for p in more %}
+      {%- if p.stat %}
+      <article class="card has-stat h-card">
+        {% include stat-band.html value=p.stat label=p.stat_label chart=p.chart from=p.chart_opts.from to=p.chart_opts.to from_label=p.chart_opts.from_label to_label=p.chart_opts.to_label count=p.chart_opts.count on=p.chart_opts.on %}
+      {%- else %}
       <article class="card has-art h-card">
         {% include card-art.html name=p.art hue="work" %}
+      {%- endif %}
         <span class="eyebrow">{{ p.meta }}</span>
         <h3><a class="card-link" href="{{ '/work/portfolio/' | relative_url }}#{{ p.id | downcase }}">{{ p.title }}</a></h3>
         <p>{{ p.outcome }}</p>
@@ -143,9 +147,11 @@ title: Home
     <div class="h-rail" aria-label="{{ b.short }}">
       {%- for c in b.cards %}
       {%- assign ext = false -%}{%- if c.url contains "://" -%}{%- assign ext = true -%}{%- endif %}
-      <article class="card has-stat h-card">
+      <article class="card {% if c.art and c.img == nil %}has-art{% else %}has-stat{% endif %} h-card">
         {%- if c.img %}
         <div class="stat-band h-photo h-screen tile-ai"><img src="{{ c.img | relative_url }}" alt="{{ c.alt }}" loading="lazy" decoding="async"></div>
+        {%- elsif c.art %}
+        {% include card-art.html name=c.art hue="ai" %}
         {%- else %}
         {% include home-band.html value=c.value label=c.label icon=c.icon hue="ai" %}
         {%- endif %}
@@ -173,9 +179,14 @@ title: Home
       {%- capture key -%}|{{ x.url }}|{%- endcapture -%}
       {%- if shown_urls contains key -%}{%- continue -%}{%- endif -%}
       {%- assign fmt = site.data.ai_formats | where: "key", x.format | first %}
+      {%- if x.poster %}
+      <article class="card has-art h-card">
+        {% include card-art.html name=x.poster hue="ai" %}
+      {%- else %}
       <article class="card has-stat h-card">
         {% include home-band.html value=x.date label=fmt.label icon=fmt.icon hue="ai" %}
-        <span class="eyebrow">{{ fmt.label }}</span>
+      {%- endif %}
+        <span class="eyebrow">{{ fmt.label }} · {{ x.date }}</span>
         <h3><a class="card-link" href="{{ x.url | relative_url }}">{{ x.title }}</a></h3>
         <p>{{ x.tagline }}</p>
         <span class="card-arrow">Read more {{ arrow }}</span>
@@ -231,107 +242,38 @@ title: Home
 </section>
 
 {%- assign hikes = site.data.hikes -%}
-{%- assign hike_count = 0 -%}{%- for trip in hikes -%}{%- assign hike_count = hike_count | plus: trip.trails.size -%}{%- endfor %}
-<section class="h-pane" id="personal-hikes" data-sec="personal" data-label="Personal · Hikes" aria-labelledby="personal-hikes-heading">
+{%- assign hike_count = 0 -%}{%- for trip in hikes -%}{%- assign hike_count = hike_count | plus: trip.trails.size -%}{%- endfor -%}
+{%- assign latest_book = site.data.consumption.books | first %}
+<section class="h-pane" id="personal-more" data-sec="personal" data-label="Personal · Hikes, fitness and reading" aria-labelledby="personal-more-heading">
   <header class="h-head reveal">
     <span class="eyebrow">Personal</span>
-    <h2 id="personal-hikes-heading" class="h-title"><span class="tile tile-sm tile-personal">{% include icon.html name="hiking" %}</span>Hikes</h2>
-    <dl class="h-meta">
-      <div><dt>Trails</dt><dd>{{ hike_count }}</dd></div>
-      <div><dt>Trips</dt><dd>{{ hikes.size }}</dd></div>
-      <div><dt>Latest</dt><dd>{{ hikes.last.title }}</dd></div>
-    </dl>
+    <h2 id="personal-more-heading" class="h-title"><span class="tile tile-sm tile-personal">{% include icon.html name="compass" %}</span>Hikes, fitness and reading</h2>
   </header>
   <div class="h-rail-wrap">
-    <div class="h-rail" aria-label="Hiking trips, newest first">
-      {%- assign trips = hikes | reverse -%}
-      {%- for t in trips %}
-      {%- capture kms -%}{%- for tr in t.trails -%}{{ tr.km }}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}{%- endcapture -%}
-      {%- if t.trails.size == 1 -%}{%- assign trail_word = "trail" -%}{%- else -%}{%- assign trail_word = "trails" -%}{%- endif %}
-      <article class="card has-stat h-card">
-        {% include stat-band.html value=t.trails.size label=trail_word chart="bars" values=kms hue="personal" %}
-        <span class="eyebrow">{{ t.region }} · {{ t.when }}</span>
-        <h3><a class="card-link" href="{{ '/personal/hikes/' | relative_url }}">{{ t.title }}</a></h3>
-        <p>{{ t.blurb }}</p>
-        <span class="card-arrow">See the trails {{ arrow }}</span>
-      </article>
-      {%- endfor %}
-      <article class="card has-art h-card h-last">
-        {% include card-art.html name="trail" hue="personal" %}
+    <div class="h-rail" aria-label="Hikes, fitness, reading and writing">
+      <article class="card has-art h-card">
+        {% include card-art.html name="poster-hike" hue="personal" %}
         <span class="eyebrow">{{ hike_count }} trails · {{ hikes.size }} trips</span>
         <h3><a class="card-link" href="{{ '/personal/hikes/' | relative_url }}">Hikes</a></h3>
-        <p>Every trail on one map.</p>
+        <p>Latest: {{ hikes.last.title }}.</p>
         <span class="card-arrow">Open the map {{ arrow }}</span>
       </article>
-    </div>
-    {{ rail_ctl }}
-  </div>
-</section>
-
-<section class="h-pane" id="personal-fitness" data-sec="personal" data-label="Personal · Fitness" aria-labelledby="personal-fitness-heading">
-  <header class="h-head reveal">
-    <span class="eyebrow">Personal</span>
-    <h2 id="personal-fitness-heading" class="h-title"><span class="tile tile-sm tile-personal">{% include icon.html name="heart" %}</span>Fitness</h2>
-    <p class="lede">Functional fitness: gradual improvement, consistency, and the ability to enjoy life.</p>
-  </header>
-  <div class="h-rail-wrap">
-    <div class="h-rail" aria-label="Fitness routine">
-      {%- for f in home.fitness %}
-      <article class="card has-stat h-card">
-        {% include home-band.html value=f.value label=f.label icon=f.icon hue="personal" %}
-        <span class="eyebrow">{{ f.eyebrow }}</span>
-        <h3><a class="card-link" href="{{ '/personal/fitness/' | relative_url }}">{{ f.title }}</a></h3>
-        <p>{{ f.text }}</p>
-        <span class="card-arrow">Read more {{ arrow }}</span>
-      </article>
-      {%- endfor %}
-      <article class="card has-art h-card h-last">
-        {% include card-art.html name="pulse" hue="personal" %}
+      <article class="card has-art h-card">
+        {% include card-art.html name="poster-run" hue="personal" %}
         <span class="eyebrow">Routines</span>
         <h3><a class="card-link" href="{{ '/personal/fitness/' | relative_url }}">Fitness</a></h3>
-        <p>Philosophy, routine, tools and the teachers I learn from.</p>
-        <span class="card-arrow">Read the page {{ arrow }}</span>
+        <p>Zone-2 cardio, strength and yoga, every week.</p>
+        <span class="card-arrow">See the routine {{ arrow }}</span>
       </article>
-    </div>
-    {{ rail_ctl }}
-  </div>
-</section>
-
-<section class="h-pane" id="personal-reading" data-sec="personal" data-label="Personal · Reading and writing" aria-labelledby="personal-reading-heading">
-  <header class="h-head reveal">
-    <span class="eyebrow">Personal</span>
-    <h2 id="personal-reading-heading" class="h-title"><span class="tile tile-sm tile-personal">{% include icon.html name="book" %}</span>Reading and writing</h2>
-    <p class="lede">What I read, listen to and watch: long-form, plainly written work that teaches me something new.</p>
-  </header>
-  <div class="h-rail-wrap">
-    <div class="h-rail" aria-label="Books and writing">
-      {%- for bk in site.data.consumption.books %}
-      {%- if bk.format == "Audiobook" -%}{%- assign bicon = "headphones" -%}{%- else -%}{%- assign bicon = "book" -%}{%- endif %}
-      <article class="card has-stat h-card">
-        {% include home-band.html value=bk.when label=bk.format icon=bicon hue="personal" %}
-        <span class="eyebrow">{{ bk.author }}</span>
-        <h3><a class="card-link" href="{{ '/personal/consumption/' | relative_url }}">{{ bk.title }}</a></h3>
-        <p class="h-clamp">{{ bk.note }}</p>
-      </article>
-      {%- endfor %}
-      {%- for post in site.posts limit: 3 %}
-      {%- assign pdate = post.date | date: "%b %Y" %}
-      <article class="card has-stat h-card">
-        {% include home-band.html value=pdate label="Post" icon="pen" hue="personal" %}
-        <span class="eyebrow">Writing</span>
-        <h3><a class="card-link" href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
-        <p class="h-clamp">{{ post.excerpt | strip_html | truncatewords: 24 }}</p>
-      </article>
-      {%- endfor %}
       <article class="card has-art h-card">
-        {% include card-art.html name="books" hue="personal" %}
+        {% include card-art.html name="poster-read" hue="personal" %}
         <span class="eyebrow">Books · podcasts · columns</span>
-        <h3><a class="card-link" href="{{ '/personal/consumption/' | relative_url }}">Consumption</a></h3>
-        <p>Podcasts, columnists, newsletters and a few shows, with short notes.</p>
+        <h3><a class="card-link" href="{{ '/personal/consumption/' | relative_url }}">Reading and listening</a></h3>
+        <p>Latest: {{ latest_book.title }}.</p>
         <span class="card-arrow">See it all {{ arrow }}</span>
       </article>
-      <article class="card has-art h-card h-last">
-        {% include card-art.html name="pen" hue="personal" %}
+      <article class="card has-art h-card">
+        {% include card-art.html name="poster-write" hue="personal" %}
         <span class="eyebrow">Essays &amp; notes</span>
         <h3><a class="card-link" href="{{ '/writing/' | relative_url }}">Writing</a></h3>
         <p>Every post, newest first.</p>

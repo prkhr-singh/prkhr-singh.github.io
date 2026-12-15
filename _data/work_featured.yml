@@ -45,7 +45,7 @@
       chart: segments
       chart_opts: { count: 7, "on": "1,2,3,4" }
 - icon: rocket
-  title: Get many teams to deliver under pressure
+  title: Get cross-functional teams to deliver under pressure
   sub: Launches with named owners, on a fixed date.
   layout: grid
   projects:

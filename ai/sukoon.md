@@ -25,7 +25,7 @@ app_url: "https://sukoon-app-rho.vercel.app/model.html"
   {%- endif %}
 </div>
 
-My first home came with a 200-page inspection report and no plan. Sukoon turns the report into one.
+Every Australian home comes with a long inspection report and no plan. Sukoon turns that report into one.
 
 <div class="phone-shots">
   <figure>
