@@ -22,26 +22,14 @@ title: Home
 {%- comment -%} ===== About me: one row, about.md in four chapters ===== {%- endcomment %}
 {%- assign step_count = 0 -%}{%- for c in home.about_chapters -%}{%- assign step_count = step_count | plus: c.milestones.size -%}{%- endfor %}
 <section class="h-pane" id="about" data-sec="about" data-label="About me" aria-labelledby="about-heading">
-  <header class="h-head reveal">
+  <header class="h-head h-intro reveal">
     <div class="h-hello">
       <img src="{{ site.logo | relative_url }}" alt="Portrait of Prakhar Singh" width="400" height="500">
-      <div>
-        <span class="eyebrow">About me</span>
-        <h1 id="about-heading">Hi, I’m Prakhar. <span class="soft">I turn research and data into strategy.</span></h1>
-      </div>
-    </div>
-    <dl class="h-meta">
-      <div><dt>Born and raised</dt><dd>Madhya Pradesh</dd></div>
-      <div><dt>B.Tech, Chemical Engineering</dt><dd>IIT Bombay</dd></div>
-      <div><dt>Data, consulting, strategy</dt><dd>Analyst to strategist</dd></div>
-      <div><dt>Home since 2023</dt><dd>Melbourne</dd></div>
-    </dl>
-    <div class="button-row">
-      <a class="button" href="#work-1">See my work {{ arrow }}</a>
-      <a class="button secondary" href="#contact">Get in touch</a>
+      <h1 id="about-heading">Hi, I’m Prakhar. <span class="soft">I turn ambiguous problems into clear strategy, backed by data and real conversations.</span></h1>
     </div>
   </header>
   <div class="h-rail-wrap">
+    <span class="eyebrow h-rail-label">About me</span>
     <div class="h-rail" aria-label="My path, in four chapters">
       {%- for c in home.about_chapters %}
       <article class="card has-art h-card">

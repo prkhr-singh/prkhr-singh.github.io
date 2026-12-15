@@ -85,8 +85,8 @@
 .h-reach-label { display: block; margin-bottom: .5rem; color: var(--faint, var(--muted)); font-size: var(--fs-label); font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
 .h-reach > div { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
 .h-reach a {
-  display: inline-flex; align-items: center; gap: .5rem;
-  padding: .5rem .75rem; border-radius: 99px; border: 1px solid var(--line);
+  display: inline-flex; align-items: center; gap: .25rem;
+  padding: .5rem .75rem .5rem .5rem; border-radius: 99px; border: 1px solid var(--line);
   background: var(--surface); color: var(--muted); font-size: var(--fs-small); text-decoration: none; background-image: none;
 }
 .h-reach a:hover { color: var(--text); border-color: var(--line-strong); }
@@ -110,6 +110,10 @@
 .h-head .lede { margin: .5rem 0 0; }
 .h-title { display: flex; align-items: center; gap: .75rem; margin: 0; font-size: var(--fs-h2); }
 .h-title .tile { margin: 0; }
+
+/* About pane: the hero intro first, then "About me" labels the chapter row */
+.h-intro { margin-bottom: 1.5rem; }
+.h-rail-label { display: block; margin-bottom: .75rem; color: var(--hue-about); }
 
 .h-hello { display: flex; align-items: center; gap: 1.5rem; }
 .h-hello img { width: 6.5rem; height: 8.1rem; flex: none; border-radius: var(--radius); object-fit: cover; border: 1px solid var(--line); box-shadow: var(--shadow); }
