@@ -23,7 +23,7 @@
           <a href="{{ '/about/' | relative_url }}"{% if u contains '/about/' %} aria-current="page"{% endif %}>About</a>
           <a href="{{ '/work/' | relative_url }}"{% if u contains '/work/' %} aria-current="page"{% endif %}>Work</a>
           <a href="{{ '/personal/' | relative_url }}"{% if u contains '/personal/' or u contains '/writing/' or page.layout == 'post' %} aria-current="page"{% endif %}>Personal</a>
-          <a href="{{ '/ai/' | relative_url }}"{% if u contains '/ai/' or page.sublease_page %} aria-current="page"{% endif %}>AI</a>
+          <a href="{{ '/ai/' | relative_url }}"{% if u contains '/ai/' or page.sublease_page %} aria-current="page"{% endif %}>Building</a>
         </nav>
         <button class="theme-toggle" type="button" aria-label="Switch colour theme" title="Switch colour theme">
           <span class="theme-icon theme-icon-sun">{% include icon.html name="sun" %}</span>

@@ -4,47 +4,79 @@ title: Fitness
 permalink: /personal/fitness/
 ---
 
-# Fitness
+<header class="page-head">
+  <span class="eyebrow">Personal</span>
+  <h1>Fitness</h1>
+  <p class="lede">Functional fitness for a long healthspan, not for looks.</p>
+</header>
 
+<div class="story-art">{% include card-art.html name="poster-run" hue="personal" %}</div>
 
-## Philosophy
-I’m not chasing aesthetics. Optimising for looks alone feels counter-productive, even unhealthy. My focus is functional fitness: gradual improvement, consistency, and the ability to enjoy life — whether that’s a long hike, a weekend ride, or a casual game with friends.
+## What I do each week
+- **Cardio:** about 120 minutes of zone-2 work, plus one VO₂ max session (usually a Norwegian run).
+- **Strength:** two sessions for the major muscle groups at the apartment gym. Self-taught, with help from ChatGPT and YouTube.
+- **Yoga:** two sessions, plus a stretch after every workout. It made the biggest difference to recovery and consistency.
 
-I believe everything we know about good health should be carried into daily life. Fitness is not just about extending lifespan, but about extending **healthspan** — staying free from preventable lifestyle diseases and living with energy and quality of life. I feel fortunate to have this awareness now, and my aim is to act on it.
-
-## Why I Started
-Moving to Melbourne gave me both inspiration and opportunity. I found myself surrounded by people who took fitness seriously—marathon runners, ex-Olympians, AFL players, even colleagues at work. Add to that a better work–life balance, and I finally had the space to commit to fitness as part of daily life.
-
-## What I Do
-- **Cardio**: ~120 minutes of zone-2 work each week, plus one high-intensity VO₂ max session (usually a Norwegian run).
-- **Strength**: Twice-weekly sessions covering major muscle groups at the apartment gym. Self-taught with help from ChatGPT and YouTube.
-- **Conditioning**: Two yoga sessions per week and a mandatory stretch after every workout. Game-changer for recovery and consistency.
-
-## The Basics
-- **Sleep**: Targeting 8 hours nightly.
-- **Nutrition**: Protein-first—scoop of whey in the morning, meat in main meals, more fibre, less sugar (still a work in progress).
-- **Supplements**: Creatine daily. No other supplements unless a deficiency is tested and confirmed.
-
-## Tools I Use
-- **Apple Watch**: Clear inflection point in my fitness data once I started tracking.
-- **Hevy**: For strength training logs and sticking to routines.
-- **Strava (free)**: Auto-sync from Apple Watch.
-- **AllTrails**: Great for discovering Melbourne hikes (though the nearby options are mostly ticked off now). Everything I have walked is on my [Hikes]({{ '/personal/hikes/' | relative_url }}) page.
-
-## Companions & Motivation
-- **Cycling**: Exploring Melbourne’s neighbourhoods and trails.
-- **Gym & Running**: Dedicated time for podcasts—longform conversations on tech, politics, and science.
-- **Yoga**: A meditative reset.
-
-## Teachers & Influences
-- **Running**: Ash
-- **Yoga**: Yoga with Kassandra
-- **Strength**: GrowingAnanas (home workouts)
-- **Science & Optimisation**: Huberman Lab, Peter Attia
-- **Cautionary Benchmark**: Watching Bryan Johnson’s experiments, but not copying them.
+## The basics
+- **Sleep:** 8 hours a night.
+- **Food:** protein first. Whey in the morning, meat in main meals, more fibre and less sugar (still a work in progress).
+- **Supplements:** creatine daily. Nothing else unless a test shows a deficiency.
 
 ## Goals
-- Keep a sustainable, enjoyable routine.
-- Improve gradually over time.
-- A playful OKR: **Abs (VO₂ max) > Abs (resting heart rate)**.
+- Keep a routine I enjoy and can sustain.
+- Improve a little at a time.
+- A playful goal: **Abs (VO₂ max) > Abs (resting heart rate)**.
 
+<div class="folds">
+<details class="fold">
+<summary><span class="fold-title">Why it matters to me</span><span class="fold-toggle" aria-hidden="true"></span></summary>
+<div class="fold-body" markdown="1">
+
+I'm not chasing looks. Optimising only for that feels counter-productive, even unhealthy. I want gradual improvement, consistency and the ability to enjoy life, whether that's a long hike, a weekend ride or a casual game with friends.
+
+What we know about good health should be carried into daily life. The aim is **healthspan**, not only lifespan: staying free of preventable lifestyle diseases, with energy for the things I enjoy. I feel fortunate to know this now, and I want to act on it.
+
+</div>
+</details>
+<details class="fold">
+<summary><span class="fold-title">Why I started</span><span class="fold-toggle" aria-hidden="true"></span></summary>
+<div class="fold-body" markdown="1">
+
+Moving to Melbourne gave me both the push and the time. People around me took fitness seriously: marathon runners, ex-Olympians, AFL players, even colleagues at work. A better work–life balance finally gave me room to make it part of daily life.
+
+</div>
+</details>
+<details class="fold">
+<summary><span class="fold-title">Tools I use</span><span class="fold-toggle" aria-hidden="true"></span></summary>
+<div class="fold-body" markdown="1">
+
+- **Apple Watch:** my fitness data improved clearly once I started tracking.
+- **Hevy:** strength logs, and sticking to routines.
+- **Strava (free):** syncs from the watch.
+- **AllTrails:** for finding Melbourne hikes, though I've walked most of the nearby ones. Everything I have walked is on my [Hikes]({{ '/personal/hikes/' | relative_url }}) page.
+
+</div>
+</details>
+<details class="fold">
+<summary><span class="fold-title">What keeps me going</span><span class="fold-toggle" aria-hidden="true"></span></summary>
+<div class="fold-body" markdown="1">
+
+- **Cycling:** exploring Melbourne's neighbourhoods and trails.
+- **Gym and running:** time for long podcasts on tech, politics and science.
+- **Yoga:** a meditative reset.
+
+</div>
+</details>
+<details class="fold">
+<summary><span class="fold-title">Who I learn from</span><span class="fold-toggle" aria-hidden="true"></span></summary>
+<div class="fold-body" markdown="1">
+
+- **Running:** Ash
+- **Yoga:** Yoga with Kassandra
+- **Strength:** GrowingAnanas (home workouts)
+- **Science:** Huberman Lab, Peter Attia
+- **A cautionary benchmark:** Bryan Johnson's experiments. I watch them, but I don't copy them.
+
+</div>
+</details>
+</div>

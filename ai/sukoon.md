@@ -1,14 +1,15 @@
 ---
 layout: default
-title: "Sukoon: A Memory for Every Home"
+title: "Sukoon: a memory for every home"
 permalink: /ai/sukoon/
 # Set to the app's public Vercel address to show the "Open the app" button.
 app_url: "https://sukoon-app-rho.vercel.app/model.html"
 ---
 
-# Sukoon: A Memory for Every Home
-
-<p class="experiment-date">December 2026</p>
+<header class="page-head">
+  <span class="eyebrow">Building · December 2026</span>
+  <h1>Sukoon: a memory for every home</h1>
+</header>
 
 <div class="experiment-artifact">
   <span class="experiment-artifact-label">PHONE APP · PITCH DECK</span>
@@ -64,4 +65,4 @@ Every Australian home comes with a long inspection report and no plan. Sukoon tu
 
 I stopped seeing the report as a list of problems and started seeing it as the first page of the home's record. AI made that record nearly free to start, which is the whole idea.
 
-[← Back to Experiments with AI]({{ '/ai/' | relative_url }})
+[← Back to Things I'm building]({{ '/ai/' | relative_url }})

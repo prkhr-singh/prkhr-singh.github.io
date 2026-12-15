@@ -1,6 +1,6 @@
 ---
 layout: default
-title: Experiments with AI
+title: Things I’m building
 permalink: /ai/
 width: home
 ---
@@ -10,8 +10,8 @@ width: home
 {%- endcomment -%}
 
 <header class="page-head reveal">
-  <span class="eyebrow">AI · {{ site.data.ai_experiments | size }} experiments</span>
-  <h1>Experiments <span class="soft">with AI</span></h1>
+  <span class="eyebrow">Building · {{ site.data.ai_experiments | size }} experiments</span>
+  <h1>Things I’m <span class="soft">building</span></h1>
   <p class="lede">Real problems I gave AI, and what came of it.</p>
 </header>
 
@@ -28,15 +28,12 @@ width: home
 <div class="experiments">
 {%- for x in site.data.ai_experiments -%}
   {%- assign fmt = site.data.ai_formats | where: "key", x.format | first -%}
-  {%- assign summary = x.tagline | default: x.summary | markdownify | strip_html | strip -%}
+  {%- assign summary = x.tagline -%}
   {%- if forloop.first %}
   <article class="featured reveal" data-format="{{ x.format }}">
-    <div class="featured-art" aria-hidden="true">
-      <span class="featured-icon">{% include icon.html name=fmt.icon %}</span>
-      <span class="featured-badge">Latest</span>
-    </div>
+    <div class="featured-art">{% include card-art.html name=x.poster hue="ai" %}</div>
     <div class="featured-body">
-      <span class="eyebrow"><span class="fmt">{% include icon.html name=fmt.icon %}{{ fmt.label }}</span> · {{ x.date }}{% if x.detail %} · {{ x.detail }}{% endif %}</span>
+      <span class="eyebrow">{{ fmt.label }} · {{ x.date }}{% if x.detail %} · {{ x.detail }}{% endif %}</span>
       <h2><a class="card-link" href="{{ x.url | relative_url }}">{{ x.title }}</a></h2>
       <p>{{ summary }}</p>
       <span class="card-arrow">Open {% include icon.html name="arrow" %}</span>
@@ -44,10 +41,9 @@ width: home
   </article>
   <div class="grid vf-tiles ai-grid stagger">
   {%- else %}
-    {%- case x.format -%}{%- when "deck" -%}{%- assign art = "deck" -%}{%- when "tool" -%}{%- assign art = "insight" -%}{%- when "web" -%}{%- assign art = "grid" -%}{%- when "writing" -%}{%- assign art = "pen" -%}{%- else -%}{%- assign art = "doc" -%}{%- endcase -%}{%- if x.art -%}{%- assign art = x.art -%}{%- endif %}
     <article class="card has-art reveal" data-format="{{ x.format }}">
-      {% include card-art.html name=art hue="ai" %}
-      <span class="eyebrow"><span class="fmt">{% include icon.html name=fmt.icon %}{{ fmt.label }}</span> · {{ x.date | split: " " | last }}</span>
+      {% include card-art.html name=x.poster hue="ai" %}
+      <span class="eyebrow">{{ fmt.label }} · {{ x.date | split: " " | last }}</span>
       <h2 class="card-title"><a class="card-link" href="{{ x.url | relative_url }}">{{ x.title }}</a><span class="card-arrow" aria-hidden="true">{% include icon.html name="arrow" %}</span></h2>
       <p>{{ summary }}</p>
     </article>

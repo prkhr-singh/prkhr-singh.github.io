@@ -1,19 +1,20 @@
 # AI experiments shown on /ai/ (newest first) and the home page (first three).
 # format: one of the keys in ai_formats below. It drives the filter chips on /ai/.
 # summary: Markdown is allowed (inline links work).
-# art: optional card-art name for the /ai/ card (defaults by format).
-# poster: the poster-* illustration used on the home page's More experiments row.
-# tagline: one short line (under ~10 words) shown on /ai/. Keep it short; the page is meant to be skimmed.
+# poster: the poster-* illustration for this experiment's card (on /ai/ and the home page).
+# title: sentence case (names keep their capitals). tagline: one line, 15 words at most,
+# shown on every card. The style check (_tools/style_lint.py) enforces both.
 
-- title: "Sukoon: A Memory for Every Home"
+- title: "Sukoon: a memory for every home"
   url: /ai/sukoon/
   poster: poster-house-pins
+  tagline: "Every home inspection report, turned into a plan for the house."
   date: December 2026
   format: tool
   detail: Phone app · pitch deck
   summary: "Every Australian home comes with a long inspection report and no plan. I built a phone app that turns the report into priced jobs, a 3D house and a yearly care plan, and a pitch deck for the business behind it."
 
-- title: "How I AI: A Self-Audit"
+- title: "How I AI: a self-audit"
   url: /ai/how-i-ai/
   poster: poster-steps
   tagline: "Eight leadership jobs, redesigned around AI. Re-issued monthly."
@@ -22,7 +23,7 @@
   detail: 24 slides · updated monthly
   summary: "When AI carries the production, a strategy lead's job changes. This deck shows how I redesigned eight leadership responsibilities around that, from sensing and diagnosis to making the case to leadership. It compares how each was done before AI with how it's done now, scores where the approach is working and where it falls short, and sets out what I'm changing next. I re-issue it monthly as my use of AI changes, and every earlier edition stays one click away."
 
-- title: "After AI: Reasoning from History"
+- title: "After AI: reasoning from history"
   url: /ai/after-ai/
   poster: poster-telescope
   tagline: "What comes after AI, reasoned from history."
@@ -31,34 +32,31 @@
   detail: Series of two
   summary: "I asked AI to reason from first principles and from earlier technological revolutions before projecting what comes next. Two 100-slide perspectives so far: [The Next Jobs](/ai/the-next-jobs/), on which work AI will create, and [The Next Republic](/ai/the-next-republic/), on how people should organise and govern themselves after AI."
 
-- title: "Wheel or Wire: Total Cost of Ownership"
+- title: "Wheel or Wire: total cost of ownership"
   url: /ai/wheel-or-wire-tco/
   poster: poster-car
-  art: insight
   tagline: "The true cost of a car, new or used, petrol or EV."
   date: August 2026
   format: tool
   summary: "A car's price is obvious. Its cost is not. I built an interactive model for comparing used versus new, petrol versus EV, finance offers, running costs, resale and the opportunity cost of taking money out of a home-loan offset account."
 
-- title: "Waurnvale Interiors"
+- title: "Waurnvale interiors"
   url: /ai/waurnvale-interiors/
   poster: poster-room
-  art: strategy
   tagline: "Testing whole rooms before buying a thing."
   date: July 2026
   format: tool
-  summary: "I knew when I liked a sofa or a rug in a shop. I had almost no idea whether they would like each other—or my house. This became a way to test colours, proportions and complete rooms before buying anything."
+  summary: "I knew when I liked a sofa or a rug in a shop. I had almost no idea whether they would like each other, or my house. This became a way to test colours, proportions and complete rooms before buying anything."
 
-- title: "Home Buying Command Center"
+- title: "Home buying command center"
   url: /ai/home-buying-command-center/
   poster: poster-houses
-  art: research
   tagline: "One system for buying a home."
   date: May 2026
   format: tool
-  summary: "I had to compare property types, suburbs, contracts, valuations, inspections, personal taste and finances—often all at once. I built one working system to hold the research and still help me make a decision."
+  summary: "I had to compare property types, suburbs, contracts, valuations, inspections, personal taste and finances, often all at once. I built one working system to hold the research and still help me make a decision."
 
-- title: "Abbotsford Sublease Landing Page"
+- title: "Abbotsford sublease landing page"
   url: /abbotsford-sublease.html
   poster: poster-apartment
   tagline: "A listing page for our sublease, built in an evening."
@@ -69,13 +67,12 @@
 - title: "How this site was built"
   url: /ai/how-this-site-was-built/
   poster: poster-browser
-  art: gantt
   tagline: "How AI helps me build and run this site."
   date: September 2025
   format: notes
-  summary: "How a coding assistant and an LLM help me build and maintain a minimal Jekyll site: small, auditable changes; simple CSS; and GitHub Pages for deployment."
+  summary: "How a coding assistant and an LLM help me build and maintain a minimal Jekyll site: small, auditable changes, simple CSS and GitHub Pages for deployment."
 
-- title: "The Digital Self — An AI Autobiography"
+- title: "The Digital Self: an AI autobiography"
   url: /ai/the-digital-self/
   poster: poster-self
   tagline: "An autobiography written from 5,384 tweets."
@@ -83,7 +80,7 @@
   format: writing
   summary: "An AI‑generated autobiography from my tweet export (5,384 tweets, 2011–2025). A creative reconstruction exploring how narrative and “voice” emerge from a long public feed."
 
-- title: "Mercor Rubrics Bootcamp — Notes"
+- title: "Mercor rubrics bootcamp: notes"
   url: /ai/mercor-rubrics/
   poster: poster-rubric
   tagline: "Notes on how AI gets graded."

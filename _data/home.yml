@@ -42,49 +42,37 @@ about_chapters:
 # Work: extra cases per chapter, shown after the chapter's featured projects
 # (same order as work_featured.yml). Short versions of cards in work/cards.json;
 # `id` opens that card in the explorer. `stat`/`stat_label`/`chart`/`chart_opts` draw the
-# result band (stat-band.html; figures must already be public in cards.json); `art` is the fallback.
+# result band (stat-band.html; figures must already be public in cards.json). Every case needs one.
+# Copy limits, checked by _tools/style_lint.py: title 8 words, outcome and text 15 words.
 work_more:
   - - id: C06
       title: Diagnosing growth by city, category and brand
       meta: Uber Eats ANZ · 2023–26
-      outcome: A Sydney diagnosis moved the team from broad promotions to targeted offers for new, infrequent and lapsed customers.
-      art: research
+      outcome: Moved the team from broad promotions to targeted offers for new, infrequent and lapsed customers.
       stat: "3"
       stat_label: customer groups targeted with offers
       chart: segments
       chart_opts: { count: 6, "on": "2,4,5" }
     - id: C50
-      title: Battery-swapping market entry in India for a Japan-based multinational
+      title: Battery-swap entry in India for a Japanese firm
       meta: NRI · 2018–23
-      outcome: From consumer surveys in 10+ cities to an entry plan for 40+ cities and partnership talks with 50+ firms.
-      art: strategy
+      outcome: From surveys in 10+ cities to an entry plan for 40+ cities.
       stat: "40+"
       stat_label: cities in the roll-out plan, from 10+ surveyed
       chart: rise
       chart_opts: { from: 10, to: 40, from_label: "Surveyed", to_label: "Planned" }
-  - - id: C02
-      title: Rebuilding the ANZ market-intelligence report
-      meta: Uber Eats ANZ · 2023–26
-      outcome: Ran monthly for about 2.5 years as a single source of truth for leadership; the global strategy team adopted its margin-of-error rule.
-      art: insight
-      stat: "~30"
-      stat_label: monthly editions for leadership
-      chart: months
-      chart_opts: { count: 30 }
-    - id: C24
-      title: Writing the business-trends story for the ANZ leadership offsite
+  - - id: C24
+      title: The business-trends story for the ANZ leadership offsite
       meta: Uber Eats ANZ · 2024–26
-      outcome: A 17-slide, 60-minute session for the country GM and direct reports, framing the second-half priorities.
-      art: deck
+      outcome: A 60-minute session for the country GM and team, framing second-half priorities.
       stat: "60 min"
       stat_label: leadership session, 17 slides
       chart: milestones
       chart_opts: { count: 6 }
   - - id: C51
-      title: Running an electric three-wheeler battery-swap pilot end to end
+      title: Running an electric three-wheeler battery-swap pilot
       meta: NRI · 2020–21
-      outcome: Led a five-person PMO across eight partners; the pilot enabled the client’s business launch.
-      art: gantt
+      outcome: Led a five-person PMO across eight partners. The pilot enabled the client’s launch.
       stat: "8"
       stat_label: partners kept on one plan
       chart: converge
@@ -93,25 +81,14 @@ work_more:
       title: Bringing a global member-retention test to APAC markets
       meta: Uber APAC · 2026
       outcome: Japan, Taiwan and Sri Lanka were all recommended to keep the winning offer.
-      art: tiers
       stat: "3 of 3"
       stat_label: markets kept the winning offer
       chart: segments
       chart_opts: { count: 3, "on": "1,2,3" }
-  - - id: C30
-      title: Modelling the economics of a tiered membership
-      meta: Uber APAC · 2026
-      outcome: I built the budget simulator myself with AI; it became the working budget tool in weekly cross-functional reviews.
-      art: dash
-      stat: "15"
-      stat_label: versions of the budget simulator
-      chart: milestones
-      chart_opts: { count: 15 }
-    - id: C83
+  - - id: C83
       title: An executive-ready analysis playbook and AI deck-quality guide
       meta: Uber APAC · 2026
-      outcome: Twelve rules, an 8-step process, a starter kit, a reusable Claude skill and a 12-check quality gate.
-      art: doc
+      outcome: 12 rules, an 8-step process, a reusable Claude skill and a 12-check quality gate.
       stat: "178 of 178"
       stat_label: deck figures traced to a source
       chart: full
@@ -120,7 +97,6 @@ work_more:
       title: Bringing AI into market-intelligence reporting
       meta: Uber Eats ANZ · 2024–26
       outcome: Scripted the monthly report refresh and set the metric definitions for an AI analyst bot.
-      art: radar
       stat: "3–4h"
       stat_label: to add a new metric to the bot
       chart: milestones
@@ -128,16 +104,13 @@ work_more:
 
 # Things I'm building: one row each for the newest experiments. `url` must match an
 # entry in ai_experiments.yml (title and date come from there). The rest of the
-# experiments share a last row. Card bands: `img` (screen), `art` (a poster-* card-art
-# illustration), or `icon` + `value` + `label` as a fallback.
+# experiments share a last row. Card bands: `img` (a real screenshot) or `art` (a poster-*
+# illustration). `lead` is one line, 15 words at most.
 building:
   - key: sukoon
     url: /ai/sukoon/
     short: Sukoon
-    lead: Every Australian home comes with a long inspection report and no plan. Sukoon turns that report into one.
-    meta:
-      - { k: Made, v: Phone app and pitch deck }
-      - { k: Built with, v: Claude }
+    lead: Every Australian home comes with a long inspection report and no plan. Sukoon makes one.
     cards:
       - img: /assets/ai/sukoon/sukoon-jobs.jpg
         alt: "Sukoon Jobs screen: jobs from the inspection, grouped by tradie with a price for each"
@@ -152,18 +125,12 @@ building:
         text: Seasonal visits, one monthly price.
         url: /ai/sukoon/
       - art: poster-house-pins
-        icon: home
-        value: 3D
-        label: each finding pinned on the house
         eyebrow: Record
         title: Building the house
         text: Map outlines and an aerial photo become a 3D model on its block.
         url: https://sukoon-app-rho.vercel.app/model.html
         more: Open the app
       - art: poster-deck
-        icon: deck
-        value: Deck
-        label: Sukoon as a business
         eyebrow: Pitch
         title: The pitch deck
         text: A yearly plan for the house, delivered by vetted local tradies.
@@ -173,22 +140,16 @@ building:
     url: /ai/after-ai/
     short: After AI
     lead: What comes after AI, reasoned from history. Rules from earlier revolutions first, predictions last.
-    meta:
-      - { k: Made, v: Two perspective decks }
-      - { k: Size, v: 100 slides each }
     cards:
-      - { art: poster-telescope, icon: search, value: "4", label: "steps, evidence first", eyebrow: The method, title: Look back before looking forward, text: "State beliefs as hypotheses, extract rules from history, test them on AI so far, then predict.", url: /ai/after-ai/ }
-      - { art: poster-next-jobs, icon: deck, value: "13", label: predictions for work to 2040, eyebrow: Part 1, title: "The Next Jobs: Work After AI", text: "Seven rules from the industrial and computer revolutions, tested against four years of AI evidence.", url: /ai/the-next-jobs/, more: Read the write-up }
-      - { art: poster-republic, icon: deck, value: "5,000", label: years of evidence, eyebrow: Part 2, title: The Next Republic, text: "An eight-part design for a republic in which people’s voice no longer depends on being needed.", url: /ai/the-next-republic/, more: Read the write-up }
+      - { art: poster-telescope, eyebrow: The method, title: Look back before looking forward, text: "Beliefs as hypotheses, rules from history, tested on AI so far, then predictions.", url: /ai/after-ai/ }
+      - { art: poster-next-jobs, eyebrow: Part 1, title: "The Next Jobs: work after AI", text: "Seven rules from the industrial and computer revolutions, tested against four years of AI evidence.", url: /ai/the-next-jobs/, more: Read the write-up }
+      - { art: poster-republic, eyebrow: Part 2, title: The Next Republic, text: "An eight-part design for a republic where people’s voice doesn’t depend on being needed.", url: /ai/the-next-republic/, more: Read the write-up }
   - key: how-i-ai
     url: /ai/how-i-ai/
     short: How I AI
     lead: Eight leadership jobs, redesigned around AI. Re-issued monthly.
-    meta:
-      - { k: Made, v: "Deck, 24 slides" }
-      - { k: Updated, v: Monthly }
     cards:
-      - { art: poster-steps, icon: deck, value: "01", label: the thesis, eyebrow: Finding, title: "My use of AI moved from productivity, to capability, to a new operating model", text: "Each step raised what one lead can cover.", url: /ai/how-i-ai/ }
-      - { art: poster-sail, icon: deck, value: "02", label: the role, eyebrow: Finding, title: Eight leadership responsibilities, redesigned, text: "AI carries the production; I keep the judgement.", url: /ai/how-i-ai/ }
-      - { art: poster-network, icon: deck, value: "5", label: markets in one evidence system, eyebrow: Finding, title: Answers the same day, text: "One evidence system across five markets, where it once came through an analyst queue.", url: /ai/how-i-ai/ }
-      - { art: poster-bridge, icon: deck, value: "05", label: self-audit, eyebrow: Finding, title: Institutionalising the change is where I still fall short, text: "Time for judgement and trust in the numbers have improved.", url: /ai/how-i-ai/ }
+      - { art: poster-steps, eyebrow: Finding, title: "Productivity, then capability, then a new operating model", text: "Each step raised what one lead can cover.", url: /ai/how-i-ai/ }
+      - { art: poster-sail, eyebrow: Finding, title: Eight leadership responsibilities, redesigned, text: "AI carries the production. I keep the judgement.", url: /ai/how-i-ai/ }
+      - { art: poster-network, eyebrow: Finding, title: Answers the same day, text: "One evidence system across five markets, where it once came through an analyst queue.", url: /ai/how-i-ai/ }
+      - { art: poster-bridge, eyebrow: Finding, title: "Where I still fall short: making it stick", text: "Time for judgement and trust in the numbers have improved.", url: /ai/how-i-ai/ }

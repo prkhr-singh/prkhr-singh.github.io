@@ -1,0 +1,276 @@
+#!/usr/bin/env python3
+"""Style check for prakharsingh.com. Enforces STYLE_GUIDE.md.
+
+Run from the repo root:  python3 _tools/style_lint.py
+Exit code 1 (with a list of problems) if anything breaks the guide.
+Runs on every pull request and push to main (.github/workflows/style-check.yml).
+
+To allow a single deliberate exception, end the CSS line with  /* style-ok: <reason> */
+"""
+import glob
+import json
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CSS_FILES = ["assets/css/site.css", "assets/css/overrides.css", "assets/css/home.css"]
+
+# ---- The guide, as data ---------------------------------------------------------------
+FONT_SIZES = {"inherit", "1em", "100%"}                       # plus var(--fs-*)
+FONT_WEIGHTS = {"400", "520", "600", "inherit", "normal"}
+LETTER_SPACING = {"-0.02em", "-0.01em", "0", ".1em", "normal", "inherit"}
+RADII = {"var(--radius)", "var(--radius-sm)", "99px", "50%", "0", "inherit"}
+SPACING_REM = {0, .25, .5, .75, 1, 1.5, 2, 3, 4, 6}         # the spacing scale, in rem
+TOKEN_BLOCKS = {":root", ':root[data-theme="dark"]', ":root:not([data-theme])"}
+# Gradients are allowed only for the two-tone page title, the wallpaper tint and link underlines.
+GRADIENT_OK = re.compile(r"\.soft|^body(::before)?$|\.home-tabs::after|h[1-4] a\b")
+
+COPY_GLOBS = ["*.md", "ai/*.md", "personal/*.md", "work/*.md", "_posts/*.md",
+              "_data/*.yml", "_includes/*.html", "_layouts/*.html"]
+COPY_SKIP = {"_includes/sublease-head.html", "README.md", "AGENTS.md", "STYLE_GUIDE.md", "CLAUDE.md"}
+
+# Words that keep their capitals in a sentence-case title.
+PROPER = r"""AI|I|I'm|I’m|Sukoon|Uber|Uber One|Uber Eats|ANZ|APAC|NRI|IIT|IIT Bombay|IIT-JEE|Bombay|Melbourne|India|Indian|
+Australia|Australian|Japan|Japan's|Japan’s|Taiwan|Sri Lanka|Madhya Pradesh|Kota|Goldman Sachs|Indus Insights|Cearet|
+Claude|Wheel or Wire|The Next Jobs|The Next Republic|Next Jobs|Next Republic|How I AI|After AI|The Digital Self|Digital Self|
+Mercor|Waurnvale|Abbotsford|McDonald's|McDonald’s|Jekyll|GitHub|Google|X|CV|EV|SQL|GM|PMO|Hello|World"""
+PROPER_RE = re.compile(r"\b(" + "|".join(p.strip() for p in PROPER.split("|") if p.strip()) + r")\b")
+# Words the guide rules out of site copy (see "Voice and copy"). "Leverage" the noun is fine, the verb is not.
+BANNED = re.compile(r"\b(leverag(?:ing|ed|es)|delv(?:e|es|ing)|passionate|journey|game[- ]changer\w*|stakeholders?)\b", re.I)
+SMALL = {"a", "an", "the", "and", "or", "of", "to", "in", "on", "for", "with", "at", "by", "from", "as", "vs"}
+
+# Card copy limits (words). Field paths are checked in these data files.
+LIMITS = {
+    "title": 8,      # card titles
+    "line": 15,      # card lines, taglines, outcomes, ledes
+}
+
+problems = []
+
+
+def report(path, line, msg):
+    problems.append(f"{path}:{line}: {msg}")
+
+
+# ---- CSS ---------------------------------------------------------------------------------
+def css_rules(text):
+    """Yield (selector, body, line_of_body_start, in_print) for innermost rules."""
+    depth_stack = []
+    for m in re.finditer(r"([^{}]*)\{([^{}]*)\}", text):
+        sel = " ".join(re.sub(r"/\*.*?\*/", "", m.group(1), flags=re.S).split())
+        start = text.count("\n", 0, m.start(2)) + 1
+        before = text[:m.start()]
+        in_print = before.rfind("@media print") > before.rfind("}\n}") and "@media print" in before[-400:]
+        yield sel, m.group(2), start, in_print
+
+
+def check_css(path):
+    text = open(os.path.join(ROOT, path)).read()
+    for sel, body, start, in_print in css_rules(text):
+        if sel.startswith("@font-face"):
+            continue
+        is_tokens = sel in TOKEN_BLOCKS
+        for dm in re.finditer(r"([a-z-]+)\s*:\s*([^;]+)", body):
+            prop, val = dm.group(1), dm.group(2).strip()
+            line = start + body.count("\n", 0, dm.start())
+            src_line = text.splitlines()[line - 1] if line - 1 < len(text.splitlines()) else ""
+            if "style-ok:" in src_line:
+                continue
+            val_nc = re.sub(r"/\*.*?\*/", "", val).strip()
+            if is_tokens:
+                continue
+            svg_text = sel.endswith(" text")
+            if prop == "font-size":
+                if not (val_nc.startswith("var(--fs-") or val_nc in FONT_SIZES):
+                    report(path, line, f"font-size {val_nc} in '{sel}': use a --fs-* token")
+            elif prop == "font" and val_nc != "inherit" and not svg_text:
+                if not re.search(r"var\(--fs-[a-z0-9]+\)", val_nc):
+                    report(path, line, f"font shorthand {val_nc} in '{sel}': size must be a --fs-* token")
+                w = re.match(r"(\d{3})\b", val_nc)
+                if w and w.group(1) not in FONT_WEIGHTS:
+                    report(path, line, f"font weight {w.group(1)} in '{sel}': use 400, 520 or 600")
+            elif prop == "font-weight" and val_nc not in FONT_WEIGHTS:
+                report(path, line, f"font-weight {val_nc} in '{sel}': use 400, 520 or 600")
+            elif prop == "letter-spacing" and val_nc not in LETTER_SPACING:
+                report(path, line, f"letter-spacing {val_nc} in '{sel}': use -0.02em, -0.01em, 0 or .1em")
+            elif prop == "border-radius":
+                parts = val_nc.split()
+                if not all(p in RADII for p in parts):
+                    report(path, line, f"border-radius {val_nc} in '{sel}': use var(--radius-sm), var(--radius), 99px or 50%")
+            elif prop == "box-shadow":
+                ok = val_nc in ("none",) or re.fullmatch(r"var\(--shadow(-lift)?\)", val_nc) or all(
+                    re.match(r"\s*(inset\s+)?0 0 0 [\d.]+px\s+var\(--[a-z0-9-]+\)\s*$", p) for p in val_nc.split(","))
+                if not ok:
+                    report(path, line, f"box-shadow in '{sel}': use var(--shadow), var(--shadow-lift) or a 0 0 0 ring")
+            elif re.match(r"(padding|margin|gap|row-gap|column-gap)(-|$)", prop):
+                for n in re.findall(r"(?<![\w.])-?(\d*\.?\d+)rem", val_nc):
+                    if float(n) not in SPACING_REM:
+                        report(path, line, f"{prop} {n}rem in '{sel}': off the spacing scale (0 .25 .5 .75 1 1.5 2 3 4 6)")
+            if not in_print and not prop.endswith("mask") and re.search(r"#[0-9a-fA-F]{3,8}\b|\brgba?\(|\bhsla?\(", val_nc):
+                report(path, line, f"raw colour in '{sel}' ({prop}): use a colour token from :root")
+            if "gradient(" in val_nc and not prop.endswith("mask") and not GRADIENT_OK.search(sel) \
+                    and "currentColor, currentColor" not in val_nc:
+                report(path, line, f"gradient in '{sel}': gradients are only for the two-tone title and the wallpaper")
+
+
+# ---- Illustrations -------------------------------------------------------------------------
+def check_art():
+    path = "_includes/card-art.html"
+    text = open(os.path.join(ROOT, path)).read()
+    for m in re.finditer(r'when "([^"]+)"', text):
+        if not m.group(1).startswith("poster-"):
+            report(path, text.count("\n", 0, m.start()) + 1, f"card-art '{m.group(1)}' is not a layered poster")
+    names = set(re.findall(r'when "([^"]+)"', text))
+    for f in glob.glob(os.path.join(ROOT, "**/*.md"), recursive=True) + glob.glob(os.path.join(ROOT, "_data/*.yml")) + \
+            glob.glob(os.path.join(ROOT, "_includes/*.html")) + glob.glob(os.path.join(ROOT, "_layouts/*.html")):
+        rel = os.path.relpath(f, ROOT)
+        if rel.startswith(("archive/", "_site/", "node_modules/")) or rel in COPY_SKIP:
+            continue
+        t = open(f).read()
+        for m in re.finditer(r'card-art\.html name="([^"]+)"|\b(?:art|poster): (poster-[\w-]+|[a-z]+)\s*$', t, re.M):
+            n = m.group(1) or m.group(2)
+            if n and "{" not in n and n not in names:
+                report(rel, t.count("\n", 0, m.start()) + 1, f"unknown illustration '{n}' (draw a poster-* in card-art.html)")
+
+
+# ---- Copy ------------------------------------------------------------------------------------
+def visible_text_lines(path, text):
+    """Lines of copy, skipping front-matter keys that are not shown, code fences, comments and CSS/JS."""
+    in_code = False
+    in_comment = False
+    in_block = False
+    fm = 0
+    for i, line in enumerate(text.splitlines(), 1):
+        s = line.strip()
+        if path.endswith(".md") and s == "---" and fm < 2:
+            fm += 1
+            continue
+        if path.endswith(".md") and fm == 1 and s.startswith("#"):
+            continue
+        if s.startswith("```"):
+            in_code = not in_code
+            continue
+        if "{%- comment" in s or "{% comment" in s:
+            in_comment = True
+        if in_comment:
+            if "endcomment" in s:
+                in_comment = False
+            continue
+        if re.match(r"<(script|style)\b", s) and not re.search(r"</(script|style)>", s):
+            in_block = True
+        if in_block:
+            if re.search(r"</(script|style)>", s):
+                in_block = False
+            continue
+        if in_code or s.startswith("#") and path.endswith(".yml"):
+            continue
+        yield i, line
+
+
+def prose(line):
+    """The words a reader sees on a line, without markup, Liquid, entities, inline code or inline CSS/JS."""
+    if re.search(r"<(script|style)\b|style=|^\s*[.#@:][\w-]*[^:]*\{|=>|\bfunction\b|\bconst\b|\blet\b", line):
+        return ""
+    line = re.sub(r"`[^`]*`|\{\{.*?\}\}|\{%.*?%\}|<[^>]+>|&#?\w+;|https?://\S+", " ", line)
+    return line
+
+
+def words(s):
+    s = re.sub(r"\{\{.*?\}\}|\{%.*?%\}|<[^>]+>|\[([^\]]*)\]\([^)]*\)", r"\1", s)
+    return [w for w in re.split(r"\s+", s.strip()) if re.search(r"[A-Za-z0-9]", w)]
+
+
+def title_case(title):
+    title = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", title)
+    parts = [p for p in re.split(r"(?<=[.?!])\s+", title) if p.strip()]
+    if len(parts) > 1:
+        return any(title_case(p) for p in parts)
+    t = PROPER_RE.sub("", title)
+    t = re.sub(r"^\W*\w+", "", t)                      # first word may be capitalised
+    t = re.sub(r":\s*", ": ", t)
+    caps = [w for w in re.findall(r"\b[A-Za-z][\w’'-]*", t) if w[0].isupper() and w.lower() not in SMALL]
+    return len(caps) >= 2
+
+
+def check_copy():
+    files = set()
+    for g in COPY_GLOBS:
+        files.update(os.path.relpath(f, ROOT) for f in glob.glob(os.path.join(ROOT, g)))
+    for rel in sorted(files - COPY_SKIP):
+        text = open(os.path.join(ROOT, rel)).read()
+        for i, line in visible_text_lines(rel, text):
+            if "—" in line or "&mdash;" in line:
+                report(rel, i, "em dash in copy: use a full stop, comma or colon")
+            bm = BANNED.search(prose(line)) if rel.endswith((".md", ".yml")) else None
+            if bm:
+                report(rel, i, f"word the guide avoids: {bm.group(0)!r}")
+            if rel.endswith((".md", ".yml")) and ";" in prose(line):
+                report(rel, i, "semicolon in copy: split into two sentences or use a comma")
+            # Titles: front matter and data `title:` fields, and markdown/HTML headings.
+            m = re.match(r'\s*(?:-\s*)?title:\s*"?(.*?)"?\s*$', line) if rel.endswith((".md", ".yml")) else None
+            if m and rel not in ("_data/consumption.yml", "_data/travel_photos.yml") and m.group(1):
+                if title_case(m.group(1)):
+                    report(rel, i, f"title not in sentence case: {m.group(1)!r}")
+            h = re.match(r"\s*#{1,4}\s+(.*)", line) if rel.endswith(".md") else None
+            if h and title_case(h.group(1)):
+                report(rel, i, f"heading not in sentence case: {h.group(1)!r}")
+            for hm in re.finditer(r"<h[1-3][^>]*>(.*?)</h[1-3]>", line):
+                inner = re.sub(r"<[^>]+>|\{\{.*?\}\}|\{%.*?%\}", "", hm.group(1))
+                if inner.strip() and title_case(inner):
+                    report(rel, i, f"heading not in sentence case: {inner.strip()!r}")
+            for lm in re.finditer(r'<p class="lede[^"]*">(.*?)</p>', line):
+                if len(words(lm.group(1))) > LIMITS["line"]:
+                    report(rel, i, f"lede over {LIMITS['line']} words")
+
+
+def walk(obj, path=""):
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            yield from walk(v, f"{path}.{k}")
+    elif isinstance(obj, list):
+        for n, v in enumerate(obj):
+            yield from walk(v, f"{path}[{n}]")
+    else:
+        yield path, obj
+
+
+def check_card_lengths():
+    try:
+        import yaml  # PyYAML ships with most Pythons on CI; skip quietly if missing
+    except ImportError:
+        print("note: PyYAML not installed, card length checks skipped")
+        return
+    rules = {
+        "_data/home.yml": [(r"\.work_more\[\d+\]\[\d+\]\.title$", "title"), (r"\.work_more\[\d+\]\[\d+\]\.outcome$", "line"),
+                           (r"\.building\[\d+\]\.lead$", "line"), (r"\.cards\[\d+\]\.title$", "title"),
+                           (r"\.cards\[\d+\]\.text$", "line"), (r"\.about_chapters\[\d+\]\.title$", "line")],
+        "_data/work_featured.yml": [(r"\.projects\[\d+\]\.title$", "title"), (r"\.projects\[\d+\]\.outcome$", "line"),
+                                    (r"\[\d+\]\.sub$", "line")],
+        "_data/ai_experiments.yml": [(r"\.tagline$", "line")],
+    }
+    for rel, checks in rules.items():
+        data = yaml.safe_load(open(os.path.join(ROOT, rel)))
+        for p, v in walk(data):
+            if not isinstance(v, str):
+                continue
+            for pat, kind in checks:
+                if re.search(pat, p) and len(words(v)) > LIMITS[kind]:
+                    report(rel, 0, f"{p} is {len(words(v))} words, limit {LIMITS[kind]}: {v[:60]!r}")
+
+
+def main():
+    for f in CSS_FILES:
+        check_css(f)
+    check_art()
+    check_copy()
+    check_card_lengths()
+    if problems:
+        print(f"Style check: {len(problems)} problem(s). See STYLE_GUIDE.md.\n")
+        print("\n".join(problems))
+        sys.exit(1)
+    print("Style check passed.")
+
+
+if __name__ == "__main__":
+    main()

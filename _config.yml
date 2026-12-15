@@ -1,7 +1,7 @@
 # Site settings
 title: "Prakhar Singh"
 description: "APAC Consumer Strategy & Ops @ Uber. Writing about work, travel, coffee and AI."
-tagline: "Building, testing, learning — in AI, strategy, travel, and fitness."
+tagline: "Building, testing and learning in AI, strategy, travel and fitness."
 url: "https://prakharsingh.com"
 baseurl: ""  # leave blank for user site or custom domain
 timezone: "Australia/Melbourne"
@@ -19,6 +19,8 @@ plugins:
   - jekyll-sitemap
 exclude:
   - AGENTS.md
+  - STYLE_GUIDE.md
+  - CLAUDE.md
   - archive
 
 # Build settings

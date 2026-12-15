@@ -4,7 +4,10 @@ title: How this site was built
 permalink: /ai/how-this-site-was-built/
 ---
 
-# How this site was built
+<header class="page-head">
+  <span class="eyebrow">Building</span>
+  <h1>How this site was built</h1>
+</header>
 
 A lightweight, auditable workflow using a coding assistant for changes and an LLM for copy, deployed via GitHub Pages.
 
@@ -15,4 +18,4 @@ A lightweight, auditable workflow using a coding assistant for changes and an LL
 - **Domain & DNS**: Registered and managed via **Cloudflare**, which also handles DNS and provides extra reliability/security.  
 - **Exploration**: Testing **Vercel** and other modern platforms for possible app hosting and future experiments alongside the static site.  
 - **Publishing**: Everything is versioned in Git and deployed automatically with GitHub Pages. Changes remain simple, clear, and auditable.  
-- **Intent**: Keep the stack minimal and future-proof—lightweight enough to be low maintenance, but flexible enough to integrate AI tools and new experiments over time.  
+- **Intent**: Keep the stack minimal and future-proof: lightweight enough to be low maintenance, but flexible enough to integrate AI tools and new experiments over time.  

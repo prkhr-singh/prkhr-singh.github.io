@@ -1,12 +1,13 @@
 ---
 layout: default
-title: "The Next Jobs: Work After AI"
+title: "The Next Jobs: work after AI"
 permalink: /ai/the-next-jobs/
 ---
 
-# The Next Jobs: Work After AI
-
-<p class="experiment-date">November 2026 · <a href="{{ '/ai/after-ai/' | relative_url }}">After AI</a>, part 1 of 2</p>
+<header class="page-head">
+  <span class="eyebrow">Building · November 2026 · <a href="{{ '/ai/after-ai/' | relative_url }}">After AI</a>, part 1 of 2</span>
+  <h1>The Next Jobs: work after AI</h1>
+</header>
 
 <div class="experiment-artifact">
   <span class="experiment-artifact-label">PERSPECTIVE DECK · 100 SLIDES · PODCAST</span>
@@ -19,7 +20,7 @@ permalink: /ai/the-next-jobs/
 
 Most of the conversation about AI and work is about the jobs it will end. That list is already fairly well mapped. The more interesting question, and the harder one, is which jobs it will start.
 
-I wanted a better answer than optimism or alarm, so I went looking for evidence. The best evidence available is history: two earlier technological revolutions that also arrived with predictions of mass unemployment, and that also ended with more work than they began with—slowly, unevenly, and rarely for the people who were displaced.
+I wanted a better answer than optimism or alarm, so I went looking for evidence. The best evidence available is history: two earlier technological revolutions that also arrived with predictions of mass unemployment, and that also ended with more work than they began with. It came slowly, unevenly, and rarely to the people who were displaced.
 
 <div class="experiment-snapshot" role="img" aria-label="Structure of the deck: look back, extract rules, test them on today, then predict">
   <p class="snapshot-kicker">HOW THE ARGUMENT IS BUILT</p>
@@ -36,18 +37,18 @@ I wanted a better answer than optimism or alarm, so I went looking for evidence.
 
 A 100-slide perspective deck in six parts:
 
-- **The industrial age**, from handloom weavers to horses: what was lost, why work grew anyway, and where the new jobs appeared;
-- **The computer and internet age**, from spreadsheets and ATMs to e-commerce and platforms;
-- **Seven rules** that held across both, such as: an automated occupation grows only if cheaper output unlocks more demand, and value moves to whatever stays scarce;
-- **The evidence so far** on AI, tested against those rules;
-- **Glimpses of the next economy** in AI-native firms and the new categories of company forming around them; and
-- **Thirteen predictions** for 2026 to 2040, each with a confidence level and a test that would prove it wrong.
+- **The industrial age**, from handloom weavers to horses: what was lost, why work grew anyway, and where the new jobs appeared
+- **The computer and internet age**, from spreadsheets and ATMs to e-commerce and platforms
+- **Seven rules** that held across both, such as: an automated occupation grows only if cheaper output unlocks more demand, and value moves to whatever stays scarce
+- **The evidence so far** on AI, tested against those rules
+- **Glimpses of the next economy** in AI-native firms and the new categories of company forming around them
+- **Thirteen predictions** for 2026 to 2040, each with a confidence level and a test that would prove it wrong
 
 ## Where AI helped
 
-I gave AI the question and asked it to reason from history and first principles before projecting anything forward: find the evidence, extract the rules, test them against what AI has done so far, and only then predict. My part was the brief, the pushback and the edit—challenging rules that looked too neat, asking for counter-examples and keeping a long argument consistent from the first slide to the last.
+I gave AI the question and asked it to reason from history and first principles before projecting anything forward: find the evidence, extract the rules, test them against what AI has done so far, and only then predict. My part was the brief, the pushback and the edit: challenging rules that looked too neat, asking for counter-examples and keeping a long argument consistent from the first slide to the last.
 
-There is a small irony in that. The deck argues that the scarce work will be verification, accountability and context—exactly the parts of the job that stayed with me while making it.
+There is a small irony in that. The deck argues that the scarce work will be verification, accountability and context. Those are exactly the parts of the job that stayed with me while making it.
 
 ## What changed for me
 

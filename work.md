@@ -25,20 +25,6 @@ width: home
     <span class="tile tile-sm tile-work">{% include icon.html name=ch.icon %}</span>
     <div><h2 id="ch-{{ forloop.index }}">{{ ch.title }}</h2><p>{{ ch.sub }}</p></div>
   </header>
-  {%- if ch.layout == "wide" -%}
-  {%- for p in ch.projects %}
-  <article class="pf-feature has-stat reveal">
-    <div class="pf-feature-art">{% include stat-band.html value=p.stat label=p.stat_label chart=p.chart from=p.chart_opts.from to=p.chart_opts.to count=p.chart_opts.count on=p.chart_opts.on %}</div>
-    <div class="pf-feature-body">
-      <span class="eyebrow">{{ p.meta }}</span>
-      <h3><a class="card-link" href="{{ '/work/portfolio/' | relative_url }}#{{ p.id | downcase }}">{{ p.title }}</a></h3>
-      <p>{{ p.summary }}</p>
-      <p class="pf-outcome">{% include icon.html name="check" %}<span>{{ p.outcome }}</span></p>
-      <span class="card-arrow">Read the case {% include icon.html name="arrow" %}</span>
-    </div>
-  </article>
-  {%- endfor %}
-  {%- else %}
   <div class="pf-grid ch-grid stagger">
   {%- for p in ch.projects %}
     <article class="card has-stat pf-card reveal">
@@ -50,26 +36,27 @@ width: home
     </article>
   {%- endfor %}
   </div>
-  {%- endif %}
 </section>
 {%- endfor %}
 
 <div class="pf-before reveal">
   <span class="tile tile-sm tile-about">{% include icon.html name="briefcase" %}</span>
-  <p><strong>Before Uber: five years of consulting at NRI.</strong> Market entry and growth strategy for Japanese companies in India and Asia, including an EV battery-swap pilot where I led a five-person team and eight partners. <a href="{{ '/work/portfolio/' | relative_url }}#company=NRI">See all 30 NRI projects</a>.</p>
+  <p><strong>Before Uber: five years of consulting at NRI.</strong> Market entry and growth for Japanese companies in India and Asia. <a href="{{ '/work/portfolio/' | relative_url }}#company=NRI">See all 30 NRI projects</a>.</p>
 </div>
 
 <section class="grid grid-fit pf-more" aria-label="All projects and CV">
-  <article class="card reveal">
-    <span class="tile tile-work">{% include icon.html name="kanban" %}</span>
+  <article class="card has-art reveal">
+    {% include card-art.html name="poster-briefcase" hue="work" %}
+    <span class="eyebrow">Every case</span>
     <h2 class="card-title"><a class="card-link" href="{{ '/work/portfolio/' | relative_url }}">All projects</a></h2>
     <p>Filter by company, market and theme.</p>
     <span class="card-arrow">Open the explorer {% include icon.html name="arrow" %}</span>
   </article>
-  <article class="card reveal" id="cv">
-    <span class="tile tile-about">{% include icon.html name="file" %}</span>
+  <article class="card has-art reveal" id="cv">
+    {% include card-art.html name="poster-cv" hue="about" %}
+    <span class="eyebrow">Redacted PDF · Nov 2026</span>
     <h2 class="card-title"><a class="card-link" href="{{ cv }}">CV</a></h2>
-    <p>Redacted PDF, Nov 2026.</p>
+    <p>My roles and results, with exact figures left out.</p>
     <span class="card-arrow">Download {% include icon.html name="download" %}</span>
   </article>
 </section>

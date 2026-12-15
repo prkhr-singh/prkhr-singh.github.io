@@ -1,6 +1,6 @@
 ---
 layout: default
-title: Travel & Photography
+title: Travel & photography
 permalink: /personal/travel-photography/
 travel_map_page: true
 ---
@@ -13,9 +13,11 @@ For a new country, also add it to _data/travel_countries.yml. Counts, filters an
 {% assign travel_approx = travel_places | where: "approximate", true %}
 
 <div class="travel-page">
-  <p class="travel-eyebrow">Personal pursuits / an evolving atlas</p>
-  <h1>Travel & Photography</h1>
-  <p class="travel-intro">Travel started early for me, with railway journeys across India. This map is a first look through the geography of my photo library: cities, small towns, neighbourhoods, and the occasional mountain or beach. Below it are a hundred favourite photographs from those places, grouped by theme.</p>
+  <header class="page-head">
+    <span class="eyebrow">Personal</span>
+    <h1>Travel &amp; photography</h1>
+    <p class="lede">Every place in my photo library on one map, and a hundred favourite photos.</p>
+  </header>
 
   <div class="travel-stats" aria-label="Map summary">
     <div><strong>{{ travel_places.size }}</strong><span>place labels</span></div>
@@ -47,7 +49,7 @@ For a new country, also add it to _data/travel_countries.yml. Counts, filters an
 
   <div class="travel-list-heading">
     <div>
-      <p class="travel-eyebrow">The complete list</p>
+      <p class="eyebrow">The complete list</p>
       <h2>Places in my photo library</h2>
     </div>
     <p id="travel-visible-count">{{ travel_places.size }} labels</p>

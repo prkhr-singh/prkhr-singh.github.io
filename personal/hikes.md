@@ -10,9 +10,11 @@ travel_map_page: true
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 
 <div class="travel-page hikes-page">
-  <p class="travel-eyebrow">Personal pursuits / on foot</p>
-  <h1>Hikes</h1>
-  <p class="travel-intro">Hiking became a habit after moving to Melbourne. It began with river loops near home and grew into trips to the Grampians, the Snowy Mountains, Hawaiʻi, Cappadocia and New Zealand. Every trail I have marked complete on AllTrails is on this map, grouped into trips and listed in the order I walked them.</p>
+  <header class="page-head">
+    <span class="eyebrow">Personal</span>
+    <h1>Hikes</h1>
+    <p class="lede">Every trail I’ve completed, from Melbourne river loops to New Zealand.</p>
+  </header>
 
   <div class="travel-stats" aria-label="Hiking summary">
     <div><strong>{{ hike_count }}</strong><span>trails completed</span></div>
@@ -31,12 +33,12 @@ travel_map_page: true
 
   <figure class="travel-map">
     <div class="hikes-map" id="hikes-map" role="region" aria-label="Map of trailheads"></div>
-    <figcaption>Zoomed out, each dot is a trip; tap one to zoom in. Zoomed in, each dot is a trailhead, with the trails that start there. Several trails often share a car park.</figcaption>
+    <figcaption>Zoomed out, each dot is a trip. Tap one to zoom in. Zoomed in, each dot is a trailhead, with the trails that start there. Several trails often share a car park.</figcaption>
   </figure>
 
   <div class="travel-list-heading">
     <div>
-      <p class="travel-eyebrow">In the order I walked them</p>
+      <p class="eyebrow">In the order I walked them</p>
       <h2>Trips</h2>
     </div>
     <p>{{ site.data.hikes.size }} trips, oldest first</p>
