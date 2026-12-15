@@ -1,15 +1,17 @@
 ---
 layout: default
-title: Work portfolio explorer
+title: All projects
 permalink: /work/portfolio/
 work_explorer_page: true
 description: "Filter Prakhar Singh's project cards by company, geography, industry, theme, and role type."
 ---
 
 <div class="nri-page px">
-<p class="nri-eyebrow">Work portfolio</p>
-<h1>Explore my projects</h1>
-<p class="nri-intro">Every project from my time at Nomura Research Institute and Uber in one place. Pick filters to narrow the list. Filters in the same group show any match; filters in different groups must all match. Open a card for what I did and what came of it; <span class="px-redacted">&lt;redacted&gt;</span> marks a figure I have but can't share publicly.</p>
+<header class="page-head">
+  <span class="eyebrow">Work</span>
+  <h1>All projects</h1>
+  <p class="lede">Every case from NRI and Uber. Filter the list, then open a case.</p>
+</header>
 <p><a href="{{ '/work/' | relative_url }}">← Back to Work</a></p>
 
 <div class="px-controls">
@@ -66,7 +68,7 @@ description: "Filter Prakhar Singh's project cards by company, geography, indust
     $('px-count').textContent = shown.length + ' of ' + cards.length + ' projects';
     $('px-list').innerHTML = shown.map(function (c) {
       var tags = [c.company].concat(c.geos, c.industries, c.themes).map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('');
-      var did = '<ul class="px-did">' + (c.what_i_did || []).map(function (b) { return '<li><strong>' + tx(b.summary) + '</strong> — ' + tx(b.detail) + '</li>'; }).join('') + '</ul>';
+      var did = '<ul class="px-did">' + (c.what_i_did || []).map(function (b) { return '<li><strong>' + tx(b.summary) + '</strong>: ' + tx(b.detail) + '</li>'; }).join('') + '</ul>';
       var status = c.outcome_status ? ' <span class="px-status">' + esc(STATUS[c.outcome_status] || c.outcome_status) + '</span>' : '';
       var f = [
         ['Context', '<p>' + tx(c.trigger) + '</p>', ''],
@@ -80,7 +82,7 @@ description: "Filter Prakhar Singh's project cards by company, geography, indust
         ((c.tools || []).length ? '<p class="px-skills"><strong>Tools:</strong> ' + esc(c.tools.join(', ')) + '</p>' : '') +
         ((c.role_fit || []).length ? '<p class="px-skills"><strong>Relevant to:</strong> ' + esc(c.role_fit.join(', ')) + '</p>' : '');
       return '<details class="nri-card px-card" id="' + c.id.toLowerCase() + '"><summary><p class="nri-id">' + esc(c.role) + ' · ' + esc(c.period) + '</p><h2>' + esc(c.title) + '</h2>' +
-        (c.headline ? '<p class="px-headline">' + tx(c.headline) + '</p>' : '') + '<div class="nri-tags">' + tags + '</div></summary>' +
+        (c.headline ? '<p class="px-headline">' + tx(c.headline) + '</p>' : '') + '</summary>' + '<div class="nri-tags">' + tags + '</div>' +
         '<div class="nri-fields">' + f.map(function (x) { return '<div class="px-f' + x[2] + '"><h3>' + x[0] + '</h3>' + x[1] + '</div>'; }).join('') + '</div>' +
         meta + '</details>';
     }).join('') || '<p>No projects match these filters. Try removing one.</p>';

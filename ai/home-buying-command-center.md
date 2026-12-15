@@ -1,12 +1,13 @@
 ---
 layout: default
-title: Home Buying Command Center
+title: Home buying command center
 permalink: /ai/home-buying-command-center/
 ---
 
-# Home Buying Command Center
-
-<p class="experiment-date">May 2026</p>
+<header class="page-head">
+  <span class="eyebrow">Building · May 2026</span>
+  <h1>Home buying command center</h1>
+</header>
 
 <div class="experiment-artifact">
   <span class="experiment-artifact-label">VISUAL WALKTHROUGH · 5 PAGES</span>
@@ -39,13 +40,13 @@ I used AI to build a home-buying command center: one place where the research co
 
 It brought together:
 
-- a comparison matrix for shortlisted properties;
-- suburb, market and property research;
-- inspection schedules and on-site checklists;
-- floorplans, photos, contracts and supporting documents;
-- valuation anchors and repayment scenarios;
-- hard filters alongside softer judgments about light, space, layout and feel; and
-- a running record of what to do next after each inspection.
+- a comparison matrix for shortlisted properties
+- suburb, market and property research
+- inspection schedules and on-site checklists
+- floorplans, photos, contracts and supporting documents
+- valuation anchors and repayment scenarios
+- hard filters alongside softer judgments about light, space, layout and feel
+- a running record of what to do next after each inspection
 
 The system became useful before, during and after inspections. I could arrive with specific questions, record what the house felt like in person, and then compare that impression with the documents and the numbers rather than relying on whatever was most recent in memory.
 
@@ -53,12 +54,12 @@ The system became useful before, during and after inspections. I could arrive wi
 
 The useful part was not asking AI to pick a house for me. It was using AI to keep different kinds of evidence in conversation with each other.
 
-It helped structure research, extract things worth checking from documents, turn preferences into repeatable criteria, and update the comparison as new information arrived. It could surface a contradiction—great layout but weak light, attractive price but concerning contract, more space but worse daily location—without pretending that there was one mathematically correct answer.
+It helped structure research, extract things worth checking from documents, turn preferences into repeatable criteria, and update the comparison as new information arrived. It could surface a contradiction: great layout but weak light, attractive price but concerning contract, more space but worse daily location. It did this without pretending that there was one mathematically correct answer.
 
 ## What changed for me
 
-I went from having many individual facts to having a way of making the decision. The command center did not remove judgment; it gave judgment a better operating system.
+I went from having many individual facts to having a way of making the decision. The command center did not remove judgment. It gave judgment a better operating system.
 
 The live version contains addresses, negotiations and financial information, so I am documenting the experiment here rather than linking to the underlying tool.
 
-[← Back to Experiments with AI]({{ '/ai/' | relative_url }})
+[← Back to Things I'm building]({{ '/ai/' | relative_url }})

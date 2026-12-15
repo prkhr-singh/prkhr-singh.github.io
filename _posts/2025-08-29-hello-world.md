@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Hello, world — new site"
+title: "Hello, world: a new site"
 date: 2025-08-29
 ---
 

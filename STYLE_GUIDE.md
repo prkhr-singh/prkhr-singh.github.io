@@ -1,0 +1,168 @@
+# Style guide
+
+The rules every page on prakharsingh.com follows. Approved by Prakhar on 15 Dec 2026.
+Check this before any design or copy change. `python3 _tools/style_lint.py` enforces most of it, locally and on every pull request.
+
+## Five rules everything else follows
+
+1. **One point per screen.** Each section has one thing to say. If a block doesn't serve it, it goes.
+2. **Picture first, words second.** A visual (photo, poster, figure) leads every card. Copy is a title and at most one short line.
+3. **Pick from the list.** Sizes, colours, spacing, radii and card types come from the tables below. A new value needs a reason that applies to more than one page.
+4. **Space instead of decoration.** Whitespace separates things before borders, boxes, pills, shadows or gradients do.
+5. **Cut by default.** When unsure whether something stays, remove it.
+
+Identity guard: the site stays cool and blue (mist blue, navy, section hues). No cream or beige backgrounds, and no layouts lifted from any brand's site.
+
+## Type
+
+Two families, seven sizes, three weights. Source Serif 4 is for headings and big figures. Inter does everything else. No monospace.
+
+| Token | Size | Use | Font |
+| --- | --- | --- | --- |
+| `--fs-display` | 3 to 4.5rem, fluid | Home hero headline only | Serif 520 |
+| `--fs-h1` | 2.1 to 3rem, fluid | Page title (one per page), big figures on result cards | Serif 520 |
+| `--fs-h2` | 1.5 to 1.85rem, fluid | Section and chapter titles | Serif 520 |
+| `--fs-lead` | 1.2rem | Card titles, ledes | Serif 520 (titles), Inter 400 (ledes) |
+| `--fs-body` | 1.0625rem (17px) | Paragraphs and lists | Inter 400 |
+| `--fs-small` | .875rem | Card lines, captions, meta, buttons | Inter 400 or 600 |
+| `--fs-label` | .75rem, uppercase | Eyebrows, chips, stat labels | Inter 600, tracking .1em |
+
+- Weights: 400, 520 (serif headings) and 600 (Inter emphasis, labels, buttons). Nothing else.
+- Letter-spacing: -0.02em (h1, display), -0.01em (h2), 0, or .1em (labels).
+- No font size outside the table. Use `font-size: var(--fs-…)`, never a px or rem value. SVG text inside a drawn chart is the one exception.
+- The two-tone `<span class="soft">` is for page titles only, never card or section titles.
+- Italics only for book and publication names.
+
+## Colour
+
+Mostly neutrals, one accent, four section hues. Every colour is a token from the top of `assets/css/site.css`. No hex or rgba values anywhere else.
+
+| Role | Token | Where it may appear |
+| --- | --- | --- |
+| Background | `--bg` (mist blue #f2f5f9) | Page only |
+| Surface | `--surface`, `--surface-2` | Cards, nav, inputs |
+| Text | `--text`, `--muted`, `--faint` | Headings and body, then meta and captions |
+| Lines | `--line`, `--line-strong` | Hairlines and card borders |
+| Accent | `--accent` (navy #1f3a5f) | Links, buttons, focus |
+| About | `--hue-about`, `--hue-about-bg` (navy) | About tiles, art |
+| Work | `--hue-work`, `--hue-work-bg` (teal) | Work tiles, art, result bands |
+| Personal | `--hue-personal`, `--hue-personal-bg` (terracotta) | Personal tiles, art, map glows, travel and hikes stats |
+| AI | `--hue-ai`, `--hue-ai-bg` (violet) | Things I'm building tiles, art |
+| Fixed | `--navy`, `--on-navy`, `--on-photo`, `--scrim` | Contact band, text over photos, lightbox |
+
+- Rough share on any screen: 85% neutrals, 10% the section's own hue, 5% navy.
+- One hue per section. A card takes its section's hue and never mixes two.
+- Gradients only for the two-tone page title and the faint wallpaper tint. No gradient fills on cards, buttons or bands.
+- Shadows: `var(--shadow)` at rest and `var(--shadow-lift)` on hover. Focus and selection rings (`0 0 0 Npx var(--x)`) are fine.
+- Check every change in light and dark themes.
+
+## Spacing and layout
+
+Padding, margin and gap in rem come from one scale: **0, .25, .5, .75, 1, 1.5, 2, 3, 4, 6**.
+
+| rem | px | Typical use |
+| --- | --- | --- |
+| .25 | 4 | Icon to text |
+| .5 | 8 | Inside chips, label to title |
+| .75 | 12 | Title to card line |
+| 1 | 16 | Card padding on phone, gap between cards |
+| 1.5 | 24 | Card padding on desktop |
+| 2 | 32 | Heading to its content |
+| 3 | 48 | Between sections on phone |
+| 4 | 64 | Between sections on desktop |
+| 6 | 96 | Above the footer, around the home hero |
+
+- Three widths only, set by front matter `width:`. `text` (44rem) for reading pages, `home` (72rem) for landing pages, `wide` (80rem) for maps, galleries and the portfolio.
+- Space between groups is at least twice the space inside a group.
+- Corners: `var(--radius-sm)` (8px) for small things, `var(--radius)` (14px) for cards, `99px` for chips and buttons, `50%` for circles.
+- Borders are hairlines (`1px solid var(--line)`) or nothing. A card has a hairline or a shadow, not both.
+- Phone: one column for reading, card padding 1rem, and no page longer than about six screens.
+
+## Page templates
+
+Every page is one of four templates.
+
+| Template | Pages | Width | Shape |
+| --- | --- | --- | --- |
+| Home | `/` | home | Left tabs, one sideways row per chapter (layout kept as is) |
+| Hub | About, Work, Personal, Things I'm building | home | Page head, then a grid of cards. Nothing else above the fold |
+| Story | Each experiment page, Fitness, posts | text | Page head, one hero visual, then three short sections |
+| Atlas | Travel, Hikes, Reading and listening, All projects | wide or text | Page head, one stat row, one map or list, filters above it |
+
+**Page head**, the same on every page:
+
+```html
+<header class="page-head">
+  <span class="eyebrow">Personal</span>
+  <h1>Fitness</h1>
+  <p class="lede">Functional fitness for a long healthspan, not for looks.</p>
+</header>
+```
+
+The eyebrow is the section name (`About`, `Work`, `Personal`, `Building`). Story pages may add a date or count after a middle dot (`Building · May 2026`). No breadcrumbs. The lede is optional, one line, 15 words or fewer.
+
+## Components
+
+| Component | Markup | Rules |
+| --- | --- | --- |
+| Picture card | `.card.has-art` with a photo or `card-art.html` band first | The default card. Eyebrow, title, at most one line, link |
+| Result card | `.card.has-stat` with `stat-band.html` first | Work only. One figure already public in `work/cards.json`, plus a small chart |
+| Stat row | `.travel-stats`, `.hikes-stats` | Once per page, under the page head. No boxes around each figure |
+| Chips | `.chip` | Filters only. Never on top of a photo |
+| Buttons | `.button` (navy), `.button.secondary` (outline) | At most one primary per screen |
+| Expandable rows | `.folds` > `details.fold` with `.fold-title` and `.fold-body` | Long text lives here, not on the page |
+| Story band | `<div class="story-art">` around a `card-art.html` poster | The one hero visual on a story page with no screenshot |
+| Section tile | `.tile.tile-<section>` | Next to section headings only. Never inside a card that already has a band |
+
+Card body is always: eyebrow (`--fs-label`, section hue), title (`--fs-lead`), one line (`--fs-small`, muted, 15 words or fewer), link text.
+
+## Illustrations: layered poster
+
+One style, everywhere a card has no photo, screenshot or figure. Every entry in `_includes/card-art.html` is a `poster-*`. The drawing spec is in AGENTS.md under "Illustrations" and the generator is `_tools/illustrations/poster.py`.
+
+Picking the band for a card, in this order:
+
+1. A real photo, if the card is about a place or a moment (travel, hikes).
+2. A real screenshot, if the card is about something built and it reads at card size.
+3. A result band, if the card is a Work case with a public figure.
+4. Otherwise a poster.
+
+A poster's subject is one literal object a stranger would name in two seconds (a train, a telescope, a house with map pins). Never a chart or a fake app screen. One subject, one meaning: a subject used for one thing isn't reused for another.
+
+## Voice and copy
+
+Short, plain, first person, specific. It should read like Prakhar explaining his work to a smart friend, with the facts doing the impressing.
+
+| Element | Limit |
+| --- | --- |
+| Page lede | 1 line, 15 words |
+| Card title | 8 words |
+| Card line, tagline, outcome | 1 line, 15 words |
+| Section intro under a heading | 1 sentence |
+| Paragraph on a story page | 3 sentences |
+| Whole landing page (home, hubs) | Readable in under a minute |
+
+- Sentence case for every heading and title, including after a colon: "Sukoon: a memory for every home". Proper nouns and published titles keep their capitals.
+- Lead with the result or the thing, then how.
+- Numbers as digits, with units: 48h, 5 markets, 4 of 7.
+- No em dashes, semicolons, exclamation marks or emoji in site copy.
+- Avoid "not X but Y" framing, and words he doesn't use: leverage (the verb), delve, passionate, journey, game-changer, stakeholders (say "cross-functional teams").
+- Link text says where it goes. No "click here" or "learn more".
+- Same thing, same word, on every page:
+  - The AI section is **Things I'm building**. Nav label `Building`, eyebrow `Building`, URL `/ai/`.
+  - The reading page is **Reading and listening** (`/personal/consumption/`).
+  - Links: "Read the case" (Work), "Open" (building), "See the gallery" (travel).
+- Writing stays hidden from home and the Personal hub until there are at least two posts (`site.posts.size >= 2`).
+- Editing pass for any page: read it aloud, cut every sentence that would not be missed, then cut the adjectives.
+
+## The style check
+
+`python3 _tools/style_lint.py` (needs PyYAML for the card-length checks) runs on every pull request and push to main through `.github/workflows/style-check.yml`. It fails on:
+
+- CSS: a font size that isn't a `--fs-*` token, a weight, letter-spacing, radius, shadow or rem spacing value off the lists above, a raw colour outside the token blocks, or a gradient outside the allowed places.
+- Illustrations: any `card-art.html` entry that isn't a `poster-*`, or a reference to a drawing that doesn't exist.
+- Copy: em dashes, semicolons, avoided words, titles and headings not in sentence case, ledes over 15 words, and card titles and lines over their limits in `_data/home.yml`, `_data/work_featured.yml` and `_data/ai_experiments.yml`.
+
+For a deliberate one-off in CSS, end the line with `/* style-ok: <reason> */`. If the same exception is needed twice, change this guide instead.
+
+What the check can't see, check by eye: one point per screen, picture first, one primary button, and both themes on desktop and phone.

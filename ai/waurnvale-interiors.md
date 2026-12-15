@@ -1,12 +1,13 @@
 ---
 layout: default
-title: Waurnvale Interiors
+title: Waurnvale interiors
 permalink: /ai/waurnvale-interiors/
 ---
 
-# Waurnvale Interiors
-
-<p class="experiment-date">July 2026</p>
+<header class="page-head">
+  <span class="eyebrow">Building · July 2026</span>
+  <h1>Waurnvale interiors</h1>
+</header>
 
 <div class="experiment-artifact">
   <span class="experiment-artifact-label">VISUAL WALKTHROUGH · 6 PAGES</span>
@@ -24,10 +25,10 @@ Visiting more shops gave me more things to like. It did not necessarily make the
   <p class="snapshot-kicker">INTERIOR CONCEPT STUDY · MELBOURNE</p>
   <h2>One bright shell. Ninety-six ways in.</h2>
   <div class="snapshot-grid snapshot-grid-four">
-    <div><strong>Modern Indian</strong><span>Craft, edited</span></div>
-    <div><strong>Mid-century</strong><span>Optimistic, collected</span></div>
-    <div><strong>Japandi</strong><span>Quiet, tactile</span></div>
-    <div><strong>Garden House</strong><span>Warm, botanical</span></div>
+    <div><span>Craft, edited</span><strong>Modern Indian</strong></div>
+    <div><span>Optimistic, collected</span><strong>Mid-century</strong></div>
+    <div><span>Quiet, tactile</span><strong>Japandi</strong></div>
+    <div><span>Warm, botanical</span><strong>Garden House</strong></div>
   </div>
   <p class="snapshot-summary"><strong>6 rooms</strong><span>×</span><strong>4 directions</strong><span>×</span><strong>4 looks</strong><span>= 96 studies</span></p>
 </div>
@@ -36,7 +37,7 @@ Visiting more shops gave me more things to like. It did not necessarily make the
 
 Waurnvale Interiors started as a way to see possibilities in the house rather than in isolation. I used photographs of the actual rooms, the floorplan, pieces I liked and a growing collection of references to build an interactive design study.
 
-The result explored four broader design worlds—Modern Indian, Mid-century, Japandi and Garden House—across six rooms. Each room had four increasingly different treatments, which created 96 selectable looks rather quickly.
+The result explored four broader design worlds (Modern Indian, Mid-century, Japandi and Garden House) across six rooms. Each room had four increasingly different treatments, which created 96 selectable looks rather quickly.
 
 I could move between the existing room, a selected concept and the wider family of options. The experiment also kept track of palettes, furniture ideas, lighting, planting, joinery and the measurements that still needed to be confirmed.
 
@@ -50,8 +51,8 @@ The references were translated rather than copied. A saved image could contribut
 
 ## What changed for me
 
-The project gave me a vocabulary for interiors before it gave me a shopping list. I could discuss proportions, palettes and the role of a room with much more clarity—and rule out quite a few expensive ideas before buying them.
+The project gave me a vocabulary for interiors before it gave me a shopping list. I could discuss proportions, palettes and the role of a room with much more clarity, and rule out quite a few expensive ideas before buying them.
 
-The visuals are still concepts, not construction drawings. Dimensions, colours, products and concealed building conditions need to be checked in person. AI helped me fall in love with a direction; measurements and trades still have to de-risk it.
+The visuals are still concepts, not construction drawings. Dimensions, colours, products and concealed building conditions need to be checked in person. AI helped me fall in love with a direction. Measurements and trades still have to de-risk it.
 
-[← Back to Experiments with AI]({{ '/ai/' | relative_url }})
+[← Back to Things I'm building]({{ '/ai/' | relative_url }})

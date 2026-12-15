@@ -11,6 +11,8 @@
   const count = document.getElementById('travel-visible-count');
   const regions = [...document.querySelectorAll('.travel-region')];
   const context = canvas.getContext('2d');
+  // The map stays light in both themes, so it always uses the light Personal hue (--hue-personal, #a24a2c).
+  const hue = (alpha) => `rgba(162, 74, 44, ${alpha})`;
   let visible = places;
   let pointMode = false;
 
@@ -34,7 +36,7 @@
         const { x, y } = project(place, width, height);
         context.beginPath();
         context.arc(x, y, Math.max(2.5, width / 360), 0, Math.PI * 2);
-        context.fillStyle = place.approximate ? '#846b74' : '#aa3f4b';
+        context.fillStyle = hue(place.approximate ? .45 : .9);
         context.fill();
       });
       return;
@@ -44,9 +46,9 @@
     visible.forEach(place => {
       const { x, y } = project(place, width, height);
       const glow = context.createRadialGradient(x, y, 0, x, y, radius);
-      glow.addColorStop(0, 'rgba(216, 67, 43, .27)');
-      glow.addColorStop(.4, 'rgba(237, 105, 54, .13)');
-      glow.addColorStop(1, 'rgba(237, 105, 54, 0)');
+      glow.addColorStop(0, hue(.27));
+      glow.addColorStop(.4, hue(.13));
+      glow.addColorStop(1, hue(0));
       context.fillStyle = glow;
       context.fillRect(x - radius, y - radius, radius * 2, radius * 2);
     });
@@ -54,7 +56,7 @@
       const { x, y } = project(place, width, height);
       context.beginPath();
       context.arc(x, y, 1.25, 0, Math.PI * 2);
-      context.fillStyle = 'rgba(137, 55, 55, .75)';
+      context.fillStyle = hue(.75);
       context.fill();
     });
   }

@@ -1,12 +1,13 @@
 ---
 layout: default
-title: "The Next Republic: How People Should Organise After AI"
+title: "The Next Republic: how people should organise after AI"
 permalink: /ai/the-next-republic/
 ---
 
-# The Next Republic: How People Should Organise After AI
-
-<p class="experiment-date">November 2026 · <a href="{{ '/ai/after-ai/' | relative_url }}">After AI</a>, part 2 of 2</p>
+<header class="page-head">
+  <span class="eyebrow">Building · November 2026 · <a href="{{ '/ai/after-ai/' | relative_url }}">After AI</a>, part 2 of 2</span>
+  <h1>The Next Republic: how people should organise after AI</h1>
+</header>
 
 <div class="experiment-artifact">
   <span class="experiment-artifact-label">PERSPECTIVE DECK · 100 SLIDES</span>
@@ -16,7 +17,7 @@ permalink: /ai/the-next-republic/
   <p>A companion to The Next Jobs. As before, the slide titles alone carry the argument.</p>
 </div>
 
-[The Next Jobs]({{ '/ai/the-next-jobs/' | relative_url }}) asked what work looks like after AI. This one asks the political version of the same question. Every earlier revolution in technology—writing, printing, industry—was followed by a new political order. So what follows AI?
+[The Next Jobs]({{ '/ai/the-next-jobs/' | relative_url }}) asked what work looks like after AI. This one asks the political version of the same question. Every earlier revolution in technology (writing, printing, industry) was followed by a new political order. So what follows AI?
 
 The working theory that came out of the history is simple. People gained a voice in government whenever rulers came to need something they could withhold: their taxes, their labour, their service as soldiers. AI weakens all three. If that is right, the question is no longer only how to protect democracy, but where ordinary people's leverage will come from next.
 
@@ -35,12 +36,12 @@ The working theory that came out of the history is simple. People gained a voice
 
 A 100-slide perspective deck in six parts:
 
-- **How people gained a voice**, from the first taxable grain harvests through Athens' rowers, medieval parliaments, printing, industrial cities and the waves of democracy after 1945;
-- **Why democracy stalled**: rights deepened and sovereignty was pooled for fifty years, then trust, turnout and the international order went into retreat, while the basic machinery of representation has barely changed since 1920;
-- **The new powers**: companies that now rival states in reach and out-innovate them in governance, and AI weakening the levers citizens have held over their rulers;
-- **Experiments already running**, from citizens' assemblies chosen by lot and digital government to public wealth funds and AI-assisted consultation;
-- **First principles**: what a state is actually for, which of those functions still need territory, and what it would mean for every citizen to hold one share in the state that can never be sold; and
-- **A proposal** with eight components, ten predictions and the main risk: a comfortable autocracy in which people are provided for but no longer needed.
+- **How people gained a voice**, from the first taxable grain harvests through Athens' rowers, medieval parliaments, printing, industrial cities and the waves of democracy after 1945
+- **Why democracy stalled**: rights deepened and sovereignty was pooled for fifty years, then trust, turnout and the international order went into retreat, while the basic machinery of representation has barely changed since 1920
+- **The new powers**: companies that now rival states in reach and out-innovate them in governance, and AI weakening the levers citizens have held over their rulers
+- **Experiments already running**, from citizens' assemblies chosen by lot and digital government to public wealth funds and AI-assisted consultation
+- **First principles**: what a state is actually for, which of those functions still need territory, and what it would mean for every citizen to hold one share in the state that can never be sold
+- **A proposal** with eight components, ten predictions and the main risk: a comfortable autocracy in which people are provided for but no longer needed
 
 ## Where AI helped
 

@@ -20,10 +20,10 @@ LLMS = os.path.join(ROOT, "llms.txt")
 BLOCKLIST = os.path.expanduser("~/.config/prakhar-portfolio/blocklist.txt")
 
 ROLES = {
-    "Uber Eats — ANZ Strategy & Planning",
-    "Uber — APAC Consumer Strategy",
-    "NRI India — Consulting",
-    "NRI India — Automotive Industry Consulting",
+    "Uber Eats · ANZ Strategy & Planning",
+    "Uber · APAC Consumer Strategy",
+    "NRI India · Consulting",
+    "NRI India · Automotive Industry Consulting",
 }
 STATUSES = {"adopted", "launched", "delivered", "in progress", "not launched"}
 ROLE_FIT = {"Strategy & Ops", "BizOps", "Product Ops", "Consulting", "Growth & Monetization", "Chief of Staff"}

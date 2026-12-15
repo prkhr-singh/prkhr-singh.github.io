@@ -1,12 +1,13 @@
 ---
 layout: default
-title: "After AI: Reasoning from History"
+title: "After AI: reasoning from history"
 permalink: /ai/after-ai/
 ---
 
-# After AI: Reasoning from History
-
-<p class="experiment-date">November 2026 · Series of two</p>
+<header class="page-head">
+  <span class="eyebrow">Building · November 2026 · Series of two</span>
+  <h1>After AI: reasoning from history</h1>
+</header>
 
 Predictions about AI tend to start from the technology and work forwards. I wanted to try the opposite: give AI a large question about the future and ask it to reason from first principles and from what earlier technological revolutions actually did, then project forward only once the pattern was clear.
 
@@ -24,9 +25,9 @@ Each piece follows the same method. Start from a brief and a set of beliefs, tre
   <p class="snapshot-summary"><strong>Evidence first</strong><span>→</span><strong>Judgement last</strong></p>
 </div>
 
-## [1. The Next Jobs: Work After AI]({{ '/ai/the-next-jobs/' | relative_url }})
+## [1. The Next Jobs: work after AI]({{ '/ai/the-next-jobs/' | relative_url }})
 
-We can already describe the jobs AI will end; the open question is which ones it will start. Seven rules drawn from the industrial and computer revolutions, tested against four years of AI evidence, leading to thirteen predictions for work to 2040.
+We can already describe the jobs AI will end. The open question is which ones it will start. Seven rules drawn from the industrial and computer revolutions, tested against four years of AI evidence, leading to thirteen predictions for work to 2040.
 
 <div class="experiment-artifact">
   <span class="experiment-artifact-label">PERSPECTIVE DECK · 100 SLIDES · PODCAST</span>
@@ -36,7 +37,7 @@ We can already describe the jobs AI will end; the open question is which ones it
   </div>
 </div>
 
-## [2. The Next Republic: How People Should Organise After AI]({{ '/ai/the-next-republic/' | relative_url }})
+## [2. The Next Republic: how people should organise after AI]({{ '/ai/the-next-republic/' | relative_url }})
 
 Every earlier technological revolution was followed by a new political order. Five thousand years of evidence on how people gained a voice in government, why democracy stopped evolving, and an eight-part design for a republic in which that voice no longer depends on being needed.
 
@@ -48,4 +49,4 @@ Every earlier technological revolution was followed by a new political order. Fi
   </div>
 </div>
 
-[← Back to Experiments with AI]({{ '/ai/' | relative_url }})
+[← Back to Things I'm building]({{ '/ai/' | relative_url }})
