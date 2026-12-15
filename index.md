@@ -147,9 +147,11 @@ title: Home
     <div class="h-rail" aria-label="{{ b.short }}">
       {%- for c in b.cards %}
       {%- assign ext = false -%}{%- if c.url contains "://" -%}{%- assign ext = true -%}{%- endif %}
-      <article class="card has-stat h-card">
+      <article class="card {% if c.art and c.img == nil %}has-art{% else %}has-stat{% endif %} h-card">
         {%- if c.img %}
         <div class="stat-band h-photo h-screen tile-ai"><img src="{{ c.img | relative_url }}" alt="{{ c.alt }}" loading="lazy" decoding="async"></div>
+        {%- elsif c.art %}
+        {% include card-art.html name=c.art hue="ai" %}
         {%- else %}
         {% include home-band.html value=c.value label=c.label icon=c.icon hue="ai" %}
         {%- endif %}
@@ -177,9 +179,14 @@ title: Home
       {%- capture key -%}|{{ x.url }}|{%- endcapture -%}
       {%- if shown_urls contains key -%}{%- continue -%}{%- endif -%}
       {%- assign fmt = site.data.ai_formats | where: "key", x.format | first %}
+      {%- if x.poster %}
+      <article class="card has-art h-card">
+        {% include card-art.html name=x.poster hue="ai" %}
+      {%- else %}
       <article class="card has-stat h-card">
         {% include home-band.html value=x.date label=fmt.label icon=fmt.icon hue="ai" %}
-        <span class="eyebrow">{{ fmt.label }}</span>
+      {%- endif %}
+        <span class="eyebrow">{{ fmt.label }} · {{ x.date }}</span>
         <h3><a class="card-link" href="{{ x.url | relative_url }}">{{ x.title }}</a></h3>
         <p>{{ x.tagline }}</p>
         <span class="card-arrow">Read more {{ arrow }}</span>
@@ -245,28 +252,28 @@ title: Home
   <div class="h-rail-wrap">
     <div class="h-rail" aria-label="Hikes, fitness, reading and writing">
       <article class="card has-art h-card">
-        {% include card-art.html name="trail" hue="personal" %}
+        {% include card-art.html name="poster-hike" hue="personal" %}
         <span class="eyebrow">{{ hike_count }} trails · {{ hikes.size }} trips</span>
         <h3><a class="card-link" href="{{ '/personal/hikes/' | relative_url }}">Hikes</a></h3>
         <p>Latest: {{ hikes.last.title }}.</p>
         <span class="card-arrow">Open the map {{ arrow }}</span>
       </article>
       <article class="card has-art h-card">
-        {% include card-art.html name="pulse" hue="personal" %}
+        {% include card-art.html name="poster-run" hue="personal" %}
         <span class="eyebrow">Routines</span>
         <h3><a class="card-link" href="{{ '/personal/fitness/' | relative_url }}">Fitness</a></h3>
         <p>Zone-2 cardio, strength and yoga, every week.</p>
         <span class="card-arrow">See the routine {{ arrow }}</span>
       </article>
       <article class="card has-art h-card">
-        {% include card-art.html name="books" hue="personal" %}
+        {% include card-art.html name="poster-read" hue="personal" %}
         <span class="eyebrow">Books · podcasts · columns</span>
         <h3><a class="card-link" href="{{ '/personal/consumption/' | relative_url }}">Reading and listening</a></h3>
         <p>Latest: {{ latest_book.title }}.</p>
         <span class="card-arrow">See it all {{ arrow }}</span>
       </article>
       <article class="card has-art h-card">
-        {% include card-art.html name="pen" hue="personal" %}
+        {% include card-art.html name="poster-write" hue="personal" %}
         <span class="eyebrow">Essays &amp; notes</span>
         <h3><a class="card-link" href="{{ '/writing/' | relative_url }}">Writing</a></h3>
         <p>Every post, newest first.</p>

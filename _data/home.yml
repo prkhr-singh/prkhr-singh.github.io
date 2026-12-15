@@ -8,32 +8,32 @@
 # About: about.md folded into four chapters. Milestone titles match about.md.
 about_chapters:
   - years: "1990s–2009"
-    title: A railway childhood
+    title: I grew up on the move, thanks to the railways
     icon: globe
-    art: railway
+    art: poster-railway
     milestones:
       - { year: "1990s", title: Born in Madhya Pradesh }
       - { year: "2000s", title: A railway childhood }
       - { year: "2009", title: "Kota, for IIT-JEE" }
   - years: "2011–15"
-    title: IIT Bombay to a first job
+    title: I found my feet at IIT Bombay
     icon: school
-    art: campus
+    art: poster-campus
     milestones:
       - { year: "2011", title: IIT Bombay }
       - { year: "2014", title: Internship at Goldman Sachs }
       - { year: "2015", title: Data analyst at Indus Insights }
   - years: "2016–17"
-    title: Looking for impact
+    title: I went looking for impact off the corporate path
     icon: rocket
-    art: crossroads
+    art: poster-crossroads
     milestones:
       - { year: "2016", title: Building a startup with friends }
       - { year: "2017", title: A shot at the civil services }
   - years: "2018–23"
-    title: Consulting, then Melbourne
+    title: I learned structure in consulting, then made Melbourne home
     icon: home
-    art: melbourne
+    art: poster-melbourne
     milestones:
       - { year: "2018", title: Management consulting }
       - { year: "2019", title: Met Cearet }
@@ -128,8 +128,8 @@ work_more:
 
 # Things I'm building: one row each for the newest experiments. `url` must match an
 # entry in ai_experiments.yml (title and date come from there). The rest of the
-# experiments share a last row. Card bands: `value` + `label` (figure), `img` (screen),
-# or `icon` + `value` + `label`.
+# experiments share a last row. Card bands: `img` (screen), `art` (a poster-* card-art
+# illustration), or `icon` + `value` + `label` as a fallback.
 building:
   - key: sukoon
     url: /ai/sukoon/
@@ -151,7 +151,8 @@ building:
         title: A year of upkeep as one monthly price
         text: Seasonal visits, one monthly price.
         url: /ai/sukoon/
-      - icon: home
+      - art: poster-house-pins
+        icon: home
         value: 3D
         label: each finding pinned on the house
         eyebrow: Record
@@ -159,7 +160,8 @@ building:
         text: Map outlines and an aerial photo become a 3D model on its block.
         url: https://sukoon-app-rho.vercel.app/model.html
         more: Open the app
-      - icon: deck
+      - art: poster-deck
+        icon: deck
         value: Deck
         label: Sukoon as a business
         eyebrow: Pitch
@@ -175,9 +177,9 @@ building:
       - { k: Made, v: Two perspective decks }
       - { k: Size, v: 100 slides each }
     cards:
-      - { icon: search, value: "4", label: "steps, evidence first", eyebrow: The method, title: Look back before looking forward, text: "State beliefs as hypotheses, extract rules from history, test them on AI so far, then predict.", url: /ai/after-ai/ }
-      - { icon: deck, value: "13", label: predictions for work to 2040, eyebrow: Part 1, title: "The Next Jobs: Work After AI", text: "Seven rules from the industrial and computer revolutions, tested against four years of AI evidence.", url: /ai/the-next-jobs/, more: Read the write-up }
-      - { icon: deck, value: "5,000", label: years of evidence, eyebrow: Part 2, title: The Next Republic, text: "An eight-part design for a republic in which people’s voice no longer depends on being needed.", url: /ai/the-next-republic/, more: Read the write-up }
+      - { art: poster-telescope, icon: search, value: "4", label: "steps, evidence first", eyebrow: The method, title: Look back before looking forward, text: "State beliefs as hypotheses, extract rules from history, test them on AI so far, then predict.", url: /ai/after-ai/ }
+      - { art: poster-next-jobs, icon: deck, value: "13", label: predictions for work to 2040, eyebrow: Part 1, title: "The Next Jobs: Work After AI", text: "Seven rules from the industrial and computer revolutions, tested against four years of AI evidence.", url: /ai/the-next-jobs/, more: Read the write-up }
+      - { art: poster-republic, icon: deck, value: "5,000", label: years of evidence, eyebrow: Part 2, title: The Next Republic, text: "An eight-part design for a republic in which people’s voice no longer depends on being needed.", url: /ai/the-next-republic/, more: Read the write-up }
   - key: how-i-ai
     url: /ai/how-i-ai/
     short: How I AI
@@ -186,7 +188,7 @@ building:
       - { k: Made, v: "Deck, 24 slides" }
       - { k: Updated, v: Monthly }
     cards:
-      - { icon: deck, value: "01", label: the thesis, eyebrow: Finding, title: "My use of AI moved from productivity, to capability, to a new operating model", text: "Each step raised what one lead can cover.", url: /ai/how-i-ai/ }
-      - { icon: deck, value: "02", label: the role, eyebrow: Finding, title: Eight leadership responsibilities, redesigned, text: "AI carries the production; I keep the judgement.", url: /ai/how-i-ai/ }
-      - { icon: deck, value: "5", label: markets in one evidence system, eyebrow: Finding, title: Answers the same day, text: "One evidence system across five markets, where it once came through an analyst queue.", url: /ai/how-i-ai/ }
-      - { icon: deck, value: "05", label: self-audit, eyebrow: Finding, title: Institutionalising the change is where I still fall short, text: "Time for judgement and trust in the numbers have improved.", url: /ai/how-i-ai/ }
+      - { art: poster-steps, icon: deck, value: "01", label: the thesis, eyebrow: Finding, title: "My use of AI moved from productivity, to capability, to a new operating model", text: "Each step raised what one lead can cover.", url: /ai/how-i-ai/ }
+      - { art: poster-sail, icon: deck, value: "02", label: the role, eyebrow: Finding, title: Eight leadership responsibilities, redesigned, text: "AI carries the production; I keep the judgement.", url: /ai/how-i-ai/ }
+      - { art: poster-network, icon: deck, value: "5", label: markets in one evidence system, eyebrow: Finding, title: Answers the same day, text: "One evidence system across five markets, where it once came through an analyst queue.", url: /ai/how-i-ai/ }
+      - { art: poster-bridge, icon: deck, value: "05", label: self-audit, eyebrow: Finding, title: Institutionalising the change is where I still fall short, text: "Time for judgement and trust in the numbers have improved.", url: /ai/how-i-ai/ }
