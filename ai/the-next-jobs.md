@@ -54,6 +54,6 @@ There is a small irony in that. The deck argues that the scarce work will be ver
 
 The history made me less worried about whether new work will appear and more concerned with who it reaches and how long it takes. This time the early cost is falling on people entering the workforce rather than those already in it. For someone in a strategy and operations role, the practical conclusion is to move towards the bottleneck: the judgement, sign-off and coordination that AI makes more valuable rather than less.
 
-Next in the series: [The Next Republic: How People Should Organise After AI]({{ '/ai/the-next-republic/' | relative_url }})
+Next in the series: [The Next Republic: how people should organise after AI]({{ '/ai/the-next-republic/' | relative_url }})
 
 [← Back to the After AI series]({{ '/ai/after-ai/' | relative_url }})

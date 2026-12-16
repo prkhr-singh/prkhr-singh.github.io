@@ -24,7 +24,7 @@ title: Home
 <section class="h-pane" id="about" data-sec="about" data-label="About me" aria-labelledby="about-heading">
   <header class="h-head h-intro reveal">
     <div class="h-hello">
-      <img src="{{ site.logo | relative_url }}" alt="Portrait of Prakhar Singh" width="400" height="500">
+      <img src="{{ site.logo | relative_url }}" alt="Portrait of Prakhar Singh" width="400" height="400">
       <h1 id="about-heading">Hi, I’m Prakhar. <span class="soft">I turn ambiguous problems into clear strategy, backed by data and real conversations.</span></h1>
     </div>
   </header>
@@ -72,6 +72,7 @@ title: Home
       <div><dt>NRI · 2018–23</dt><dd>Consulting</dd></div>
       <div><dt>Uber Eats ANZ · 2023–26</dt><dd>Marketplace strategy</dd></div>
       <div><dt>Uber APAC · 2026–</dt><dd>Regional consumer strategy</dd></div>
+      <div><dt>Overview &amp; CV</dt><dd><a href="{{ '/work/' | relative_url }}">Selected work</a> &middot; <a href="{{ cv }}">CV (PDF)</a></dd></div>
     </dl>
     {%- endif %}
   </header>
@@ -99,7 +100,7 @@ title: Home
         {% include card-art.html name="poster-briefcase" hue="work" %}
         <span class="eyebrow">Every case</span>
         <h3><a class="card-link" href="{{ '/work/portfolio/' | relative_url }}">All projects</a></h3>
-        <p>Filter by company, market and theme. Or <a href="{{ cv }}">download my CV</a> (redacted PDF, Nov 2026).</p>
+        <p>Filter 67 cases by company, market and theme.</p>
         <span class="card-arrow">Open the explorer {{ arrow }}</span>
       </article>
     </div>
@@ -187,6 +188,7 @@ title: Home
       <div><dt>Countries</dt><dd>{{ countries.size }}</dd></div>
       <div><dt>Places</dt><dd>{{ places.size }}</dd></div>
       <div><dt>Photos</dt><dd>{{ photos.size }}</dd></div>
+      <div><dt>All pursuits</dt><dd><a href="{{ '/personal/' | relative_url }}">Personal hub</a></dd></div>
     </dl>
   </header>
   <div class="h-rail-wrap">

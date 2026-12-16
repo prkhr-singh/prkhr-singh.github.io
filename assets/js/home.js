@@ -16,7 +16,8 @@
     var id = '#' + pane.id;
     body.setAttribute('data-sec', sec);
     tabs.forEach(function (t) {
-      var on = t.getAttribute('data-sec') === sec && !(pane.id === 'contact');
+      var isContactTab = t.getAttribute('href') === '#contact';
+      var on = pane.id === 'contact' ? isContactTab : (!isContactTab && t.getAttribute('data-sec') === sec);
       t.classList.toggle('on', on);
       if (on) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current');
     });

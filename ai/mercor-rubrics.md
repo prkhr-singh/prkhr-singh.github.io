@@ -7,7 +7,7 @@ summary: "Notes from Mercor’s rubrics bootcamp: where labeling fits in the AI 
 ---
 
 <header class="page-head">
-  <span class="eyebrow">Building</span>
+  <span class="eyebrow">Building · September 2025</span>
   <h1>I tried a data‑labeling bootcamp. Here’s what I learned.</h1>
 </header>
 
@@ -22,7 +22,7 @@ Field notes from completing Mercor’s Rubrics Bootcamp (an onboarding exercise 
 
 ## What I did
 
-An onboarding set of practice tasks where you  learn to **design**  rules for rating model output.
+An onboarding set of practice tasks where you learn to **design** rules for rating model output.
 
 **What makes a good prompt.** A good prompt is a compact rubric: clear goal, scoped inputs, explicit output format, acceptance criteria, and 2–3 positive/negative examples. A weak prompt is vague, mixes objectives, or omits boundaries, so evaluation becomes subjective.
 

@@ -52,6 +52,7 @@
             {% for link in site.author.links %}
             <li><a href="{{ link.url }}" rel="me">{% include icon.html name=link.icon %}<span>{{ link.label }}</span></a></li>
             {% endfor %}
+            <li><a href="mailto:{{ site.author.email }}">{% include icon.html name="email" %}<span>Email</span></a></li>
           </ul>
           <div class="footer-meta">
             <span>&copy; {{ site.time | date: "%Y" }} {{ site.title }} &middot; Melbourne</span>
