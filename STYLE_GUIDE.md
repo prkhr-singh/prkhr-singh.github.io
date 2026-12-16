@@ -48,7 +48,7 @@ Mostly neutrals, one accent, muted section hues and an illustration pigment set.
 | Work | `--hue-work`, `--hue-work-bg` (teal) | Work highlights and data |
 | Personal | `--hue-personal`, `--hue-personal-bg` (olive) | Map dots, travel and hikes stats |
 | AI | `--hue-ai`, `--hue-ai-bg` (violet) | Data and highlights in Things I'm building |
-| Illustration | `--art-paper`, `--art-ink`, `--art-chart`, `--pig-*` (ochre, rose, mist, lilac, sage, slate, plum, moss) | Card illustrations and result bands only |
+| Illustration | `--art-paper`, `--art-ink`, `--chart-*`, `--pig-*` (ochre, rose, mist, lilac, sage, slate, plum, moss) | Card illustrations and result bands only |
 | Fixed | `--navy`, `--on-navy`, `--on-photo`, `--scrim` | Contact band, text over photos, lightbox |
 
 - Rough share on any screen: 85% neutrals, 10% illustration pigments, 5% navy.
@@ -109,7 +109,7 @@ The eyebrow is the section name (`About`, `Work`, `Personal`, `Building`). Story
 | Component | Markup | Rules |
 | --- | --- | --- |
 | Picture card | `.card.has-art` with a photo or `card-art.html` band first | The default card. Eyebrow, title, at most one line, link |
-| Result card | `.card.has-stat` with `stat-band.html` first | Work only. One figure already public in `work/cards.json`, plus a small chart, drawn on the illustration paper with a faint contour hill so it sits with the posters |
+| Result card | `.card.has-stat` with `stat-band.html` first | Work only. One figure already public in `work/cards.json`, plus a small chart, drawn on the illustration paper with a faint contour hill so it sits with the posters. Charts rotate four pigment pairs (base + warm accent on the key mark) down the page |
 | Stat row | `.travel-stats`, `.hikes-stats` | Once per page, under the page head. No boxes around each figure |
 | Chips | `.chip` | Filters only. Never on top of a photo |
 | Buttons | `.button` (navy), `.button.secondary` (outline) | At most one primary per screen |
