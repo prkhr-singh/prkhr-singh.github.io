@@ -1,5 +1,5 @@
 {%- comment -%}
-  Teal result band across the top of a card (Work-page style A, Dec 2026):
+  Result band across the top of a card (Work-page style A, Dec 2026):
   one big figure, a short label, and a small schematic chart.
   Usage, as the first child of a `.card.has-stat`:
     {% include stat-band.html value="~50%" label="regional trips growth" chart="rise" %}
@@ -7,9 +7,11 @@
   converge (count), segments (count, on), months (count), dots (count, on).
   Shapes are schematic; only `rise` and `bars` are drawn to scale from their
   inputs. Figures must already be public (see _data/work_featured.yml).
-  Colours come from the work hue tokens, so both themes work.
+  Drawn on the illustration paper with a faint contour hill (contour relief, Dec 16 2026),
+  so result cards sit with the posters. Chart colours come from --art-chart in site.css.
 {%- endcomment -%}
 <div class="stat-band tile-{{ include.hue | default: 'work' }}">
+  <svg class="stat-hill" viewBox="0 0 300 118" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="stat-hill-far" d="M0 102 Q60 90 130 98 T300 92 V118 H0Z"/><path class="stat-hill-near" d="M0 111 Q80 105 160 110 T300 106 V118 H0Z"/></svg>
   <div class="stat-figure"><span class="stat-value">{{ include.value }}</span><span class="stat-label">{{ include.label }}</span></div>
   <svg class="stat-chart" viewBox="0 0 140 84" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" focusable="false">
 {%- case include.chart -%}
