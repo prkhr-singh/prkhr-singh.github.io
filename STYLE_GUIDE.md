@@ -15,14 +15,14 @@ Identity guard: warm paper and CV navy, with the contour wallpaper and contour-r
 
 ## Type
 
-Two families, seven sizes, three weights. Source Serif 4 is for headings and big figures. Inter does everything else. No monospace.
+Two families, seven sizes, three weights. Source Serif 4 is for headings, big figures and the home menu labels. Inter does everything else. No monospace.
 
 | Token | Size | Use | Font |
 | --- | --- | --- | --- |
 | `--fs-display` | 3 to 4.5rem, fluid | Home hero headline only | Serif 520 |
 | `--fs-h1` | 2.1 to 3rem, fluid | Page title (one per page), big figures on result cards | Serif 520 |
 | `--fs-h2` | 1.5 to 1.85rem, fluid | Section and chapter titles | Serif 520 |
-| `--fs-lead` | 1.2rem | Card titles, ledes | Serif 520 (titles), Inter 400 (ledes) |
+| `--fs-lead` | 1.2rem | Card titles, home menu labels, ledes | Serif 520 (titles, menu labels), Inter 400 (ledes) |
 | `--fs-body` | 1.0625rem (17px) | Paragraphs and lists | Inter 400 |
 | `--fs-small` | .875rem | Card lines, captions, meta, buttons | Inter 400 or 600 |
 | `--fs-label` | .75rem, uppercase | Eyebrows, chips, stat labels | Inter 600, tracking .1em |
