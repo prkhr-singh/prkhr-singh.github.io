@@ -11,7 +11,7 @@ width: home
   <h1>Personal <span class="soft">pursuits</span></h1>
 </header>
 
-{%- assign mosaic = "mountains/fuji-through-a-torii-mount-fuji,activities/balloons-lighting-up-cappadocia,architecture/golden-temple-at-night-amritsar,water/that-wanaka-tree" | split: "," %}
+{%- assign mosaic = "mountains/fuji-through-a-torii-mount-fuji,activities/balloons-lighting-up-cappadocia,architecture/golden-temple-at-night-amritsar" | split: "," %}
 <div class="grid pursuits vf-tiles stagger">
   <article class="card has-art vf-feature reveal">
     <div class="vf-mosaic" aria-hidden="true">

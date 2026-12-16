@@ -30,10 +30,55 @@
   --base-mem: #1f3a5f;
   --base-mem-bg: #e3e9f2;
   --base-bar-lt: #c4cdda;
+  --base-on-dark: #ffffff;
+  --base-on-accent: #ffffff;
   --font-h: "Source Serif 4", Georgia, serif;
   --font-t: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --font-m: var(--font-t); /* no monospace: the site uses Inter for small figures */
   --toc-w: 272px;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --base-black: #162338;
+  --base-bg: #1a1d22;
+  --base-canvas: #131519;
+  --base-tint: #21252b;
+  --base-tint2: #2b2f36;
+  --base-dark-card: #111b2c;
+  --base-dark-line: #2c4a72;
+  --base-dark-stroke: #34557f;
+  --base-dark-ink2: #c9d6ea;
+  --base-dark-ink3: #a9b9d3;
+  --base-ink: #ece9e2;
+  --base-ink2: #c5c7cc;
+  --base-ink3: #8e939c;
+  --base-line: #2b2f36;
+  --base-blue: #bfaef5;
+  --base-blue-tint: #29233f;
+  --base-blue-light: #bfaef5;
+  --base-pos: #7fd0c8;
+  --base-pos-bg: #17302f;
+  --base-neg: #f0a585;
+  --base-neg-bg: #36231b;
+  --base-warn: #a9c2ea;
+  --base-warn-bg: #1f2a3b;
+  --base-mem: #a9c2ea;
+  --base-mem-bg: #1f2a3b;
+  --base-bar-lt: #3d424a;
+  --base-on-dark: #ffffff;
+  --base-on-accent: #131519;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --base-black: #162338; --base-bg: #1a1d22; --base-canvas: #131519; --base-tint: #21252b; --base-tint2: #2b2f36;
+    --base-dark-card: #111b2c; --base-dark-line: #2c4a72; --base-dark-stroke: #34557f; --base-dark-ink2: #c9d6ea; --base-dark-ink3: #a9b9d3;
+    --base-ink: #ece9e2; --base-ink2: #c5c7cc; --base-ink3: #8e939c; --base-line: #2b2f36;
+    --base-blue: #bfaef5; --base-blue-tint: #29233f; --base-blue-light: #bfaef5;
+    --base-pos: #7fd0c8; --base-pos-bg: #17302f; --base-neg: #f0a585; --base-neg-bg: #36231b;
+    --base-warn: #a9c2ea; --base-warn-bg: #1f2a3b; --base-mem: #a9c2ea; --base-mem-bg: #1f2a3b;
+    --base-bar-lt: #3d424a; --base-on-dark: #ffffff; --base-on-accent: #131519; color-scheme: dark;
+  }
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -251,8 +296,8 @@ body.depth-core .toc-sec[data-sec="10"] { opacity: .45; }
 
 .slide.dark {
   background: var(--base-black);
-  color: var(--base-bg);
-  border-color: var(--base-black);
+  color: var(--base-on-dark);
+  border-color: var(--base-dark-line);
 }
 
 /* Header anatomy: identical across every slide */
@@ -277,7 +322,7 @@ body.depth-core .toc-sec[data-sec="10"] { opacity: .45; }
   max-width: 980px;
   letter-spacing: -0.01em;
 }
-.dark h1, .dark h2 { color: var(--base-bg); }
+.dark h1, .dark h2 { color: var(--base-on-dark); }
 
 .sub {
   font: 400 17px/24px var(--font-t);
@@ -287,7 +332,7 @@ body.depth-core .toc-sec[data-sec="10"] { opacity: .45; }
 }
 .dark .sub { color: var(--base-dark-ink2); }
 .sub b, .sub strong { color: var(--base-ink); font-weight: 600; }
-.dark .sub b, .dark .sub strong { color: var(--base-bg); }
+.dark .sub b, .dark .sub strong { color: var(--base-on-dark); }
 
 .sbody {
   flex: 1;
@@ -340,7 +385,7 @@ body.depth-core .toc-sec[data-sec="10"] { opacity: .45; }
   margin-left: 10px;
   white-space: nowrap;
 }
-.proof-pill:hover { background: var(--base-blue); color: var(--base-bg); text-decoration: none !important; }
+.proof-pill:hover { background: var(--base-blue); color: var(--base-on-accent); text-decoration: none !important; }
 
 /* ---- Archetype A: Dark Cover & Section Dividers (Hanabe .brk) ---- */
 .slide.brk {
@@ -377,7 +422,7 @@ body.depth-core .toc-sec[data-sec="10"] { opacity: .45; }
   text-decoration: none;
   font: 400 14px/21px var(--font-t);
 }
-.brk .agenda a:hover { color: var(--base-bg); }
+.brk .agenda a:hover { color: var(--base-on-dark); }
 .brk .agenda a .an {
   font: 400 12px/1 var(--font-m);
   color: var(--base-blue-light);
@@ -394,7 +439,7 @@ body.depth-core .toc-sec[data-sec="10"] { opacity: .45; }
 }
 .cover-kpis .ck-n {
   font: 520 28px/38px var(--font-h);
-  color: var(--base-bg);
+  color: var(--base-on-dark);
 }
 .cover-kpis .ck-l {
   font: 400 14px/20px var(--font-t);
@@ -583,7 +628,7 @@ body.depth-core .toc-sec[data-sec="10"] { opacity: .45; }
 }
 .dark .hl .dec-t {
   font: 520 19px/28px var(--font-h);
-  color: var(--base-bg);
+  color: var(--base-on-dark);
 }
 .dark .hl .dec-d {
   font: 400 14px/21px var(--font-t);

@@ -10,8 +10,8 @@ permalink: /ai/waurnvale-interiors/
 </header>
 
 <div class="experiment-artifact">
-  <span class="experiment-artifact-label">VISUAL WALKTHROUGH · 6 PAGES</span>
-  <a href="{{ '/assets/ai/walkthroughs/waurnvale-interiors.pdf' | relative_url }}" target="_blank" rel="noopener">See the room change across design directions →</a>
+  <span class="experiment-artifact-label">VISUAL WALKTHROUGH · 6 PAGES · PDF (4.5 MB)</span>
+  <a href="{{ '/assets/ai/walkthroughs/waurnvale-interiors.pdf' | relative_url }}" target="_blank" rel="noopener">See the room change across design directions (PDF, 4.5 MB) →</a>
   <p>The same living room shown as Modern Indian, Japandi and Garden House, with the broader experiment around it.</p>
 </div>
 

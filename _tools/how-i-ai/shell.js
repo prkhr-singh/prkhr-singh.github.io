@@ -1,4 +1,22 @@
 (function () {
+  var root = document.documentElement;
+  var themeBtn = document.getElementById('toc-theme');
+  function syncThemeBtn() {
+    if (!themeBtn) return;
+    var dark = root.getAttribute('data-theme') === 'dark';
+    themeBtn.textContent = dark ? 'Light' : 'Dark';
+    themeBtn.setAttribute('aria-label', 'Switch to ' + (dark ? 'light' : 'dark') + ' theme');
+  }
+  if (themeBtn) {
+    syncThemeBtn();
+    themeBtn.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      syncThemeBtn();
+    });
+  }
+
   var B = document.body;
   var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
   var links = {};

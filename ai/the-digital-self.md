@@ -5,7 +5,7 @@ permalink: /ai/the-digital-self/
 ---
 
 <header class="page-head">
-  <span class="eyebrow">Building</span>
+  <span class="eyebrow">Building · September 2025</span>
   <h1>The Digital Self: an AI autobiography</h1>
 </header>
 

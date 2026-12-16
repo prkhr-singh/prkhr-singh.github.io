@@ -179,7 +179,9 @@
 .h-pane[data-sec="ai"] .h-card { --ink: var(--hue-ai); --tint: var(--hue-ai-bg); }
 .h-pane[data-sec="personal"] .h-card { --ink: var(--hue-personal); --tint: var(--hue-personal-bg); }
 
-.h-rail .stat-band .stat-value { white-space: nowrap; } /* "6 months" wrapped and its first line was cut off by the band */
+.h-rail .stat-band .stat-figure { min-width: 0; flex: 1 1 auto; }
+.h-rail .stat-band .stat-value { font-size: var(--fs-h2); white-space: nowrap; } /* keep wide figures like "178 of 178" and "6 months" from wrapping or crowding the chart */
+.h-rail .stat-band .stat-chart { flex: 0 1 7.25rem; min-width: 3.75rem; }
 
 /* A band that is a photo or a screenshot. */
 .h-photo { padding: 0; align-items: stretch; overflow: hidden; }

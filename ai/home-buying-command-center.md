@@ -10,8 +10,8 @@ permalink: /ai/home-buying-command-center/
 </header>
 
 <div class="experiment-artifact">
-  <span class="experiment-artifact-label">VISUAL WALKTHROUGH · 5 PAGES</span>
-  <a href="{{ '/assets/ai/walkthroughs/home-buying-command-center.pdf' | relative_url }}" target="_blank" rel="noopener">Open the working interface as a PDF →</a>
+  <span class="experiment-artifact-label">VISUAL WALKTHROUGH · 5 PAGES · PDF (1.6 MB)</span>
+  <a href="{{ '/assets/ai/walkthroughs/home-buying-command-center.pdf' | relative_url }}" target="_blank" rel="noopener">Open the working interface (PDF, 1.6 MB) →</a>
   <p>A curated view of the comparison workspace, inspection checklist and suburb research.</p>
 </div>
 

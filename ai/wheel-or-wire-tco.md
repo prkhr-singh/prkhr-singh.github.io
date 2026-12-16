@@ -10,8 +10,8 @@ permalink: /ai/wheel-or-wire-tco/
 </header>
 
 <div class="experiment-artifact">
-  <span class="experiment-artifact-label">VISUAL WALKTHROUGH · 5 PAGES</span>
-  <a href="{{ '/assets/ai/walkthroughs/wheel-or-wire-tco.pdf' | relative_url }}" target="_blank" rel="noopener">Open the editable model and result as a PDF →</a>
+  <span class="experiment-artifact-label">VISUAL WALKTHROUGH · 5 PAGES · PDF (1.2 MB)</span>
+  <a href="{{ '/assets/ai/walkthroughs/wheel-or-wire-tco.pdf' | relative_url }}" target="_blank" rel="noopener">Open the editable model and result (PDF, 1.2 MB) →</a>
   <p>A short walkthrough of the product comparison, editable assumptions and five-year total-cost result.</p>
 </div>
 

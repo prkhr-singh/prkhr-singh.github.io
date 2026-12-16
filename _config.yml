@@ -1,13 +1,13 @@
 # Site settings
 title: "Prakhar Singh"
-description: "APAC Consumer Strategy & Ops @ Uber. Writing about work, travel, coffee and AI."
+description: "Strategy and operations leader in Melbourne. Notes on work, building with AI, travel, hikes and reading."
 tagline: "Building, testing and learning in AI, strategy, travel and fitness."
 url: "https://prakharsingh.com"
 baseurl: ""  # leave blank for user site or custom domain
 timezone: "Australia/Melbourne"
 lang: "en-AU"
-logo: "/assets/og.png"
-favicon: "/assets/og.png"  # temporary; replace with your photo at /assets/favicon.png and update this path
+logo: "/assets/portrait.jpg"
+favicon: "/assets/favicon.png"
 
 # Theme: none. Layouts, styles and scripts all live in this repo
 # (_layouts/, _includes/, assets/css/site.css, assets/js/site.js).
@@ -16,7 +16,6 @@ favicon: "/assets/og.png"  # temporary; replace with your photo at /assets/favic
 plugins:
   - jekyll-feed
   - jekyll-seo-tag
-  - jekyll-sitemap
 exclude:
   - AGENTS.md
   - STYLE_GUIDE.md
@@ -30,6 +29,7 @@ permalink: pretty
 # Author block (used by SEO tag). links[].icon is a name from _includes/icon.html
 author:
   name: "Prakhar Singh"
+  twitter: "prkhr"
   email: "prkhr.singh+website@gmail.com"
   links:
   - label: "LinkedIn"
@@ -60,10 +60,9 @@ twitter:
 feed:
   path: feed.xml
 
-# Search/analytics (optional)
-# Paste tokens/IDs here to enable meta verification and analytics snippets.
+# Uncomment and paste tokens/IDs here to enable meta verification and analytics snippets.
 # After updating, Pages deploy picks them up automatically.
-google_site_verification: ""   # e.g., ABCDEFG12345 from Google Search Console
-bing_site_verification: ""     # e.g., 12345ABCDE from Bing Webmaster Tools
-google_analytics_id: ""        # e.g., G-XXXXXXXXXX (GA4)
-plausible_domain: ""           # e.g., prakharsingh.com (for Plausible)
+# google_site_verification: ""   # e.g., ABCDEFG12345 from Google Search Console
+# bing_site_verification: ""     # e.g., 12345ABCDE from Bing Webmaster Tools
+# google_analytics_id: ""        # e.g., G-XXXXXXXXXX (GA4)
+# plausible_domain: ""           # e.g., prakharsingh.com (for Plausible)

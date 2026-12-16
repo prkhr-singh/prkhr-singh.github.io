@@ -405,7 +405,7 @@ html:not(.js) .theme-toggle { display: none; }
 .section-head h2 { display: inline-flex; align-items: center; gap: .75rem; }
 
 /* ---------- Home ---------- */
-.hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(2rem, 6vw, 4rem); align-items: center; padding-top: clamp(0, 3vw, 2rem); }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(2rem, 6vw, 4rem); align-items: center; padding-top: clamp(0px, 3vw, 2rem); }
 .hero h1 {
   font-size: var(--fs-display);
   line-height: 1.08; letter-spacing: -0.02em; font-weight: 520;
@@ -482,7 +482,7 @@ html:not(.js) .filters { display: none; }
 .featured-art { position: relative; min-height: 14rem; border-radius: var(--radius-sm); overflow: hidden; }
 .featured-art .card-art { position: absolute; inset: 0; height: auto; margin: 0; border: 0; }
 .featured:has(a.card-link:hover) .featured-art svg { transform: scale(1.05); }
-.featured-body { padding: .5rem clamp(0, 2vw, 1rem) .5rem 0; }
+.featured-body { padding: .5rem clamp(0px, 2vw, 1rem) .5rem 0; }
 .featured h2 { margin: 0 0 .75rem; font-size: var(--fs-h2); line-height: 1.12; }
 .featured p { color: var(--muted); margin: 0 0 1rem; }
 .featured a.card-link { color: var(--text); text-decoration: none; background-image: none; }
@@ -521,19 +521,6 @@ html:not(.js) .filters { display: none; }
   .row > .icon-arrow { grid-column: 2; grid-row: 2; }
 }
 .experiments-empty { color: var(--muted); }
-
-/* ---------- Work ---------- */
-.pillars { counter-reset: pillar; }
-.pillars .card { counter-increment: pillar; }
-
-.pillars .card ul { margin: 0; padding-left: 1rem; color: var(--muted); font-size: var(--fs-body); }
-.pillars .card li { margin: .25rem 0; }
-
-.feature {
-  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem 2rem; align-items: center;
-}
-.feature h2 { margin-top: 0; }
-@media (max-width: 640px) { .feature { grid-template-columns: 1fr; } }
 
 .note { font-size: var(--fs-small); color: var(--muted); }
 
@@ -722,8 +709,6 @@ body::before {
 .tile.tile-xs { width: 1.9rem; height: 1.9rem; border-radius: var(--radius-sm); font-size: var(--fs-small); margin: 0; flex: none; }
 .card .card-title .tile { margin: 0; }
 .card.has-art .eyebrow { margin-bottom: .5rem; }
-.pillars .card.has-art { padding-bottom: 1rem; }
-.pillars .card-art { height: 5.75rem; }
 .explore .card { min-height: 0; }
 
 /* Contact: navy band with the contour lines */
@@ -754,7 +739,6 @@ body::before {
   .explore .card .card-title { font-size: var(--fs-body); gap: .5rem; }
   .explore .card .card-title .tile { display: none; }
   .card-art { height: 6rem; }
-  .pillars .card-art { height: 4.5rem; }
 }
 @media (max-width: 600px) { .pursuits .card-art { height: 4.25rem; } }
 
@@ -783,7 +767,6 @@ body::before {
 }
 .vf-mosaic img { width: 100%; height: 100%; min-height: 0; object-fit: cover; display: block; transition: transform .8s var(--ease); }
 .vf-mosaic img:first-child { grid-row: span 2; }
-.vf-mosaic img:nth-child(4) { display: none; }
 .card:has(a.card-link:hover) .vf-mosaic img { transform: scale(1.04); }
 @media (max-width: 900px) {
   .pursuits.vf-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
