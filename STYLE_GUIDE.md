@@ -138,11 +138,12 @@ A poster's subject is one literal object a stranger would name in two seconds (a
 
 Added 16 Dec 2026. The site is calm, so motion is rare and slow.
 
-- Only posters move. Pages and cards still just fade in with `.reveal`. Every poster gets its hooks from `motion()` in `_tools/illustrations/poster.py`: the shared moves are found automatically, and each poster's own move is listed in `MOVES`. A new poster needs a `MOVES` entry too.
+- Only posters and result bands move. Pages and cards still just fade in with `.reveal`. Every poster gets its hooks from `motion()` in `_tools/illustrations/poster.py`: the shared moves are found automatically, and each poster's own move is listed in `MOVES`. A new poster needs a `MOVES` entry too.
 - A poster plays once, in about 3.5 seconds with a slow ease-out, when it scrolls into view, and again when its card is hovered or focused. Then it rests on the still poster. Nothing loops.
 - Every poster shares the backdrop: the sun rises, the hills settle, the contour lines slide a little like a tide, and small extras drift (birds, steam, bubbles, waves, dotted paths).
 - Then the subject does one small thing that tells the card's story: a train or car rolls in, a boat rocks to rest, a hiker climbs, map pins drop, chart bars grow, windows light up, tools rise from the box. One move per poster, from the list of moves in site.css.
 - Posters that come into view together start one after another, left to right.
+- Result bands (Work figures) follow the same rules: the figure counts up from 0 to its value (screen readers get only the final figure), the label fades up, the chart builds part by part (bars rise, dots and squares appear in order, lines fade in) and the hills settle. The figure itself never changes, only how it arrives.
 - Things travel at most about a third of the poster's width. No bouncing, spinning, zooming the whole poster, or colour changes.
 - With reduced motion, or without JavaScript, the poster is simply the still image.
 - CSS: keyframes are named `pm-*` and live in the Motion part of `site.css`. Script: `site.js`.

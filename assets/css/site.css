@@ -621,6 +621,20 @@ html:not(.js) .filters { display: none; }
 @keyframes pm-sway { 0% { transform: rotate(-6deg); } 30% { transform: rotate(4deg); } 55% { transform: rotate(-2deg); } 80% { transform: rotate(1deg); } 100% { transform: none; } }
 @keyframes pm-flag { 15% { transform: skewY(-10deg) scaleX(.85); } 35% { transform: skewY(7deg) scaleX(.95); } 55% { transform: skewY(-4deg) scaleX(.92); } 75% { transform: skewY(2deg); } }
 
+/* Result band motion (Dec 2026, STYLE_GUIDE.md "Motion"). Same rules as the posters: site.js arms a
+   band just before it scrolls in and plays it once (again on hover). The figure counts up (site.js),
+   the label fades up, the chart builds part by part (--i is a part's order) and the hills settle. */
+.stat-band * { transform-box: fill-box; }
+.stat-band.is-armed .stat-chart > * { animation: pm-fade 1.1s var(--ease) calc(.35s + var(--i, 0) * .18s) both paused; }
+.stat-band.is-armed .stat-chart > rect { animation-name: pm-grow; animation-duration: 1.3s; transform-origin: 50% 100%; }
+.stat-band.is-armed .stat-chart > circle { animation-name: pm-dot; transform-origin: 50% 50%; }
+.stat-band.is-armed .stat-hill-far { animation: pm-far 3s var(--ease) both paused; }
+.stat-band.is-armed .stat-hill-near { animation: pm-near 3s var(--ease) both paused; }
+.stat-band.is-armed .stat-label { animation: pm-pop 1.2s var(--ease) .5s both paused; }
+.stat-band.is-armed.is-playing :is(.stat-chart > *, .stat-hill path, .stat-label) { animation-play-state: running; }
+@keyframes pm-dot { from { transform: scale(.3); opacity: 0; } }
+.stat-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .js .reveal { opacity: 1; transform: none; }

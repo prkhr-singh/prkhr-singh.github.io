@@ -58,7 +58,30 @@
 
   /* Poster motion (STYLE_GUIDE.md "Motion"). A poster with hooks plays once when it scrolls into
      view and again on hover or focus of its card, then rests. Nothing runs with reduced motion. */
-  var posters = document.querySelectorAll('.poster-motion');
+  /* Result bands (stat-band.html) follow the same rules: their figure counts up and the chart builds. */
+  var posters = document.querySelectorAll('.poster-motion, .stat-band:not(.h-photo)');
+  var countUp = function (band, run) {
+    var v = band.querySelector('.stat-value');
+    if (!v) return;
+    if (!v._pm) {
+      var m = v.textContent.trim().match(/^(\D*)(\d+)([\s\S]*)$/);
+      if (!m) { v._pm = 'none'; return; }
+      v._pm = { pre: m[1], to: +m[2], post: m[3], text: v.textContent };
+      var sr = document.createElement('span'); sr.className = 'stat-sr'; sr.textContent = v.textContent; // screen readers get the final figure
+      v.setAttribute('aria-hidden', 'true'); v.parentNode.insertBefore(sr, v);
+    }
+    var c = v._pm;
+    if (c === 'none') return;
+    if (!run) { v.textContent = c.pre + '0' + c.post; return; }
+    var t0 = performance.now() + 200, dur = 1600;
+    var tick = function (now) {
+      var p = Math.min(1, Math.max(0, (now - t0) / dur));
+      var e = 1 - Math.pow(1 - p, 3);
+      v.textContent = p >= 1 ? c.text : c.pre + Math.round(c.to * e) + c.post;
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
   if (posters.length && !reduce && 'IntersectionObserver' in window) {
     var playPoster = function (svg) {
       var now = Date.now();
@@ -68,6 +91,7 @@
       void svg.getBoundingClientRect(); // restart the CSS animations
       svg.classList.add('is-armed', 'is-playing');
       svg.querySelectorAll('animateTransform').forEach(function (a) { try { a.beginElement(); } catch (e) {} });
+      if (svg.classList.contains('stat-band')) countUp(svg, true);
     };
     var pio = new IntersectionObserver(function (entries) {
       // Posters that come into view together (a row of cards) start one after another, left to right.
@@ -82,10 +106,17 @@
     // (hidden panes, the far end of a row) stay as the still poster.
     var aio = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
-        if (entry.isIntersecting) { if (!entry.target._pmAt) entry.target.classList.add('is-armed'); aio.unobserve(entry.target); }
+        if (entry.isIntersecting) {
+          if (!entry.target._pmAt) {
+            entry.target.classList.add('is-armed');
+            if (entry.target.classList.contains('stat-band')) countUp(entry.target, false);
+          }
+          aio.unobserve(entry.target);
+        }
       });
     }, { rootMargin: '30% 30%' });
     posters.forEach(function (svg) {
+      svg.querySelectorAll('.stat-chart > *').forEach(function (c, i) { c.style.setProperty('--i', i); }); // build order
       aio.observe(svg);
       pio.observe(svg);
       var card = svg.closest('.card, .h-card, a') || svg.parentNode;
