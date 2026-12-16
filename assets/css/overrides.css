@@ -204,13 +204,25 @@
 .travel-toolbar button:hover, .travel-toolbar button:focus-visible { border-color: var(--hue-personal); background: var(--hue-personal-bg); }
 .travel-toolbar button[aria-pressed="true"] { background: var(--hue-personal-bg); border-color: var(--hue-personal); }
 .travel-map { margin: 0 0 3rem; }
-.travel-map-stage { position: relative; width: 100%; aspect-ratio: 2 / 1; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--map-bg); }
-.travel-map-stage img, .travel-map-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.travel-map-stage img { display: block; max-width: none; }
-.travel-map-stage canvas { touch-action: pan-y; }
-.travel-map-tooltip { position: absolute; z-index: 2; max-width: 220px; padding: .25rem .5rem; border-radius: var(--radius-sm); background: var(--scrim); color: var(--on-photo); font-size: var(--fs-label); line-height: 1.3; pointer-events: none; }
-.travel-map-tooltip[hidden] { display: none; }
 .travel-map figcaption { max-width: 80ch; margin: .5rem 0 0; color: var(--muted); font-size: var(--fs-small); }
+/* Dotted world map (_includes/travel-dotmap.html). Land in a neutral, visited countries and places in the Personal hue. */
+.travel-dotmap { margin: 0 0 2rem; }
+.dotmap { display: block; box-sizing: border-box; width: 100%; height: auto; padding: 2rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.dotmap-land path { fill: none; stroke: var(--line-strong); stroke-width: .62; stroke-linecap: round; }
+.dotmap-places { fill: none; stroke: var(--hue-personal); stroke-width: .78; stroke-linecap: round; }
+.travel-dotmap figcaption { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin: 1rem 0 0; color: var(--muted); font-size: var(--fs-small); }
+.travel-dotmap figcaption > span { display: inline-flex; align-items: center; gap: .5rem; }
+.dotmap-key { flex: none; width: .5rem; height: .5rem; border-radius: 50%; background: var(--hue-personal); }
+.dotmap-key-country { opacity: .45; }
+.travel-destinations { margin: 0 0 3rem; }
+.travel-destinations > summary { cursor: pointer; list-style: none; font-size: var(--fs-small); }
+.travel-destinations > summary::-webkit-details-marker { display: none; }
+.travel-destinations > summary .icon { transform: rotate(90deg); }
+.travel-destinations[open] > summary .icon { transform: rotate(-90deg); }
+.travel-destinations .when-open, .travel-destinations[open] .when-closed { display: none; }
+.travel-destinations[open] .when-open { display: inline; }
+.travel-destinations-body { margin-top: 2rem; }
+.travel-destinations-body .travel-list-intro { margin-top: .75rem; }
 .travel-list-heading { display: flex; align-items: end; justify-content: space-between; gap: 1rem; }
 .travel-list-heading h2 { margin: 0; font-size: var(--fs-h2); }
 .travel-list-heading > p { margin: 0 0 0; color: var(--muted); font-size: var(--fs-small); white-space: nowrap; }
@@ -233,7 +245,7 @@
 .travel-approx { margin-left: .25rem; color: var(--hue-personal); font-weight: 600; }
 .travel-sources { max-width: 85ch; padding-top: .75rem; border-top: 1px solid var(--line); color: var(--muted); font-size: var(--fs-label); }
 @media (max-width: 800px) { .travel-regions { grid-template-columns: 1fr; } }
-@media (max-width: 599px) { .travel-stats { gap: 1.5rem; } .travel-stats span { font-size: var(--fs-label); } .travel-map-stage { border-radius: var(--radius-sm); } .travel-list-heading { align-items: start; flex-direction: column; gap: .25rem; } .travel-region ul { columns: 1; } }
+@media (max-width: 599px) { .dotmap { padding: .75rem; } .travel-stats { gap: 1.5rem; } .travel-stats span { font-size: var(--fs-label); } .travel-map-stage { border-radius: var(--radius-sm); } .travel-list-heading { align-items: start; flex-direction: column; gap: .25rem; } .travel-region ul { columns: 1; } }
 
 /* Travel photo gallery (_includes/travel-gallery.html, assets/js/travel-gallery.js) */
 .travel-gallery { margin: 0 0 3rem; scroll-margin-top: 5rem; }
