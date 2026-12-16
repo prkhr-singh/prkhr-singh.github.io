@@ -104,22 +104,27 @@ work_more:
 
 # Things I'm building: one row each for the newest experiments. `url` must match an
 # entry in ai_experiments.yml (title and date come from there). The rest of the
-# experiments share a last row. Card bands: `img` (a real screenshot) or `art` (a poster-*
-# illustration). `lead` is one line, 15 words at most.
+# experiments share a last row. Card bands: `stat` (a figure + small chart, drawn by
+# stat-band.html: `stat_label`, `chart`, `chart_opts`), `img` (a real screenshot) or `art`
+# (a poster-* illustration). `lead` is one line, 15 words at most.
 building:
   - key: sukoon
     url: /ai/sukoon/
     short: Sukoon
     lead: Every Australian home comes with a long inspection report and no plan. Sukoon makes one.
     cards:
-      - img: /assets/ai/sukoon/sukoon-jobs.jpg
-        alt: "Sukoon Jobs screen: jobs from the inspection, grouped by tradie with a price for each"
+      - stat: 37 jobs
+        stat_label: about $22,615, by tradie
+        chart: months
+        chart_opts: { count: 37 }
         eyebrow: Jobs
         title: Every finding, grouped by who fixes it
         text: Each job is priced and grouped by tradie.
         url: /ai/sukoon/
-      - img: /assets/ai/sukoon/sukoon-plan.jpg
-        alt: "Sukoon Plan screen: upkeep as a monthly price, with the visits for each season"
+      - stat: $107 a month
+        stat_label: six visits a year
+        chart: dots
+        chart_opts: { count: 12, "on": 6 }
         eyebrow: Plan
         title: A year of upkeep as one monthly price
         text: Seasonal visits, one monthly price.

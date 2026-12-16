@@ -109,7 +109,7 @@ The eyebrow is the section name (`About`, `Work`, `Personal`, `Building`). Story
 | Component | Markup | Rules |
 | --- | --- | --- |
 | Picture card | `.card.has-art` with a photo or `card-art.html` band first | The default card. Eyebrow, title, at most one line, link |
-| Result card | `.card.has-stat` with `stat-band.html` first | Work only. One figure already public in `work/cards.json`, plus a small chart, drawn on the illustration paper with a faint contour hill so it sits with the posters. Charts rotate four pigment pairs (base + warm accent on the key mark) down the page |
+| Result card | `.card.has-stat` with `stat-band.html` first | Work, and figures from a Building project (Sukoon) on home. One figure already public in `work/cards.json`, plus a small chart, drawn on the illustration paper with a faint contour hill so it sits with the posters. Charts rotate four pigment pairs (base + warm accent on the key mark) down the page |
 | Stat row | `.travel-stats`, `.hikes-stats` | Once per page, under the page head. No boxes around each figure |
 | Chips | `.chip` | Filters only. Never on top of a photo |
 | Buttons | `.button` (navy), `.button.secondary` (outline) | At most one primary per screen |
