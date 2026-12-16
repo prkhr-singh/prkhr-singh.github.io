@@ -28,27 +28,32 @@
 
 /* ---------- Tokens ---------- */
 :root {
-  /* Palette B: mist blue + CV navy */
-  --bg: #f2f5f9;
-  --surface: #ffffff;
-  --surface-2: #e8edf4;
-  --text: #141a24;
-  --muted: #56606e;
-  --faint: #8590a0;
-  --line: #dde3ec;
-  --line-strong: #c4cdda;
+  /* Warm paper + CV navy (Dec 2026, editorial). Neutrals carry the page; colour lives in the art. */
+  --bg: #f6f4ef;
+  --surface: #fdfcf9;
+  --surface-2: #ece8e0;
+  --text: #1d1b18;
+  --muted: #5f5a52;
+  --faint: #8f897f;
+  --line: #e4dfd5;
+  --line-strong: #cfc8bb;
   --accent: #1f3a5f;          /* navy, shared with the CV */
   --accent-hover: #142a47;
-  --accent-soft: #e1e8f3;
+  --accent-soft: #e6e6e4;
   --on-accent: #ffffff;
-  --map-bg: #eaf3f6;
-  /* Section hues for icon tiles: [ink, tint] */
-  --hue-about: #1f3a5f;    --hue-about-bg: #e3e9f2;
-  --hue-work: #1d6a68;     --hue-work-bg: #dcefec;
-  --hue-personal: #a24a2c; --hue-personal-bg: #f6e4da;
-  --hue-ai: #5b45a8;       --hue-ai-bg: #e9e4f7;
-  --shadow: 0 1px 2px rgba(28, 29, 33, .04), 0 8px 24px -12px rgba(28, 29, 33, .12);
-  --shadow-lift: 0 2px 4px rgba(28, 29, 33, .05), 0 18px 36px -16px rgba(28, 29, 33, .22);
+  --map-bg: #eef0ec;
+  /* Section hues, muted: [ink, tint]. Used by result bands, stats and map dots, not by UI chrome. */
+  --hue-about: #2a4466;    --hue-about-bg: #e6e7e8;
+  --hue-work: #2d6461;     --hue-work-bg: #e3e9e4;
+  --hue-personal: #5f6630; --hue-personal-bg: #ebeadc;
+  --hue-ai: #574d8f;       --hue-ai-bg: #e9e6ec;
+  /* Illustration pigments (layered posters, contour relief). The art stays a light print in both themes. */
+  --art-paper: #efe9de;
+  --art-ink: #24303c;
+  --pig-ochre: #d8b26a; --pig-rose: #d3a79c; --pig-mist: #b9c8cf; --pig-lilac: #c3c4d6;
+  --pig-sage: #a6b596;  --pig-slate: #7d969e; --pig-plum: #9d8aa5; --pig-moss: #869a7c;
+  --topo-line: rgba(239, 233, 222, .6);
+  --shadow: 0 1px 2px rgba(29, 27, 24, .05), 0 8px 24px -12px rgba(29, 27, 24, .14);
 
   --serif: "Source Serif 4", "Iowan Old Style", Georgia, serif;
   --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -84,36 +89,38 @@
 }
 
 :root[data-theme="dark"] {
-  --bg: #131519;
-  --surface: #1a1d22;
-  --surface-2: #21252b;
-  --text: #ece9e2;
-  --muted: #a7a9ae;
-  --faint: #7c7f86;
-  --line: #2b2f36;
-  --line-strong: #3d424a;
+  --bg: #1b1a18;
+  --surface: #232220;
+  --surface-2: #2b2a27;
+  --text: #ece8df;
+  --muted: #aaa49a;
+  --faint: #7f7a72;
+  --line: #34322e;
+  --line-strong: #46433e;
   --accent: #a9c2ea;
   --accent-hover: #cbdaf3;
-  --accent-soft: #1f2938;
+  --accent-soft: #2b2a27;
   --on-accent: #0e1726;
-  --map-bg: #dfe9ee;
-  --hue-about: #a9c2ea;    --hue-about-bg: #1f2a3b;
-  --hue-work: #7fd0c8;     --hue-work-bg: #17302f;
-  --hue-personal: #f0a585; --hue-personal-bg: #36231b;
-  --hue-ai: #bfaef5;       --hue-ai-bg: #29233f;
+  --map-bg: #dfe3dd;
+  --hue-about: #a2b3cb;    --hue-about-bg: #24252a;
+  --hue-work: #8db5b0;     --hue-work-bg: #222825;
+  --hue-personal: #b9bd8a; --hue-personal-bg: #29291f;
+  --hue-ai: #ada6cb;       --hue-ai-bg: #26242b;
+  --art-paper: #d9d2c4;
+  --topo-line: rgba(217, 210, 196, .6);
   --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px -12px rgba(0, 0, 0, .6);
-  --shadow-lift: 0 2px 4px rgba(0, 0, 0, .35), 0 18px 36px -16px rgba(0, 0, 0, .75);
   color-scheme: dark;
 }
 
 /* No-JS fallback: follow the system setting */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
-    --bg: #131519; --surface: #1a1d22; --surface-2: #21252b; --text: #ece9e2; --muted: #a7a9ae;
-    --faint: #7c7f86; --line: #2b2f36; --line-strong: #3d424a; --accent: #a9c2ea; --accent-hover: #cbdaf3;
-    --accent-soft: #1f2938; --on-accent: #0e1726; --map-bg: #dfe9ee;
-    --hue-about: #a9c2ea; --hue-about-bg: #1f2a3b; --hue-work: #7fd0c8; --hue-work-bg: #17302f;
-    --hue-personal: #f0a585; --hue-personal-bg: #36231b; --hue-ai: #bfaef5; --hue-ai-bg: #29233f;
+    --bg: #1b1a18; --surface: #232220; --surface-2: #2b2a27; --text: #ece8df; --muted: #aaa49a;
+    --faint: #7f7a72; --line: #34322e; --line-strong: #46433e; --accent: #a9c2ea; --accent-hover: #cbdaf3;
+    --accent-soft: #2b2a27; --on-accent: #0e1726; --map-bg: #dfe3dd;
+    --hue-about: #a2b3cb; --hue-about-bg: #24252a; --hue-work: #8db5b0; --hue-work-bg: #222825;
+    --hue-personal: #b9bd8a; --hue-personal-bg: #29291f; --hue-ai: #ada6cb; --hue-ai-bg: #26242b;
+    --art-paper: #d9d2c4; --topo-line: rgba(217, 210, 196, .6);
     color-scheme: dark;
   }
 }
@@ -268,7 +275,6 @@ main.page-text { max-width: calc(var(--text-width) + 2 * var(--gutter)); }
   box-shadow: 0 0 0 1px var(--line), 0 0 0 3px var(--bg), 0 0 0 4px var(--line);
   transition: transform .4s var(--ease);
 }
-.brand:hover .brand-avatar { transform: rotate(-8deg) scale(1.06); }
 
 .site-nav { display: flex; gap: .25rem; }
 .site-nav a {
@@ -287,7 +293,7 @@ main.page-text { max-width: calc(var(--text-width) + 2 * var(--gutter)); }
   background: transparent; color: var(--muted); cursor: pointer;
   transition: color .2s var(--ease), border-color .2s var(--ease), transform .5s var(--ease);
 }
-.theme-toggle:hover { color: var(--text); border-color: var(--line-strong); transform: rotate(20deg); }
+.theme-toggle:hover { color: var(--text); border-color: var(--line-strong); }
 .theme-icon { grid-area: 1 / 1; display: inline-flex; transition: opacity .3s var(--ease), transform .45s var(--ease); }
 :root[data-theme="dark"] .theme-icon-sun,
 :root:not([data-theme="dark"]) .theme-icon-moon { opacity: 0; transform: rotate(-90deg) scale(.5); }
@@ -313,7 +319,7 @@ html:not(.js) .theme-toggle { display: none; }
   color: var(--muted); text-decoration: none; font-size: var(--fs-small); background: var(--surface);
   transition: color .2s var(--ease), border-color .2s var(--ease), transform .25s var(--ease);
 }
-.footer-links a:hover { color: var(--text); border-color: var(--line-strong); transform: translateY(-2px); }
+.footer-links a:hover { color: var(--text); border-color: var(--line-strong); }
 .footer-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1.5rem; margin-top: 2rem; font-size: var(--fs-small); color: var(--faint); }
 .footer-meta a { color: inherit; text-decoration: none; }
 .footer-meta a:hover { color: var(--text); }
@@ -340,7 +346,7 @@ html:not(.js) .theme-toggle { display: none; }
   font-weight: 600; font-size: var(--fs-body); text-decoration: none; line-height: 1.2;
   transition: background-color .2s var(--ease), transform .25s var(--ease), box-shadow .25s var(--ease);
 }
-.button:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: var(--on-accent); transform: translateY(-1px); box-shadow: var(--shadow); }
+.button:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: var(--on-accent); }
 .button.secondary { background: transparent; color: var(--text); border-color: var(--line-strong); }
 .button.secondary:hover { background: var(--surface); color: var(--text); }
 .button .icon { transition: transform .25s var(--ease); }
@@ -355,9 +361,9 @@ html:not(.js) .theme-toggle { display: none; }
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .35s var(--ease);
+  transition: border-color .35s var(--ease);
 }
-.card:has(a.card-link:hover), .card.is-link:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); border-color: var(--line-strong); }
+.card:has(a.card-link:hover), .card.is-link:hover { border-color: var(--line-strong); }
 .card h2, .card h3 { margin: 0 0 .5rem; font-size: var(--fs-lead); }
 .card p { color: var(--muted); margin: 0 0 .75rem; font-size: var(--fs-body); }
 .card > :last-child { margin-bottom: 0; }
@@ -385,22 +391,20 @@ html:not(.js) .theme-toggle { display: none; }
   font-size: var(--fs-label); font-weight: 600; letter-spacing: 0;
 }
 
-/* Icon tiles: a tinted rounded square holding an icon. Hue classes set the section colour. */
+/* Section icons: a plain line icon in muted ink, no tinted box (Dec 2026, editorial).
+   The tile-<section> classes still set --ink / --tint for card art and result bands. */
 .tile {
   --ink: var(--accent); --tint: var(--accent-soft);
   display: inline-grid; place-items: center; flex: none;
-  width: 2.75rem; height: 2.75rem; border-radius: var(--radius);
-  background: var(--tint); color: var(--ink);
+  color: var(--muted);
   font-size: var(--fs-lead);
-  transition: transform .45s var(--ease);
 }
-.tile-sm { width: 2.1rem; height: 2.1rem; border-radius: var(--radius-sm); font-size: var(--fs-body); }
+.tile-sm { font-size: var(--fs-body); }
 .tile-about { --ink: var(--hue-about); --tint: var(--hue-about-bg); }
 .tile-work { --ink: var(--hue-work); --tint: var(--hue-work-bg); }
 .tile-personal { --ink: var(--hue-personal); --tint: var(--hue-personal-bg); }
 .tile-ai { --ink: var(--hue-ai); --tint: var(--hue-ai-bg); }
 .card .tile { margin-bottom: 1rem; }
-.card:has(a.card-link:hover) .tile { transform: rotate(-6deg) scale(1.08); }
 
 .section-head h2 { display: inline-flex; align-items: center; gap: .75rem; }
 
@@ -475,13 +479,12 @@ html:not(.js) .filters { display: none; }
   padding: clamp(1rem, 2vw, 1rem);
   margin-bottom: 1.5rem;
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-  transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .35s var(--ease);
+  transition: border-color .35s var(--ease);
 }
-.featured:has(a.card-link:hover) { transform: translateY(-3px); box-shadow: var(--shadow-lift); border-color: var(--line-strong); }
+.featured:has(a.card-link:hover) { border-color: var(--line-strong); }
 .featured[hidden] { display: none; }
 .featured-art { position: relative; min-height: 14rem; border-radius: var(--radius-sm); overflow: hidden; }
 .featured-art .card-art { position: absolute; inset: 0; height: auto; margin: 0; border: 0; }
-.featured:has(a.card-link:hover) .featured-art svg { transform: scale(1.05); }
 .featured-body { padding: .5rem clamp(0px, 2vw, 1rem) .5rem 0; }
 .featured h2 { margin: 0 0 .75rem; font-size: var(--fs-h2); line-height: 1.12; }
 .featured p { color: var(--muted); margin: 0 0 1rem; }
@@ -526,7 +529,6 @@ html:not(.js) .filters { display: none; }
 
 /* ---------- Personal ---------- */
 .pursuits .card { min-height: 11rem; }
-.pursuits .eyebrow { color: var(--hue-personal); }
 
 /* ---------- Expandable rows (STYLE_GUIDE.md: long text lives here, not on the page) ----------
    <details class="fold"><summary><span class="fold-title">…</span><span class="fold-toggle"></span></summary>
@@ -586,7 +588,7 @@ html:not(.js) .filters { display: none; }
 
   .explore .grid { grid-template-columns: 1fr 1fr; gap: .5rem; }
   .explore .card { padding: 1rem; }
-  .explore .card .tile { margin-bottom: .75rem; width: 2.3rem; height: 2.3rem; font-size: var(--fs-body); border-radius: var(--radius-sm); }
+  .explore .card .tile { margin-bottom: .75rem; font-size: var(--fs-body); }
   .explore .card h3 { font-size: var(--fs-body); margin: 0; }
   .explore .card p, .explore .card .card-arrow, .explore .card-num { display: none; }
 
@@ -613,7 +615,6 @@ html:not(.js) .filters { display: none; }
 
 /* ---------- Consumption ---------- */
 .shelf .card { padding-top: 1rem; }
-.shelf .eyebrow { color: var(--hue-personal); }
 .shelf h3 { margin: .25rem 0 .25rem; font-size: var(--fs-lead); line-height: 1.25; }
 .shelf .by { color: var(--faint); font-size: var(--fs-small); margin: 0 0 .75rem; }
 .shelf .card p:last-child { font-size: var(--fs-small); }
@@ -626,47 +627,29 @@ html:not(.js) .filters { display: none; }
 /* ---------- Wallpaper ----------
    Topographic contour lines (assets/img/wallpaper-contours.svg) used as a mask,
    so the line colour follows the theme tokens. Fixed behind everything, faded
-   towards the centre so body text stays readable. Two soft tints in the corners. */
-body {
-  isolation: isolate;
-  background:
-    radial-gradient(60rem 40rem at 0% 0%, var(--hue-work-bg), transparent 70%),
-    radial-gradient(60rem 40rem at 100% 100%, var(--hue-about-bg), transparent 70%),
-    var(--bg);
-  background-attachment: fixed;
-}
+   towards the centre so body text stays readable. The page itself stays flat. */
+body { isolation: isolate; }
 body::before {
   content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  background: color-mix(in srgb, var(--accent) 22%, transparent);
+  background: color-mix(in srgb, var(--text) 8%, transparent);
   -webkit-mask: url("../img/wallpaper-contours.svg") center / cover no-repeat, radial-gradient(ellipse 50% 60% at 50% 45%, rgba(0,0,0,.25), #000 90%);
   mask: url("../img/wallpaper-contours.svg") center / cover no-repeat, radial-gradient(ellipse 50% 60% at 50% 45%, rgba(0,0,0,.25), #000 90%);
   -webkit-mask-composite: source-in;
   mask-composite: intersect;
 }
-:root[data-theme="dark"] body::before { background: color-mix(in srgb, var(--accent) 16%, transparent); }
+:root[data-theme="dark"] body::before { background: color-mix(in srgb, var(--text) 6%, transparent); }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) body::before { background: color-mix(in srgb, var(--accent) 16%, transparent); }
+  :root:not([data-theme]) body::before { background: color-mix(in srgb, var(--text) 6%, transparent); }
 }
 @media print { body { background: #fff; } body::before { display: none; } }
 
 /* ---------- Visual polish (Dec 2026) ----------
-   Two-tone headlines, illustrated card tops, navy contact band.
-   Section pages carry a sec-* body class so headings pick up their section colour. */
-.sec-about    { --sec: var(--hue-about);    --sec-2: var(--hue-work); }
-.sec-work     { --sec: var(--hue-work);     --sec-2: var(--hue-about); }
-.sec-personal { --sec: var(--hue-personal); --sec-2: var(--hue-about); }
-.sec-ai       { --sec: var(--hue-ai);       --sec-2: var(--hue-about); }
+   Two-tone headlines (solid muted ink), illustrated card tops, navy contact band.
+*/
 
+/* The second half of a page title: a quieter solid ink, never a gradient. */
 .hero h1 .soft,
-.page-head h1 .soft {
-  color: var(--hue-work);
-  background: linear-gradient(90deg, var(--hue-work), var(--hue-about) 55%, var(--hue-ai));
-  -webkit-background-clip: text; background-clip: text;
-  -webkit-text-fill-color: transparent;
-  -webkit-box-decoration-break: clone; box-decoration-break: clone;
-}
-.page-head h1 .soft { background-image: linear-gradient(90deg, var(--sec, var(--hue-about)), var(--sec-2, var(--hue-ai))); }
-.subpage .page-head .eyebrow { color: var(--sec, var(--muted)); }
+.page-head h1 .soft { color: var(--muted); }
 
 /* Illustrated band across the top of a card. Bleeds to the card edges. */
 .card { --pad: 1.5rem; }
@@ -674,12 +657,33 @@ body::before {
 .card-art {
   position: relative; flex: none;
   height: 7.25rem; margin: 0 calc(-1 * var(--pad)) 1rem;
-  background: var(--tint); color: var(--ink);
-  border-bottom: 1px solid var(--line);
   overflow: hidden;
 }
-.card-art svg { position: absolute; inset: 0; width: 100%; height: 100%; transition: transform .6s var(--ease); }
-.card:has(a.card-link:hover) .card-art svg { transform: scale(1.05); }
+.card-art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* Contour relief (Dec 2026): each poster layer takes a muted pigment, and the hills carry
+   faint contour lines (patterns in _includes/art-defs.html) that echo the wallpaper.
+   The subject is solid ink. Pigment sets follow the section, so a section still reads as one family.
+   The art stays a light print in dark mode. Layers are matched by the opacity the generator gives them. */
+.card-art, .h-card .card-art {
+  --ink: var(--art-ink); --tint: var(--art-paper); --pig-sun: var(--pig-ochre);
+  background: var(--art-paper); color: var(--art-ink);
+}
+.card-art svg circle[fill-opacity=".14"] { fill: var(--pig-sun); fill-opacity: 1; }
+.card-art svg :is([fill-opacity=".12"], [fill-opacity=".1"], [fill-opacity=".18"], [fill-opacity="0.18"]) { fill: url(#topo-about-far) var(--pig-mist); fill-opacity: 1; }
+.card-art svg :is([fill-opacity=".22"], :not(circle)[fill-opacity=".14"]) { fill: url(#topo-about-near) var(--pig-sage); fill-opacity: 1; }
+.card-art svg :is([fill-opacity=".3"], [fill-opacity="0.3"], [fill-opacity=".32"], [fill-opacity="0.32"]) { fill: url(#topo-about-ground) var(--pig-slate); fill-opacity: 1; }
+.card-art.tile-work, .card-art.tile-personal { --pig-sun: var(--pig-rose); }
+.card-art.tile-work svg :is([fill-opacity=".12"], [fill-opacity=".1"], [fill-opacity=".18"], [fill-opacity="0.18"]) { fill: url(#topo-work-far) var(--pig-lilac); }
+.card-art.tile-work svg :is([fill-opacity=".22"], :not(circle)[fill-opacity=".14"]) { fill: url(#topo-work-near) var(--pig-sage); }
+.card-art.tile-work svg :is([fill-opacity=".3"], [fill-opacity="0.3"], [fill-opacity=".32"], [fill-opacity="0.32"]) { fill: url(#topo-work-ground) var(--pig-slate); }
+.card-art.tile-ai svg :is([fill-opacity=".12"], [fill-opacity=".1"], [fill-opacity=".18"], [fill-opacity="0.18"]) { fill: url(#topo-ai-far) var(--pig-lilac); }
+.card-art.tile-ai svg :is([fill-opacity=".22"], :not(circle)[fill-opacity=".14"]) { fill: url(#topo-ai-near) var(--pig-sage); }
+.card-art.tile-ai svg :is([fill-opacity=".3"], [fill-opacity="0.3"], [fill-opacity=".32"], [fill-opacity="0.32"]) { fill: url(#topo-ai-ground) var(--pig-plum); }
+.card-art.tile-personal svg :is([fill-opacity=".12"], [fill-opacity=".1"], [fill-opacity=".18"], [fill-opacity="0.18"]) { fill: url(#topo-personal-far) var(--pig-mist); }
+.card-art.tile-personal svg :is([fill-opacity=".22"], :not(circle)[fill-opacity=".14"]) { fill: url(#topo-personal-near) var(--pig-sage); }
+.card-art.tile-personal svg :is([fill-opacity=".3"], [fill-opacity="0.3"], [fill-opacity=".32"], [fill-opacity="0.32"]) { fill: url(#topo-personal-ground) var(--pig-moss); }
+.art-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 
 /* Result band (style A, Dec 2026): one big figure + a small chart in a teal band
    across the top of a card. Markup: _includes/stat-band.html inside .card.has-stat. */
@@ -690,7 +694,6 @@ body::before {
   min-height: 8.5rem; margin: 0 calc(-1 * var(--pad)) 1rem;
   padding: 1rem var(--pad) 1rem;
   background: var(--tint); color: var(--ink);
-  border-bottom: 1px solid var(--line);
 }
 .stat-figure { display: flex; flex-direction: column; gap: .25rem; min-width: 0; }
 .stat-value {
@@ -699,14 +702,13 @@ body::before {
   font-variant-numeric: lining-nums tabular-nums;
 }
 .stat-label { font-size: var(--fs-small); line-height: 1.3; font-weight: 400; color: color-mix(in srgb, var(--ink) 62%, var(--text)); max-width: 13rem; }
-.stat-chart { flex: 0 1 8.75rem; min-width: 4.5rem; height: auto; overflow: visible; transition: transform .6s var(--ease); transform-origin: 100% 100%; }
+.stat-chart { flex: 0 1 8.75rem; min-width: 4.5rem; height: auto; overflow: visible; }
 .stat-chart text { font: 400 11px var(--sans); fill: currentColor; fill-opacity: .85; }
-.card:has(a.card-link:hover) .stat-chart { transform: scale(1.05); }
-.card.has-stat .eyebrow { color: var(--hue-work); margin-bottom: .5rem; }
+.card.has-stat .eyebrow { margin-bottom: .5rem; }
 .card.has-stat > p { font-size: var(--fs-small); line-height: 1.5; }
 
 .card-title { display: flex; align-items: center; gap: .5rem; }
-.tile.tile-xs { width: 1.9rem; height: 1.9rem; border-radius: var(--radius-sm); font-size: var(--fs-small); margin: 0; flex: none; }
+.tile.tile-xs { font-size: var(--fs-small); margin: 0; flex: none; }
 .card .card-title .tile { margin: 0; }
 .card.has-art .eyebrow { margin-bottom: .5rem; }
 .explore .card { min-height: 0; }
@@ -725,7 +727,7 @@ body::before {
 }
 .contact h2 { color: var(--on-navy); }
 .contact p { color: var(--on-navy-muted); }
-.contact .tile { --ink: var(--on-navy); --tint: var(--scrim-soft); }
+.contact .tile { color: var(--on-navy-muted); }
 .contact .button { background: var(--on-navy); border-color: var(--on-navy); color: var(--navy); }
 .contact .button:hover { background: var(--navy-button-hover); border-color: var(--navy-button-hover); color: var(--navy); }
 .contact .button.secondary { background: transparent; color: var(--on-navy); border-color: var(--on-navy-muted); }
@@ -765,9 +767,8 @@ body::before {
   display: grid; grid-template-columns: 1.4fr 1fr; grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 3px;
   background: var(--line); overflow: hidden;
 }
-.vf-mosaic img { width: 100%; height: 100%; min-height: 0; object-fit: cover; display: block; transition: transform .8s var(--ease); }
+.vf-mosaic img { width: 100%; height: 100%; min-height: 0; object-fit: cover; display: block; }
 .vf-mosaic img:first-child { grid-row: span 2; }
-.card:has(a.card-link:hover) .vf-mosaic img { transform: scale(1.04); }
 @media (max-width: 900px) {
   .pursuits.vf-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pursuits .vf-feature { grid-row: auto; }
@@ -799,7 +800,7 @@ body::before {
 .path summary::-webkit-details-marker { display: none; }
 .path-year { font: 600 var(--fs-label) var(--sans); letter-spacing: .1em; color: var(--muted); }
 .path-title { font-size: var(--fs-body); font-weight: 600; color: var(--text); }
-.path summary:hover .path-title, .path details[open] .path-title { color: var(--hue-about); }
+.path summary:hover .path-title, .path details[open] .path-title { color: var(--accent); }
 .path-toggle { width: 1.5rem; height: 1.5rem; border-radius: 50%; border: 1px solid var(--line-strong); position: relative; color: var(--muted); }
 .path-toggle::before, .path-toggle::after { content: ""; position: absolute; left: 50%; top: 50%; width: .5rem; height: 1.5px; background: currentColor; transform: translate(-50%, -50%); transition: transform .3s var(--ease); }
 .path-toggle::after { transform: translate(-50%, -50%) rotate(90deg); }

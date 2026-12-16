@@ -7,18 +7,6 @@
 .home-tabs {
   --side-w: 17.5rem;
   --band-h: 8.5rem;
-  --sec-ink: var(--hue-about);
-  --sec-tint: var(--hue-about-bg);
-}
-.home-tabs[data-sec="work"] { --sec-ink: var(--hue-work); --sec-tint: var(--hue-work-bg); }
-.home-tabs[data-sec="ai"] { --sec-ink: var(--hue-ai); --sec-tint: var(--hue-ai-bg); }
-.home-tabs[data-sec="personal"] { --sec-ink: var(--hue-personal); --sec-tint: var(--hue-personal-bg); }
-
-/* A soft wash of the section in view, over the site's usual background. */
-.home-tabs::after {
-  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  background: radial-gradient(55rem 38rem at 85% 15%, color-mix(in srgb, var(--sec-tint) 85%, transparent), transparent 70%);
-  transition: background .6s var(--ease);
 }
 
 /* ---------- Frame ---------- */
@@ -33,7 +21,7 @@
   position: sticky; top: 0; height: 100vh; height: 100dvh;
   display: flex; flex-direction: column; gap: 1.5rem;
   padding: 2rem 1rem 1.5rem 1.5rem;
-  border-right: 1px dashed var(--line-strong);
+  border-right: 1px solid var(--line);
   overflow-y: auto; scrollbar-width: none;
 }
 .h-side::-webkit-scrollbar { display: none; }
@@ -52,18 +40,17 @@
   color: var(--text); text-decoration: none; background-image: none;
   transition: background-color .25s var(--ease);
 }
-.h-tab .tile { grid-row: span 2; background: var(--surface); border: 1px solid var(--line); color: var(--muted); transition: background-color .25s var(--ease), color .25s var(--ease), transform .35s var(--ease); }
+.h-tab .tile { grid-row: span 2; width: 1.5rem; font-size: var(--fs-body); color: var(--muted); transition: color .25s var(--ease); }
 .h-tab b { font-weight: 600; font-size: var(--fs-body); line-height: 1.2; }
 .h-tab > span:last-child { display: flex; flex-direction: column; min-width: 0; }
 .h-tab small { color: var(--muted); font-size: var(--fs-label); line-height: 1.3; }
 .h-tab:hover { background: color-mix(in srgb, var(--surface) 70%, transparent); }
-.h-tab:hover .tile { transform: rotate(-6deg); }
 .h-tab[data-sec="about"] { --ink: var(--hue-about); --tint: var(--hue-about-bg); }
 .h-tab[data-sec="work"] { --ink: var(--hue-work); --tint: var(--hue-work-bg); }
 .h-tab[data-sec="ai"] { --ink: var(--hue-ai); --tint: var(--hue-ai-bg); }
 .h-tab[data-sec="personal"] { --ink: var(--hue-personal); --tint: var(--hue-personal-bg); }
-.h-tab.on { background: var(--surface); box-shadow: var(--shadow); }
-.h-tab.on .tile { background: var(--tint); color: var(--ink); border-color: transparent; }
+.h-tab.on { background: var(--surface); box-shadow: 0 0 0 1px var(--line); }
+.h-tab.on .tile { color: var(--text); }
 
 /* Sub-tabs open under the tab in view (all open without JS). */
 .h-subs { display: grid; grid-template-rows: 1fr; transition: grid-template-rows .35s var(--ease); }
@@ -79,9 +66,9 @@
 .h-subs > div > .h-sub:first-child { margin-top: .25rem; }
 .h-subs > div > .h-sub:last-child { margin-bottom: .5rem; }
 .h-sub:hover { color: var(--text); }
-.h-sub.on { color: var(--sec-ink); border-left-color: var(--sec-ink); font-weight: 600; }
+.h-sub.on { color: var(--text); border-left-color: var(--text); font-weight: 600; }
 
-.h-reach { margin-top: auto; padding-top: 1rem; border-top: 1px dashed var(--line-strong); }
+.h-reach { margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--line); }
 .h-reach-label { display: block; margin-bottom: .5rem; color: var(--faint, var(--muted)); font-size: var(--fs-label); font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
 .h-reach > div { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
 .h-reach a {
@@ -98,33 +85,22 @@
   min-height: 100vh; min-height: 100dvh;
   display: flex; flex-direction: column; justify-content: center; gap: 1.5rem;
   padding: 4rem 0 3rem;
-  border-bottom: 1px dashed var(--line);
+  border-bottom: 1px solid var(--line);
   scroll-margin-top: 0;
 }
 .h-head { max-width: 46rem; }
-.h-head .eyebrow { color: var(--sec-ink, var(--muted)); }
-.h-pane[data-sec="about"] .h-head .eyebrow { color: var(--hue-about); }
-.h-pane[data-sec="work"] .h-head .eyebrow { color: var(--hue-work); }
-.h-pane[data-sec="ai"] .h-head .eyebrow { color: var(--hue-ai); }
-.h-pane[data-sec="personal"] .h-head .eyebrow { color: var(--hue-personal); }
 .h-head .lede { margin: .5rem 0 0; }
 .h-title { display: flex; align-items: center; gap: .75rem; margin: 0; font-size: var(--fs-h2); }
 .h-title .tile { margin: 0; }
 
 /* About pane: the hero intro first, then "About me" labels the chapter row */
 .h-intro { margin-bottom: 1.5rem; }
-.h-rail-label { display: block; margin-bottom: .75rem; color: var(--hue-about); }
+.h-rail-label { display: block; margin-bottom: .75rem; }
 
 .h-hello { display: flex; align-items: center; gap: 1.5rem; }
-.h-hello img { width: 6.5rem; height: 8.1rem; flex: none; border-radius: var(--radius); object-fit: cover; border: 1px solid var(--line); box-shadow: var(--shadow); }
+.h-hello img { width: 6.5rem; height: 8.1rem; flex: none; border-radius: var(--radius); object-fit: cover; border: 1px solid var(--line); }
 .h-hello h1 { margin: 0; font-size: var(--fs-h1); line-height: 1.08; }
-.h-hello h1 .soft {
-  display: block;
-  color: var(--hue-work);
-  background: linear-gradient(90deg, var(--hue-work), var(--hue-about) 55%, var(--hue-ai));
-  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
-  padding-bottom: .12em; margin-bottom: -.12em; /* keep descenders (the y in strategy) inside the clipped gradient */
-}
+.h-hello h1 .soft { display: block; color: var(--muted); }
 
 .h-meta { display: flex; flex-wrap: wrap; gap: .5rem 2rem; margin: 1rem 0 0; }
 .h-meta > div { min-width: 0; }
@@ -153,7 +129,7 @@
   transition: transform .25s var(--ease), border-color .2s var(--ease), opacity .2s var(--ease);
 }
 .h-rail-ctl button:first-child .icon { transform: rotate(180deg); }
-.h-rail-ctl button:hover:not(:disabled) { border-color: var(--sec-ink); transform: translateY(-1px); }
+.h-rail-ctl button:hover:not(:disabled) { border-color: var(--line-strong); color: var(--text); }
 .h-rail-ctl button:disabled { opacity: .35; cursor: default; }
 
 /* ---------- Cards: one band of one height on every card ---------- */
@@ -163,17 +139,11 @@
 }
 .h-card .stat-chart { max-height: 100%; }
 .h-card .eyebrow { margin-bottom: .5rem; }
-.h-card .tile-about ~ .eyebrow, .h-card:has(.tile-about) .eyebrow { color: var(--hue-about); }
-.h-card:has(.tile-work) .eyebrow { color: var(--hue-work); }
-.h-card:has(.tile-ai) .eyebrow { color: var(--hue-ai); }
-.h-card:has(.tile-personal) .eyebrow { color: var(--hue-personal); }
 .h-card h3 { font-size: var(--fs-lead); line-height: 1.25; margin-bottom: .5rem; }
 .h-card > p { font-size: var(--fs-small); line-height: 1.5; }
 .h-card .card-arrow { font-size: var(--fs-small); }
 
-/* card-art needs its hue class set on the card for the tint. */
-.h-card .card-art { background: var(--tint); color: var(--ink); }
-.h-card:has(.card-art) { --ink: var(--sec-ink); --tint: var(--sec-tint); }
+/* Result bands take the section's tint from the pane. Card art uses its own pigments (site.css). */
 .h-pane[data-sec="about"] .h-card { --ink: var(--hue-about); --tint: var(--hue-about-bg); }
 .h-pane[data-sec="work"] .h-card { --ink: var(--hue-work); --tint: var(--hue-work-bg); }
 .h-pane[data-sec="ai"] .h-card { --ink: var(--hue-ai); --tint: var(--hue-ai-bg); }
@@ -185,15 +155,14 @@
 
 /* A band that is a photo or a screenshot. */
 .h-photo { padding: 0; align-items: stretch; overflow: hidden; }
-.h-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
+.h-photo img { width: 100%; height: 100%; object-fit: cover; }
 .h-screen img { object-position: 50% 0; }
-.h-card:has(a.card-link:hover) .h-photo img { transform: scale(1.04); }
 
 .h-steps { list-style: none; margin: 0 0 .5rem; padding: 0; display: grid; gap: .25rem; }
 .h-steps li { display: grid; grid-template-columns: 3.6rem 1fr; gap: .5rem; font-size: var(--fs-small); line-height: 1.35; color: var(--text); }
-.h-steps li span { color: var(--hue-about); font-weight: 600; font-variant-numeric: tabular-nums; }
+.h-steps li span { color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
 
-.h-last { border-style: dashed; border-color: var(--line-strong); background: color-mix(in srgb, var(--surface) 70%, transparent); }
+.h-last { background: var(--surface-2); border-color: transparent; }
 
 /* ---------- Contact and footer ---------- */
 .h-contact { min-height: 60vh; border-bottom: 0; }
@@ -221,7 +190,7 @@
   .h-top-name img { width: 2rem; height: 2rem; border-radius: var(--radius-sm); object-fit: cover; object-position: 50% 20%; }
   .h-top-name span { display: flex; flex-direction: column; min-width: 0; }
   .h-top-name b { font-size: var(--fs-small); line-height: 1.15; }
-  .h-top-name small { color: var(--sec-ink); font-size: var(--fs-label); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .h-top-name small { color: var(--muted); font-size: var(--fs-label); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .h-menu-btn {
     display: inline-flex; align-items: center; gap: .5rem; flex: none;
     padding: .5rem .75rem; border-radius: 99px; border: 1px solid var(--line-strong);
@@ -257,7 +226,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .h-subs, .h-tab, .h-side, .home-tabs::after { transition: none; }
+  .h-subs, .h-tab, .h-side { transition: none; }
   .h-rail { scroll-behavior: auto; }
 }
 @media print {

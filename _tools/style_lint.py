@@ -23,8 +23,10 @@ LETTER_SPACING = {"-0.02em", "-0.01em", "0", ".1em", "normal", "inherit"}
 RADII = {"var(--radius)", "var(--radius-sm)", "99px", "50%", "0", "inherit"}
 SPACING_REM = {0, .25, .5, .75, 1, 1.5, 2, 3, 4, 6}         # the spacing scale, in rem
 TOKEN_BLOCKS = {":root", ':root[data-theme="dark"]', ":root:not([data-theme])"}
-# Gradients are allowed only for the two-tone page title, the wallpaper tint and link underlines.
-GRADIENT_OK = re.compile(r"\.soft|^body(::before)?$|\.home-tabs::after|h[1-4] a\b")
+# Gradients are allowed only for link underlines (the wallpaper's fade is a mask, which is not checked).
+GRADIENT_OK = re.compile(r"h[1-4] a\b")
+# Cards are flat (Dec 2026, editorial): no shadow on a card, nothing lifts, tilts or zooms on hover.
+CARD_SEL = re.compile(r"\.(card|featured|h-card|pf-path|nri-card|h-tab)\b")
 
 COPY_GLOBS = ["*.md", "ai/*.md", "personal/*.md", "work/*.md", "_posts/*.md",
               "_data/*.yml", "_includes/*.html", "_layouts/*.html"]
@@ -99,19 +101,25 @@ def check_css(path):
                 if not all(p in RADII for p in parts):
                     report(path, line, f"border-radius {val_nc} in '{sel}': use var(--radius-sm), var(--radius), 99px or 50%")
             elif prop == "box-shadow":
-                ok = val_nc in ("none",) or re.fullmatch(r"var\(--shadow(-lift)?\)", val_nc) or all(
-                    re.match(r"\s*(inset\s+)?0 0 0 [\d.]+px\s+var\(--[a-z0-9-]+\)\s*$", p) for p in val_nc.split(","))
+                ring = all(re.match(r"\s*(inset\s+)?0 0 0 [\d.]+px\s+var\(--[a-z0-9-]+\)\s*$", p) for p in val_nc.split(","))
+                ok = val_nc == "none" or ring or val_nc == "var(--shadow)"
                 if not ok:
-                    report(path, line, f"box-shadow in '{sel}': use var(--shadow), var(--shadow-lift) or a 0 0 0 ring")
+                    report(path, line, f"box-shadow in '{sel}': use var(--shadow) or a 0 0 0 ring")
+                elif val_nc == "var(--shadow)" and CARD_SEL.search(sel):
+                    report(path, line, f"box-shadow on '{sel}': cards are flat, use a hairline")
             elif re.match(r"(padding|margin|gap|row-gap|column-gap)(-|$)", prop):
                 for n in re.findall(r"(?<![\w.])-?(\d*\.?\d+)rem", val_nc):
                     if float(n) not in SPACING_REM:
                         report(path, line, f"{prop} {n}rem in '{sel}': off the spacing scale (0 .25 .5 .75 1 1.5 2 3 4 6)")
+            if prop.startswith("border") and re.search(r"\b(dashed|dotted)\b", val_nc):
+                report(path, line, f"{prop} {val_nc} in '{sel}': borders are solid hairlines or nothing")
+            if prop == "transform" and ":hover" in sel and val_nc != "none" and not re.fullmatch(r"translateX\([^)]*\)", val_nc) and ".icon" not in sel:
+                report(path, line, f"hover transform {val_nc} in '{sel}': nothing lifts, tilts or zooms on hover (an arrow may nudge sideways)")
             if not in_print and not prop.endswith("mask") and re.search(r"#[0-9a-fA-F]{3,8}\b|\brgba?\(|\bhsla?\(", val_nc):
                 report(path, line, f"raw colour in '{sel}' ({prop}): use a colour token from :root")
             if "gradient(" in val_nc and not prop.endswith("mask") and not GRADIENT_OK.search(sel) \
                     and "currentColor, currentColor" not in val_nc:
-                report(path, line, f"gradient in '{sel}': gradients are only for the two-tone title and the wallpaper")
+                report(path, line, f"gradient in '{sel}': no gradients (only the wallpaper mask and link underlines)")
 
 
 # ---- Illustrations -------------------------------------------------------------------------

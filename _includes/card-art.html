@@ -1,7 +1,7 @@
 {%- comment -%}
   Small illustration band at the top of a card. Usage:
   {% include card-art.html name="poster-briefcase" hue="work" %}
-  Colours come from the section hue (--ink / --tint), so light and dark themes both work.
+  Drawn in currentColor; site.css recolours the layers into the section's pigment set with contour lines (contour relief).
   Every entry is a "layered poster" (STYLE_GUIDE.md, Illustrations), drawn with
   _tools/illustrations/poster.py. Only poster-* names belong here; the style check fails otherwise.
 {%- endcomment -%}

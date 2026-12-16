@@ -1,0 +1,14 @@
+{%- comment -%}
+  Contour patterns for the layered posters (contour relief, Dec 2026). Included once per page by
+  the default and home layouts; site.css fills poster hills with url(#topo-<section>-<layer>).
+  Each pattern is the layer's pigment with faint contour lines on top.
+{%- endcomment -%}
+<svg class="art-defs" aria-hidden="true" focusable="false"><defs>
+<path id="topo-lines" fill="none" stroke-width=".9" style="stroke: var(--topo-line)" d="{% for y in (0..20) %}{% assign yy = y | times: 6 | plus: 4 %}M-10 {{ yy }} Q30 {{ yy | minus: 5 }} 70 {{ yy }} T150 {{ yy }} T230 {{ yy }} T310 {{ yy }} {% endfor %}"/>
+{%- assign sets = "about:mist:sage:slate,work:lilac:sage:slate,ai:lilac:sage:plum,personal:mist:sage:moss" | split: "," -%}
+{%- for set in sets -%}{%- assign p = set | split: ":" -%}
+<pattern id="topo-{{ p[0] }}-far" patternUnits="userSpaceOnUse" width="300" height="126"><rect width="300" height="126" style="fill: var(--pig-{{ p[1] }})"/><use href="#topo-lines"/></pattern>
+<pattern id="topo-{{ p[0] }}-near" patternUnits="userSpaceOnUse" width="300" height="126"><rect width="300" height="126" style="fill: var(--pig-{{ p[2] }})"/><use href="#topo-lines"/></pattern>
+<pattern id="topo-{{ p[0] }}-ground" patternUnits="userSpaceOnUse" width="300" height="126"><rect width="300" height="126" style="fill: var(--pig-{{ p[3] }})"/><use href="#topo-lines"/></pattern>
+{%- endfor %}
+</defs></svg>

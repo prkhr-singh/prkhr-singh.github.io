@@ -1,6 +1,6 @@
 # Style guide
 
-The rules every page on prakharsingh.com follows. Approved by Prakhar on 15 Dec 2026.
+The rules every page on prakharsingh.com follows. Approved by Prakhar on 15 Dec 2026, look updated on 16 Dec 2026 (warm paper, calm editorial, contour-relief posters).
 Check this before any design or copy change. `python3 _tools/style_lint.py` enforces most of it, locally and on every pull request.
 
 ## Five rules everything else follows
@@ -11,7 +11,7 @@ Check this before any design or copy change. `python3 _tools/style_lint.py` enfo
 4. **Space instead of decoration.** Whitespace separates things before borders, boxes, pills, shadows or gradients do.
 5. **Cut by default.** When unsure whether something stays, remove it.
 
-Identity guard: the site stays cool and blue (mist blue, navy, section hues). No cream or beige backgrounds, and no layouts lifted from any brand's site.
+Identity guard: warm paper and CV navy, with the contour wallpaper and contour-relief posters as the signature. Colour lives in the illustrations, not in the UI. No layouts or exact colours lifted from any brand's site.
 
 ## Type
 
@@ -30,30 +30,33 @@ Two families, seven sizes, three weights. Source Serif 4 is for headings and big
 - Weights: 400, 520 (serif headings) and 600 (Inter emphasis, labels, buttons). Nothing else.
 - Letter-spacing: -0.02em (h1, display), -0.01em (h2), 0, or .1em (labels).
 - No font size outside the table. Use `font-size: var(--fs-…)`, never a px or rem value. SVG text inside a drawn chart is the one exception.
-- The two-tone `<span class="soft">` is for page titles only, never card or section titles.
+- The two-tone `<span class="soft">` (second half in `--muted` ink, never a gradient) is for page titles only, never card or section titles.
 - Italics only for book and publication names.
 
 ## Colour
 
-Mostly neutrals, one accent, four section hues. Every colour is a token from the top of `assets/css/site.css`. No hex or rgba values anywhere else.
+Mostly neutrals, one accent, muted section hues and an illustration pigment set. Every colour is a token from the top of `assets/css/site.css`. No hex or rgba values anywhere else.
 
 | Role | Token | Where it may appear |
 | --- | --- | --- |
-| Background | `--bg` (mist blue #f2f5f9) | Page only |
+| Background | `--bg` (warm paper #f6f4ef) | Page only |
 | Surface | `--surface`, `--surface-2` | Cards, nav, inputs |
 | Text | `--text`, `--muted`, `--faint` | Headings and body, then meta and captions |
 | Lines | `--line`, `--line-strong` | Hairlines and card borders |
 | Accent | `--accent` (navy #1f3a5f) | Links, buttons, focus |
-| About | `--hue-about`, `--hue-about-bg` (navy) | About tiles, art |
-| Work | `--hue-work`, `--hue-work-bg` (teal) | Work tiles, art, result bands |
-| Personal | `--hue-personal`, `--hue-personal-bg` (terracotta) | Personal tiles, art, map glows, travel and hikes stats |
-| AI | `--hue-ai`, `--hue-ai-bg` (violet) | Things I'm building tiles, art |
+| About | `--hue-about`, `--hue-about-bg` (navy) | Data and highlights in About |
+| Work | `--hue-work`, `--hue-work-bg` (teal) | Work result bands |
+| Personal | `--hue-personal`, `--hue-personal-bg` (olive) | Map dots, travel and hikes stats |
+| AI | `--hue-ai`, `--hue-ai-bg` (violet) | Data and highlights in Things I'm building |
+| Illustration | `--art-paper`, `--art-ink`, `--pig-*` (ochre, rose, mist, lilac, sage, slate, plum, moss) | Card illustrations only |
 | Fixed | `--navy`, `--on-navy`, `--on-photo`, `--scrim` | Contact band, text over photos, lightbox |
 
-- Rough share on any screen: 85% neutrals, 10% the section's own hue, 5% navy.
+- Rough share on any screen: 85% neutrals, 10% illustration pigments, 5% navy.
+- UI chrome stays neutral: eyebrows, tabs, icons, headings and labels use `--text`, `--muted` or `--faint`. Section colour appears in art, result bands and data.
 - One hue per section. A card takes its section's hue and never mixes two.
-- Gradients only for the two-tone page title and the faint wallpaper tint. No gradient fills on cards, buttons or bands.
-- Shadows: `var(--shadow)` at rest and `var(--shadow-lift)` on hover. Focus and selection rings (`0 0 0 Npx var(--x)`) are fine.
+- No gradients: no gradient text, fills or washes. The wallpaper's fade is a mask, and link underlines use a flat `currentColor` gradient.
+- Cards are flat: a hairline and no shadow. `var(--shadow)` is only for things that float over content (map pins, menus). Focus and selection rings (`0 0 0 Npx var(--x)`) are fine.
+- Hover changes a border or text colour, or nudges an arrow sideways. Nothing lifts, tilts or zooms.
 - Check every change in light and dark themes.
 
 ## Spacing and layout
@@ -75,7 +78,7 @@ Padding, margin and gap in rem come from one scale: **0, .25, .5, .75, 1, 1.5, 2
 - Three widths only, set by front matter `width:`. `text` (44rem) for reading pages, `home` (72rem) for landing pages, `wide` (80rem) for maps, galleries and the portfolio.
 - Space between groups is at least twice the space inside a group.
 - Corners: `var(--radius-sm)` (8px) for small things, `var(--radius)` (14px) for cards, `99px` for chips and buttons, `50%` for circles.
-- Borders are hairlines (`1px solid var(--line)`) or nothing. A card has a hairline or a shadow, not both.
+- Borders are solid hairlines (`1px solid var(--line)`) or nothing. No dashed or dotted lines.
 - Phone: one column for reading, card padding 1rem, and no page longer than about six screens.
 
 ## Page templates
@@ -112,13 +115,15 @@ The eyebrow is the section name (`About`, `Work`, `Personal`, `Building`). Story
 | Buttons | `.button` (navy), `.button.secondary` (outline) | At most one primary per screen |
 | Expandable rows | `.folds` > `details.fold` with `.fold-title` and `.fold-body` | Long text lives here, not on the page |
 | Story band | `<div class="story-art">` around a `card-art.html` poster | The one hero visual on a story page with no screenshot |
-| Section tile | `.tile.tile-<section>` | Next to section headings only. Never inside a card that already has a band |
+| Section icon | `.tile.tile-<section>` | A plain line icon in muted ink next to section headings. No tinted box. Never inside a card that already has a band |
 
-Card body is always: eyebrow (`--fs-label`, section hue), title (`--fs-lead`), one line (`--fs-small`, muted, 15 words or fewer), link text.
+Card body is always: eyebrow (`--fs-label`, muted), title (`--fs-lead`), one line (`--fs-small`, muted, 15 words or fewer), link text.
 
 ## Illustrations: layered poster
 
 One style, everywhere a card has no photo, screenshot or figure. Every entry in `_includes/card-art.html` is a `poster-*`. The drawing spec is in AGENTS.md under "Illustrations" and the generator is `_tools/illustrations/poster.py`.
+
+**Contour relief** (16 Dec 2026). The posters are still drawn in one colour at set opacities. `site.css` turns each layer into a muted pigment: the sun takes ochre or rose, far hills mist or lilac, near hills sage, the ground slate, plum or moss, by section. The hills carry faint contour lines (patterns in `_includes/art-defs.html`) that echo the wallpaper. The subject is solid `--art-ink`, and cut-outs show `--art-paper`. The art stays a light print in dark mode. Keep the layer opacities from the drawing spec, or a layer won't pick up its pigment.
 
 Picking the band for a card, in this order:
 
@@ -159,7 +164,7 @@ Short, plain, first person, specific. It should read like Prakhar explaining his
 
 `python3 _tools/style_lint.py` (needs PyYAML for the card-length checks) runs on every pull request and push to main through `.github/workflows/style-check.yml`. It fails on:
 
-- CSS: a font size that isn't a `--fs-*` token, a weight, letter-spacing, radius, shadow or rem spacing value off the lists above, a raw colour outside the token blocks, or a gradient outside the allowed places.
+- CSS: a font size that isn't a `--fs-*` token, a weight, letter-spacing, radius, shadow or rem spacing value off the lists above, a shadow on a card, a dashed or dotted border, a hover that lifts, tilts or zooms, a raw colour outside the token blocks, or any gradient besides link underlines.
 - Illustrations: any `card-art.html` entry that isn't a `poster-*`, or a reference to a drawing that doesn't exist.
 - Copy: em dashes, semicolons, avoided words, titles and headings not in sentence case, ledes over 15 words, and card titles and lines over their limits in `_data/home.yml`, `_data/work_featured.yml` and `_data/ai_experiments.yml`.
 
