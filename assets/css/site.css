@@ -563,6 +563,51 @@ html:not(.js) .filters { display: none; }
 .js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .7s var(--ease), transform .7s var(--ease); transition-delay: var(--delay, 0s); }
 .js .reveal.is-visible { opacity: 1; transform: none; }
 
+/* Poster motion (Dec 2026, STYLE_GUIDE.md "Motion"). Posters drawn with class hooks
+   (_tools/illustrations/poster.py) play once, about 3.5s, when they scroll into view and again on
+   hover or focus, then rest on the still poster. site.js adds .is-armed (hold the opening pose)
+   and .is-playing. Nothing loops. Without JS or with reduced motion the poster stays still. */
+.poster-motion * { transform-box: fill-box; }
+.poster-motion.is-armed :is(.m-sun, .m-far, .m-near, .m-ground, .m-train, .m-smoke circle, .m-flag, .m-trail, .m-hiker, .m-step, .m-boat, .m-rock, .m-wave, .m-birds) {
+  animation-duration: 3.4s; animation-timing-function: var(--ease); animation-fill-mode: both; animation-play-state: paused;
+}
+.poster-motion.is-playing :is(.m-sun, .m-far, .m-near, .m-ground, .m-train, .m-smoke circle, .m-flag, .m-trail, .m-hiker, .m-step, .m-boat, .m-rock, .m-wave, .m-birds) { animation-play-state: running; }
+/* Every poster: the sun rises and the hills settle */
+.poster-motion.is-armed .m-sun { animation-name: pm-sun; animation-duration: 3.6s; }
+.poster-motion.is-armed .m-far { animation-name: pm-far; }
+.poster-motion.is-armed .m-near { animation-name: pm-near; }
+@keyframes pm-sun { from { transform: translateY(22px); opacity: .35; } }
+@keyframes pm-far { from { transform: translateY(9px); } }
+@keyframes pm-near { from { transform: translateY(4px); } }
+/* Railway: the train rolls in and brakes, steam puffs rise one by one */
+.poster-motion.is-armed .m-train { animation-name: pm-train; animation-duration: 3.2s; animation-timing-function: cubic-bezier(.3, .6, .25, 1); }
+.poster-motion.is-armed .m-smoke circle { animation-name: pm-puff; animation-duration: 1.6s; transform-origin: 50% 100%; }
+.poster-motion.is-armed .m-smoke circle:nth-child(1) { animation-delay: 1.5s; }
+.poster-motion.is-armed .m-smoke circle:nth-child(2) { animation-delay: 1.9s; }
+.poster-motion.is-armed .m-smoke circle:nth-child(3) { animation-delay: 2.3s; }
+@keyframes pm-train { from { transform: translateX(-90px); } }
+@keyframes pm-puff { from { transform: translate(6px, 10px) scale(.3); opacity: 0; } }
+/* Hike: the trail fades in, the hiker climbs a few steps, the summit flag flutters and falls still */
+.poster-motion.is-armed .m-trail { animation-name: pm-fade; animation-duration: 2.4s; }
+.poster-motion.is-armed .m-hiker { animation-name: pm-climb; animation-timing-function: cubic-bezier(.35, .5, .3, 1); }
+.poster-motion.is-armed .m-step { animation-name: pm-step; animation-duration: 3s; animation-timing-function: ease-in-out; }
+.poster-motion.is-armed .m-flag { animation-name: pm-flag; animation-timing-function: ease-out; transform-origin: 0 50%; }
+@keyframes pm-fade { from { opacity: 0; } }
+@keyframes pm-climb { from { transform: translate(-22px, 16px); } }
+@keyframes pm-step { 0%, 20%, 40%, 60%, 80%, 100% { transform: none; } 10%, 30%, 50%, 70% { transform: translateY(-1.2px); } }
+@keyframes pm-flag { 15% { transform: skewY(-10deg) scaleX(.85); } 35% { transform: skewY(7deg) scaleX(.95); } 55% { transform: skewY(-4deg) scaleX(.92); } 75% { transform: skewY(2deg); } }
+/* Sail: the boat drifts in and rocks to rest, waves roll, the birds glide across */
+.poster-motion.is-armed .m-boat { animation-name: pm-boat; animation-duration: 3.6s; }
+.poster-motion.is-armed .m-rock { animation-name: pm-rock; animation-duration: 3.6s; animation-timing-function: ease-in-out; transform-origin: 50% 100%; }
+.poster-motion.is-armed .m-wave { animation-name: pm-wave; }
+.poster-motion.is-armed .m-wave-2 { animation-delay: .25s; }
+.poster-motion.is-armed .m-wave-3 { animation-delay: .5s; }
+.poster-motion.is-armed .m-birds { animation-name: pm-birds; animation-duration: 4s; animation-timing-function: cubic-bezier(.25, .6, .3, 1); }
+@keyframes pm-boat { from { transform: translateX(-46px); } }
+@keyframes pm-rock { 0% { transform: rotate(-4deg); } 25% { transform: rotate(3deg) translateY(1px); } 50% { transform: rotate(-2deg); } 75% { transform: rotate(1deg) translateY(.5px); } 100% { transform: none; } }
+@keyframes pm-wave { from { transform: translateX(-18px); opacity: 0; } }
+@keyframes pm-birds { 0% { transform: translate(-60px, 14px); } 15% { transform: translate(-48px, 11px) scaleY(.5); } 30% { transform: translate(-36px, 8px); } 45% { transform: translate(-25px, 5px) scaleY(.6); } 60% { transform: translate(-14px, 3px); } }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .js .reveal { opacity: 1; transform: none; }
@@ -677,6 +722,11 @@ body::before {
 .card-art svg :is([fill-opacity=".22"], :not(circle)[fill-opacity=".14"]) { fill: url(#topo-about-near) var(--pig-sage); fill-opacity: 1; }
 .card-art svg :is([fill-opacity=".3"], [fill-opacity="0.3"], [fill-opacity=".32"], [fill-opacity="0.32"]) { fill: url(#topo-about-ground) var(--pig-slate); fill-opacity: 1; }
 .card-art.tile-work, .card-art.tile-personal { --pig-sun: var(--pig-rose); }
+/* The same layer pigments as variables, for posters that carry their own contour pattern (Motion, below). */
+.card-art { --pig-far: var(--pig-mist); --pig-near: var(--pig-sage); --pig-ground: var(--pig-slate); }
+.card-art.tile-work { --pig-far: var(--pig-lilac); }
+.card-art.tile-ai { --pig-far: var(--pig-lilac); --pig-ground: var(--pig-plum); }
+.card-art.tile-personal { --pig-ground: var(--pig-moss); }
 .card-art.tile-work svg :is([fill-opacity=".12"], [fill-opacity=".1"], [fill-opacity=".18"], [fill-opacity="0.18"]) { fill: url(#topo-work-far) var(--pig-lilac); }
 .card-art.tile-work svg :is([fill-opacity=".22"], :not(circle)[fill-opacity=".14"]) { fill: url(#topo-work-near) var(--pig-sage); }
 .card-art.tile-work svg :is([fill-opacity=".3"], [fill-opacity="0.3"], [fill-opacity=".32"], [fill-opacity="0.32"]) { fill: url(#topo-work-ground) var(--pig-slate); }

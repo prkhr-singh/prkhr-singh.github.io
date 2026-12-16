@@ -86,5 +86,39 @@ P['poster-cv']=svg(sky((240,30,16))+ground()+rect(118,12,64,90,4)+rect(136,8,28,
 P['poster-toolbox']=svg(sky((240,30,18))+ground()+tree(56,100,.8,.5)+line('M128 58 L118 26',6)+'<circle cx="117" cy="22" r="8" fill="currentColor"/>'+cut('M113 14 L121 14 L119 23 L115 23Z')+line('M170 58 L178 30',5)+rect(166,20,26,10,2)+rect(104,58,92,8,3)+rect(110,66,80,36,4)+crect(110,72,80,3,0)+rect(142,44,16,6,3)+line('M138 58 V48 Q138 44 142 44 M162 58 V48 Q162 44 158 44',4)+crect(144,78,12,10,2)+birds([(212,26),(228,34)]))
 # Sukoon Plan: a wall calendar, a year of upkeep with the visit days marked.
 P['poster-calendar']=svg(sky((70,32,18))+ground()+line('M150 6 L128 22 M150 6 L172 22',1.6,.6)+circ(150,6,2.4)+rect(106,20,88,80,4)+crect(112,36,76,58,2)+''.join(ccirc(122+i*14,20,3) for i in range(5))+''.join(rect(116+c*18,40+r*13,14,9,1,.4) for r in range(4) for c in range(4))+''.join(rect(116+c*18,40+r*13,14,9,1) for c,r in [(1,0),(3,1),(0,2),(2,3)])+tree(244,100,.85,.55)+birds([(220,26),(236,34)]))
+
+# ---------- Motion (Dec 2026, STYLE_GUIDE.md "Motion") ----------
+# A few posters carry class hooks so site.css can play them once when they scroll into view
+# (and again on hover), then rest on the still poster. Motion only adds classes and a per-poster
+# copy of the contour pattern whose lines drift (SMIL, started by site.js). The drawing is unchanged.
+import re
+def _els(s): return re.findall(r'<g[^>]*>.*?</g>|<(?:circle|path|rect)[^>]*/>', s[s.find('>')+1:-6], re.S)
+def _cls(e, c): return re.sub(r'^<(\w+)', lambda m: f'<{m.group(1)} class="{c}"', e)
+def _hill(e, pid, c): return re.sub(r'^<(\w+)', lambda m: f'<{m.group(1)} class="{c}" style="fill: url(#{pid})"', e)
+_lines=''.join(f'M-30 {y*6+4} Q10 {y*6-1} 50 {y*6+4} T130 {y*6+4} T210 {y*6+4} T290 {y*6+4} T370 {y*6+4} ' for y in range(21))
+def _topo(pid, layer, drift):
+    # Same lines as _includes/art-defs.html; the pigment comes from --pig-<layer> set per section in site.css.
+    return (f'<pattern id="{pid}" patternUnits="userSpaceOnUse" width="300" height="126">'
+            f'<rect width="300" height="126" style="fill: var(--pig-{layer})"/>'
+            f'<path d="{_lines}" transform="translate({-drift} 0)" fill="none" stroke-width=".9" style="stroke: var(--topo-line)">'
+            f'<animateTransform attributeName="transform" type="translate" from="{-drift} 0" to="0 0" dur="3.6s" begin="indefinite" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".2 .7 .2 1"/></path></pattern>')
+def _open(s, name): return s[:s.find('>')] + f' class="poster-motion" data-motion="{name}">'
+def motion(name, s):
+    e = _els(s)
+    if name == 'railway':
+        d = _topo('pm-railway-far','far',24)+_topo('pm-railway-near','near',14)+_topo('pm-railway-ground','ground',8)
+        b = (_cls(e[0],'m-sun')+_hill(e[1],'pm-railway-far','m-far')+_hill(e[2],'pm-railway-near','m-near')+_hill(e[3],'pm-railway-ground','m-ground')
+             +''.join(e[4:12])+'<g class="m-train">'+''.join(e[12:34])+'<g class="m-smoke">'+e[34]+'</g></g>')
+    elif name == 'hike':
+        d = _topo('pm-hike-far','far',24)
+        b = (_cls(e[0],'m-sun')+_hill(e[1],'pm-hike-far','m-far')+_cls(e[2],'m-near')+e[3]+e[4]+f'<g class="m-flag">{e[5]}</g>'+e[6]
+             +_cls(e[7],'m-trail')+f'<g class="m-hiker"><g class="m-step">{e[8]}</g></g>')
+    elif name == 'sail':
+        d = _topo('pm-sail-sea','near',30)
+        b = (_cls(e[0],'m-sun')+_hill(e[1],'pm-sail-sea','m-sea')+f'<g class="m-boat"><g class="m-rock">{"".join(e[2:5])}</g></g>'
+             +''.join(_cls(w, f'm-wave m-wave-{i+1}') for i, w in enumerate(e[5:8]))+f'<g class="m-birds">{e[8]}{e[9]}</g>')
+    return _open(s, name) + f'<defs>{d}</defs>' + b + '</svg>'
+for _n in ['railway', 'hike', 'sail']:
+    P[f'poster-{_n}'] = motion(_n, P[f'poster-{_n}'])
 json.dump(P,open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'poster.json'),'w'))
 print(len(P), list(P))

@@ -56,7 +56,7 @@ Mostly neutrals, one accent, muted section hues and an illustration pigment set.
 - One hue per section. A card takes its section's hue and never mixes two.
 - No gradients: no gradient text, fills or washes. The wallpaper's fade is a mask, and link underlines use a flat `currentColor` gradient.
 - Cards are flat: a hairline and no shadow. `var(--shadow)` is only for things that float over content (map pins, menus). Focus and selection rings (`0 0 0 Npx var(--x)`) are fine.
-- Hover changes a border or text colour, or nudges an arrow sideways. Nothing lifts, tilts or zooms.
+- Hover changes a border or text colour, or nudges an arrow sideways. Nothing lifts, tilts or zooms. Hovering a card may replay its poster's motion (see Motion).
 - Check every change in light and dark themes.
 
 ## Spacing and layout
@@ -134,6 +134,17 @@ Picking the band for a card, in this order:
 
 A poster's subject is one literal object a stranger would name in two seconds (a train, a telescope, a house with map pins). Never a chart or a fake app screen. One subject, one meaning: a subject used for one thing isn't reused for another.
 
+## Motion
+
+Added 16 Dec 2026. The site is calm, so motion is rare and slow.
+
+- Only posters move, and only posters drawn with motion hooks in `_tools/illustrations/poster.py` (now the railway, hike and sail). Pages and cards still just fade in with `.reveal`.
+- A poster plays once, in about 3.5 seconds with a slow ease-out, when it scrolls into view, and again when its card is hovered or focused. Then it rests on the still poster. Nothing loops.
+- The motion tells the poster's small story in a few moves: the sun rises, the hills settle, the subject arrives and stops (a train rolls in, a boat rocks to rest, a hiker climbs), small extras drift (steam, birds, waves, a flag), and the contour lines slide a little like a tide.
+- Things travel at most about a third of the poster's width. No bouncing, spinning, zooming or colour changes.
+- With reduced motion, or without JavaScript, the poster is simply the still image.
+- CSS: keyframes are named `pm-*` and live in the Motion part of `site.css`. Script: `site.js`.
+
 ## Voice and copy
 
 Short, plain, first person, specific. It should read like Prakhar explaining his work to a smart friend, with the facts doing the impressing.
@@ -166,6 +177,7 @@ Short, plain, first person, specific. It should read like Prakhar explaining his
 
 - CSS: a font size that isn't a `--fs-*` token, a weight, letter-spacing, radius, shadow or rem spacing value off the lists above, a shadow on a card, a dashed or dotted border, a hover that lifts, tilts or zooms, a raw colour outside the token blocks, or any gradient besides link underlines.
 - Illustrations: any `card-art.html` entry that isn't a `poster-*`, or a reference to a drawing that doesn't exist.
+- Motion: keyframes that aren't poster motion (`pm-*`), an animation that loops, or a missing reduced-motion block.
 - Copy: em dashes, semicolons, avoided words, titles and headings not in sentence case, ledes over 15 words, and card titles and lines over their limits in `_data/home.yml`, `_data/work_featured.yml` and `_data/ai_experiments.yml`.
 
 For a deliberate one-off in CSS, end the line with `/* style-ok: <reason> */`. If the same exception is needed twice, change this guide instead.

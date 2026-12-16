@@ -56,6 +56,33 @@
     items.forEach(function (el) { io.observe(el); });
   }
 
+  /* Poster motion (STYLE_GUIDE.md "Motion"). A poster with hooks plays once when it scrolls into
+     view and again on hover or focus of its card, then rests. Nothing runs with reduced motion. */
+  var posters = document.querySelectorAll('.poster-motion');
+  if (posters.length && !reduce && 'IntersectionObserver' in window) {
+    var playPoster = function (svg) {
+      var now = Date.now();
+      if (now - (svg._pmAt || 0) < 4200) return; // let a run finish before replaying
+      svg._pmAt = now;
+      svg.classList.remove('is-playing', 'is-armed');
+      void svg.getBoundingClientRect(); // restart the CSS animations
+      svg.classList.add('is-armed', 'is-playing');
+      svg.querySelectorAll('animateTransform').forEach(function (a) { try { a.beginElement(); } catch (e) {} });
+    };
+    var pio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) { playPoster(entry.target); pio.unobserve(entry.target); }
+      });
+    }, { threshold: 0.6 });
+    posters.forEach(function (svg) {
+      svg.classList.add('is-armed'); // hold the opening pose until it is seen
+      pio.observe(svg);
+      var card = svg.closest('.card, .h-card, a') || svg.parentNode;
+      card.addEventListener('mouseenter', function () { playPoster(svg); });
+      card.addEventListener('focusin', function () { playPoster(svg); });
+    });
+  }
+
   /* AI experiments: filter chips. State lives in the URL hash (e.g. /ai/#deck). */
   var filters = document.querySelector('[data-filters]');
   if (filters) {
