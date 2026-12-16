@@ -112,14 +112,12 @@ building:
     short: Sukoon
     lead: Every Australian home comes with a long inspection report and no plan. Sukoon makes one.
     cards:
-      - img: /assets/ai/sukoon/sukoon-jobs.jpg
-        alt: "Sukoon Jobs screen: jobs from the inspection, grouped by tradie with a price for each"
+      - art: poster-toolbox
         eyebrow: Jobs
         title: Every finding, grouped by who fixes it
         text: Each job is priced and grouped by tradie.
         url: /ai/sukoon/
-      - img: /assets/ai/sukoon/sukoon-plan.jpg
-        alt: "Sukoon Plan screen: upkeep as a monthly price, with the visits for each season"
+      - art: poster-calendar
         eyebrow: Plan
         title: A year of upkeep as one monthly price
         text: Seasonal visits, one monthly price.
