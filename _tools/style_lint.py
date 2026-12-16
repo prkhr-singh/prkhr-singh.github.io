@@ -267,10 +267,27 @@ def check_card_lengths():
                     report(rel, 0, f"{p} is {len(words(v))} words, limit {LIMITS[kind]}: {v[:60]!r}")
 
 
+# ---- Motion ----------------------------------------------------------------------------------
+def check_motion():
+    """Motion is poster motion only (STYLE_GUIDE.md, Motion): pm-* keyframes, played once, and
+    site.css keeps the reduced-motion switch."""
+    for path in CSS_FILES:
+        text = open(os.path.join(ROOT, path)).read()
+        for m in re.finditer(r"@keyframes\s+([\w-]+)", text):
+            if not m.group(1).startswith("pm-"):
+                report(path, text.count("\n", 0, m.start()) + 1, f"@keyframes {m.group(1)}: the only animation is poster motion (pm-*)")
+        for m in re.finditer(r"animation[\w-]*\s*:[^;]*\binfinite\b", text):
+            report(path, text.count("\n", 0, m.start()) + 1, "animation set to loop: poster motion plays once, then rests")
+    site = open(os.path.join(ROOT, "assets/css/site.css")).read()
+    if "prefers-reduced-motion: reduce" not in site:
+        report("assets/css/site.css", 0, "the prefers-reduced-motion block is missing")
+
+
 def main():
     for f in CSS_FILES:
         check_css(f)
     check_art()
+    check_motion()
     check_copy()
     check_card_lengths()
     if problems:
