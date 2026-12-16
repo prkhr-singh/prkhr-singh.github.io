@@ -125,10 +125,8 @@ title: Home
     <div class="h-rail" aria-label="{{ b.short }}">
       {%- for c in b.cards %}
       {%- assign ext = false -%}{%- if c.url contains "://" -%}{%- assign ext = true -%}{%- endif %}
-      <article class="card {% if c.img or c.stat %}has-stat{% else %}has-art{% endif %} h-card">
-        {%- if c.stat %}
-        {% include stat-band.html value=c.stat label=c.stat_label chart=c.chart count=c.chart_opts.count on=c.chart_opts.on hue="ai" %}
-        {%- elsif c.img %}
+      <article class="card {% if c.img %}has-stat{% else %}has-art{% endif %} h-card">
+        {%- if c.img %}
         <div class="stat-band h-photo h-screen tile-ai"><img src="{{ c.img | relative_url }}" alt="{{ c.alt }}" loading="lazy" decoding="async"></div>
         {%- else %}
         {% include card-art.html name=c.art hue="ai" %}
