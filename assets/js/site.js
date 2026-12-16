@@ -70,12 +70,23 @@
       svg.querySelectorAll('animateTransform').forEach(function (a) { try { a.beginElement(); } catch (e) {} });
     };
     var pio = new IntersectionObserver(function (entries) {
+      // Posters that come into view together (a row of cards) start one after another, left to right.
+      entries.filter(function (entry) { return entry.isIntersecting; })
+        .sort(function (a, b) { return a.boundingClientRect.left - b.boundingClientRect.left || a.boundingClientRect.top - b.boundingClientRect.top; })
+        .forEach(function (entry, i) {
+          pio.unobserve(entry.target);
+          setTimeout(function () { playPoster(entry.target); }, Math.min(i, 4) * 400);
+        });
+    }, { threshold: 0.15 });
+    // Hold the opening pose only for posters about to scroll in. Posters that are never seen
+    // (hidden panes, the far end of a row) stay as the still poster.
+    var aio = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
-        if (entry.isIntersecting) { playPoster(entry.target); pio.unobserve(entry.target); }
+        if (entry.isIntersecting) { if (!entry.target._pmAt) entry.target.classList.add('is-armed'); aio.unobserve(entry.target); }
       });
-    }, { threshold: 0.6 });
+    }, { rootMargin: '30% 30%' });
     posters.forEach(function (svg) {
-      svg.classList.add('is-armed'); // hold the opening pose until it is seen
+      aio.observe(svg);
       pio.observe(svg);
       var card = svg.closest('.card, .h-card, a') || svg.parentNode;
       card.addEventListener('mouseenter', function () { playPoster(svg); });

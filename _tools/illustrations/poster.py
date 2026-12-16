@@ -88,37 +88,98 @@ P['poster-toolbox']=svg(sky((240,30,18))+ground()+tree(56,100,.8,.5)+line('M128 
 P['poster-calendar']=svg(sky((70,32,18))+ground()+line('M150 6 L128 22 M150 6 L172 22',1.6,.6)+circ(150,6,2.4)+rect(106,20,88,80,4)+crect(112,36,76,58,2)+''.join(ccirc(122+i*14,20,3) for i in range(5))+''.join(rect(116+c*18,40+r*13,14,9,1,.4) for r in range(4) for c in range(4))+''.join(rect(116+c*18,40+r*13,14,9,1) for c,r in [(1,0),(3,1),(0,2),(2,3)])+tree(244,100,.85,.55)+birds([(220,26),(236,34)]))
 
 # ---------- Motion (Dec 2026, STYLE_GUIDE.md "Motion") ----------
-# A few posters carry class hooks so site.css can play them once when they scroll into view
-# (and again on hover), then rest on the still poster. Motion only adds classes and a per-poster
-# copy of the contour pattern whose lines drift (SMIL, started by site.js). The drawing is unchanged.
-import re
-def _els(s): return re.findall(r'<g[^>]*>.*?</g>|<(?:circle|path|rect)[^>]*/>', s[s.find('>')+1:-6], re.S)
-def _cls(e, c): return re.sub(r'^<(\w+)', lambda m: f'<{m.group(1)} class="{c}"', e)
-def _hill(e, pid, c): return re.sub(r'^<(\w+)', lambda m: f'<{m.group(1)} class="{c}" style="fill: url(#{pid})"', e)
+# Every poster carries class hooks so site.css can play it once when it scrolls into view (and again
+# on hover), then rest on the still poster. The drawing is unchanged: motion only adds classes, wraps
+# a few parts in <g> and gives the far hill its own copy of the contour pattern, whose lines drift
+# (SMIL, started by site.js). Shared moves are found automatically: sun, hills, birds, smoke and
+# bubbles, dotted paths, waves. Each poster's own move is listed in MOVES by element index
+# (print them with: python3 -I poster.py --list <name>).
+import re, sys
+def _els(s):
+    """Top-level elements of a poster svg (nested groups and clip paths stay whole)."""
+    body = s[s.find('>')+1:-6]; out = []; depth = 0; start = 0
+    for m in re.finditer(r'<(/?)(\w+)[^>]*?(/?)>', body):
+        if m.group(1): depth -= 1
+        elif not m.group(3): depth += 1
+        if depth == 0: out.append(body[start:m.end()]); start = m.end()
+    assert ''.join(out) == body
+    return out
 _lines=''.join(f'M-30 {y*6+4} Q10 {y*6-1} 50 {y*6+4} T130 {y*6+4} T210 {y*6+4} T290 {y*6+4} T370 {y*6+4} ' for y in range(21))
-def _topo(pid, layer, drift):
-    # Same lines as _includes/art-defs.html; the pigment comes from --pig-<layer> set per section in site.css.
+def _topo(pid, drift=24):
+    # Same lines as _includes/art-defs.html; the pigment comes from --pig-far, set per section in site.css.
     return (f'<pattern id="{pid}" patternUnits="userSpaceOnUse" width="300" height="126">'
-            f'<rect width="300" height="126" style="fill: var(--pig-{layer})"/>'
+            f'<rect width="300" height="126" style="fill: var(--pig-far)"/>'
             f'<path d="{_lines}" transform="translate({-drift} 0)" fill="none" stroke-width=".9" style="stroke: var(--topo-line)">'
             f'<animateTransform attributeName="transform" type="translate" from="{-drift} 0" to="0 0" dur="3.6s" begin="indefinite" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".2 .7 .2 1"/></path></pattern>')
-def _open(s, name): return s[:s.find('>')] + f' class="poster-motion" data-motion="{name}">'
+def _g(cls, inner, d=None): return f'<g class="{cls}"' + (f' style="--pm-d: {d:g}s"' if d is not None else '') + f'>{inner}</g>'
+def _tag(e, cls, d=None):
+    if ' transform=' in e.split('>')[0] or e.startswith('<g'): return _g(cls, e, d)
+    return re.sub(r'^<(\w+)', lambda m: f'<{m.group(1)} class="{cls}"' + (f' style="--pm-d: {d:g}s"' if d is not None else ''), e)
+def _op(e):
+    m = re.match(r'<\w+[^>]*?fill-opacity="([\d.]+)"', e); return float(m.group(1)) if m else None
+def stag(idx, cls, base=.7, step=.15): return [(i, i, cls, round(base + k*step, 2)) for k, i in enumerate(idx)]
+def one(a, b, cls, d=None): return [(a, b, cls, d)]
+# Per poster: (first, last, class, delay). Ranges are contiguous, so layer order never changes.
+# Classes: m-pop (fades up into place), m-grow (rises from its base), m-drop (settles from above),
+# m-lift (rises out from behind), m-drive (rolls in from the left), m-tilt / m-sway (rocks to rest),
+# m-flag (flutters), m-climb (walks a few steps up), m-lower (a crane load lowers), m-drift (slides in).
+MOVES = {
+  'railway': one(12, 33, 'm-train'),
+  'hike': one(5, 5, 'm-flag') + one(8, 8, 'm-climb'),
+  'sail': one(2, 4, 'm-boat'),
+  'campus': stag([10, 12, 14, 16, 18, 20], 'm-pop', .8, .12) + stag([11, 13, 15, 17, 19, 21], 'm-pop', 1.0, .12) + one(9, 9, 'm-pop', 1.8),
+  'crossroads': one(9, 12, 'm-sway'),
+  'melbourne': one(4, 4, 'm-fly') + stag([5], 'm-pop', 2.2) + stag(range(6, 13), 'm-grow', .5, .12),
+  'house-pins': stag([6, 7, 8], 'm-drop', .8, .25),
+  'deck': stag(range(7, 12), 'm-grow', .8, .15),
+  'telescope': one(12, 12, 'm-tilt'),
+  'next-jobs': stag(range(14, 24), 'm-pop', .9, .1),
+  'republic': stag([5, 6, 7, 10, 9, 8], 'm-pop', .6, .15),
+  'steps': one(6, 6, 'm-climb') + one(8, 8, 'm-flag'),
+  'network': stag([4, 7, 16, 10, 13], 'm-pop', .8, .2),
+  'bridge': one(15, 16, 'm-lower'),
+  'car': one(6, 6, 'm-drive'),
+  'room': one(8, 9, 'm-tilt'),
+  'houses': stag([4, 5, 6], 'm-pop', .5, .2) + one(7, 7, 'm-drift'),
+  'apartment': stag(range(6, 18), 'm-pop', .7, .08),
+  'browser': stag([6, 7, 8], 'm-pop', .5, .1) + stag(range(9, 15), 'm-pop', 1.0, .15) + one(17, 18, 'm-lower'),
+  'self': stag([4, 5, 6], 'm-pop', .7, .3),
+  'rubric': stag([14, 15, 16], 'm-pop', 1.0, .35),
+  'run': one(7, 7, 'm-climb'),
+  'read': stag([9, 10], 'm-pop', 1.0, .3) + one(11, 11, 'm-pop', 1.6),
+  'write': one(7, 7, 'm-pop', .5) + stag(range(9, 16), 'm-pop', 1.0, .14),
+  'road': stag([6, 8], 'm-grow', .8, .3) + stag([7, 9], 'm-pop', 1.1, .3),
+  'briefcase': one(4, 9, 'm-drop'),
+  'flask': stag([6, 7], 'm-bubble', .6, .4),
+  'globe': stag([5, 6, 7], 'm-drift', .4, .2),
+  'cv': one(6, 6, 'm-pop', .6) + stag(range(7, 14), 'm-pop', .9, .14),
+  'toolbox': one(5, 7, 'm-lift', .3) + one(8, 9, 'm-lift', .6),
+  'calendar': stag([29, 30, 31, 32], 'm-pop', .9, .3),
+}
 def motion(name, s):
-    e = _els(s)
-    if name == 'railway':
-        d = _topo('pm-railway-far','far',24)+_topo('pm-railway-near','near',14)+_topo('pm-railway-ground','ground',8)
-        b = (_cls(e[0],'m-sun')+_hill(e[1],'pm-railway-far','m-far')+_hill(e[2],'pm-railway-near','m-near')+_hill(e[3],'pm-railway-ground','m-ground')
-             +''.join(e[4:12])+'<g class="m-train">'+''.join(e[12:34])+'<g class="m-smoke">'+e[34]+'</g></g>')
-    elif name == 'hike':
-        d = _topo('pm-hike-far','far',24)
-        b = (_cls(e[0],'m-sun')+_hill(e[1],'pm-hike-far','m-far')+_cls(e[2],'m-near')+e[3]+e[4]+f'<g class="m-flag">{e[5]}</g>'+e[6]
-             +_cls(e[7],'m-trail')+f'<g class="m-hiker"><g class="m-step">{e[8]}</g></g>')
-    elif name == 'sail':
-        d = _topo('pm-sail-sea','near',30)
-        b = (_cls(e[0],'m-sun')+_hill(e[1],'pm-sail-sea','m-sea')+f'<g class="m-boat"><g class="m-rock">{"".join(e[2:5])}</g></g>'
-             +''.join(_cls(w, f'm-wave m-wave-{i+1}') for i, w in enumerate(e[5:8]))+f'<g class="m-birds">{e[8]}{e[9]}</g>')
-    return _open(s, name) + f'<defs>{d}</defs>' + b + '</svg>'
-for _n in ['railway', 'hike', 'sail']:
-    P[f'poster-{_n}'] = motion(_n, P[f'poster-{_n}'])
+    e = _els(s); spans = {a: (b, c, d) for a, b, c, d in MOVES.get(name, [])}
+    defs = ''; out = []; i = 0; far = False; waves = 0; puffs = 0
+    while i < len(e):
+        if i in spans:
+            b, c, d = spans[i]; out.append(_g(c, ''.join(e[i:b+1]), d)); i = b + 1; continue
+        x = e[i]; op = _op(x); i += 1
+        if x.startswith('<circle') and op == .14: out.append(_tag(x, 'm-sun'))
+        elif x.startswith('<path') and op in (.12, .1, .18) and not far and 'H0Z' in x:
+            far = True; pid = f'pm-{name}-far'; defs += _topo(pid)
+            out.append(re.sub(r'^<path', f'<path class="m-far" style="fill: url(#{pid})"', x))
+        elif x.startswith('<path') and op == .22: out.append(_tag(x, 'm-near'))
+        elif 'q4 -4 8 0 q4 -4 8 0' in x: out.append(_tag(x, 'm-bird'))
+        elif 'q8 -4 16 0 t16 0' in x: out.append(_tag(x, 'm-wave', round(waves * .25, 2))); waves += 1
+        elif 'stroke-dasharray' in x and 'stroke-width="1' in x: out.append(_tag(x, 'm-trail'))
+        elif x.startswith('<circle') and op in (.4, .3, .25, .18, .12): out.append(_tag(x, 'm-puff', round(1.2 + puffs * .35, 2))); puffs += 1
+        elif x.startswith('<g fill="currentColor"><circle'): out.append(_g('m-smoke', x))
+        else: out.append(x)
+    head = s[:s.find('>')] + f' class="poster-motion" data-motion="{name}">'
+    return head + (f'<defs>{defs}</defs>' if defs else '') + ''.join(out) + '</svg>'
+if '--list' in sys.argv:
+    n = sys.argv[sys.argv.index('--list') + 1]
+    for k, x in enumerate(_els(P[f'poster-{n}'])): print(k, x[:140])
+    sys.exit()
+P = {k: motion(k[len('poster-'):], v) for k, v in P.items()}
 json.dump(P,open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'poster.json'),'w'))
 print(len(P), list(P))
