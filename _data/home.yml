@@ -71,15 +71,15 @@ building:
   - url: /ai/sukoon/
     eyebrow: Sukoon · Interactive tool
     art: poster-house-pins
-    title: A home-upkeep plan from your inspection report
-    text: Priced jobs, grouped by tradie, on one yearly plan.
+    title: Turning inspection reports into home-upkeep plans
+    text: It prices every fix, groups it by tradie and spreads it over a year.
   - url: /ai/after-ai/
     eyebrow: After AI · Two slide decks
     art: poster-telescope
-    title: What jobs and democracy look like after AI
-    text: Rules from past revolutions, tested on AI, then predictions.
+    title: Reasoning about jobs and democracy after AI
+    text: I take rules from past revolutions, test them on AI, then predict.
   - url: /ai/how-i-ai/
     eyebrow: How I AI · Monthly deck
     art: poster-steps
-    title: How I redesigned my job around AI
-    text: Eight leadership jobs. AI does the production. I keep the judgement.
+    title: Redesigning my own job around AI
+    text: A monthly audit of eight leadership jobs. AI produces. I judge.

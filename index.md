@@ -147,7 +147,7 @@ title: Home
         <div class="stat-band h-photo tile-personal"><img src="{{ '/assets/img/travel/' | append: cover.category | append: '/' | append: cover.file | append: '-600.webp' | relative_url }}" alt="{{ cover.title }}, {{ cover.place }}" loading="lazy" decoding="async"></div>
         <span class="eyebrow">{{ countries.size }} countries · {{ places.size }} places</span>
         <h3><a class="card-link" href="{{ '/personal/travel-photography/' | relative_url }}">Travel &amp; photography</a></h3>
-        <p>Every place on one map, with photos.</p>
+        <p>Every place I’ve been, on one map.</p>
         <span class="card-arrow">Open the map {{ arrow }}</span>
       </article>
       <article class="card has-art h-card">
@@ -161,7 +161,7 @@ title: Home
         {% include card-art.html name="poster-run" hue="personal" %}
         <span class="eyebrow">Routines</span>
         <h3><a class="card-link" href="{{ '/personal/fitness/' | relative_url }}">Fitness</a></h3>
-        <p>Zone-2 cardio, strength and yoga, every week.</p>
+        <p>Zone-2 cardio, strength and yoga each week.</p>
         <span class="card-arrow">See the routine {{ arrow }}</span>
       </article>
       <article class="card has-art h-card">
