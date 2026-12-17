@@ -250,9 +250,9 @@ def check_card_lengths():
         print("note: PyYAML not installed, card length checks skipped")
         return
     rules = {
-        "_data/home.yml": [(r"\.work_more\[\d+\]\[\d+\]\.title$", "title"), (r"\.work_more\[\d+\]\[\d+\]\.outcome$", "line"),
-                           (r"\.building\[\d+\]\.lead$", "line"), (r"\.cards\[\d+\]\.title$", "title"),
-                           (r"\.cards\[\d+\]\.text$", "line"), (r"\.about_chapters\[\d+\]\.title$", "line")],
+        "_data/home.yml": [(r"\.work_rows\[\d+\]\.title$", "title"), (r"\.work_rows\[\d+\]\.lead$", "line"),
+                           (r"\.building_lead$", "line"), (r"\.building\[\d+\]\.title$", "title"),
+                           (r"\.building\[\d+\]\.text$", "line"), (r"\.about_chapters\[\d+\]\.title$", "line")],
         "_data/work_featured.yml": [(r"\.projects\[\d+\]\.title$", "title"), (r"\.projects\[\d+\]\.outcome$", "line"),
                                     (r"\[\d+\]\.sub$", "line")],
         "_data/ai_experiments.yml": [(r"\.tagline$", "line")],

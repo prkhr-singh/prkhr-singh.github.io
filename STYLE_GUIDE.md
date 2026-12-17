@@ -87,7 +87,7 @@ Every page is one of four templates.
 
 | Template | Pages | Width | Shape |
 | --- | --- | --- | --- |
-| Home | `/` | home | Left tabs, one sideways row per chapter (layout kept as is) |
+| Home | `/` | home | Left tabs, six sideways rows that tell one story: About, Work (two rows), Building, Personal, contact. About 20 cards in all. A new card replaces one, it does not add a row |
 | Hub | About, Work, Personal, Things I'm building | home | Page head, then a grid of cards. Nothing else above the fold |
 | Story | Each experiment page, Fitness, posts | text | Page head, one hero visual, then three short sections |
 | Atlas | Travel, Hikes, Reading and listening, All projects | wide or text | Page head, one stat row, one map or list, filters above it |
