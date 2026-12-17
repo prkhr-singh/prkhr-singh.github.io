@@ -45,36 +45,41 @@ about_chapters:
 work_rows:
   - key: decide
     short: Decide and plan
-    eyebrow: What I do
-    title: From a vague problem to a funded plan
-    lead: Choosing where to grow, then getting many asks into one plan.
+    eyebrow: Decide
+    title: I find the decision in the noise.
+    lead: Where to grow, how hard to respond, and which asks get funded.
     chapters: [0, 1]
     labels: [Decide, Plan]
   - key: deliver
     short: Deliver and build
-    eyebrow: How it ships
-    title: Then I make it happen
-    lead: Cross-functional teams on a fixed date, and analysis I build myself with AI.
+    eyebrow: Deliver
+    title: Then I make it ship.
+    lead: Teams launch on a fixed date. The analysis, I build myself with AI.
     chapters: [2, 3]
     labels: [Deliver, Build with AI]
 
 # Things I'm building: one row. Each card says plainly what the project does; its name
 # goes in the eyebrow. `url` must match an entry in ai_experiments.yml. Card bands are
 # poster-* illustrations. Title 8 words, text 15 words.
-building_lead: Side projects I build with AI, from idea to working version.
+building_title: I do the same on my own problems.
+building_lead: Side projects, built with AI from idea to working version.
+
+# Personal row header.
+personal_title: And I keep exploring.
+personal_lead: Travel, hikes, fitness and reading.
 building:
   - url: /ai/sukoon/
     eyebrow: Sukoon · Interactive tool
     art: poster-house-pins
     title: A home-upkeep plan from your inspection report
-    text: Turns a long inspection report into priced jobs and a yearly plan.
+    text: Priced jobs, grouped by tradie, on one yearly plan.
   - url: /ai/after-ai/
     eyebrow: After AI · Two slide decks
     art: poster-telescope
-    title: What happens to jobs and democracy after AI
-    text: Rules from earlier revolutions, tested on AI so far, then predictions.
+    title: What jobs and democracy look like after AI
+    text: Rules from past revolutions, tested on AI, then predictions.
   - url: /ai/how-i-ai/
     eyebrow: How I AI · Monthly deck
     art: poster-steps
-    title: How I redesigned my own job around AI
-    text: Eight leadership jobs, audited monthly. What AI carries, and what I keep.
+    title: How I redesigned my job around AI
+    text: Eight leadership jobs. AI does the production. I keep the judgement.

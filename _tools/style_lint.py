@@ -251,7 +251,7 @@ def check_card_lengths():
         return
     rules = {
         "_data/home.yml": [(r"\.work_rows\[\d+\]\.title$", "title"), (r"\.work_rows\[\d+\]\.lead$", "line"),
-                           (r"\.building_lead$", "line"), (r"\.building\[\d+\]\.title$", "title"),
+                           (r"\.building_lead$", "line"), (r"\.(building|personal)_title$", "title"), (r"\.personal_lead$", "line"), (r"\.building\[\d+\]\.title$", "title"),
                            (r"\.building\[\d+\]\.text$", "line"), (r"\.about_chapters\[\d+\]\.title$", "line")],
         "_data/work_featured.yml": [(r"\.projects\[\d+\]\.title$", "title"), (r"\.projects\[\d+\]\.outcome$", "line"),
                                     (r"\[\d+\]\.sub$", "line")],

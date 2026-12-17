@@ -41,7 +41,7 @@ title: Home
           <li><span>{{ m.year }}</span>{{ m.title }}</li>
           {%- endfor %}
         </ol>
-        <span class="card-arrow">Read this chapter {{ arrow }}</span>
+        <span class="card-arrow">Read the chapter {{ arrow }}</span>
       </article>
       {%- endfor %}
     </div>
@@ -75,7 +75,7 @@ title: Home
       {%- for p in ch.projects %}
       <article class="card has-stat h-card">
         {% include stat-band.html value=p.stat label=p.stat_label chart=p.chart from=p.chart_opts.from to=p.chart_opts.to count=p.chart_opts.count on=p.chart_opts.on %}
-        <span class="eyebrow">{{ label }} · {{ p.meta | remove: "Featured · " }}</span>
+        <span class="eyebrow">{{ label }} · {{ p.meta | remove: "Featured · " | split: " · " | first }}</span>
         <h3><a class="card-link" href="{{ '/work/portfolio/' | relative_url }}#{{ p.id | downcase }}">{{ p.title }}</a></h3>
         <p>{{ p.outcome }}</p>
         <span class="card-arrow">Read the case {{ arrow }}</span>
@@ -85,10 +85,10 @@ title: Home
       {%- if forloop.last %}
       <article class="card has-art h-card h-last">
         {% include card-art.html name="poster-briefcase" hue="work" %}
-        <span class="eyebrow">Every case</span>
+        <span class="eyebrow">67 cases</span>
         <h3><a class="card-link" href="{{ '/work/portfolio/' | relative_url }}">All projects</a></h3>
-        <p>Filter 67 cases by company, market and theme.</p>
-        <span class="card-arrow">Open the explorer {{ arrow }}</span>
+        <p>Filter by company, market and theme.</p>
+        <span class="card-arrow">See them all {{ arrow }}</span>
       </article>
       {%- endif %}
     </div>
@@ -102,7 +102,7 @@ title: Home
 <section class="h-pane" id="build" data-sec="ai" data-label="Things I’m building" aria-labelledby="build-heading">
   <header class="h-head reveal">
     <span class="eyebrow">Things I’m building</span>
-    <h2 id="build-heading" class="h-title"><span class="tile tile-sm tile-ai">{% include icon.html name="stars" %}</span>The same habit, on my own problems</h2>
+    <h2 id="build-heading" class="h-title"><span class="tile tile-sm tile-ai">{% include icon.html name="stars" %}</span>{{ home.building_title }}</h2>
     <p class="lede">{{ home.building_lead }}</p>
   </header>
   <div class="h-rail-wrap">
@@ -113,14 +113,14 @@ title: Home
         <span class="eyebrow">{{ c.eyebrow }}</span>
         <h3><a class="card-link" href="{{ c.url | relative_url }}">{{ c.title }}</a></h3>
         <p>{{ c.text }}</p>
-        <span class="card-arrow">Read more {{ arrow }}</span>
+        <span class="card-arrow">See the project {{ arrow }}</span>
       </article>
       {%- endfor %}
       <article class="card has-art h-card h-last">
         {% include card-art.html name="poster-flask" hue="ai" %}
         <span class="eyebrow">{{ experiments.size }} experiments</span>
-        <h3><a class="card-link" href="{{ '/ai/' | relative_url }}">Everything I’ve built</a></h3>
-        <p>Apps, decks and essays, filtered by format.</p>
+        <h3><a class="card-link" href="{{ '/ai/' | relative_url }}">All experiments</a></h3>
+        <p>Filter by format: tools, decks and essays.</p>
         <span class="card-arrow">See them all {{ arrow }}</span>
       </article>
     </div>
@@ -138,8 +138,8 @@ title: Home
 <section class="h-pane" id="personal" data-sec="personal" data-label="Personal" aria-labelledby="personal-heading">
   <header class="h-head reveal">
     <span class="eyebrow">Personal</span>
-    <h2 id="personal-heading" class="h-title"><span class="tile tile-sm tile-personal">{% include icon.html name="compass" %}</span>Away from the desk</h2>
-    <p class="lede">Travel, hikes, fitness and what I’m reading.</p>
+    <h2 id="personal-heading" class="h-title"><span class="tile tile-sm tile-personal">{% include icon.html name="compass" %}</span>{{ home.personal_title }}</h2>
+    <p class="lede">{{ home.personal_lead }}</p>
   </header>
   <div class="h-rail-wrap">
     <div class="h-rail" aria-label="Travel, hikes, fitness and reading">
@@ -147,7 +147,7 @@ title: Home
         <div class="stat-band h-photo tile-personal"><img src="{{ '/assets/img/travel/' | append: cover.category | append: '/' | append: cover.file | append: '-600.webp' | relative_url }}" alt="{{ cover.title }}, {{ cover.place }}" loading="lazy" decoding="async"></div>
         <span class="eyebrow">{{ countries.size }} countries · {{ places.size }} places</span>
         <h3><a class="card-link" href="{{ '/personal/travel-photography/' | relative_url }}">Travel &amp; photography</a></h3>
-        <p>A map of every place, and the photos.</p>
+        <p>Every place on one map, with photos.</p>
         <span class="card-arrow">Open the map {{ arrow }}</span>
       </article>
       <article class="card has-art h-card">
@@ -169,7 +169,7 @@ title: Home
         <span class="eyebrow">Books · podcasts · columns</span>
         <h3><a class="card-link" href="{{ '/personal/consumption/' | relative_url }}">Reading and listening</a></h3>
         <p>Latest: {{ latest_book.title }}.</p>
-        <span class="card-arrow">See it all {{ arrow }}</span>
+        <span class="card-arrow">See the list {{ arrow }}</span>
       </article>
       {%- if site.posts.size >= 2 %}
       <article class="card has-art h-card">
@@ -177,7 +177,7 @@ title: Home
         <span class="eyebrow">Essays &amp; notes</span>
         <h3><a class="card-link" href="{{ '/writing/' | relative_url }}">Writing</a></h3>
         <p>Every post, newest first.</p>
-        <span class="card-arrow">Read it {{ arrow }}</span>
+        <span class="card-arrow">Read the posts {{ arrow }}</span>
       </article>
       {%- endif %}
     </div>
