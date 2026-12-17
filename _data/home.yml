@@ -39,115 +39,47 @@ about_chapters:
       - { year: "2019", title: Met Cearet }
       - { year: "2023", title: Moved to Melbourne }
 
-# Work: extra cases per chapter, shown after the chapter's featured projects
-# (same order as work_featured.yml). Short versions of cards in work/cards.json;
-# `id` opens that card in the explorer. `stat`/`stat_label`/`chart`/`chart_opts` draw the
-# result band (stat-band.html; figures must already be public in cards.json). Every case needs one.
-# Copy limits, checked by _tools/style_lint.py: title 8 words, outcome and text 15 words.
-work_more:
-  - - id: C06
-      title: Diagnosing growth by city, category and brand
-      meta: Uber Eats ANZ · 2023–26
-      outcome: Moved the team from broad promotions to targeted offers for new, infrequent and lapsed customers.
-      stat: "3"
-      stat_label: customer groups targeted with offers
-      chart: segments
-      chart_opts: { count: 6, "on": "2,4,5" }
-    - id: C50
-      title: Battery-swap entry in India for a Japanese firm
-      meta: NRI · 2018–23
-      outcome: From surveys in 10+ cities to an entry plan for 40+ cities.
-      stat: "40+"
-      stat_label: cities in the roll-out plan, from 10+ surveyed
-      chart: rise
-      chart_opts: { from: 10, to: 40, from_label: "Surveyed", to_label: "Planned" }
-  - - id: C24
-      title: The business-trends story for the ANZ leadership offsite
-      meta: Uber Eats ANZ · 2024–26
-      outcome: A 60-minute session for the country GM and team, framing second-half priorities.
-      stat: "60 min"
-      stat_label: leadership session, 17 slides
-      chart: milestones
-      chart_opts: { count: 6 }
-  - - id: C51
-      title: Running an electric three-wheeler battery-swap pilot
-      meta: NRI · 2020–21
-      outcome: Led a five-person PMO across eight partners. The pilot enabled the client’s launch.
-      stat: "8"
-      stat_label: partners kept on one plan
-      chart: converge
-      chart_opts: { count: 8 }
-    - id: C36
-      title: Bringing a global member-retention test to APAC markets
-      meta: Uber APAC · 2026
-      outcome: Japan, Taiwan and Sri Lanka were all recommended to keep the winning offer.
-      stat: "3 of 3"
-      stat_label: markets kept the winning offer
-      chart: segments
-      chart_opts: { count: 3, "on": "1,2,3" }
-  - - id: C83
-      title: An executive-ready analysis playbook and AI deck-quality guide
-      meta: Uber APAC · 2026
-      outcome: 12 rules, an 8-step process, a reusable Claude skill and a 12-check quality gate.
-      stat: "178 of 178"
-      stat_label: deck figures traced to a source
-      chart: full
-      chart_opts: {}
-    - id: C22
-      title: Bringing AI into market-intelligence reporting
-      meta: Uber Eats ANZ · 2024–26
-      outcome: Scripted the monthly report refresh and set the metric definitions for an AI analyst bot.
-      stat: "3–4h"
-      stat_label: to add a new metric to the bot
-      chart: milestones
-      chart_opts: { count: 4 }
+# Work: two rows, each holding two chapters of work_featured.yml (by position, from 0).
+# Every case card shows its chapter's `label` in the eyebrow. Row copy limits, checked
+# by _tools/style_lint.py: lead 15 words.
+work_rows:
+  - key: decide
+    short: Decide and plan
+    eyebrow: Decide
+    title: I find the decision in the noise.
+    lead: Where to grow, how hard to respond, and which asks get funded.
+    chapters: [0, 1]
+    labels: [Decide, Plan]
+  - key: deliver
+    short: Deliver and build
+    eyebrow: Deliver
+    title: Then I make it ship.
+    lead: Teams launch on a fixed date. The analysis, I build myself with AI.
+    chapters: [2, 3]
+    labels: [Deliver, Build with AI]
 
-# Things I'm building: one row each for the newest experiments. `url` must match an
-# entry in ai_experiments.yml (title and date come from there). The rest of the
-# experiments share a last row. Card bands: `img` (a real screenshot) or `art` (a poster-*
-# illustration). `lead` is one line, 15 words at most.
+# Things I'm building: one row. Each card says plainly what the project does; its name
+# goes in the eyebrow. `url` must match an entry in ai_experiments.yml. Card bands are
+# poster-* illustrations. Title 8 words, text 15 words.
+building_title: I do the same on my own problems.
+building_lead: Side projects, built with AI from idea to working version.
+
+# Personal row header.
+personal_title: And I keep exploring.
+personal_lead: Travel, hikes, fitness and reading.
 building:
-  - key: sukoon
-    url: /ai/sukoon/
-    short: Sukoon
-    lead: Every Australian home comes with a long inspection report and no plan. Sukoon makes one.
-    cards:
-      - art: poster-toolbox
-        eyebrow: Jobs
-        title: Every finding, grouped by who fixes it
-        text: Each job is priced and grouped by tradie.
-        url: /ai/sukoon/
-      - art: poster-calendar
-        eyebrow: Plan
-        title: A year of upkeep as one monthly price
-        text: Seasonal visits, one monthly price.
-        url: /ai/sukoon/
-      - art: poster-house-pins
-        eyebrow: Record
-        title: Building the house
-        text: Map outlines and an aerial photo become a 3D model on its block.
-        url: https://sukoon-app-rho.vercel.app/model.html
-        more: Open the app
-      - art: poster-deck
-        eyebrow: Pitch
-        title: The pitch deck
-        text: A yearly plan for the house, delivered by vetted local tradies.
-        url: https://claude.ai/artifact/LQcLFMdJNoau3GVgxKiYaX
-        more: See the pitch deck
-  - key: after-ai
-    url: /ai/after-ai/
-    short: After AI
-    lead: What comes after AI, reasoned from history. Rules from earlier revolutions first, predictions last.
-    cards:
-      - { art: poster-telescope, eyebrow: The method, title: Look back before looking forward, text: "Beliefs as hypotheses, rules from history, tested on AI so far, then predictions.", url: /ai/after-ai/ }
-      - { art: poster-next-jobs, eyebrow: Part 1, title: "The Next Jobs: work after AI", text: "Seven rules from the industrial and computer revolutions, tested against four years of AI evidence.", url: /ai/the-next-jobs/, more: Read the write-up }
-      - { art: poster-republic, eyebrow: Part 2, title: The Next Republic, text: "An eight-part design for a republic where people’s voice doesn’t depend on being needed.", url: /ai/the-next-republic/, more: Read the write-up }
-  - key: how-i-ai
-    url: /ai/how-i-ai/
-    short: How I AI
-    lead: Eight leadership jobs, redesigned around AI. Re-issued monthly.
-    cards:
-      - { art: poster-steps, eyebrow: Finding, title: "Productivity, then capability, then a new operating model", text: "Each step raised what one lead can cover.", url: /ai/how-i-ai/ }
-      - { art: poster-sail, eyebrow: Finding, title: Eight leadership responsibilities, redesigned, text: "AI carries the production. I keep the judgement.", url: /ai/how-i-ai/ }
-      - { art: poster-network, eyebrow: Finding, title: Answers the same day, text: "One evidence system across five markets, where it once came through an analyst queue.", url: /ai/how-i-ai/ }
-      - { art: poster-bridge, eyebrow: Finding, title: "Where I still fall short: making it stick", text: "Time for judgement and trust in the numbers have improved.", url: /ai/how-i-ai/ }
+  - url: /ai/sukoon/
+    eyebrow: Sukoon · Interactive tool
+    art: poster-house-pins
+    title: Turning inspection reports into home-upkeep plans
+    text: It prices every fix, groups it by tradie and spreads it over a year.
+  - url: /ai/after-ai/
+    eyebrow: After AI · Two slide decks
+    art: poster-telescope
+    title: Reasoning about jobs and democracy after AI
+    text: I take rules from past revolutions, test them on AI, then predict.
+  - url: /ai/how-i-ai/
+    eyebrow: How I AI · Monthly deck
+    art: poster-steps
+    title: Redesigning my own job around AI
+    text: A monthly audit of eight leadership jobs. AI produces. I judge.

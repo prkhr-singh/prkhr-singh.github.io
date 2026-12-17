@@ -14,56 +14,57 @@
   sub: Where to grow, and how hard to respond.
   projects:
     - id: C20
-      title: Choosing which regional cities Uber Eats should win
+      title: Picking the regional cities worth winning
       meta: Featured · Uber Eats ANZ · 2024–26
-      outcome: A named priority in the annual plan. Regional share and trips rose within a year.
+      outcome: It became a named priority in the annual plan. Regional share rose within a year.
       stat: "~50%"
       stat_label: regional trips growth in a year
       chart: rise
       chart_opts: { from: 100, to: 150 }
     - id: C45
-      title: Answering McDonald’s $0.99 fee without a blanket cut
+      title: Answering McDonald’s $0.99 delivery fee
       meta: Uber Eats Australia · 2026
-      outcome: The targeted trial went live, and the broad fee cut was never needed.
-      stat: 6 months
-      stat_label: targeted member trial, not a fee cut for everyone
-      chart: months
-      chart_opts: { count: 6 }
+      outcome: I found who was exposed and offered them a trial. Triggers held back the rest.
+      stat: "0"
+      stat_label: blanket fee cuts needed, after a targeted trial
+      chart: segments
+      chart_opts: { count: 6, "on": "" }
 - icon: calendar
   title: Run planning and leadership reporting
   sub: Getting many asks into one plan that gets funded.
   projects:
     - id: C28
-      title: Turning five markets’ requests into one funded plan
+      title: Turning five markets’ asks into one funded plan
       meta: Uber One APAC · 2026
-      outcome: 4 of 7 regional asks were funded or part-funded in next year’s product plan.
+      outcome: Most of the region’s asks made it into next year’s product plan.
       stat: 4 of 7
       stat_label: regional asks funded in next year’s plan
       chart: segments
       chart_opts: { count: 7, "on": "1,2,3,4" }
     - id: C02
-      title: Rebuilding the ANZ market-intelligence report
+      title: Rebuilding the monthly market-intelligence report
       meta: Uber Eats ANZ · 2023–26
-      outcome: Leadership’s source of truth for 2.5 years. The global strategy team adopted its margin-of-error rule.
-      stat: "~30"
-      stat_label: monthly editions for leadership
-      chart: months
-      chart_opts: { count: 30 }
+      outcome: It was leadership’s source of truth for 2.5 years. Global strategy adopted its margin-of-error rule.
+      stat: "3"
+      stat_label: "decisions it informed: fees, city investment, a payments launch"
+      chart: segments
+      chart_opts: { count: 3, "on": "1,2,3" }
 - icon: rocket
   title: Get cross-functional teams to deliver under pressure
   sub: Launches with named owners, on a fixed date.
   projects:
     - id: C23
-      title: Six teams live 48h after a rival’s exit
+      title: Launching six teams 48h after a rival’s exit
       meta: Uber Eats ANZ · 2025
-      outcome: The playbook was ready months ahead, and we captured most of the share left behind.
-      stat: 48h
-      stat_label: from the exit news to live offers
-      chart: clock
+      outcome: The playbook was ready months ahead. We won most of the share left behind.
+      stat: 30–50%
+      stat_label: rise in weekly first-time customers, restaurants and couriers
+      chart: rise
+      chart_opts: { from: 100, to: 140 }
     - id: C33
       title: Repricing Uber One in Japan, on schedule
       meta: Uber One APAC · 2026
-      outcome: Full Japan member base moved on the planned date, with no incidents.
+      outcome: Every Japan member moved on the planned date, with no incidents.
       stat: 100%
       stat_label: of Japan members moved on the planned date
       chart: full
@@ -72,18 +73,17 @@
   sub: Production-grade numbers, from one person.
   projects:
     - id: C80
-      title: One dashboard, five markets, built solo with AI
+      title: Building a five-market dashboard, solo, with AI
       meta: Uber APAC · 2026
-      outcome: I wrote the SQL, app and daily checks, and reconciled every number to finance.
-      stat: "5"
-      stat_label: markets in one governed view
-      chart: converge
-      chart_opts: { count: 5 }
-    - id: C30
-      title: Modelling the economics of a tiered membership
+      outcome: Five markets in one view, used by 21 regional leaders. Its data fed capital allocation.
+      stat: 70%
+      stat_label: of first users came back
+      chart: segments
+      chart_opts: { count: 10, "on": "1,2,3,4,5,6,7" }
+    - id: C83
+      title: Writing the rulebook for AI-built executive decks
       meta: Uber APAC · 2026
-      outcome: I built the simulator with AI. It became the budget tool in weekly reviews.
-      stat: "15"
-      stat_label: versions of the budget simulator
-      chart: milestones
-      chart_opts: { count: 15 }
+      outcome: 12 rules and a 12-check quality gate. I apply it to my executive briefs.
+      stat: 178 of 178
+      stat_label: figures in a 44-slide deck traced to a source
+      chart: full
