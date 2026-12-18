@@ -2,6 +2,8 @@
 layout: default
 title: Home buying command center
 permalink: /ai/home-buying-command-center/
+image: /assets/og/home-buying.jpg
+description: "One system for buying a home in Melbourne: property comparison, inspection checklist, suburb research, money and documents in one place."
 ---
 
 <header class="page-head">

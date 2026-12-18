@@ -2,6 +2,8 @@
 layout: default
 title: "After AI: reasoning from history"
 permalink: /ai/after-ai/
+image: /assets/og/after-ai.jpg
+description: "Two slide decks that take rules from past revolutions, test them on AI and predict what comes next for jobs and democracy."
 ---
 
 <header class="page-head">

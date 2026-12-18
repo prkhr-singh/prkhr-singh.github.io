@@ -4,6 +4,8 @@ title: "Sukoon: a memory for every home"
 permalink: /ai/sukoon/
 # Set to the app's public Vercel address to show the "Open the app" button.
 app_url: "https://sukoon-app-rho.vercel.app/model.html"
+image: /assets/og/sukoon.jpg
+description: "Sukoon turns a home inspection report into a plan for the house: every fix priced, grouped by tradie and spread over a year."
 ---
 
 <header class="page-head">

@@ -3,6 +3,8 @@ layout: default
 title: About
 permalink: /about/
 width: home
+image: /assets/og/about.jpg
+description: "A railway childhood, IIT Bombay, a detour for impact, then consulting and Melbourne. Prakhar Singh's path in four chapters."
 ---
 {%- comment -%}
   Four chapters, the same as the home page's About row (titles, years and posters live in

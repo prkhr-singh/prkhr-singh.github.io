@@ -2,6 +2,8 @@
 layout: default
 title: Waurnvale interiors
 permalink: /ai/waurnvale-interiors/
+image: /assets/og/waurnvale.jpg
+description: "An interior concept study for a new Melbourne home: six rooms, four design directions and 96 looks to compare before buying."
 ---
 
 <header class="page-head">

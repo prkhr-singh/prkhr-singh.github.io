@@ -2,6 +2,8 @@
 layout: default
 title: How this site was built
 permalink: /ai/how-this-site-was-built/
+image: /assets/og/site-build.jpg
+description: "How this site is built and run: Jekyll on GitHub Pages, with coding agents for changes and AI for copy edits."
 ---
 
 <header class="page-head">

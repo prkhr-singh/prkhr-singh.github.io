@@ -2,6 +2,8 @@
 layout: default
 title: "Wheel or Wire: total cost of ownership"
 permalink: /ai/wheel-or-wire-tco/
+image: /assets/og/wheel-or-wire.jpg
+description: "An editable five-year cost model for buying a car in Australia: new or used, petrol or EV, with the home loan in the picture."
 ---
 
 <header class="page-head">

@@ -561,7 +561,7 @@ def render():
 {theme_init}
 <title>{TITLE} · {AUTHOR}</title>
 <meta name="description" content="{desc}">
-<meta property="og:title" content="{TITLE} · {AUTHOR}"><meta property="og:description" content="{desc}">
+<meta property="og:title" content="{TITLE} · {AUTHOR}"><meta property="og:description" content="{desc}"><meta property="og:image" content="https://prakharsingh.com/assets/og/how-i-ai.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://prakharsingh.com/ai/how-i-ai/">
 <link rel="icon" href="{fav}">
 <style>

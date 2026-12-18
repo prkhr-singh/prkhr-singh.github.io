@@ -3,6 +3,8 @@ layout: default
 title: Things I’m building
 permalink: /ai/
 width: home
+image: /assets/og/building.jpg
+description: "Side projects built with AI, from idea to working version: Sukoon, After AI, How I AI and more experiments."
 ---
 {%- comment -%}
   The list is built from _data/ai_experiments.yml (newest first). Add a new experiment there;

@@ -4,6 +4,7 @@ title: I tried a data‑labeling bootcamp. Here’s what I learned.
 permalink: /ai/mercor-rubrics/
 description: "Notes from Mercor’s rubrics bootcamp: where labeling fits in the AI value chain, limits of binary rubrics, and small experiments I want to run."
 summary: "Notes from Mercor’s rubrics bootcamp: where labeling fits in the AI value chain, limits of binary rubrics, and small experiments I want to run."
+image: /assets/og/mercor.jpg
 ---
 
 <header class="page-head">
