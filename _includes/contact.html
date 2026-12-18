@@ -1,0 +1,14 @@
+{%- comment -%}
+  Contact band: one line and the ways to reach me. Used at the end of Home, Work and each case.
+  include contact.html heading="..." id="..." cv=true
+{%- endcomment -%}
+<div class="contact reveal">
+  <h2{% if include.id %} id="{{ include.id }}"{% endif %}>{{ include.heading | default: 'Got an ambiguous problem? Let’s talk.' }}</h2>
+  <div class="button-row">
+    <a class="button" href="mailto:{{ site.author.email }}">{% include icon.html name="email" %} Email me</a>
+    <a class="button secondary" href="https://www.linkedin.com/in/prkhrsingh">{% include icon.html name="linkedin" %} LinkedIn</a>
+    {%- if include.cv %}
+    <a class="button secondary" href="{{ '/cv/' | relative_url }}">{% include icon.html name="file" %} CV</a>
+    {%- endif %}
+  </div>
+</div>

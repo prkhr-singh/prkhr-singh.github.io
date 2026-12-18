@@ -67,4 +67,8 @@ description: "Selected strategy and operations work: decisions found in the nois
   </article>
 </section>
 
+<section class="pf-contact" aria-label="Contact">
+  {% include contact.html %}
+</section>
+
 <p class="note pf-note">For AI agents: <a href="{{ '/llms.txt' | relative_url }}">llms.txt</a> · <a href="{{ '/work/cards.json' | relative_url }}">cards.json</a></p>
