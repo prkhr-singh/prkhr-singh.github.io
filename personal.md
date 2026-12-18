@@ -8,7 +8,7 @@ description: "Travel, hikes, fitness and reading: what Prakhar Singh does outsid
 ---
 {%- assign hike_count = 0 -%}{%- for trip in site.data.hikes -%}{%- assign hike_count = hike_count | plus: trip.trails.size -%}{%- endfor -%}
 
-<header class="page-head reveal">
+<header class="page-head">
   <span class="eyebrow">Personal</span>
   <h1>Personal <span class="soft">pursuits</span></h1>
 </header>

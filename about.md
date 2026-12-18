@@ -12,7 +12,7 @@ description: "A railway childhood, IIT Bombay, a detour for impact, then consult
 {%- endcomment -%}
 {%- assign chapters = site.data.home.about_chapters %}
 
-<header class="page-head reveal">
+<header class="page-head">
   <span class="eyebrow">About</span>
   <h1>The path <span class="soft">so far</span></h1>
   <p class="lede">A railway childhood, IIT Bombay, a detour for impact, then consulting and Melbourne.</p>

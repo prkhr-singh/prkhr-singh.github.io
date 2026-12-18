@@ -24,9 +24,9 @@ description: "Prakhar Singh turns ambiguous problems into clear strategy, backed
 
 {%- comment -%} ===== About me: one row, about.md in four chapters ===== {%- endcomment %}
 <section class="h-pane" id="about" data-sec="about" data-label="About me" aria-labelledby="about-heading">
-  <header class="h-head h-intro reveal">
+  <header class="h-head h-intro">
     <div class="h-hello">
-      <img src="{{ site.logo | relative_url }}" alt="Portrait of Prakhar Singh" width="400" height="400">
+      <img src="{{ '/assets/portrait-240.webp' | relative_url }}" alt="Portrait of Prakhar Singh" width="400" height="400" fetchpriority="high">
       <h1 id="about-heading">Hi, I’m Prakhar. <span class="soft">I turn ambiguous problems into clear strategy, backed by data and real conversations.</span></h1>
     </div>
   </header>

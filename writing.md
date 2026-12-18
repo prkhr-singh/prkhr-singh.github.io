@@ -5,7 +5,7 @@ permalink: /writing/
 sitemap: false
 ---
 
-<header class="page-head reveal">
+<header class="page-head">
   <span class="eyebrow">Personal · Writing</span>
   <h1>Writing</h1>
   <p class="lede">A mix of short notes and longer posts.</p>
