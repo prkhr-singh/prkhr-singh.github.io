@@ -34,7 +34,7 @@
   --surface-2: #ece8e0;
   --text: #1d1b18;
   --muted: #5f5a52;
-  --faint: #8f897f;
+  --faint: #736d65;
   --line: #e4dfd5;
   --line-strong: #cfc8bb;
   --accent: #1f3a5f;          /* navy, shared with the CV */
@@ -97,7 +97,7 @@
   --surface-2: #2b2a27;
   --text: #ece8df;
   --muted: #aaa49a;
-  --faint: #7f7a72;
+  --faint: #939087;
   --line: #34322e;
   --line-strong: #46433e;
   --accent: #a9c2ea;
@@ -119,7 +119,7 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
     --bg: #1b1a18; --surface: #232220; --surface-2: #2b2a27; --text: #ece8df; --muted: #aaa49a;
-    --faint: #7f7a72; --line: #34322e; --line-strong: #46433e; --accent: #a9c2ea; --accent-hover: #cbdaf3;
+    --faint: #939087; --line: #34322e; --line-strong: #46433e; --accent: #a9c2ea; --accent-hover: #cbdaf3;
     --accent-soft: #2b2a27; --on-accent: #0e1726; --map-bg: #dfe3dd;
     --hue-about: #a2b3cb; --hue-about-bg: #24252a; --hue-work: #8db5b0; --hue-work-bg: #222825;
     --hue-personal: #b9bd8a; --hue-personal-bg: #29291f; --hue-ai: #ada6cb; --hue-ai-bg: #26242b;
@@ -473,7 +473,7 @@ html:not(.js) .theme-toggle { display: none; }
 .chip:hover { color: var(--text); border-color: var(--text); }
 .chip[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--bg); }
 .chip .icon { margin-right: .5rem; vertical-align: -.15em; }
-.chip .count { opacity: .6; margin-left: .25rem; font-variant-numeric: tabular-nums; }
+.chip .count { opacity: .9; margin-left: .25rem; font-variant-numeric: tabular-nums; }
 html:not(.js) .filters { display: none; }
 
 .featured {

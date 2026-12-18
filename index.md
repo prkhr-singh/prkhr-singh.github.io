@@ -31,7 +31,7 @@ description: "Prakhar Singh turns ambiguous problems into clear strategy, backed
     </div>
   </header>
   <div class="h-rail-wrap">
-    <span class="eyebrow h-rail-label">About me</span>
+    <h2 class="eyebrow h-rail-label">About me</h2>
     <div class="h-rail" aria-label="My path, in four chapters">
       {%- for c in home.about_chapters %}
       <article class="card has-art h-card">
