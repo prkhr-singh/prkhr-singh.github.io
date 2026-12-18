@@ -462,6 +462,7 @@ html:not(.js) .gallery-item[hidden] { display: list-item; }
 /* Contact band at the end of Work and each case */
 .pf-contact { margin-top: 3rem; }
 .case > .contact { margin: 3rem 0 0; }
+.about-next + .contact { margin-top: 1.5rem; }
 
 /* ---------- The Feed (/ai/the-feed/): a graphic novel drawn as inline SVG panels ---------- */
 /* The hand lettering is part of the drawn panels only, like SVG text in a chart. Site text stays Inter and Source Serif 4. */
