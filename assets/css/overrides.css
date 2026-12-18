@@ -301,7 +301,7 @@ html:not(.js) .gallery-item[hidden] { display: list-item; }
 .hikes-trip-head { display: flex; align-items: flex-start; gap: .75rem; }
 .hikes-trip-head > div { flex: 1; min-width: 0; }
 .hikes-trip h3 { margin: 0; font-size: var(--fs-body); }
-.hikes-num { flex: none; display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: var(--hue-personal); color: var(--on-photo); font-size: var(--fs-label); font-weight: 600; }
+.hikes-num { flex: none; display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: var(--hue-personal); color: var(--surface); font-size: var(--fs-label); font-weight: 600; }
 .hikes-meta { margin: 0 0 0 !important; color: var(--muted); font-size: var(--fs-small); }
 .hikes-show { flex: none; min-height: 32px; padding: .25rem .5rem; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--surface); color: var(--text); font: inherit; font-size: var(--fs-label); cursor: pointer; }
 .hikes-show:hover, .hikes-show:focus-visible { border-color: var(--hue-personal); background: var(--hue-personal-bg); }
