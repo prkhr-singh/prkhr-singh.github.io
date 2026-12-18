@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="{{ "/assets/css/site.css?v=" | append: site.github.build_revision | relative_url }}">
     <link rel="stylesheet" href="{{ "/assets/css/overrides.css?v=" | append: site.github.build_revision | relative_url }}">
     {% include head-custom.html %}
+    <link rel="alternate" type="text/plain" href="{{ '/llms.txt' | relative_url }}" title="Work portfolio for AI agents">
     {%- if page.url == '/' or page.url == '/about/' or page.url == '/work/' or page.url == '/cv/' %}
     {% include person-ld.html %}
     {%- elsif page.layout == 'case' %}

@@ -32,7 +32,7 @@ I run this site like a small product. I set the direction and review every chang
 
 ## Where AI helped
 
-- **Production.** Claude Code makes each change as a small pull request, with screenshots in light and dark, on desktop and phone. I review, then merge. Over 40 changes shipped in December 2026 alone.
+- **Production.** Claude Code makes each change as a small pull request, with screenshots in light and dark, on desktop and phone. I review, then merge. Over 50 changes shipped in December 2026 alone.
 - **Consistency.** The style lint fails a change that adds an off-scale size, a stray colour or an em dash, whoever wrote it.
 - **Drawing.** Every illustration comes from a short Python script, so a new one matches the rest and animates the same way.
 - **Writing.** AI drafts and tightens copy against the style guide. The facts and the voice are mine.
