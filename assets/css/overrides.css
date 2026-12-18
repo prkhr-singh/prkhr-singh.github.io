@@ -421,3 +421,7 @@ html:not(.js) .gallery-item[hidden] { display: list-item; }
   font-size: var(--fs-small);
   text-align: center;
 }
+
+/* 404: the four sections as picture cards, one row on desktop */
+.nf-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+.nf-grid + .note { margin-top: 2rem; }
