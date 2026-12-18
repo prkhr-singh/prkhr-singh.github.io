@@ -87,6 +87,9 @@ P['poster-toolbox']=svg(sky((240,30,18))+ground()+tree(56,100,.8,.5)+line('M128 
 # Sukoon Plan: a wall calendar, a year of upkeep with the visit days marked.
 P['poster-calendar']=svg(sky((70,32,18))+ground()+line('M150 6 L128 22 M150 6 L172 22',1.6,.6)+circ(150,6,2.4)+rect(106,20,88,80,4)+crect(112,36,76,58,2)+''.join(ccirc(122+i*14,20,3) for i in range(5))+''.join(rect(116+c*18,40+r*13,14,9,1,.4) for r in range(4) for c in range(4))+''.join(rect(116+c*18,40+r*13,14,9,1) for c,r in [(1,0),(3,1),(0,2),(2,3)])+tree(244,100,.85,.55)+birds([(220,26),(236,34)]))
 
+# The Feed: a door standing open in a field, with a sign above it.
+P['poster-door']=svg(sky((240,30,16))+ground()+line('M30 112 Q80 104 118 102',1.6,.6,'2 4')+rect(124,24,52,78,2)+cut('M130 30 H170 V102 H130Z')+ink('M130 30 L154 38 V98 L130 102Z')+ccirc(148,70,2.4)+rect(118,10,64,10,2)+tree(232,100,.85,.55)+birds([(60,26),(76,34)]))
+
 # ---------- Motion (Dec 2026, STYLE_GUIDE.md "Motion") ----------
 # Every poster carries class hooks so site.css can play it once when it scrolls into view (and again
 # on hover), then rest on the still poster. The drawing is unchanged: motion only adds classes, wraps
@@ -155,6 +158,7 @@ MOVES = {
   'cv': one(6, 6, 'm-pop', .6) + stag(range(7, 14), 'm-pop', .9, .14),
   'toolbox': one(5, 7, 'm-lift', .3) + one(8, 9, 'm-lift', .6),
   'calendar': stag([29, 30, 31, 32], 'm-pop', .9, .3),
+  'door': one(7, 8, 'm-sway'),
 }
 def motion(name, s):
     e = _els(s); spans = {a: (b, c, d) for a, b, c, d in MOVES.get(name, [])}
