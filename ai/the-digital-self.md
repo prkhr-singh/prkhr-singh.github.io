@@ -2,6 +2,8 @@
 layout: default
 title: "The Digital Self: an AI autobiography"
 permalink: /ai/the-digital-self/
+image: /assets/og/digital-self.jpg
+description: "The Digital Self: an AI autobiography written from 5,384 tweets."
 ---
 
 <header class="page-head">

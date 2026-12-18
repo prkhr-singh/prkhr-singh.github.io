@@ -3,6 +3,8 @@ layout: default
 title: Travel & photography
 permalink: /personal/travel-photography/
 travel_map_page: true
+image: /assets/og/travel.jpg
+description: "Every place Prakhar Singh has been, on one dotted world map, with a gallery of travel photos."
 ---
 {% comment %}
 To add places: append entries to _data/travel_places.json (name, country code, lat, lon, approximate).

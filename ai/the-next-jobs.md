@@ -2,6 +2,8 @@
 layout: default
 title: "The Next Jobs: work after AI"
 permalink: /ai/the-next-jobs/
+image: /assets/og/after-ai.jpg
+description: "A 100-slide deck that reads two earlier technological revolutions to work out which jobs AI will start."
 ---
 
 <header class="page-head">

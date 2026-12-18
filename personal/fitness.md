@@ -2,6 +2,8 @@
 layout: default
 title: Fitness
 permalink: /personal/fitness/
+image: /assets/og/fitness.jpg
+description: "Prakhar Singh's weekly fitness routine: zone-2 cardio, strength and yoga, for a long healthspan."
 ---
 
 <header class="page-head">

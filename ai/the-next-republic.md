@@ -2,6 +2,8 @@
 layout: default
 title: "The Next Republic: how people should organise after AI"
 permalink: /ai/the-next-republic/
+image: /assets/og/after-ai.jpg
+description: "A 100-slide deck on how people should organise after AI: power follows leverage, and AI moves the leverage."
 ---
 
 <header class="page-head">

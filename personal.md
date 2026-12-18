@@ -3,6 +3,8 @@ layout: default
 title: Personal pursuits
 permalink: /personal/
 width: home
+image: /assets/og/personal.jpg
+description: "Travel, hikes, fitness and reading: what Prakhar Singh does outside work."
 ---
 {%- assign hike_count = 0 -%}{%- for trip in site.data.hikes -%}{%- assign hike_count = hike_count | plus: trip.trails.size -%}{%- endfor -%}
 

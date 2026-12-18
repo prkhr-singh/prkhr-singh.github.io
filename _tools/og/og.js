@@ -1,0 +1,85 @@
+// Link preview images (Open Graph, 1200x630) in the site's own look.
+// Build the site, serve it (e.g. `python3 -m http.server 4000` in _site), then run:
+//   node _tools/og/og.js http://localhost:4000 assets/og
+// Each card borrows a poster from a built page, so the art always matches the live site.
+const { chromium } = require('playwright');
+const path = require('path');
+
+const CARDS = [
+  { out: 'home', from: '/', portrait: true, eyebrow: 'prakharsingh.com', title: 'Hi, I’m Prakhar.', line: 'I turn ambiguous problems into clear strategy, backed by data and real conversations.' },
+  { out: 'about', from: '/about/', poster: 'railway', hue: 'about', eyebrow: 'About', title: 'The path so far', line: 'A railway childhood, IIT Bombay, a detour for impact, then consulting and Melbourne.' },
+  { out: 'work', from: '/work/', poster: 'briefcase', hue: 'work', eyebrow: 'Work', title: 'Selected work', line: 'Ambiguous problems turned into decisions, then run across teams.' },
+  { out: 'building', from: '/ai/', poster: 'house-pins', hue: 'ai', eyebrow: 'Building', title: 'Things I’m building', line: 'Real problems I gave AI, and what came of it.' },
+  { out: 'personal', from: '/personal/', poster: 'hike', hue: 'personal', eyebrow: 'Personal', title: 'Personal pursuits', line: 'Travel, hikes, fitness and reading.' },
+  { out: 'travel', from: '/personal/travel-photography/', photo: 'img[src*="/travel/"]', eyebrow: 'Personal', title: 'Travel and photography', line: 'Every place I’ve been, on one map, with photos.' },
+  { out: 'hikes', from: '/personal/', poster: 'hike', hue: 'personal', eyebrow: 'Personal', title: 'Hikes', line: 'Every trail I’ve walked, from Melbourne river loops to New Zealand.' },
+  { out: 'fitness', from: '/personal/', poster: 'run', fit: 'xMidYMid slice', hue: 'personal', eyebrow: 'Personal', title: 'Fitness', line: 'Functional fitness for a long healthspan, not for looks.' },
+  { out: 'reading', from: '/personal/', poster: 'read', hue: 'personal', eyebrow: 'Personal', title: 'Reading and listening', line: 'Books, podcasts and columns, mostly as audio and always long-form.' },
+  { out: 'sukoon', from: '/ai/', poster: 'house-pins', hue: 'ai', eyebrow: 'Building', title: 'Sukoon: a memory for every home', line: 'Every home inspection report, turned into a plan for the house.' },
+  { out: 'how-i-ai', from: '/ai/', poster: 'steps', hue: 'ai', eyebrow: 'Building', title: 'How I AI: a self-audit', line: 'Eight leadership jobs, redesigned around AI. Re-issued monthly.' },
+  { out: 'after-ai', from: '/ai/', poster: 'telescope', hue: 'ai', eyebrow: 'Building', title: 'After AI: reasoning from history', line: 'What comes after AI, reasoned from past revolutions.' },
+  { out: 'wheel-or-wire', from: '/ai/', poster: 'car', hue: 'ai', eyebrow: 'Building', title: 'Wheel or Wire', line: 'The true cost of a car, new or used, petrol or EV.' },
+  { out: 'waurnvale', from: '/ai/', poster: 'room', hue: 'ai', eyebrow: 'Building', title: 'Waurnvale interiors', line: 'Testing whole rooms before buying a thing.' },
+  { out: 'home-buying', from: '/ai/', poster: 'houses', hue: 'ai', eyebrow: 'Building', title: 'Home buying command center', line: 'One system for buying a home.' },
+  { out: 'site-build', from: '/ai/', poster: 'browser', hue: 'ai', eyebrow: 'Building', title: 'How this site was built', line: 'How AI helps me build and run this site.' },
+  { out: 'digital-self', from: '/ai/', poster: 'self', hue: 'ai', eyebrow: 'Building', title: 'The Digital Self', line: 'An AI autobiography written from 5,384 tweets.' },
+  { out: 'mercor', from: '/ai/', poster: 'rubric', hue: 'ai', eyebrow: 'Building', title: 'Mercor rubrics bootcamp', line: 'Notes on how AI gets graded.' },
+];
+
+const CSS = `
+  body > *:not(.og):not(svg[aria-hidden]) { display: none !important; }
+  body { margin: 0; background: var(--bg); }
+  .og { position: fixed; inset: 0; width: 1200px; height: 630px; display: grid; grid-template-columns: 1fr 540px;
+        gap: 56px; align-items: center; padding: 0 72px; box-sizing: border-box; font-family: var(--sans); color: var(--text); }
+  .og-who { display: flex; align-items: center; gap: 14px; font-family: var(--serif); font-size: 30px; font-weight: 520; }
+  .og-who img { width: 52px; height: 52px; border-radius: 50%; }
+  .og-eyebrow { display: block; margin-top: 64px; font-size: 18px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .og h1 { font-family: var(--serif); font-weight: 520; font-size: 64px; line-height: 1.05; letter-spacing: -0.02em; margin: 14px 0 22px; }
+  .og p { font-size: 27px; line-height: 1.4; color: var(--muted); margin: 0; max-width: 30ch; }
+  .og-art { width: 540px; height: 260px; border-radius: 22px; overflow: hidden; border: 1px solid var(--line); background: var(--art-paper); position: relative; }
+  .og-art .card-art { position: absolute; inset: 0; height: 100% !important; margin: 0; border: 0; }
+  .og-art .card-art svg { width: 100%; height: 100%; }
+  .og-art > img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .og.is-home { grid-template-columns: 1fr 360px; }
+  .og.is-home .og-art { width: 360px; height: 420px; }
+  .og.is-home h1 { font-size: 72px; }
+  .og.is-home p { font-size: 36px; font-family: var(--serif); font-weight: 400; color: var(--muted); line-height: 1.25; max-width: 22ch; }
+`;
+
+(async () => {
+  const [base, outDir] = process.argv.slice(2);
+  const browser = await chromium.launch();
+  const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1, colorScheme: 'light', reducedMotion: 'reduce' });
+  for (const c of CARDS) {
+    await page.goto(base + c.from, { waitUntil: 'load' });
+    await page.evaluate(async ({ c, css }) => {
+      const s = document.createElement('style'); s.textContent = css; document.head.appendChild(s);
+      document.documentElement.setAttribute('data-theme', 'light');
+      let art = '';
+      if (c.portrait) art = `<img src="/assets/portrait.jpg" alt="">`;
+      else if (c.photo) { const im = document.querySelector(c.photo); art = `<img src="${im.currentSrc || im.src}" alt="">`; }
+      else {
+        const svg = document.querySelector(`svg[data-motion="${c.poster}"]`);
+        const clone = svg.closest('.card-art').cloneNode(true);
+        clone.className = 'card-art tile-' + c.hue;
+        clone.querySelector('svg').setAttribute('preserveAspectRatio', c.fit || 'xMidYMax meet');
+        art = clone.outerHTML;
+      }
+      const el = document.createElement('div');
+      el.className = 'og' + (c.portrait ? ' is-home' : '');
+      el.innerHTML = `<div><div class="og-who"><img src="/assets/portrait.jpg" alt="">Prakhar Singh</div>
+        <span class="og-eyebrow"></span><h1></h1><p></p></div><div class="og-art">${art}</div>`;
+      el.querySelector('.og-eyebrow').textContent = c.eyebrow;
+      el.querySelector('h1').textContent = c.title;
+      el.querySelector('p').textContent = c.line;
+      if (c.portrait) el.querySelector('.og-who').remove();
+      document.body.appendChild(el);
+      await document.fonts.ready;
+      await Promise.all([...el.querySelectorAll('img')].map(i => i.decode().catch(() => {})));
+    }, { c, css: CSS });
+    await page.waitForTimeout(300);
+    await page.screenshot({ path: path.join(outDir, c.out + '.jpg'), type: 'jpeg', quality: 88 });
+    console.log('wrote', c.out);
+  }
+  await browser.close();
+})();

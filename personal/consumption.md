@@ -5,6 +5,7 @@ permalink: /personal/consumption/
 width: home
 body_class: consumption
 description: "What I read, listen to and watch: books, podcasts, columnists, newsletters and a few shows, with short notes."
+image: /assets/og/reading.jpg
 ---
 
 <header class="page-head reveal">

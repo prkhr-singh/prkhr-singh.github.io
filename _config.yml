@@ -51,10 +51,11 @@ defaults:
   - scope:
       path: ""
     values:
-      image: /assets/og.png
+      image: /assets/og/home.jpg
 
 twitter:
   username: prkhr
+  card: summary_large_image
 
 # Feed
 feed:

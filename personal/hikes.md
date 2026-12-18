@@ -4,6 +4,7 @@ title: Hikes
 permalink: /personal/hikes/
 description: "Every trail I have completed on AllTrails, on one map and grouped into trips, from Melbourne river loops to the Hooker Valley."
 travel_map_page: true
+image: /assets/og/hikes.jpg
 ---
 
 {% assign hike_count = 0 %}{% for trip in site.data.hikes %}{% assign hike_count = hike_count | plus: trip.trails.size %}{% endfor %}

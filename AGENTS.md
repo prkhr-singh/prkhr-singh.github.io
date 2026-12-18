@@ -44,7 +44,7 @@ Local preview (optional):
   - `css/site.css`: Design tokens (light + dark colours, fonts), base typography, layout, header/footer, shared components (`.card`, `.button`, `.eyebrow`, `.grid`, `.entry-list`, `.chip`, `.folds`/`.fold` expandable rows, `.story-art` poster band, About `.chapters`/`.path`). The type scale (`--fs-*`) and radii live in `:root`.
   - `css/overrides.css`: Page-specific components (AI experiment pages, portfolio explorer, travel atlas, hikes). Uses the tokens from site.css; don't hard-code colours, or dark mode breaks.
   - `js/site.js`: Theme toggle, header hairline on scroll, `.reveal` fade-ins, AI page filter chips.
-  - `og.png`: Current Open Graph image; also used as default favicon.
+  - `og/*.jpg`: Link preview images (1200×630), one per section and story page, set with `image:` in each page's front matter (default `og/home.jpg` in `_config.yml`). Drawn from the live posters by `_tools/og/og.js` (build, serve `_site`, then `node _tools/og/og.js http://localhost:4000 assets/og`); add a `CARDS` entry for a new page. `og.png` is a copy of `og/home.jpg` for old links.
   - `cv/Prakhar Singh - Redacted CV for Website - Nov 2026.pdf`: CV file linked from Work page.
 - Pages
   - `index.md`: Home, `layout: home` (tabs on the left, rows of cards on the right; see Home below).
@@ -128,7 +128,7 @@ Local preview (optional):
 - Edit `_config.yml` → `author.links` (label, icon, url). `icon` is a name from `_includes/icon.html`.
 
 4) Change favicon / OG image
-- Replace `assets/og.png` (OG) and/or add `assets/favicon.png`. Update `_config.yml` `logo` and `favicon`.
+- Regenerate `assets/og/` with `_tools/og/og.js` (see Structure) and/or add `assets/favicon.png`. Update `_config.yml` `logo` and `favicon`.
 
 5) Move/organize CV
 - The canonical link is in `work.md` under the CV subsection and points to `assets/cv/Prakhar Singh - Redacted CV for Website - Nov 2026.pdf`.

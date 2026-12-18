@@ -1,6 +1,8 @@
 ---
 layout: home
-title: Home
+title: Prakhar Singh
+image: /assets/og/home.jpg
+description: "Prakhar Singh turns ambiguous problems into clear strategy, backed by data and real conversations. Work, side projects built with AI, and travel."
 ---
 {%- comment -%}
   Home page (Dec 2026): tabs on the left (_includes/home-nav.html), and one story told
