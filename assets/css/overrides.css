@@ -336,7 +336,7 @@ html:not(.js) .gallery-item[hidden] { display: list-item; }
 #sublease-root :is(h1, h2, h3, h4) a { background-image: none; }
 
 /* Work portfolio (/work/): career path, featured case, project grid, strengths */
-.pf-path { list-style: none; padding: 0; margin: 0 0 clamp(1.5rem, 4vw, 2rem); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; counter-reset: pf; }
+.pf-path { list-style: none; padding: 0; margin: 0 0 clamp(1.5rem, 4vw, 2rem); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; counter-reset: pf; }
 .pf-path li { position: relative; margin: 0; display: flex; align-items: center; gap: .75rem; padding: .75rem 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
 .pf-path li:not(:last-child)::after { content: ""; position: absolute; right: -.6rem; top: 50%; width: .45rem; height: .45rem; border-top: 2px solid var(--line-strong); border-right: 2px solid var(--line-strong); transform: translateY(-50%) rotate(45deg); z-index: 1; }
 .pf-path li:last-child { border-color: var(--line-strong); }
@@ -371,6 +371,10 @@ html:not(.js) .gallery-item[hidden] { display: list-item; }
 @media (max-width: 640px) { .pf-grid.ch-grid { grid-template-columns: 1fr; } }
 
 @media (max-width: 900px) { .pf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 701px) and (max-width: 1100px) {
+  .pf-path { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pf-path li:nth-child(2)::after { display: none; }
+}
 @media (max-width: 700px) {
   .pf-path { grid-template-columns: 1fr; gap: .5rem; }
   .pf-path li { padding: .5rem .75rem; }
