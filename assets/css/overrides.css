@@ -453,8 +453,9 @@ html:not(.js) .gallery-item[hidden] { display: list-item; }
 .case-band .stat-band { min-height: 11rem; margin: 0; padding: 1.5rem var(--pad); }
 .case-band .stat-chart { flex-basis: 10rem; }
 .case-band .stat-value { font-size: var(--fs-h1); }
-.case-skills { margin: 3rem 0 0; color: var(--muted); font-size: var(--fs-small); }
-.case-skills .eyebrow { display: block; margin-bottom: .25rem; }
+.case-skills, .case-related { margin: 3rem 0 0; color: var(--muted); font-size: var(--fs-small); }
+.case-related { margin-top: 1.5rem; }
+.case-skills .eyebrow, .case-related .eyebrow { display: block; margin-bottom: .25rem; }
 .case-next { margin: 3rem 0 0; }
 .case-next-card { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .25rem 1rem; padding: 1.5rem; text-align: left; color: var(--text); text-decoration: none; }
 .case-next-card .eyebrow { grid-column: 1 / -1; }
