@@ -489,3 +489,4 @@ html:not(.js) .gallery-item[hidden] { display: list-item; }
   .feed-row::-webkit-scrollbar { display: none; }
   .feed-pn { flex: 0 0 calc(var(--w) * 86vw); scroll-snap-align: start; }
 }
+.pf-before.pf-ai { margin-bottom: 1rem; }

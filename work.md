@@ -45,6 +45,11 @@ description: "Selected strategy and operations work: decisions found in the nois
 </section>
 {%- endfor %}
 
+<div class="pf-before pf-ai reveal">
+  <span class="tile tile-sm tile-ai">{% include icon.html name="stars" %}</span>
+  <p><strong>Outside work, I build with AI too.</strong> <a href="{{ '/ai/how-this-site-was-built/' | relative_url }}">This site</a>, a <a href="{{ '/ai/how-i-ai/' | relative_url }}">monthly self-audit of how I use AI</a> and <a href="{{ '/ai/sukoon/' | relative_url }}">an app for home inspection reports</a>. <a href="{{ '/ai/' | relative_url }}">See everything I’m building</a>.</p>
+</div>
+
 <div class="pf-before reveal">
   <span class="tile tile-sm tile-about">{% include icon.html name="briefcase" %}</span>
   <p><strong>Before Uber: five years of consulting at NRI.</strong> Market entry and growth for Japanese companies in India and Asia. <a href="{{ '/work/portfolio/' | relative_url }}#company=NRI">See all 30 NRI projects</a>.</p>
