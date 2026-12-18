@@ -20,6 +20,7 @@ description: "Selected strategy and operations work: decisions found in the nois
 </header>
 
 <ol class="pf-path" aria-label="Career path">
+  <li><span class="tile tile-xs tile-about">{% include icon.html name="school" %}</span><span><strong>IIT Bombay</strong><small>B.Tech · 2011–15</small></span></li>
   <li><span class="tile tile-xs tile-about">{% include icon.html name="briefcase" %}</span><span><strong>Consulting</strong><small>Senior Consultant · NRI · 2018–23</small></span></li>
   <li><span class="tile tile-xs tile-work">{% include icon.html name="target" %}</span><span><strong>Marketplace strategy</strong><small>Senior Strategy &amp; Planning Associate · Uber Eats ANZ · 2023–26</small></span></li>
   <li><span class="tile tile-xs tile-work">{% include icon.html name="globe" %}</span><span><strong>Regional consumer strategy</strong><small>Senior Manager · Uber APAC · 2026–</small></span></li>
