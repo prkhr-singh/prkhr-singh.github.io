@@ -445,7 +445,7 @@ html:not(.js) .gallery-item[hidden] { display: list-item; }
 .fitness-week { margin: 2rem 0 0; }
 
 /* Work case pages (/work/cases/<id>/): the result band is the hero */
-.case-band { --pad: 1.5rem; margin: 0 0 3rem; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.case-band { --pad: 1.5rem; margin: 0 0 1.5rem; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
 .case-band .stat-band { min-height: 11rem; margin: 0; padding: 1.5rem var(--pad); }
 .case-band .stat-chart { flex-basis: 10rem; }
 .case-band .stat-value { font-size: var(--fs-h1); }
@@ -490,3 +490,10 @@ html:not(.js) .gallery-item[hidden] { display: list-item; }
   .feed-pn { flex: 0 0 calc(var(--w) * 86vw); scroll-snap-align: start; }
 }
 .pf-before.pf-ai { margin-bottom: 1rem; }
+
+/* Case facts: when, markets, what I made, tools. A hairline grid under the result band. */
+.case-facts { display: grid; grid-template-columns: 1fr 2fr; gap: 1rem 2rem; margin: 0 0 3rem; padding: 0 0 1.5rem; border-bottom: 1px solid var(--line); }
+.case-facts .wide { grid-column: 1 / -1; }
+.case-facts dt { margin: 0; }
+.case-facts dd { margin: .25rem 0 0; font-size: var(--fs-small); }
+@media (max-width: 600px) { .case-facts { grid-template-columns: 1fr; } }

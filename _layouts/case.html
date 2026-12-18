@@ -17,6 +17,13 @@ layout: default
     {% include stat-band.html value=page.stat label=page.stat_label chart=page.chart from=page.chart_from to=page.chart_to count=page.chart_count on=page.chart_on %}
   </div>
 
+  <dl class="case-facts">
+    <div><dt class="eyebrow">When</dt><dd>{{ page.period }}</dd></div>
+    {%- if page.markets != '' %}<div><dt class="eyebrow">Markets</dt><dd>{{ page.markets }}</dd></div>{% endif %}
+    {%- if page.made != '' %}<div class="wide"><dt class="eyebrow">What I made</dt><dd>{{ page.made }}</dd></div>{% endif %}
+    {%- if page.tools != '' %}<div class="wide"><dt class="eyebrow">Tools</dt><dd>{{ page.tools }}</dd></div>{% endif %}
+  </dl>
+
   {{ content }}
 
   <p class="case-skills"><span class="eyebrow">Skills</span> {{ page.skills }}</p>
