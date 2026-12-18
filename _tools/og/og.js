@@ -7,7 +7,7 @@ const path = require('path');
 const fs = require('fs');
 
 const CARDS = [
-  { out: 'home', from: '/', portrait: true, eyebrow: 'prakharsingh.com', title: 'Hi, I’m Prakhar.', line: 'I turn ambiguous problems into clear strategy, backed by data and real conversations.' },
+  { out: 'home', from: '/', portrait: true, eyebrow: 'Strategy and operations · Consumer tech · Melbourne', title: 'Hi, I’m Prakhar.', line: 'I turn ambiguous problems into clear strategy, backed by data and real conversations.' },
   { out: 'about', from: '/about/', poster: 'railway', hue: 'about', eyebrow: 'About', title: 'The path so far', line: 'A railway childhood, IIT Bombay, a detour for impact, then consulting and Melbourne.' },
   { out: 'work', from: '/work/', poster: 'briefcase', hue: 'work', eyebrow: 'Work', title: 'Selected work', line: 'Ambiguous problems turned into decisions, then run across teams.' },
   { out: 'cv', from: '/work/', poster: 'cv', hue: 'about', eyebrow: 'Work', title: 'CV', line: 'Strategy and operations at Uber and NRI Consulting. IIT Bombay.' },
