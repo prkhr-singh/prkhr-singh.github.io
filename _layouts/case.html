@@ -28,6 +28,10 @@ layout: default
 
   <p class="case-skills"><span class="eyebrow">Skills</span> {{ page.skills }}</p>
 
+  {%- if page.related_url %}
+  <p class="case-related"><span class="eyebrow">Related</span> <a href="{{ page.related_url | relative_url }}">{{ page.related_title }}</a></p>
+  {%- endif %}
+
   {% include contact.html heading="Have a problem like this one? Let’s talk." cv=true %}
 
   <nav class="case-next" aria-label="More work">

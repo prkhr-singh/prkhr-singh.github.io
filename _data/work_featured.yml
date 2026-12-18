@@ -8,6 +8,7 @@
 #     work/cards.json already publishes for that card, as a percentage, time or
 #     count of markets/cities/months/asks; never money, Uber counts or share levels.
 #   chart: a chart name from stat-band.html, plus its options under chart_opts.
+#   related (optional): { title, url } of a side project shown on the case page.
 # Every chapter is a grid of two result cards (STYLE_GUIDE.md: one card style).
 # Copy limits, checked by _tools/style_lint.py: title 8 words, outcome 15 words.
 - icon: target
@@ -81,6 +82,7 @@
       stat_label: of first users came back
       chart: segments
       chart_opts: { count: 10, "on": "1,2,3,4,5,6,7" }
+      related: { title: "How this site was built, the same way", url: /ai/how-this-site-was-built/ }
     - id: C83
       title: Writing the rulebook for AI-built executive decks
       meta: Uber APAC · 2026
@@ -88,3 +90,4 @@
       stat: 178 of 178
       stat_label: figures in a 44-slide deck traced to a source
       chart: full
+      related: { title: "How I AI: my monthly self-audit of working with AI", url: /ai/how-i-ai/ }
