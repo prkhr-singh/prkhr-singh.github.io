@@ -1,4 +1,7 @@
-**Foreword: The Archaeologist of the Self**
+<div class="folds">
+<details class="fold">
+<summary><span class="fold-title">Foreword: The Archaeologist of the Self</span><span class="fold-toggle" aria-hidden="true"></span></summary>
+<div class="fold-body" markdown="1">
 
 *By Dr. Elara Vance, Digital Anthropologist*
 
@@ -8,17 +11,21 @@ To read this biography is to witness the construction of a self in real-time. It
 
 The author of this work has done a masterful job of weaving these digital fragments into a coherent and compelling narrative. But it is the subject himself who, in the final analysis, is the true author of this story. It is his voice, his wit, his vulnerability, that shines through on every page. This is not just a biography; it is an autobiography, a self-portrait painted in the vibrant, chaotic, and endlessly fascinating colors of the digital world.
 
----
-
-### Prologue: The Autobiography Machine
+</div>
+</details>
+<details class="fold">
+<summary><span class="fold-title">Prologue: The Autobiography Machine</span><span class="fold-toggle" aria-hidden="true"></span></summary>
+<div class="fold-body" markdown="1">
 
 **May 18, 2025:** "going to export data from my google account and feed it to locally-hosted LLM and ask it to write an autobiography based on that."
 
 And so, the project begins. The digital self, after years of broadcasting its thoughts and observations into the void, turns back on itself. The creator becomes the subject, the archivist becomes the story. This is the logical conclusion of a life lived in public, a life where the boundaries between experience and documentation have blurred into a single, continuous stream. What follows is an attempt to make sense of that stream, to find the narrative in the noise, to reconstruct a life from the digital breadcrumbs it left behind.
 
----
-
-# Chapter 1: The Digital Self: Forging an Identity in the Age of Ideas
+</div>
+</details>
+<details class="fold">
+<summary><span class="fold-title">Chapter 1: The Digital Self: Forging an Identity in the Age of Ideas</span><span class="fold-toggle" aria-hidden="true"></span></summary>
+<div class="fold-body" markdown="1">
 
 **(2011 - 2015)**
 
@@ -44,9 +51,11 @@ This was also a time of travel, both literal and metaphorical. **April 21, 2015:
 
 The early years of the digital self were a laboratory, a place where identity was forged, where ideas were tested, where the future was imagined and reimagined, one tweet at a time. It was a time of grand ambitions and small admissions, of sharp observations and soft vulnerabilities. It was, above all, the beginning of a story that would stretch across a decade and a half, a story of a mind learning to think in public.
 
----
-
-# Chapter 2: The Hustle and the Heart: Love, Work, and the Search for Meaning
+</div>
+</details>
+<details class="fold">
+<summary><span class="fold-title">Chapter 2: The Hustle and the Heart: Love, Work, and the Search for Meaning</span><span class="fold-toggle" aria-hidden="true"></span></summary>
+<div class="fold-body" markdown="1">
 
 **(2015 - 2017)**
 
@@ -64,9 +73,11 @@ But the heart insisted on making itself known. **August 23, 2016:** "I think the
 
 The period ends with a sense of expansion, of a life in motion, of a mind that is still searching. The hustle continues, but it is tempered by the awareness that the heart cannot be scheduled, that meaning is not a KPI, that the self is not a product to be optimized, but a life to be lived.
 
----
-
-# Chapter 3: The Turning of the Wheel: Cities, Careers, and the Longing for Home
+</div>
+</details>
+<details class="fold">
+<summary><span class="fold-title">Chapter 3: The Turning of the Wheel: Cities, Careers, and the Longing for Home</span><span class="fold-toggle" aria-hidden="true"></span></summary>
+<div class="fold-body" markdown="1">
 
 **(2017 - 2019)**
 
@@ -78,9 +89,11 @@ But the longing for home never fully disappeared. **December 9, 2018:** "Home is
 
 The digital self continued to oscillate between confidence and vulnerability. **March 30, 2019:** "Some days you’re the hero of your own story. Other days, you’re just trying to find a quiet corner to breathe." The bravado of the early hustle years softened into a more nuanced understanding of the self as a shifting, evolving entity.
 
----
-
-# Chapter 4: The Interruption: A Pandemic, a Pause, and a Reordering of Priorities
+</div>
+</details>
+<details class="fold">
+<summary><span class="fold-title">Chapter 4: The Interruption: A Pandemic, a Pause, and a Reordering of Priorities</span><span class="fold-toggle" aria-hidden="true"></span></summary>
+<div class="fold-body" markdown="1">
 
 **(2020 - 2021)**
 
@@ -90,9 +103,11 @@ The tweets from this period carry a texture of gratitude and grief, sometimes in
 
 There was also a reckoning with the limits of the self. **September 4, 2020:** "I used to think I was a productivity machine. Turns out I’m a human being who needs sunlight, sleep, and stories." The digital self learned to hold both ambition and gentleness without apology.
 
----
-
-# Chapter 5: The Quiet Confidence: Craft, Community, and the Deepening of Values
+</div>
+</details>
+<details class="fold">
+<summary><span class="fold-title">Chapter 5: The Quiet Confidence: Craft, Community, and the Deepening of Values</span><span class="fold-toggle" aria-hidden="true"></span></summary>
+<div class="fold-body" markdown="1">
 
 **(2021 - 2023)**
 
@@ -109,9 +124,11 @@ understanding of feminism... Thank you for making a difference in my life!" This
 
 The digital self, in the end, is a hybrid, a fusion of the public and the private, the performed and the authentic. It is a voice that is constantly shifting, adapting, and evolving, a voice that is never quite what it seems. It is in this constant negotiation, this delicate dance between the seen and the unseen, that the true complexity of a life lived online is to be found.
 
----
-
-# Chapter 6: The Long View
+</div>
+</details>
+<details class="fold">
+<summary><span class="fold-title">Chapter 6: The Long View</span><span class="fold-toggle" aria-hidden="true"></span></summary>
+<div class="fold-body" markdown="1">
 
 **(2023 - Present)**
 
@@ -131,10 +148,16 @@ The journey is far from over. The digital self is still a work in progress, a st
 
 This is the long view. It is the understanding that life is not a problem to be solved, but a mystery to be lived. It is the acceptance that we are all, in the end, a collection of stories, a series of selves that we shed and become. And it is in the telling of these stories, in the sharing of these selves, that we find our common humanity. The digital self, once a tentative experiment in self-expression, has become a testament to this enduring truth, a quiet celebration of a life in constant, beautiful, and unpredictable motion.
 
----
-
-### Epilogue: The Ghost in the Machine
+</div>
+</details>
+<details class="fold">
+<summary><span class="fold-title">Epilogue: The Ghost in the Machine</span><span class="fold-toggle" aria-hidden="true"></span></summary>
+<div class="fold-body" markdown="1">
 
 The archive is silent now. The last tweet has been tweeted, the last observation has been made. What remains is a digital ghost, a faint echo of a life lived in public. It is a story of a mind in motion, a story of a self in the process of becoming. But it is not the whole story.
 
 The real life, the one lived in the quiet moments between the tweets, is forever beyond our grasp. It is a life of un-tweeted thoughts, of private conversations, of secret joys and sorrows. The digital self is a shadow, a projection, a carefully curated performance. But it is also, in its own way, a truth. It is the truth of a generation that has come of age in the digital world, a generation that has learned to live and to love and to grieve in public. It is a story that is still being written, in the quiet hum of servers and the endless scroll of the timeline. And it is a story that is, in the end, as human as any other.
+
+</div>
+</details>
+</div>
