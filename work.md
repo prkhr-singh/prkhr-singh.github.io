@@ -60,10 +60,10 @@ description: "Selected strategy and operations work: decisions found in the nois
   </article>
   <article class="card has-art reveal" id="cv">
     {% include card-art.html name="poster-cv" hue="about" %}
-    <span class="eyebrow">Redacted PDF · Nov 2026</span>
-    <h2 class="card-title"><a class="card-link" href="{{ cv }}">CV</a></h2>
+    <span class="eyebrow">Redacted · Nov 2026</span>
+    <h2 class="card-title"><a class="card-link" href="{{ '/cv/' | relative_url }}">CV</a></h2>
     <p>My roles and results, with exact figures left out.</p>
-    <span class="card-arrow">Download {% include icon.html name="download" %}</span>
+    <span class="card-arrow">Read it here {% include icon.html name="arrow" %}</span>
   </article>
 </section>
 

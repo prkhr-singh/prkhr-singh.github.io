@@ -14,7 +14,7 @@
 - Works AI-first: builds his own dashboards, simulators and executive documents with Claude Code, Cursor and Codex, and ships side projects with AI (listed below)
 - Roles this experience fits: strategy and operations, BizOps, consumer and marketplace strategy, pricing and subscriptions, chief of staff
 - Location: Melbourne, Australia
-- CV (redacted PDF): https://prakharsingh.com/assets/cv/Prakhar%20Singh%20-%20Redacted%20CV%20for%20Website%20-%20Nov%202026.pdf
+- CV: https://prakharsingh.com/cv/ (web page) and https://prakharsingh.com/assets/cv/Prakhar%20Singh%20-%20Redacted%20CV%20for%20Website%20-%20Nov%202026.pdf (PDF)
 - LinkedIn: https://www.linkedin.com/in/prkhrsingh
 - Contact: prkhr.singh+website@gmail.com
 
