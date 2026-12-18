@@ -66,7 +66,12 @@
 
   function show(chapter) {
     selected = chapter;
-    cards.forEach(c => c.classList.toggle('is-active', !!chapter && Number(c.dataset.chapter) === chapter));
+    cards.forEach(c => {
+      const on = !!chapter && Number(c.dataset.chapter) === chapter;
+      c.classList.toggle('is-active', on);
+      const more = c.querySelector('.hikes-more');
+      if (on && more) more.open = true;
+    });
     map.closePopup();
     map.fitBounds(boundsFor(chapter), { padding: [36, 36], maxZoom: chapter ? 13 : 4 });
     syncLayers();
