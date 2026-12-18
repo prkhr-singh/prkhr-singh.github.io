@@ -53,7 +53,6 @@ description: "Prakhar Singh turns ambiguous problems into clear strategy, backed
 
 {%- comment -%} ===== Work: two rows, two chapters of work_featured.yml each ===== {%- endcomment %}
 {%- assign chapters = site.data.work_featured -%}
-{%- assign cv = '/assets/cv/Prakhar%20Singh%20-%20Redacted%20CV%20for%20Website%20-%20Nov%202026.pdf?v=2' | relative_url -%}
 {%- for row in home.work_rows %}
 <section class="h-pane" id="work-{{ row.key }}" data-sec="work" data-label="Work · {{ row.short }}" aria-labelledby="work-{{ row.key }}-heading">
   <header class="h-head reveal">
@@ -65,7 +64,7 @@ description: "Prakhar Singh turns ambiguous problems into clear strategy, backed
       <div><dt>NRI · 2018–23</dt><dd>Consulting</dd></div>
       <div><dt>Uber Eats ANZ · 2023–26</dt><dd>Marketplace strategy</dd></div>
       <div><dt>Uber APAC · 2026–</dt><dd>Regional consumer strategy</dd></div>
-      <div><dt>Overview &amp; CV</dt><dd><a href="{{ '/work/' | relative_url }}">Selected work</a> &middot; <a href="{{ cv }}">CV (PDF)</a></dd></div>
+      <div><dt>Nov 2026</dt><dd><a href="{{ '/cv/' | relative_url }}">My CV {{ arrow }}</a></dd></div>
     </dl>
     {%- endif %}
   </header>
