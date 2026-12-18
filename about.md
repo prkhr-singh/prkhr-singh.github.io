@@ -137,3 +137,13 @@ Moved to Melbourne when my wife began her master’s. The shift in geography als
   </ol>
 </section>
 </div>
+
+<nav class="case-next about-next" aria-label="Next">
+  <a class="card case-next-card" href="{{ '/work/' | relative_url }}">
+    <span class="eyebrow">Next</span>
+    <span class="case-next-title">Selected work, with the results</span>
+    {% include icon.html name="arrow" %}
+  </a>
+</nav>
+
+{% include contact.html cv=true %}

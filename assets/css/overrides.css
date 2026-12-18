@@ -462,3 +462,4 @@ html:not(.js) .gallery-item[hidden] { display: list-item; }
 /* Contact band at the end of Work and each case */
 .pf-contact { margin-top: 3rem; }
 .case > .contact { margin: 3rem 0 0; }
+.about-next + .contact { margin-top: 1.5rem; }
