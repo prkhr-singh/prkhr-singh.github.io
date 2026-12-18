@@ -57,7 +57,7 @@
           </ul>
           <div class="footer-meta">
             <span>&copy; {{ site.time | date: "%Y" }} {{ site.title }} &middot; Melbourne</span>
-            <span><a href="{{ '/writing/' | relative_url }}">Writing</a> &middot; <a href="{{ '/feed.xml' | relative_url }}">RSS</a> &middot; <a href="#main" class="to-top">Back to top &uarr;</a></span>
+            <span>{% if site.posts.size >= 2 %}<a href="{{ '/writing/' | relative_url }}">Writing</a> &middot; {% endif %}<a href="{{ '/feed.xml' | relative_url }}">RSS</a> &middot; <a href="#main" class="to-top">Back to top &uarr;</a></span>
           </div>
         </footer>
       </main>

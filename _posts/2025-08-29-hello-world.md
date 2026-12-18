@@ -2,6 +2,7 @@
 layout: post
 title: "Hello, world: a new site"
 date: 2025-08-29
+sitemap: false
 ---
 
 First post from a minimal, fast, **GitHub Pages + Jekyll** setup.  
