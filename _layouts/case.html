@@ -21,6 +21,8 @@ layout: default
 
   <p class="case-skills"><span class="eyebrow">Skills</span> {{ page.skills }}</p>
 
+  {% include contact.html heading="Have a problem like this one? Let’s talk." cv=true %}
+
   <nav class="case-next" aria-label="More work">
     <a class="card case-next-card" href="{{ page.next_url | relative_url }}">
       <span class="eyebrow">Next case</span>

@@ -187,11 +187,5 @@ description: "Prakhar Singh turns ambiguous problems into clear strategy, backed
 </section>
 
 <section class="h-pane h-contact" id="contact" data-sec="about" data-label="Get in touch" aria-labelledby="contact-heading">
-  <div class="contact reveal">
-    <h2 id="contact-heading">Got an ambiguous problem? Let’s talk.</h2>
-    <div class="button-row">
-      <a class="button" href="mailto:{{ site.author.email }}">{% include icon.html name="email" %} Email me</a>
-      <a class="button secondary" href="https://www.linkedin.com/in/prkhrsingh">{% include icon.html name="linkedin" %} LinkedIn</a>
-    </div>
-  </div>
+  {% include contact.html id="contact-heading" %}
 </section>

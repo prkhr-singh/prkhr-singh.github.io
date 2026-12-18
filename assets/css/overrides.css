@@ -458,3 +458,7 @@ html:not(.js) .gallery-item[hidden] { display: list-item; }
 .case-next-card:hover { border-color: var(--line-strong); }
 .case-next-card:hover .icon-arrow { transform: translateX(3px); }
 .case-next .note { margin-top: 1rem; }
+
+/* Contact band at the end of Work and each case */
+.pf-contact { margin-top: 2.5rem; }
+.case > .contact { margin: 2.5rem 0 0; }
