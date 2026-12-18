@@ -1,7 +1,7 @@
 # Site settings
 title: "Prakhar Singh"
 description: "Strategy and operations leader in Melbourne. Notes on work, building with AI, travel, hikes and reading."
-tagline: "Building, testing and learning in AI, strategy, travel and fitness."
+tagline: "Strategy and operations in consumer tech, working AI-first."
 url: "https://prakharsingh.com"
 baseurl: ""  # leave blank for user site or custom domain
 timezone: "Australia/Melbourne"

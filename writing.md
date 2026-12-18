@@ -2,6 +2,7 @@
 layout: default
 title: Writing
 permalink: /writing/
+sitemap: false
 ---
 
 <header class="page-head reveal">
