@@ -3,7 +3,7 @@ layout: default
 title: CV
 permalink: /cv/
 description: "Prakhar Singh's CV: strategy and operations at Uber and NRI Consulting, IIT Bombay. Redacted for the web, with exact figures left out."
-image: /assets/og/work.jpg
+image: /assets/og/cv.jpg
 ---
 {%- assign pdf = '/assets/cv/Prakhar%20Singh%20-%20Redacted%20CV%20for%20Website%20-%20Nov%202026.pdf?v=2' | relative_url -%}
 
