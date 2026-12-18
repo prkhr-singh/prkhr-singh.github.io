@@ -6,8 +6,9 @@ description: "Prakhar Singh turns ambiguous problems into clear strategy, backed
 ---
 {%- comment -%}
   Home page (Dec 2026): tabs on the left (_includes/home-nav.html), and one story told
-  in six rows of cards that scroll sideways: About, Work (two rows), Building, Personal,
-  then contact. Each row proves part of the hero line. Every card starts with a band of the
+  in six rows of cards that scroll sideways: Work (two rows), Building, About, Personal,
+  then contact. The hero sits on top of the first Work row, so the claim is followed by proof
+  (recruiter-first order, Dec 2026). Each row proves part of the hero line. Every card starts with a band of the
   same height in its section's hue (figure, icon, illustration or photo).
   Content comes from _data/ (home.yml, work_featured.yml, ai_experiments.yml,
   ai_formats.yml, hikes.json, travel_*.yml, consumption.yml) and links to the pages
@@ -22,39 +23,18 @@ description: "Prakhar Singh turns ambiguous problems into clear strategy, backed
   </div>
 {%- endcapture -%}
 
-{%- comment -%} ===== About me: one row, about.md in four chapters ===== {%- endcomment %}
-<section class="h-pane" id="about" data-sec="about" data-label="About me" aria-labelledby="about-heading">
-  <header class="h-head h-intro">
-    <div class="h-hello">
-      <img src="{{ '/assets/portrait-240.webp' | relative_url }}" alt="Portrait of Prakhar Singh" width="400" height="400" fetchpriority="high">
-      <h1 id="about-heading">Hi, I’m Prakhar. <span class="soft">I turn ambiguous problems into clear strategy, backed by data and real conversations.</span></h1>
-    </div>
-  </header>
-  <div class="h-rail-wrap">
-    <h2 class="eyebrow h-rail-label">About me</h2>
-    <div class="h-rail" aria-label="My path, in four chapters">
-      {%- for c in home.about_chapters %}
-      <article class="card has-art h-card">
-        {% include card-art.html name=c.art hue="about" %}
-        <span class="eyebrow">Chapter {{ forloop.index }} · {{ c.years }}</span>
-        <h3><a class="card-link" href="{{ '/about/' | relative_url }}">{{ c.title }}</a></h3>
-        <ol class="h-steps">
-          {%- for m in c.milestones %}
-          <li><span>{{ m.year }}</span>{{ m.title }}</li>
-          {%- endfor %}
-        </ol>
-        <span class="card-arrow">Read the chapter {{ arrow }}</span>
-      </article>
-      {%- endfor %}
-    </div>
-    {{ rail_ctl }}
-  </div>
-</section>
-
 {%- comment -%} ===== Work: two rows, two chapters of work_featured.yml each ===== {%- endcomment %}
 {%- assign chapters = site.data.work_featured -%}
 {%- for row in home.work_rows %}
 <section class="h-pane" id="work-{{ row.key }}" data-sec="work" data-label="Work · {{ row.short }}" aria-labelledby="work-{{ row.key }}-heading">
+  {%- if forloop.first %}
+  <header class="h-head h-intro">
+    <div class="h-hello">
+      <img src="{{ '/assets/portrait-240.webp' | relative_url }}" alt="Portrait of Prakhar Singh" width="400" height="400" fetchpriority="high">
+      <h1 id="hero-heading">Hi, I’m Prakhar. <span class="soft">I turn ambiguous problems into clear strategy, backed by data and real conversations.</span></h1>
+    </div>
+  </header>
+  {%- endif %}
   <header class="h-head reveal">
     <span class="eyebrow">Work · {{ row.eyebrow }}</span>
     <h2 id="work-{{ row.key }}-heading" class="h-title"><span class="tile tile-sm tile-work">{% include icon.html name="briefcase" %}</span>{{ row.title }}</h2>
@@ -124,6 +104,33 @@ description: "Prakhar Singh turns ambiguous problems into clear strategy, backed
         <p>Filter by format: tools, decks and essays.</p>
         <span class="card-arrow">See them all {{ arrow }}</span>
       </article>
+    </div>
+    {{ rail_ctl }}
+  </div>
+</section>
+
+{%- comment -%} ===== About me: one row, about.md in four chapters ===== {%- endcomment %}
+<section class="h-pane" id="about" data-sec="about" data-label="About me" aria-labelledby="about-heading">
+  <header class="h-head reveal">
+    <span class="eyebrow">About me</span>
+    <h2 id="about-heading" class="h-title"><span class="tile tile-sm tile-about">{% include icon.html name="person" %}</span>{{ home.about_title }}</h2>
+    <p class="lede">{{ home.about_lead }}</p>
+  </header>
+  <div class="h-rail-wrap">
+    <div class="h-rail" aria-label="My path, in four chapters">
+      {%- for c in home.about_chapters %}
+      <article class="card has-art h-card">
+        {% include card-art.html name=c.art hue="about" %}
+        <span class="eyebrow">Chapter {{ forloop.index }} · {{ c.years }}</span>
+        <h3><a class="card-link" href="{{ '/about/' | relative_url }}">{{ c.title }}</a></h3>
+        <ol class="h-steps">
+          {%- for m in c.milestones %}
+          <li><span>{{ m.year }}</span>{{ m.title }}</li>
+          {%- endfor %}
+        </ol>
+        <span class="card-arrow">Read the chapter {{ arrow }}</span>
+      </article>
+      {%- endfor %}
     </div>
     {{ rail_ctl }}
   </div>

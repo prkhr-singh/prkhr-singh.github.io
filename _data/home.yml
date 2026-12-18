@@ -64,6 +64,10 @@ work_rows:
 building_title: I do the same on my own problems.
 building_lead: Side projects, built with AI from idea to working version.
 
+# About row header (the row sits after Building: claim, proof, then the path).
+about_title: Here’s the path that got me here.
+about_lead: A railway childhood, IIT Bombay, a detour for impact, then consulting and Melbourne.
+
 # Personal row header.
 personal_title: And I keep exploring.
 personal_lead: Travel, hikes, fitness and reading.
