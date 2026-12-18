@@ -249,7 +249,8 @@ def write_cases(data):
         meta = f["meta"].replace("Featured · ", "")
         opts = f.get("chart_opts") or {}
         fm = ["---", "layout: case", f"title: {q(f['title'])}", f"permalink: {case_url(c['id'])}",
-              f"description: {q(c['headline'])}", "image: /assets/og/work.jpg",
+              f"description: {q(c['headline'])}",
+              "image: /assets/og/" + ("case-" + c["id"].lower() if os.path.exists(os.path.join(ROOT, "assets", "og", "case-" + c["id"].lower() + ".jpg")) else "work") + ".jpg",
               f"case_id: {c['id']}", f"eyebrow: {q('Work · ' + meta)}", f"lede: {q(f['outcome'])}",
               f"chapter: {q(f['chapter'])}",
               f"stat: {q(f['stat'])}", f"stat_label: {q(f['stat_label'])}", f"chart: {q(f['chart'])}"]

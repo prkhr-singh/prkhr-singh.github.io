@@ -4,6 +4,7 @@
 // Each card borrows a poster from a built page, so the art always matches the live site.
 const { chromium } = require('playwright');
 const path = require('path');
+const fs = require('fs');
 
 const CARDS = [
   { out: 'home', from: '/', portrait: true, eyebrow: 'prakharsingh.com', title: 'Hi, I’m Prakhar.', line: 'I turn ambiguous problems into clear strategy, backed by data and real conversations.' },
@@ -26,6 +27,16 @@ const CARDS = [
   { out: 'mercor', from: '/ai/', poster: 'rubric', hue: 'ai', eyebrow: 'Building', title: 'Mercor rubrics bootcamp', line: 'Notes on how AI gets graded.' },
 ];
 
+// One card per featured Work case, with its result band (work/cases/*.md front matter).
+const CASES_DIR = path.join(__dirname, '..', '..', 'work', 'cases');
+if (fs.existsSync(CASES_DIR)) {
+  for (const f of fs.readdirSync(CASES_DIR).filter(f => f.endsWith('.md')).sort()) {
+    const fm = fs.readFileSync(path.join(CASES_DIR, f), 'utf8').split('---')[1];
+    const get = k => { const m = fm.match(new RegExp('^' + k + ': (.*)$', 'm')); return m ? m[1].replace(/^"|"$/g, '') : ''; };
+    CARDS.push({ out: 'case-' + f.replace('.md', ''), from: get('permalink'), band: true, eyebrow: get('eyebrow').replace(/^Work · /, 'Work · '), title: get('title'), line: get('lede') });
+  }
+}
+
 const CSS = `
   body > *:not(.og):not(svg[aria-hidden]) { display: none !important; }
   body { margin: 0; background: var(--bg); }
@@ -39,6 +50,11 @@ const CSS = `
   .og-art { width: 540px; height: 260px; border-radius: 22px; overflow: hidden; border: 1px solid var(--line); background: var(--art-paper); position: relative; }
   .og-art .card-art { position: absolute; inset: 0; height: 100% !important; margin: 0; border: 0; }
   .og-art .card-art svg { width: 100%; height: 100%; }
+  .og-band { position: absolute; inset: 0; display: flex; }
+  .og-band .stat-band { --pad: 32px; flex: 1; margin: 0; padding: 32px; min-height: 0; }
+  .og-band .stat-value { font-size: 72px; }
+  .og-band .stat-label { font-size: 20px; }
+  .og-band .stat-chart { flex-basis: 200px; }
   .og-art > img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .og.is-home { grid-template-columns: 1fr 360px; }
   .og.is-home .og-art { width: 360px; height: 420px; }
@@ -57,6 +73,7 @@ const CSS = `
       document.documentElement.setAttribute('data-theme', 'light');
       let art = '';
       if (c.portrait) art = `<img src="/assets/portrait.jpg" alt="">`;
+      else if (c.band) { const b = document.querySelector('.case-band .stat-band').cloneNode(true); b.classList.remove('is-armed'); art = `<div class="og-band">${b.outerHTML}</div>`; }
       else if (c.photo) { const im = document.querySelector(c.photo); art = `<img src="${im.currentSrc || im.src}" alt="">`; }
       else {
         const svg = document.querySelector(`svg[data-motion="${c.poster}"]`);
