@@ -7,7 +7,7 @@ travel_map_page: true
 image: /assets/og/hikes.jpg
 ---
 
-{% assign hike_count = 0 %}{% for trip in site.data.hikes %}{% assign hike_count = hike_count | plus: trip.trails.size %}{% endfor %}
+{% assign hike_count = 0 %}{% assign hike_km = 0 %}{% assign hike_up = 0 %}{% for trip in site.data.hikes %}{% assign hike_count = hike_count | plus: trip.trails.size %}{% for t in trip.trails %}{% assign hike_km = hike_km | plus: t.km %}{% assign hike_up = hike_up | plus: t.gain_m %}{% endfor %}{% endfor %}
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 
 <div class="travel-page hikes-page">
@@ -21,6 +21,8 @@ image: /assets/og/hikes.jpg
     <div><strong>{{ hike_count }}</strong><span>trails completed</span></div>
     <div><strong>{{ site.data.hikes.size }}</strong><span>trips</span></div>
     <div><strong>4</strong><span>countries</span></div>
+    <div><strong>{{ hike_km | round }}</strong><span>km of trail</span></div>
+    <div><strong>{% assign up_r = hike_up | divided_by: 100 | times: 100 %}{% assign up_k = up_r | divided_by: 1000 %}{% assign up_rest = up_r | modulo: 1000 | prepend: '00' | slice: -3, 3 %}{% if up_k > 0 %}{{ up_k }},{{ up_rest }}{% else %}{{ up_r }}{% endif %}</strong><span>m climbed</span></div>
   </div>
 
   <div class="travel-toolbar">
@@ -58,11 +60,15 @@ image: /assets/og/hikes.jpg
         <button type="button" class="hikes-show" data-chapter="{{ trip.chapter }}">Show on map</button>
       </div>
       <p class="hikes-blurb">{{ trip.blurb }}</p>
-      <ul class="hikes-trails">
-        {% for t in trip.trails %}
-        <li><a href="https://www.alltrails.com/trail/{{ t.slug }}">{{ t.name }}</a><span>{{ t.km }} km · {{ t.gain_m }} m up · {{ t.route | downcase }}</span></li>
-        {% endfor %}
-      </ul>
+      {%- assign trip_km = 0 %}{% for t in trip.trails %}{% assign trip_km = trip_km | plus: t.km %}{% endfor %}
+      <details class="hikes-more">
+        <summary>{{ trip.trails.size }} {% if trip.trails.size == 1 %}trail{% else %}trails{% endif %} · {{ trip_km | round: 1 }} km</summary>
+        <ul class="hikes-trails">
+          {% for t in trip.trails %}
+          <li><a href="https://www.alltrails.com/trail/{{ t.slug }}">{{ t.name }}</a><span>{{ t.km }} km · {{ t.gain_m }} m up · {{ t.route | downcase }}</span></li>
+          {% endfor %}
+        </ul>
+      </details>
     </li>
     {% endfor %}
   </ol>
