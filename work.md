@@ -36,7 +36,7 @@ description: "Selected strategy and operations work: decisions found in the nois
     <article class="card has-stat pf-card reveal">
       {% include stat-band.html value=p.stat label=p.stat_label chart=p.chart from=p.chart_opts.from to=p.chart_opts.to count=p.chart_opts.count on=p.chart_opts.on %}
       <span class="eyebrow">{{ p.meta }}</span>
-      <h3><a class="card-link" href="{{ '/work/portfolio/' | relative_url }}#{{ p.id | downcase }}">{{ p.title }}</a></h3>
+      <h3><a class="card-link" href="{{ '/work/cases/' | append: p.id | downcase | append: '/' | relative_url }}">{{ p.title }}</a></h3>
       <p>{{ p.outcome }}</p>
       <span class="card-arrow">Read the case {% include icon.html name="arrow" %}</span>
     </article>

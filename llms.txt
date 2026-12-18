@@ -54,6 +54,7 @@
 
 ## C20 — Growing Uber Eats in underserved regional areas of Australia and New Zealand
 - Rank: 1
+- Case page: https://prakharsingh.com/work/cases/c20/
 - Period: 2024-03 to 2026-05
 - Role: Uber Eats · ANZ Strategy & Planning
 - Markets: Australia, New Zealand
@@ -76,6 +77,7 @@
 
 ## C23 — Preparing for and responding to Menulog's exit from Australia
 - Rank: 2
+- Case page: https://prakharsingh.com/work/cases/c23/
 - Period: 2024-08 to 2026-05
 - Role: Uber Eats · ANZ Strategy & Planning
 - Markets: Australia
@@ -98,6 +100,7 @@
 
 ## C33 — Rolling out Uber One price and benefit changes in Japan and Taiwan
 - Rank: 3
+- Case page: https://prakharsingh.com/work/cases/c33/
 - Period: 2026-06 to 2026-09
 - Role: Uber · APAC Consumer Strategy
 - Markets: Japan, Taiwan
@@ -141,6 +144,7 @@
 
 ## C80 — Building the APAC consumer dashboard end to end with AI
 - Rank: 5
+- Case page: https://prakharsingh.com/work/cases/c80/
 - Period: 2026-09 to present
 - Role: Uber · APAC Consumer Strategy
 - Markets: Australia, New Zealand, Japan, Taiwan, Sri Lanka
@@ -163,6 +167,7 @@
 
 ## C02 — Rebuilding the ANZ market-intelligence report and tracking
 - Rank: 6
+- Case page: https://prakharsingh.com/work/cases/c02/
 - Period: 2023-08 to 2026-05
 - Role: Uber Eats · ANZ Strategy & Planning
 - Markets: Australia, New Zealand
@@ -205,6 +210,7 @@
 
 ## C45 — Responding proportionately to McDonald's $0.99 delivery promotion
 - Rank: 8
+- Case page: https://prakharsingh.com/work/cases/c45/
 - Period: 2026-03 to 2026-05
 - Role: Uber Eats · ANZ Strategy & Planning
 - Markets: Australia
@@ -227,6 +233,7 @@
 
 ## C28 — Consolidating regional membership priorities for annual planning
 - Rank: 9
+- Case page: https://prakharsingh.com/work/cases/c28/
 - Period: 2026-06 to 2026-09
 - Role: Uber · APAC Consumer Strategy
 - Markets: Multi-market
@@ -379,6 +386,7 @@
 
 ## C83 — An executive-ready analysis playbook and AI deck-quality guide
 - Rank: 16
+- Case page: https://prakharsingh.com/work/cases/c83/
 - Period: 2026-10 to 2026-11
 - Role: Uber · APAC Consumer Strategy
 - Markets: Multi-market

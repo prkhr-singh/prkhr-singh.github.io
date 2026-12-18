@@ -1,6 +1,7 @@
 # Work page (/work/): four chapters, each a skill, with project cards.
 # Short, redacted versions of cards in work/cards.json (keep `id` matching a
-# card there; "Read the case" opens that card in the explorer).
+# card there; "Read the case" opens its page, work/cases/<id>/, which
+# bin/build-portfolio.py generates from cards.json. Rerun it after any change here).
 # Rules: nothing sensitive; outcomes described in words.
 # Each card leads with one figure in a teal band (_includes/stat-band.html):
 #   stat / stat_label: the figure and a few words. Use only a figure that
