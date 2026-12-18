@@ -425,3 +425,18 @@ html:not(.js) .gallery-item[hidden] { display: list-item; }
 /* 404: the four sections as picture cards, one row on desktop */
 .nf-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
 .nf-grid + .note { margin-top: 2rem; }
+
+/* CV page (/cv/): the same text as the PDF (_includes/cv-body.html), in the site's type */
+.cv h2 { font-size: var(--fs-label); font-family: var(--sans); font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--line); padding-bottom: .5rem; margin: 3rem 0 1.5rem; }
+.cv h2:first-child { margin-top: 2rem; }
+.cv .org { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; font-family: var(--serif); font-size: var(--fs-lead); font-weight: 520; margin-top: 2rem; }
+.cv .org:first-of-type { margin-top: 0; }
+.cv .sub { color: var(--muted); font-size: var(--fs-small); margin: .25rem 0 .5rem; }
+.cv .role { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; font-weight: 600; margin-top: .75rem; }
+.cv .role + .role { margin-top: .25rem; }
+.cv .date { flex: none; font-family: var(--sans); font-size: var(--fs-small); font-weight: 400; color: var(--muted); text-transform: none; font-variant-numeric: tabular-nums; }
+.cv .themes { color: var(--muted); font-size: var(--fs-small); margin: .5rem 0 0; }
+.cv ul { margin: .5rem 0 0; }
+.cv ul ul { margin: .25rem 0 .5rem; list-style-type: circle; }
+.cv li { margin: 0 0 .25rem; }
+@media (max-width: 600px) { .cv .org, .cv .role { flex-direction: column; gap: 0; } }
