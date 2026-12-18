@@ -14,6 +14,14 @@ description: "Prakhar Singh's weekly fitness routine: zone-2 cardio, strength an
 
 <div class="story-art">{% include card-art.html name="poster-run" hue="personal" %}</div>
 
+<div class="travel-stats fitness-week" aria-label="A typical week">
+  <div><strong>120 min</strong><span>zone-2 cardio</span></div>
+  <div><strong>1</strong><span>VO₂ max session</span></div>
+  <div><strong>2</strong><span>strength sessions</span></div>
+  <div><strong>2</strong><span>yoga sessions</span></div>
+  <div><strong>8 h</strong><span>sleep a night</span></div>
+</div>
+
 ## What I do each week
 - **Cardio:** about 120 minutes of zone-2 work, plus one VO₂ max session (usually a Norwegian run).
 - **Strength:** two sessions for the major muscle groups at the apartment gym. Self-taught, with help from ChatGPT and YouTube.
