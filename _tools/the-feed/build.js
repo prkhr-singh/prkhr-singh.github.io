@@ -36,7 +36,7 @@ footer{margin-top:60px;color:#777;font-size:18px}
 <nav>${chs.map((c,i)=>`<a href="#ch${i+1}">${i+1}. ${c.title}</a>`).join('')}</nav>
 <p class="hint">Swipe each row sideways to read on.</p>
 ${chs.map((c,i)=>`<section id="ch${i+1}"><h2>Chapter ${i+1}. ${c.title}</h2><p class="yrs">${c.years}</p>${c.rows.map(row).join('')}</section>`).join('\n')}
-<footer>Drawn from Prakhar's tweets. Some scenes and lines are imagined. Not for sharing yet.</footer>
+<footer>Every tweet is real. Some scenes and lines are imagined.</footer>
 </main></body></html>`;
 fs.writeFileSync('out/index.html',html);
 fs.writeFileSync('out/cover.svg',cover.svg);
