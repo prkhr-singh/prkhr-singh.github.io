@@ -37,6 +37,7 @@ Local preview (optional):
   - `site-head.html`: Everything inside `<head>`, shared by `default.html` and `home.html`.
   - `home-nav.html`: Home tabs.
   - `card-art.html`: The layered poster illustrations (`poster-*` only). `stat-band.html`: the result band for Work cards (figure + chart on the illustration paper with a faint contour hill). `art-defs.html`: the contour patterns the posters use (included once by both layouts).
+  - `person-ld.html`: schema.org ProfilePage/Person JSON-LD (home, About, Work). Keep its facts in step with `work/cards.json` `profile.at_a_glance`.
   - `head-custom.html`: llms.txt links, favicon tags, verification + analytics snippets.
   - `icon.html`: Inline SVG icons (Bootstrap Icons, MIT). Names are listed in the file's `when` clauses (social, arrows, section and format icons). Usage `{% include icon.html name="arrow" %}`.
   - `digital_self_bio.md`: Long include used by `ai/the-digital-self.md`.

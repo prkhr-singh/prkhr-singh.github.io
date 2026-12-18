@@ -6,6 +6,18 @@
 > Structured version: https://prakharsingh.com/work/cards.json
 > Browse and filter: https://prakharsingh.com/work/portfolio/
 
+## At a glance
+- Name: Prakhar Singh
+- Current role: Senior Manager, APAC Consumer Strategy and Operations at Uber (Melbourne, Australia), since Jun 2026
+- Experience: 8 years in strategy and operations: management consulting at NRI (2018–2023), then Uber Eats ANZ Strategy & Planning (2023–2026) and Uber APAC (2026–present)
+- Education: IIT Bombay, B.Tech (2011–2015)
+- Works AI-first: builds his own dashboards, simulators and executive documents with Claude Code, Cursor and Codex, and ships side projects with AI (listed below)
+- Roles this experience fits: strategy and operations, BizOps, consumer and marketplace strategy, pricing and subscriptions, chief of staff
+- Location: Melbourne, Australia
+- CV (redacted PDF): https://prakharsingh.com/assets/cv/Prakhar%20Singh%20-%20Redacted%20CV%20for%20Website%20-%20Nov%202026.pdf
+- LinkedIn: https://www.linkedin.com/in/prkhrsingh
+- Contact: prkhr.singh+website@gmail.com
+
 ## Profile
 - Headline: Strategy and operations leader across consumer tech and management consulting: marketplace growth, subscription and pricing economics, and competitive strategy, working AI-first.
 - Career thread: I moved from advising on strategy (NRI Consulting, 2018–2023), to the operator's seat in a fast-moving marketplace (Uber Eats ANZ Strategy & Planning, 2023–2026), to regional consumer strategy across five APAC markets (2026–present). Throughout, I've turned messy questions that span many teams into decisions people can act on, and been strict about what the evidence actually shows.
@@ -26,6 +38,19 @@
 ## Education
 - IIT Bombay: B.Tech in Chemical Engineering, Minor in Humanities and Social Sciences (2011–2015)
 - GMAT 730/800 (2021); UPSC Civil Services 99.74 percentile (2017); IIT-JEE 99.91 percentile (2011)
+
+## Side projects built with AI
+> Built outside work, with AI coding and writing tools, from idea to working version. Full list: https://prakharsingh.com/ai/
+- Sukoon: a memory for every home, December 2026 (Phone app · pitch deck): Every Australian home comes with a long inspection report and no plan. I built a phone app that turns the report into priced jobs, a 3D house and a yearly care plan, and a pitch deck for the business behind it. https://prakharsingh.com/ai/sukoon/
+- How I AI: a self-audit, December 2026 (24 slides · updated monthly): When AI carries the production, a strategy lead's job changes. This deck shows how I redesigned eight leadership responsibilities around that, from sensing and diagnosis to making the case to leadership. It compares how each was done before AI with how it's done now, scores where the approach is working and where it falls short, and sets out what I'm changing next. I re-issue it monthly as my use of AI changes, and every earlier edition stays one click away. https://prakharsingh.com/ai/how-i-ai/
+- After AI: reasoning from history, November 2026 (Series of two): I asked AI to reason from first principles and from earlier technological revolutions before projecting what comes next. Two 100-slide perspectives so far: [The Next Jobs](/ai/the-next-jobs/), on which work AI will create, and [The Next Republic](/ai/the-next-republic/), on how people should organise and govern themselves after AI. https://prakharsingh.com/ai/after-ai/
+- Wheel or Wire: total cost of ownership, August 2026: A car's price is obvious. Its cost is not. I built an interactive model for comparing used versus new, petrol versus EV, finance offers, running costs, resale and the opportunity cost of taking money out of a home-loan offset account. https://prakharsingh.com/ai/wheel-or-wire-tco/
+- Waurnvale interiors, July 2026: I knew when I liked a sofa or a rug in a shop. I had almost no idea whether they would like each other, or my house. This became a way to test colours, proportions and complete rooms before buying anything. https://prakharsingh.com/ai/waurnvale-interiors/
+- Home buying command center, May 2026: I had to compare property types, suburbs, contracts, valuations, inspections, personal taste and finances, often all at once. I built one working system to hold the research and still help me make a decision. https://prakharsingh.com/ai/home-buying-command-center/
+- Abbotsford sublease landing page, October 2025: A rapid Airbnb-style listing generated with AI prompts, then tuned with real photos, pricing, and context to market our Abbotsford apartment sublease. https://prakharsingh.com/abbotsford-sublease.html
+- How this site was built, September 2025: How a coding assistant and an LLM help me build and maintain a minimal Jekyll site: small, auditable changes, simple CSS and GitHub Pages for deployment. https://prakharsingh.com/ai/how-this-site-was-built/
+- The Digital Self: an AI autobiography, September 2025: An AI‑generated autobiography from my tweet export (5,384 tweets, 2011–2025). A creative reconstruction exploring how narrative and “voice” emerge from a long public feed. https://prakharsingh.com/ai/the-digital-self/
+- Mercor rubrics bootcamp: notes, September 2025: Field notes from a data‑labeling “rubrics bootcamp”: where labeling fits in the AI value chain, limits of binary rubrics, and small evaluation experiments to try. https://prakharsingh.com/ai/mercor-rubrics/
 
 ## C20 — Growing Uber Eats in underserved regional areas of Australia and New Zealand
 - Rank: 1
