@@ -128,6 +128,26 @@ def figures(data):
                 print("   ·", h.strip())
 
 
+def render_side_projects():
+    """Side projects built with AI, from _data/ai_experiments.yml (the /ai/ page's source)."""
+    path = os.path.join(ROOT, "_data", "ai_experiments.yml")
+    try:
+        import yaml
+    except ImportError:
+        return []
+    if not os.path.exists(path):
+        return []
+    items = yaml.safe_load(open(path, encoding="utf-8")) or []
+    out = ["## Side projects built with AI",
+           "> Built outside work, with AI coding and writing tools, from idea to working version. Full list: https://prakharsingh.com/ai/"]
+    for e in items:
+        url = e["url"] if e["url"].startswith("http") else "https://prakharsingh.com" + e["url"]
+        detail = f" ({e['detail']})" if e.get("detail") else ""
+        out.append(f"- {e['title']}, {e.get('date', '')}{detail}: {e.get('summary') or e.get('tagline', '')} {url}")
+    out.append("")
+    return out
+
+
 def render_llms(data):
     p = data.get("profile", {})
     out = [f"# {data['title']}", ""]
@@ -137,6 +157,10 @@ def render_llms(data):
         if line:
             out.append(f"> {line}")
     out.append("")
+    if p.get("at_a_glance"):
+        out.append("## At a glance")
+        out += [f"- {g}" for g in p["at_a_glance"]]
+        out.append("")
     if p:
         out += ["## Profile", f"- Headline: {p.get('headline', '')}"]
         if p.get("thread"):
@@ -158,6 +182,7 @@ def render_llms(data):
             for e in p["education"]:
                 out.append(f"- {e}")
             out.append("")
+    out += render_side_projects()
     for c in sorted(data["cards"], key=lambda c: c["rank"]):
         out += [f"## {c['id']} — {c['title']}",
                 f"- Rank: {c['rank']}",
