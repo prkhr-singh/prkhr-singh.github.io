@@ -19,6 +19,12 @@
     "alumniOf": [
       { "@type": "CollegeOrUniversity", "name": "Indian Institute of Technology Bombay" }
     ],
+    "hasOccupation": {
+      "@type": "Occupation",
+      "name": "Strategy and operations",
+      "occupationLocation": { "@type": "City", "name": "Melbourne, Australia" },
+      "skills": "Marketplace and consumer strategy, subscription and pricing economics, competitive response, business planning, SQL, experiment design, AI-assisted analytics"
+    },
     "homeLocation": { "@type": "Place", "name": "Melbourne, Australia" },
     "knowsAbout": ["Strategy and operations", "Marketplace strategy", "Consumer strategy", "Subscription and pricing economics", "Competitive strategy", "Business planning", "SQL", "Experiment design", "AI-assisted analytics", "Claude Code"],
     "sameAs": [{% for l in site.author.links %}"{{ l.url }}"{% unless forloop.last %}, {% endunless %}{% endfor %}],
