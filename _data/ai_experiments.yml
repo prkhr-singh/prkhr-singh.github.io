@@ -5,6 +5,15 @@
 # title: sentence case (names keep their capitals). tagline: one line, 15 words at most,
 # shown on every card. The style check (_tools/style_lint.py) enforces both.
 
+- title: "The Feed: my life as a graphic novel"
+  url: /ai/the-feed/
+  poster: poster-door
+  tagline: "15 years of my tweets, redrawn as a seven-chapter comic."
+  date: December 2026
+  format: writing
+  detail: 7 chapters · 107 panels
+  summary: "I gave Claude 4,992 of my tweets from 2009 to 2025 and asked for a story, not a summary. We found one: every big door in my life was chosen for me, until I drew my own. The tweets are real, the doors are not."
+
 - title: "Sukoon: a memory for every home"
   url: /ai/sukoon/
   poster: poster-house-pins

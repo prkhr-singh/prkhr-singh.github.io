@@ -458,3 +458,29 @@ html:not(.js) .gallery-item[hidden] { display: list-item; }
 .case-next-card:hover { border-color: var(--line-strong); }
 .case-next-card:hover .icon-arrow { transform: translateX(3px); }
 .case-next .note { margin-top: 1rem; }
+
+/* ---------- The Feed (/ai/the-feed/): a graphic novel drawn as inline SVG panels ---------- */
+/* The hand lettering is part of the drawn panels only, like SVG text in a chart. Site text stays Inter and Source Serif 4. */
+@font-face { font-family: "Patrick Hand SC"; src: url("../fonts/patrick-hand-sc-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; font-display: swap; } /* style-ok: comic lettering inside the drawn panels only */
+@font-face { font-family: "Patrick Hand SC"; src: url("../fonts/patrick-hand-sc-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C4, U+2C60-2C7F, U+A720-A7FF; font-display: swap; } /* style-ok: comic lettering inside the drawn panels only */
+.feed-cover { margin: 0 auto 2rem; max-width: 50rem; }
+.feed-cover svg, .feed-pn svg { display: block; width: 100%; height: auto; }
+.feed-toc ol { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: .5rem 1.5rem; }
+.feed-toc li { display: flex; flex-wrap: wrap; gap: .25rem .5rem; align-items: baseline; }
+.feed-toc span { color: var(--muted); font-size: var(--fs-small); }
+.feed-hint { display: none; color: var(--muted); font-size: var(--fs-small); }
+.feed-ch { margin-top: 4rem; scroll-margin-top: 6rem; }
+.feed-ch h2 { margin: 0 0 .25rem; text-align: center; }
+.feed-notes { max-width: var(--text-width); margin: 4rem auto 0; }
+.feed-years { margin: 0 0 1.5rem; color: var(--muted); font-size: var(--fs-small); text-align: center; }
+/* Desktop: every panel is a quarter of the row, so all panels print at one size and short rows sit centred. */
+.feed-row { display: flex; justify-content: center; gap: .5rem; margin: 0 0 .5rem; }
+.feed-pn { flex: 0 1 calc(var(--w) * 25%); min-width: 0; }
+/* Phone: each row scrolls sideways, one panel at a time, at a size where the lettering stays readable. */
+@media (max-width: 699px) {
+  .feed-hint { display: block; }
+  .feed-ch { margin-top: 3rem; }
+  .feed-row { justify-content: flex-start; overflow-x: auto; scroll-snap-type: x proximity; overscroll-behavior-x: contain; margin: 0 calc(-1 * var(--gutter)) .5rem; padding: 0 var(--gutter); scroll-padding: 0 var(--gutter); scrollbar-width: none; }
+  .feed-row::-webkit-scrollbar { display: none; }
+  .feed-pn { flex: 0 0 calc(var(--w) * 86vw); scroll-snap-align: start; }
+}
