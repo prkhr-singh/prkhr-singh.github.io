@@ -99,6 +99,7 @@
 
 .h-hello { display: flex; align-items: center; gap: 1.5rem; }
 .h-hello img { width: 6.5rem; height: 8.1rem; flex: none; border-radius: var(--radius); object-fit: cover; border: 1px solid var(--line); }
+.h-role { margin-bottom: .75rem; }
 .h-hello h1 { margin: 0; font-size: var(--fs-h1); line-height: 1.08; }
 .h-hello h1 .soft { display: block; color: var(--muted); }
 
