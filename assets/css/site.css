@@ -880,7 +880,7 @@ body::before {
 /* About: four chapters (poster, first-person title, milestones). Each milestone opens to the full story. */
 .chapters { display: grid; gap: 1.5rem; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
 .chapter h2 { margin: .5rem 0 1rem; font-size: var(--fs-h2); }
-.chapter .card-art { height: 9rem; }
+.chapter .card-art { height: auto; aspect-ratio: 300 / 118; }
 .path { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
 .path li { margin: 0; border-bottom: 1px solid var(--line); }
 .path li:last-child { border-bottom: 0; }
