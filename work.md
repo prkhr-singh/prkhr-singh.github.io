@@ -13,12 +13,16 @@ description: "Selected strategy and operations work: decisions found in the nois
   <span class="eyebrow">Work</span>
   <h1>Selected <span class="soft">work</span></h1>
   <p class="lede">I turn ambiguous problems into decisions, then run them across teams.</p>
+  <div class="button-row">
+    <a class="button" href="{{ cv }}" target="_blank" rel="noopener">Download my CV {% include icon.html name="download" %}</a>
+    <a class="button secondary" href="mailto:{{ site.author.email }}">Email me</a>
+  </div>
 </header>
 
 <ol class="pf-path reveal" aria-label="Career path">
-  <li><span class="tile tile-xs tile-about">{% include icon.html name="briefcase" %}</span><span><strong>Consulting</strong><small>NRI · 2018–23</small></span></li>
-  <li><span class="tile tile-xs tile-work">{% include icon.html name="target" %}</span><span><strong>Marketplace strategy</strong><small>Uber Eats ANZ · 2023–26</small></span></li>
-  <li><span class="tile tile-xs tile-work">{% include icon.html name="globe" %}</span><span><strong>Regional consumer strategy</strong><small>Uber APAC · 2026–</small></span></li>
+  <li><span class="tile tile-xs tile-about">{% include icon.html name="briefcase" %}</span><span><strong>Consulting</strong><small>Senior Consultant · NRI · 2018–23</small></span></li>
+  <li><span class="tile tile-xs tile-work">{% include icon.html name="target" %}</span><span><strong>Marketplace strategy</strong><small>Senior Strategy &amp; Planning Associate · Uber Eats ANZ · 2023–26</small></span></li>
+  <li><span class="tile tile-xs tile-work">{% include icon.html name="globe" %}</span><span><strong>Regional consumer strategy</strong><small>Senior Manager · Uber APAC · 2026–</small></span></li>
 </ol>
 
 {%- for ch in chapters %}
