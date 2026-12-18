@@ -11,7 +11,7 @@ description: "Side projects built with AI, from idea to working version: Sukoon,
   the filter chips come from _data/ai_formats.yml and count themselves.
 {%- endcomment -%}
 
-<header class="page-head reveal">
+<header class="page-head">
   <span class="eyebrow">Building · {{ site.data.ai_experiments | size }} experiments</span>
   <h1>Things I’m <span class="soft">building</span></h1>
   <p class="lede">Real problems I gave AI, and what came of it.</p>

@@ -8,7 +8,7 @@ description: "What I read, listen to and watch: books, podcasts, columnists, new
 image: /assets/og/reading.jpg
 ---
 
-<header class="page-head reveal">
+<header class="page-head">
   <span class="eyebrow">Personal</span>
   <h1>Reading and listening</h1>
   <p class="lede">What I read, listen to and watch, mostly as audio and always long-form.</p>
