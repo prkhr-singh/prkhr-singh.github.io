@@ -31,7 +31,10 @@ description: "Prakhar Singh turns ambiguous problems into clear strategy, backed
   <header class="h-head h-intro">
     <div class="h-hello">
       <img src="{{ '/assets/portrait-240.webp' | relative_url }}" alt="Portrait of Prakhar Singh" width="400" height="400" fetchpriority="high">
-      <h1 id="hero-heading">Hi, I’m Prakhar. <span class="soft">I turn ambiguous problems into clear strategy, backed by data and real conversations.</span></h1>
+      <div>
+        <span class="eyebrow h-role">{{ home.hero_role }}</span>
+        <h1 id="hero-heading">Hi, I’m Prakhar. <span class="soft">I turn ambiguous problems into clear strategy, backed by data and real conversations.</span></h1>
+      </div>
     </div>
   </header>
   {%- endif %}
