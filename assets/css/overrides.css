@@ -459,6 +459,10 @@ html:not(.js) .gallery-item[hidden] { display: list-item; }
 .case-next-card:hover .icon-arrow { transform: translateX(3px); }
 .case-next .note { margin-top: 1rem; }
 
+/* Contact band at the end of Work and each case */
+.pf-contact { margin-top: 3rem; }
+.case > .contact { margin: 3rem 0 0; }
+
 /* ---------- The Feed (/ai/the-feed/): a graphic novel drawn as inline SVG panels ---------- */
 /* The hand lettering is part of the drawn panels only, like SVG text in a chart. Site text stays Inter and Source Serif 4. */
 @font-face { font-family: "Patrick Hand SC"; src: url("../fonts/patrick-hand-sc-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; font-display: swap; } /* style-ok: comic lettering inside the drawn panels only */
