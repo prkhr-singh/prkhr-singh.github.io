@@ -74,13 +74,13 @@ function person(o={}){const sk=o.skin||SK;const tee=o.tee||TEE;
 const P=(x,y,s,o={})=>`<g transform="translate(${x},${y}) scale(${o.flip?-s:s},${s})">${person(o)}</g>`;
 // props
 const floor=(y=548)=>`<path d="M8 ${y} H392" stroke="${K}" stroke-width="3"/>`;
-function door(x,sign,o={}){const y=o.y||230,w=o.w||104,h=o.h||318;const col=o.color||'#d4513e';const fs=o.fs||Math.min(32,Math.floor(w*1.3/Math.max(4,sign.length)));
+function door(x,sign,o={}){const y=o.y||230,w=o.w||104,h=o.h||318;const col=o.color||'#d4513e';const fs=o.fs||Math.min(32,Math.floor(w*1.7/Math.max(4,sign.length)));
  let s=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${o.open?'#3b3b40':(o.fill||'#f4efe4')}" stroke="${K}" stroke-width="4"/>`;
  if(o.open){s+=`<path d="M${x} ${y} L${x-w*0.45} ${y+18} L${x-w*0.45} ${y+h-6} L${x} ${y+h}Z" fill="${o.fill||'#f4efe4'}" stroke="${K}" stroke-width="4"/>`;return s}
  s+=`<circle cx="${x+w-18}" cy="${y+h*0.53}" r="5" fill="${K}"/>`;
- if(sign) s+=`<g transform="rotate(${o.rot??-4} ${x+w/2} ${y+70})"><text x="${x+w/2}" y="${y+82}" text-anchor="middle" font-family="Impact,'Arial Black',sans-serif" font-size="${fs}" fill="${col}" letter-spacing="1">${esc(sign)}</text></g>`;
+ if(sign) s+=`<g transform="rotate(${o.rot??-4} ${x+w/2} ${y+70})"><text x="${x+w/2}" y="${y+82}" text-anchor="middle" font-family="Patrick Hand SC,cursive" font-size="${fs}" fill="${col}" letter-spacing="1">${esc(sign)}</text></g>`;
  if(o.sub){const sl=wrap(o.sub,11);s+=`<rect x="${x+8}" y="${y+100}" width="${w-16}" height="${12+sl.length*19}" fill="#fff" stroke="${K}" stroke-width="2.5"/>`+sl.map((l,i)=>`<text x="${x+w/2}" y="${y+119+i*19}" text-anchor="middle" font-family="${FONT}" font-size="16" fill="${K}">${esc(l)}</text>`).join('')}
- if(o.plate) s+=`<rect x="${x+10}" y="${y+24}" width="${w-20}" height="34" rx="4" fill="#fff" stroke="${K}" stroke-width="2.5"/><text x="${x+w/2}" y="${y+46}" text-anchor="middle" font-family="${FONT}" font-size="${Math.min(18,Math.floor((w-24)*1.45/o.plate.length))}" fill="${K}">${esc(o.plate.toUpperCase())}</text>`;
+ if(o.plate) s+=`<rect x="${x+10}" y="${y+24}" width="${w-20}" height="34" rx="4" fill="#fff" stroke="${K}" stroke-width="2.5"/><text x="${x+w/2}" y="${y+46}" text-anchor="middle" font-family="${FONT}" font-size="${Math.max(13,Math.min(18,Math.floor((w-24)*1.9/o.plate.length)))}" fill="${K}">${esc(o.plate.toUpperCase())}</text>`;
  return s}
 function windowNight(x,y,w=84,h=92,night=true){return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${night?'#3c4a6b':'#d9ecf7'}" stroke="${K}" stroke-width="4"/>${night?`<circle cx="${x+w*0.7}" cy="${y+h*0.3}" r="9" fill="#f4efd0"/>`:''}<path d="M${x+w/2} ${y} V${y+h} M${x} ${y+h/2} H${x+w}" stroke="${K}" stroke-width="3"/>`}
 function desk(o={}){const y=o.y||452;let s=`<path d="M8 ${y} H392" stroke="${K}" stroke-width="4"/><rect x="8" y="${y}" width="384" height="${600-y}" fill="#eceae4"/>`;

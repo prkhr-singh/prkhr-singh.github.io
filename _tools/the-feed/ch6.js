@@ -12,7 +12,7 @@ const rows=[
 ],
 [
  panel(`${floor()}${table(150,430,220)}<g transform="rotate(-6 260 410)"><rect x="210" y="380" width="110" height="50" fill="#fff" stroke="#111" stroke-width="2.5"/><text x="265" y="412" text-anchor="middle" font-family="Patrick Hand SC,cursive" font-size="20" fill="#111">15 | 15</text></g>${P(110,560,0.9,{e:'sad',arm:'rest'})}${tweet(24,24,352,'20 Feb 2024','I left home at the age of 15 to pursue my studies and work. Now, at 30, I realize that I’ve spent as much time away from my family as I have with them.',{size:14})}`,'He does the maths on a napkin'),
- panel(`${floor()}${['KOTA','IIT','GURGAON','MELB'].map((t,i)=>door(20+i*94,t,{w:80,y:300,h:248,rot:0,fs:Math.min(18,Math.floor(80*1.25/t.length))})).join('')}${narr(24,24,352,"Every door I went through had taken me a little further away. I'd never chosen the distance either.")}`,'A row of doors, each further away'),
+ panel(`${floor()}${['KOTA','IIT','GURGAON','MELB'].map((t,i)=>door(20+i*94,t,{w:80,y:300,h:248,rot:0,fs:Math.min(22,Math.floor(80*1.7/t.length))})).join('')}${narr(24,24,352,"Every door I went through had taken me a little further away. I'd never chosen the distance either.")}`,'A row of doors, each further away'),
 ],
 [
  panel(`${floor()}<g><rect x="240" y="300" width="16" height="70" fill="#555" stroke="#111" stroke-width="2"/><rect x="226" y="290" width="44" height="22" rx="4" fill="#333"/><rect x="226" y="360" width="44" height="22" rx="4" fill="#333"/></g>${P(140,560,0.9,{e:'laugh',arm:'up',sweat:1})}${narr(24,24,352,"The energy didn't disappear. It just went wherever the return was clear.")}${narr(24,546,120,'5:30 am',{bottom:584})}`,'Early mornings at the gym'),
