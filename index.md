@@ -197,5 +197,5 @@ description: "Prakhar Singh turns ambiguous problems into clear strategy, backed
 </section>
 
 <section class="h-pane h-contact" id="contact" data-sec="about" data-label="Get in touch" aria-labelledby="contact-heading">
-  {% include contact.html id="contact-heading" %}
+  {% include contact.html id="contact-heading" cv=true %}
 </section>
