@@ -641,7 +641,7 @@ html:not(.js) .filters { display: none; }
 }
 
 @media print {
-  .site-header, .site-footer, .theme-toggle, .filters { display: none !important; }
+  .site-header, .site-footer, .theme-toggle, .filters, .contact, .case-next, .page-head .button-row { display: none !important; }
   body { background: #fff; color: #000; }
 }
 

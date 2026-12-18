@@ -73,8 +73,10 @@
     var c = v._pm;
     if (c === 'none') return;
     if (!run) { v.textContent = c.pre + '0' + c.post; return; }
+    v._done = false;
     var t0 = performance.now() + 200, dur = 1600;
     var tick = function (now) {
+      if (v._done) return; // printing settled it
       var p = Math.min(1, Math.max(0, (now - t0) / dur));
       var e = 1 - Math.pow(1 - p, 3);
       v.textContent = p >= 1 ? c.text : c.pre + Math.round(c.to * e) + c.post;
@@ -122,6 +124,15 @@
       var card = svg.closest('.card, .h-card, a') || svg.parentNode;
       card.addEventListener('mouseenter', function () { playPoster(svg); });
       card.addEventListener('focusin', function () { playPoster(svg); });
+    });
+    // Printing shows every poster and figure at rest, never mid-animation.
+    window.addEventListener('beforeprint', function () {
+      posters.forEach(function (svg) {
+        svg.classList.remove('is-playing', 'is-armed');
+        svg._pmAt = Date.now();
+        var v = svg.querySelector('.stat-value');
+        if (v && v._pm && v._pm !== 'none') { v._done = true; v.textContent = v._pm.text; }
+      });
     });
   }
 
