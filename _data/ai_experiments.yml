@@ -67,10 +67,10 @@
 - title: "How this site was built"
   url: /ai/how-this-site-was-built/
   poster: poster-browser
-  tagline: "How AI helps me build and run this site."
-  date: September 2025
+  tagline: "I run this site like a product. AI agents do the production."
+  date: December 2026
   format: notes
-  summary: "How a coding assistant and an LLM help me build and maintain a minimal Jekyll site: small, auditable changes, simple CSS and GitHub Pages for deployment."
+  summary: "How I run this site like a small product: a written style guide, a lint on every change, illustrations drawn in code, an llms.txt for AI tools, and AI agents making each change as a reviewed pull request."
 
 - title: "The Digital Self: an AI autobiography"
   url: /ai/the-digital-self/
