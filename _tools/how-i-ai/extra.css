@@ -106,6 +106,7 @@ td .tag { margin-top:1px; }
   .slide h1, .brk h1, .brk.cover h1 { font-size: 28px; line-height:32px; }
   .slide h2 { font-size: 19px; line-height:28px; }
   .brk .ghost-num { font-size: 44px; right:18px; top:16px; }
+  .brk .eyebrow { padding-right: 64px; }
   .mx { height:560px; }
   .mx .q .qd { display:none; }
   .pipe { flex-wrap:wrap; }
@@ -155,3 +156,7 @@ td .tag { margin-top:1px; }
   .mnav .mpg { min-width:64px; text-align:center; font: 400 12px/1 var(--font-m); color:var(--base-ink2); }
   body.toc-open-mob .mnav { display:none; }
 }
+
+/* The [ shortcut hint only makes sense with a keyboard */
+.toc-key { opacity:.6; }
+@media (hover: none) { .toc-key { display:none; } }
