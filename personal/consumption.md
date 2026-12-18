@@ -14,6 +14,13 @@ image: /assets/og/reading.jpg
   <p class="lede">What I read, listen to and watch, mostly as audio and always long-form.</p>
 </header>
 
+<div class="travel-stats" aria-label="What's on the list">
+  <div><strong>{{ site.data.consumption.books.size }}</strong><span>books I recommend</span></div>
+  <div><strong>12</strong><span>podcasts</span></div>
+  <div><strong>6</strong><span>columnists</span></div>
+  <div><strong>5</strong><span>newsletters</span></div>
+</div>
+
 
 <section class="section reveal" aria-labelledby="books-heading">
   <div class="section-head">
