@@ -88,7 +88,7 @@ Every page is one of four templates.
 | Template | Pages | Width | Shape |
 | --- | --- | --- | --- |
 | Home | `/` | home | Left tabs, six sideways rows that tell one story: Work (two rows, the hero on top), Building, About, Personal, contact. About 20 cards in all. A new card replaces one, it does not add a row |
-| Hub | About, Work, Personal, Things I'm building | home | Page head, then a grid of cards. Nothing else above the fold. Work and Things I'm building split the grid into sections (`.ch-head`: icon, heading, one-line intro). On Things I'm building the sections are kinds of work (`_data/ai_groups.yml`), and the substantial piece in each gets a wide card |
+| Hub | About, Work, Personal, Things I'm building | home | Page head, then a grid of cards. Nothing else above the fold |
 | Story | Each experiment page, Fitness, posts | text | Page head, one hero visual, then three short sections |
 | Atlas | Travel, Hikes, Reading and listening, All projects | wide or text | Page head, one stat row, one map or list, filters above it |
 
@@ -115,6 +115,7 @@ The eyebrow is the section name (`About`, `Work`, `Personal`, `Building`). Story
 | Buttons | `.button` (navy), `.button.secondary` (outline) | At most one primary per screen |
 | Expandable rows | `.folds` > `details.fold` with `.fold-title` and `.fold-body` | Long text lives here, not on the page |
 | Story band | `<div class="story-art">` around a `card-art.html` poster | The one hero visual on a story page with no screenshot |
+| Left pane | `_includes/side-pane.html`, tabs in `_data/side_nav.yml` | The site's only navigation, the same on every page: name, section tabs, Reach me, theme toggle. On home a tab scrolls to its row and ↗ opens the full page. No top nav. Phones open it from a Menu button |
 | Section icon | `.tile.tile-<section>` | A plain line icon in muted ink next to section headings. No tinted box. Never inside a card that already has a band |
 
 Card body is always: eyebrow (`--fs-label`, muted), title (`--fs-lead`), one line (`--fs-small`, muted, 15 words or fewer), link text.
@@ -168,7 +169,7 @@ Short, plain, first person, specific. It should read like Prakhar explaining his
 - Avoid "not X but Y" framing, and words he doesn't use: leverage (the verb), delve, passionate, journey, game-changer, stakeholders (say "cross-functional teams").
 - Link text says where it goes. No "click here" or "learn more".
 - Same thing, same word, on every page:
-  - The AI section is **Things I'm building**. Nav label `Building`, eyebrow `Building`, URL `/ai/`.
+  - The AI section is **Things I'm building**. Nav label `Things I’m building`, eyebrow `Building`, URL `/ai/`.
   - The reading page is **Reading and listening** (`/personal/consumption/`).
   - Links: "Read the case" (Work), "Open" (building), "See the gallery" (travel).
 - Writing stays hidden from home and the Personal hub until there are at least two posts (`site.posts.size >= 2`).

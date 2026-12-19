@@ -1,5 +1,5 @@
 /* Home page (Dec 2026): marks the tab and sub-tab in view, runs the
-   previous/next buttons on each row of cards, and opens the phone menu.
+   previous/next buttons on each row of cards. The phone menu is in site.js.
    The page works without it: tabs are plain links to sections. */
 (function () {
   var body = document.body;
@@ -64,22 +64,4 @@
     update();
   });
 
-  /* Phone menu. */
-  var btn = document.querySelector('.h-menu-btn');
-  var side = document.getElementById('h-side');
-  var close = document.querySelector('.h-close');
-  function setMenu(open) {
-    body.classList.toggle('menu-open', open);
-    if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    if (open && close) close.focus();
-    else if (!open && btn && side && side.contains(document.activeElement)) btn.focus();
-  }
-  if (btn) btn.addEventListener('click', function () { setMenu(!body.classList.contains('menu-open')); });
-  if (close) close.addEventListener('click', function () { setMenu(false); });
-  if (side) side.addEventListener('click', function (e) {
-    if (e.target.closest && e.target.closest('.h-tab, .h-sub, .h-name')) body.classList.remove('menu-open'), btn && btn.setAttribute('aria-expanded', 'false');
-  });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && body.classList.contains('menu-open')) setMenu(false);
-  });
 })();

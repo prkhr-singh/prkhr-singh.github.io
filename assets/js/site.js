@@ -1,4 +1,4 @@
-/* Site-wide behaviour: theme toggle, header border on scroll, gentle reveals, AI filters. */
+/* Site-wide behaviour: theme toggle, phone menu, gentle reveals, AI filters. */
 (function () {
   var root = document.documentElement;
 
@@ -30,13 +30,25 @@
     if (mq.addEventListener) mq.addEventListener('change', onChange);
   }
 
-  /* Hairline under the sticky header once the page scrolls. */
-  var header = document.querySelector('.site-header');
-  if (header) {
-    var onScroll = function () { header.classList.toggle('is-scrolled', window.scrollY > 8); };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
+  /* Phone menu: the Menu button opens the left pane (_includes/side-pane.html). */
+  var body = document.body;
+  var btn = document.querySelector('.h-menu-btn');
+  var side = document.getElementById('h-side');
+  var close = document.querySelector('.h-close');
+  function setMenu(open) {
+    body.classList.toggle('menu-open', open);
+    if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open && close) close.focus();
+    else if (!open && btn && side && side.contains(document.activeElement)) btn.focus();
   }
+  if (btn) btn.addEventListener('click', function () { setMenu(!body.classList.contains('menu-open')); });
+  if (close) close.addEventListener('click', function () { setMenu(false); });
+  if (side) side.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('.h-tab, .h-sub, .h-name, .h-out')) body.classList.remove('menu-open'), btn && btn.setAttribute('aria-expanded', 'false');
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && body.classList.contains('menu-open')) setMenu(false);
+  });
 
   /* Reveal on scroll. Elements with .reveal fade up once; siblings stagger slightly. */
   var items = document.querySelectorAll('.reveal');

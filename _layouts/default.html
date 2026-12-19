@@ -11,27 +11,13 @@
   {%- assign u = page.url -%}
   {%- assign sec = 'about' -%}
   {%- if u contains '/work/' -%}{%- assign sec = 'work' -%}{%- elsif u contains '/personal/' or u contains '/writing/' or page.layout == 'post' -%}{%- assign sec = 'personal' -%}{%- elsif u contains '/ai/' -%}{%- assign sec = 'ai' -%}{%- endif -%}
-  <body class="{% if is_home %}home{% else %}subpage sec-{{ sec }}{% endif %} width-{{ width }}{% if page.sublease_page %} has-sublease{% endif %}{% if page.work_nri_page or page.work_explorer_page %} has-nri-work{% endif %}{% if page.travel_map_page %} has-travel-map{% endif %}{% if page.body_class %} {{ page.body_class }}{% endif %}">
+  <body class="has-pane {% if is_home %}home{% else %}subpage sec-{{ sec }}{% endif %} width-{{ width }}{% if page.sublease_page %} has-sublease{% endif %}{% if page.work_nri_page or page.work_explorer_page %} has-nri-work{% endif %}{% if page.travel_map_page %} has-travel-map{% endif %}{% if page.body_class %} {{ page.body_class }}{% endif %}">
     <a class="skip-link" href="#main">Skip to content</a>
     {% include art-defs.html %}
-    <header class="site-header">
-      <div class="container header-inner">
-        <a class="brand" href="{{ "/" | relative_url }}"{% if is_home %} aria-current="page"{% endif %}>
-          <img class="brand-avatar" src="{{ '/assets/portrait-96.webp' | relative_url }}" alt="" width="32" height="32">
-          <span>{{ site.title }}</span>
-        </a>
-        <nav class="site-nav" aria-label="Main">
-          <a href="{{ '/about/' | relative_url }}"{% if u contains '/about/' %} aria-current="page"{% endif %}>About</a>
-          <a href="{{ '/work/' | relative_url }}"{% if u contains '/work/' %} aria-current="page"{% endif %}>Work</a>
-          <a href="{{ '/personal/' | relative_url }}"{% if u contains '/personal/' or u contains '/writing/' or page.layout == 'post' %} aria-current="page"{% endif %}>Personal</a>
-          <a href="{{ '/ai/' | relative_url }}"{% if u contains '/ai/' or page.sublease_page %} aria-current="page"{% endif %}>Building</a>
-        </nav>
-        <button class="theme-toggle" type="button" aria-label="Switch colour theme" title="Switch colour theme">
-          <span class="theme-icon theme-icon-sun">{% include icon.html name="sun" %}</span>
-          <span class="theme-icon theme-icon-moon">{% include icon.html name="moon" %}</span>
-        </button>
-      </div>
-    </header>
+    <div class="h-app">
+{% include side-pane.html %}
+
+      <div class="h-stage">
 
     <main id="main" class="container page-{{ width }}">
       {{ content }}
@@ -55,6 +41,8 @@
         <span><a href="{{ '/feed.xml' | relative_url }}">RSS</a> &middot; <a href="#main" class="to-top">Back to top &uarr;</a></span>
       </div>
     </footer>
+      </div>
+    </div>
     <script src="{{ "/assets/js/site.js?v=" | append: site.github.build_revision | relative_url }}" defer></script>
   </body>
 </html>
