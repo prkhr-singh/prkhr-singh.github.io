@@ -103,7 +103,7 @@ description: "Prakhar Singh turns ambiguous problems into clear strategy, backed
         {% include card-art.html name="poster-flask" hue="ai" %}
         <span class="eyebrow">{{ experiments.size }} experiments</span>
         <h3><a class="card-link" href="{{ '/ai/' | relative_url }}">All experiments</a></h3>
-        <p>Filter by format: tools, decks and essays.</p>
+        <p>Grouped by kind: builds, forecasts, stories and analysis.</p>
         <span class="card-arrow">See them all {{ arrow }}</span>
       </article>
     </div>

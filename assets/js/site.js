@@ -135,33 +135,4 @@
       });
     });
   }
-
-  /* AI experiments: filter chips. State lives in the URL hash (e.g. /ai/#deck). */
-  var filters = document.querySelector('[data-filters]');
-  if (filters) {
-    var chips = filters.querySelectorAll('.chip');
-    var cards = document.querySelectorAll('[data-format]');
-    var empty = document.querySelector('.experiments-empty');
-    var apply = function (key) {
-      var valid = false;
-      chips.forEach(function (c) { if (c.dataset.filter === key) valid = true; });
-      if (!valid) key = 'all';
-      var shown = 0;
-      chips.forEach(function (c) { c.setAttribute('aria-pressed', c.dataset.filter === key ? 'true' : 'false'); });
-      cards.forEach(function (card) {
-        var on = key === 'all' || card.dataset.format === key;
-        card.hidden = !on;
-        if (on) { shown++; card.classList.add('is-visible'); }
-      });
-      if (empty) empty.hidden = shown > 0;
-    };
-    chips.forEach(function (chip) {
-      chip.addEventListener('click', function () {
-        var key = chip.dataset.filter;
-        history.replaceState(null, '', key === 'all' ? location.pathname : '#' + key);
-        apply(key);
-      });
-    });
-    apply(location.hash.slice(1) || 'all');
-  }
 })();

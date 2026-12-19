@@ -1,0 +1,24 @@
+# Sections on /ai/, in display order. Every entry in ai_experiments.yml names one by `group`.
+# Entries with `feature: true` get the wide card at the top of their section (the substantial,
+# multi-step builds and explorations); the rest sit below as small cards.
+# title: sentence case. intro: one sentence, 15 words at most. icon: a name from _includes/icon.html.
+- key: build
+  title: Building products
+  icon: rocket
+  intro: Working products, taken from an idea to something people can use.
+- key: forecast
+  title: Crystal ball gazing
+  icon: lightbulb
+  intro: Reasoning from past revolutions to predict what AI changes next.
+- key: story
+  title: Storytelling
+  icon: pen
+  intro: 16 years of my own tweets, turned into stories.
+- key: work
+  title: Rethinking my own work
+  icon: target
+  intro: How AI changes the job I do, audited and taken apart.
+- key: analysis
+  title: Everyday analysis
+  icon: search
+  intro: Plain models for big personal decisions, like a car, a house and its rooms.

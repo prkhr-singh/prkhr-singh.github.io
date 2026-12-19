@@ -140,10 +140,20 @@ def render_side_projects():
     items = yaml.safe_load(open(path, encoding="utf-8")) or []
     out = ["## Side projects built with AI",
            "> Built outside work, with AI coding and writing tools, from idea to working version. Full list: https://prakharsingh.com/ai/"]
-    for e in items:
-        url = e["url"] if e["url"].startswith("http") else "https://prakharsingh.com" + e["url"]
-        detail = f" ({e['detail']})" if e.get("detail") else ""
-        out.append(f"- {e['title']}, {e.get('date', '')}{detail}: {e.get('summary') or e.get('tagline', '')} {url}")
+    gpath = os.path.join(ROOT, "_data", "ai_groups.yml")
+    groups = yaml.safe_load(open(gpath, encoding="utf-8")) if os.path.exists(gpath) else []
+    sections = [(g["title"], [e for e in items if e.get("group") == g["key"]]) for g in groups]
+    rest = [e for e in items if e.get("group") not in {g["key"] for g in groups}]
+    if rest:
+        sections.append(("Other", rest))
+    for title, entries in sections:
+        if not entries:
+            continue
+        out.append(f"### {title}")
+        for e in sorted(entries, key=lambda e: not e.get("feature")):
+            url = e["url"] if e["url"].startswith("http") else "https://prakharsingh.com" + e["url"]
+            detail = f" ({e['detail']})" if e.get("detail") else ""
+            out.append(f"- {e['title']}, {e.get('date', '')}{detail}: {e.get('summary') or e.get('tagline', '')} {url}")
     out.append("")
     return out
 
