@@ -44,9 +44,8 @@ description: "Prakhar Singh turns ambiguous problems into clear strategy, backed
     <p class="lede">{{ row.lead }}</p>
     {%- if forloop.first %}
     <dl class="h-meta">
-      <div><dt>NRI · 2018–23</dt><dd>Consulting</dd></div>
-      <div><dt>Uber Eats ANZ · 2023–26</dt><dd>Marketplace strategy</dd></div>
-      <div><dt>Uber APAC · 2026–</dt><dd>Regional consumer strategy</dd></div>
+      <div><dt>NRI · 2018–23</dt><dd>Management consulting</dd></div>
+      <div><dt>Uber · 2023–</dt><dd>Strategy, Planning and Operations</dd></div>
       <div><dt>Nov 2026</dt><dd><a href="{{ '/cv/' | relative_url }}">My CV {{ arrow }}</a></dd></div>
     </dl>
     {%- endif %}
