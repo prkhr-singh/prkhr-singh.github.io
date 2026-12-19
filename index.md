@@ -5,7 +5,7 @@ image: /assets/og/home.jpg
 description: "Prakhar Singh turns ambiguous problems into clear strategy, backed by data and real conversations. Work, side projects built with AI, and travel."
 ---
 {%- comment -%}
-  Home page (Dec 2026): tabs on the left (_includes/home-nav.html), and one story told
+  Home page (Dec 2026): the site's left pane (_includes/side-pane.html), and one story told
   in six rows of cards that scroll sideways: Work (two rows), Building, About, Personal,
   then contact. The hero sits on top of the first Work row, so the claim is followed by proof
   (recruiter-first order, Dec 2026). Each row proves part of the hero line. Every card starts with a band of the

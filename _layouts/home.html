@@ -1,37 +1,22 @@
 <!DOCTYPE html>
 {%- comment -%}
-  Home page layout (Dec 2026): the same top header as every other page, then
-  an "On this page" index on the left and rows of cards on the right.
-  The rows are built in index.md; this file is the frame around them.
+  Home page layout (Dec 2026): the site's left pane (_includes/side-pane.html,
+  same as every page) and rows of cards on the right. The rows are built in
+  index.md; this file is the frame around them.
 {%- endcomment %}
 <html lang="{{ site.lang | default: "en-US" }}">
   <head>
 {% include site-head.html %}
     <link rel="stylesheet" href="{{ "/assets/css/home.css?v=" | append: site.github.build_revision | relative_url }}">
   </head>
-  <body class="home home-tabs" data-sec="about">
+  <body class="has-pane home home-tabs" data-sec="about">
     <a class="skip-link" href="#main">Skip to content</a>
     {% include art-defs.html %}
 
     {%- assign u = page.url -%}
     {%- assign is_home = true %}
-    {% include site-header.html %}
-
     <div class="h-app">
-      <aside class="h-side" id="h-side" aria-label="On this page">
-        <span class="h-side-label">On this page</span>
-        <nav class="h-tabs" aria-label="On this page">
-          {% include home-nav.html %}
-        </nav>
-        <div class="h-reach">
-          <span class="h-reach-label">Reach me</span>
-          <div>
-            <a href="mailto:{{ site.author.email }}">{% include icon.html name="email" %}<span>Email</span></a>
-            <a href="https://www.linkedin.com/in/prkhrsingh" rel="me">{% include icon.html name="linkedin" %}<span>LinkedIn</span></a>
-            <a href="https://x.com/prkhr" rel="me">{% include icon.html name="x" %}<span>X</span></a>
-          </div>
-        </div>
-      </aside>
+{% include side-pane.html %}
 
       <main id="main" class="h-stage">
         {{ content }}

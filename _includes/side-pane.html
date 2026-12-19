@@ -1,0 +1,68 @@
+{%- comment -%}
+  The site's one navigation: a left pane on every page (home included), and on
+  phones a top bar whose Menu button opens the same pane. Used by default.html
+  and home.html. Needs `is_home` (true on /) and `u` (page.url).
+  On home, each tab scrolls to its row and ↗ opens the section's full page.
+  On other pages, each tab opens the section's page and the current one is marked.
+{%- endcomment -%}
+{%- assign cur = '' -%}
+{%- if u contains '/work/' or u == '/cv/' -%}{%- assign cur = 'work' -%}
+{%- elsif u contains '/ai/' or page.sublease_page -%}{%- assign cur = 'ai' -%}
+{%- elsif u contains '/about/' -%}{%- assign cur = 'about' -%}
+{%- elsif u contains '/personal/' or u contains '/writing/' or page.layout == 'post' -%}{%- assign cur = 'personal' -%}
+{%- endif -%}
+{%- assign home_url = '/' | relative_url -%}
+{%- assign first_work = site.data.home.work_rows.first.key -%}
+{%- capture out -%}{% include icon.html name="arrow-up-right" %}{%- endcapture -%}
+
+    <div class="h-top">
+      <a class="h-top-name" href="{% if is_home %}#main{% else %}{{ home_url }}{% endif %}">
+        <img src="{{ '/assets/portrait-96.webp' | relative_url }}" alt="" width="32" height="32">
+        <span><b>{{ site.title }}</b><small data-h-label>{% case cur %}{% when 'work' %}Work{% when 'ai' %}Things I’m building{% when 'about' %}About me{% when 'personal' %}Personal{% else %}{% if is_home %}Strategy and operations{% endif %}{% endcase %}</small></span>
+      </a>
+      <button class="h-menu-btn" type="button" aria-expanded="false" aria-controls="h-side">Menu <i aria-hidden="true"></i></button>
+    </div>
+
+    <aside class="h-side" id="h-side" aria-label="Site">
+      <button class="h-close" type="button" aria-label="Close menu">&times;</button>
+      <a class="h-name" href="{% if is_home %}#main{% else %}{{ home_url }}{% endif %}"{% if is_home %} aria-current="page"{% endif %}>
+        <img src="{{ '/assets/portrait-96.webp' | relative_url }}" alt="" width="56" height="56">
+        <span><span>Prakhar</span> <span>Singh</span></span>
+      </a>
+      <nav class="h-tabs" aria-label="Main">
+        {%- for t in site.data.side_nav %}
+        {%- if is_home -%}
+          {%- if t.key == 'work' -%}{%- assign href = '#work-' | append: first_work -%}{%- else -%}{%- assign href = '#' | append: t.anchor -%}{%- endif -%}
+        {%- elsif t.url -%}
+          {%- assign href = t.url | relative_url -%}
+        {%- else -%}
+          {%- assign href = home_url | append: '#' | append: t.anchor -%}
+        {%- endif %}
+        <div class="h-item">
+          <a class="h-tab{% if cur == t.key %} on{% endif %}" href="{{ href }}" data-sec="{{ t.sec }}"{% if cur == t.key %} aria-current="page"{% endif %}><span class="tile tile-xs tile-{{ t.sec }}">{% include icon.html name=t.icon %}</span><span><b>{{ t.title }}</b><small>{{ t.blurb }}</small></span></a>
+          {%- if is_home and t.url %}
+          <a class="h-out" href="{{ t.url | relative_url }}" aria-label="Open the {{ t.title }} page" title="Open the full page">{{ out }}</a>
+          {%- endif %}
+        </div>
+        {%- if is_home and t.key == 'work' %}
+        <div class="h-subs" data-sec="work"><div>
+          {%- for row in site.data.home.work_rows %}
+          <a class="h-sub" href="#work-{{ row.key }}">{{ row.short }}</a>
+          {%- endfor %}
+        </div></div>
+        {%- endif %}
+        {%- endfor %}
+      </nav>
+      <div class="h-reach">
+        <span class="h-reach-label">Reach me</span>
+        <div>
+          <a href="mailto:{{ site.author.email }}">{% include icon.html name="email" %}<span>Email</span></a>
+          <a href="https://www.linkedin.com/in/prkhrsingh" rel="me">{% include icon.html name="linkedin" %}<span>LinkedIn</span></a>
+          <a href="https://x.com/prkhr" rel="me">{% include icon.html name="x" %}<span>X</span></a>
+          <button class="theme-toggle" type="button" aria-label="Switch colour theme" title="Switch colour theme">
+            <span class="theme-icon theme-icon-sun">{% include icon.html name="sun" %}</span>
+            <span class="theme-icon theme-icon-moon">{% include icon.html name="moon" %}</span>
+          </button>
+        </div>
+      </div>
+    </aside>
