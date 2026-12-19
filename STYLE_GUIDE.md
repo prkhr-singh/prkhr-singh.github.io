@@ -88,7 +88,7 @@ Every page is one of four templates.
 | Template | Pages | Width | Shape |
 | --- | --- | --- | --- |
 | Home | `/` | home | Left tabs, six sideways rows that tell one story: Work (two rows, the hero on top), Building, About, Personal, contact. About 20 cards in all. A new card replaces one, it does not add a row |
-| Hub | About, Work, Personal, Things I'm building | home | Page head, then a grid of cards. Nothing else above the fold |
+| Hub | About, Work, Personal, Things I'm building | home | Page head, then a grid of cards. Nothing else above the fold. Work and Things I'm building split the grid into sections (`.ch-head`: icon, heading, one-line intro). On Things I'm building the sections are kinds of work (`_data/ai_groups.yml`), and the substantial piece in each gets a wide card |
 | Story | Each experiment page, Fitness, posts | text | Page head, one hero visual, then three short sections |
 | Atlas | Travel, Hikes, Reading and listening, All projects | wide or text | Page head, one stat row, one map or list, filters above it |
 

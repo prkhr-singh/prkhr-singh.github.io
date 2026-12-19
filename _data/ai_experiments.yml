@@ -1,5 +1,7 @@
 # AI experiments shown on /ai/ (newest first) and the home page (first three).
-# format: one of the keys in ai_formats below. It drives the filter chips on /ai/.
+# format: one of the keys in ai_formats.yml (the card's eyebrow, e.g. Slide deck).
+# group: one of the keys in ai_groups.yml, the section it sits in on /ai/.
+# feature: true for the substantial builds and explorations: a wide card at the top of its section.
 # summary: Markdown is allowed (inline links work).
 # poster: the poster-* illustration for this experiment's card (on /ai/ and the home page).
 # title: sentence case (names keep their capitals). tagline: one line, 15 words at most,
@@ -7,6 +9,8 @@
 
 - title: "The Feed: my life as a graphic novel"
   url: /ai/the-feed/
+  group: story
+  feature: true
   poster: poster-door
   tagline: "15 years of my tweets, redrawn as a seven-chapter comic."
   date: December 2026
@@ -16,6 +20,8 @@
 
 - title: "Sukoon: a memory for every home"
   url: /ai/sukoon/
+  group: build
+  feature: true
   poster: poster-house-pins
   tagline: "Every home inspection report, turned into a plan for the house."
   date: December 2026
@@ -25,6 +31,8 @@
 
 - title: "How I AI: a self-audit"
   url: /ai/how-i-ai/
+  group: work
+  feature: true
   poster: poster-steps
   tagline: "Eight leadership jobs, redesigned around AI. Re-issued monthly."
   date: December 2026
@@ -34,6 +42,8 @@
 
 - title: "After AI: reasoning from history"
   url: /ai/after-ai/
+  group: forecast
+  feature: true
   poster: poster-telescope
   tagline: "What comes after AI, reasoned from history."
   date: November 2026
@@ -43,6 +53,7 @@
 
 - title: "Wheel or Wire: total cost of ownership"
   url: /ai/wheel-or-wire-tco/
+  group: analysis
   poster: poster-car
   tagline: "The true cost of a car, new or used, petrol or EV."
   date: August 2026
@@ -51,6 +62,7 @@
 
 - title: "Waurnvale interiors"
   url: /ai/waurnvale-interiors/
+  group: analysis
   poster: poster-room
   tagline: "Testing whole rooms before buying a thing."
   date: July 2026
@@ -59,6 +71,7 @@
 
 - title: "Home buying command center"
   url: /ai/home-buying-command-center/
+  group: analysis
   poster: poster-houses
   tagline: "One system for buying a home."
   date: May 2026
@@ -67,6 +80,7 @@
 
 - title: "Abbotsford sublease landing page"
   url: /abbotsford-sublease.html
+  group: build
   poster: poster-apartment
   tagline: "A listing page for our sublease, built in an evening."
   date: October 2025
@@ -75,6 +89,7 @@
 
 - title: "How this site was built"
   url: /ai/how-this-site-was-built/
+  group: build
   poster: poster-browser
   tagline: "I run this site like a product. AI agents do the production."
   date: December 2026
@@ -83,6 +98,7 @@
 
 - title: "The Digital Self: an AI autobiography"
   url: /ai/the-digital-self/
+  group: story
   poster: poster-self
   tagline: "An autobiography written from 5,384 tweets."
   date: September 2025
@@ -91,6 +107,7 @@
 
 - title: "Mercor rubrics bootcamp: notes"
   url: /ai/mercor-rubrics/
+  group: work
   poster: poster-rubric
   tagline: "Notes on how AI gets graded."
   date: September 2025

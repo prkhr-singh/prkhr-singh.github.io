@@ -256,6 +256,7 @@ def check_card_lengths():
         "_data/work_featured.yml": [(r"\.projects\[\d+\]\.title$", "title"), (r"\.projects\[\d+\]\.outcome$", "line"),
                                     (r"\[\d+\]\.sub$", "line")],
         "_data/ai_experiments.yml": [(r"\.tagline$", "line")],
+        "_data/ai_groups.yml": [(r"\.intro$", "line")],
     }
     for rel, checks in rules.items():
         data = yaml.safe_load(open(os.path.join(ROOT, rel)))
@@ -265,6 +266,11 @@ def check_card_lengths():
             for pat, kind in checks:
                 if re.search(pat, p) and len(words(v)) > LIMITS[kind]:
                     report(rel, 0, f"{p} is {len(words(v))} words, limit {LIMITS[kind]}: {v[:60]!r}")
+    # Things I'm building is grouped by kind: every experiment names a section in ai_groups.yml.
+    groups = {g["key"] for g in yaml.safe_load(open(os.path.join(ROOT, "_data/ai_groups.yml")))}
+    for x in yaml.safe_load(open(os.path.join(ROOT, "_data/ai_experiments.yml"))):
+        if x.get("group") not in groups:
+            report("_data/ai_experiments.yml", 0, f"{x.get('title')!r}: group {x.get('group')!r} is not a key in _data/ai_groups.yml")
 
 
 # ---- Motion ----------------------------------------------------------------------------------

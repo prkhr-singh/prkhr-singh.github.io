@@ -526,7 +526,6 @@ html:not(.js) .filters { display: none; }
 
   .row > .icon-arrow { grid-column: 2; grid-row: 2; }
 }
-.experiments-empty { color: var(--muted); }
 
 .note { font-size: var(--fs-small); color: var(--muted); }
 
@@ -905,7 +904,17 @@ body::before {
   .path-body { padding-left: 0; }
 }
 
-/* AI: experiments as art-led cards under the featured one */
+/* AI: one section per kind (ai_groups.yml). Each is a bento: the substantial piece (feature: true)
+   spans two columns and two rows, the smaller ones fill the third column, then wrap in threes. */
+.ai-set.ai-grid { margin-top: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ai-set .card { min-height: 15rem; }
+.ai-set .card .card-art { flex: 1 1 auto; height: auto; min-height: 7.5rem; }
+.ai-set .ai-feature { grid-column: span 2; grid-row: span 2; }
+.ai-set .ai-feature .card-art { min-height: 14rem; }
+.ai-set .ai-feature .card-title { font-size: var(--fs-h2); line-height: 1.15; }
+.ai-set .ai-feature.card p { font-size: var(--fs-body); }
+.ai-set .ai-feature:only-child { grid-column: 1 / -1; grid-row: auto; }
+.ai-set .ai-feature + .card:last-child { grid-row: span 2; }
 .ai-grid { margin-top: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
 .ai-grid .card[hidden] { display: none; }
 .ai-grid .card-art { height: 7.5rem; }
@@ -919,6 +928,23 @@ body::before {
   .ai-grid .card-title { font-size: var(--fs-body); }
   .ai-grid .card p, .ai-grid .card-title .card-arrow { display: none; }
 
+}
+@media (max-width: 900px) {
+  .ai-set.ai-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ai-set .ai-feature, .ai-set .ai-feature + .card:last-child { grid-row: auto; }
+  .ai-set .card { min-height: 0; }
+  .ai-set .card .card-art { flex: none; height: 7.5rem; min-height: 0; }
+  .ai-set .ai-feature .card-art { height: 11rem; }
+  /* a small card left alone on the last row takes the full width */
+  .ai-set .ai-feature ~ .card:last-child:nth-child(even),
+  .ai-set .card:first-child:not(.ai-feature) ~ .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+@media (max-width: 600px) {
+  .ai-set .card .card-art { height: 4.5rem; }
+  .ai-set .ai-feature .card-art { height: 8rem; }
+  .ai-set .ai-feature .card-title { font-size: var(--fs-lead); }
+  .ai-set .ai-feature.card p { display: block; font-size: var(--fs-small); }
+  .ai-set .ai-feature .card-title .card-arrow { display: inline-flex; }
 }
 .home .hero h1 .soft { display: block; }
 
