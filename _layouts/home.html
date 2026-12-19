@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 {%- comment -%}
-  Home page layout (Dec 2026): tabs on the left, rows of cards on the right.
-  The tabs and rows are built in index.md; this file is the frame around them.
-  Every other page keeps the default layout with the top nav.
+  Home page layout (Dec 2026): the same top header as every other page, then
+  an "On this page" index on the left and rows of cards on the right.
+  The rows are built in index.md; this file is the frame around them.
 {%- endcomment %}
 <html lang="{{ site.lang | default: "en-US" }}">
   <head>
@@ -13,22 +13,14 @@
     <a class="skip-link" href="#main">Skip to content</a>
     {% include art-defs.html %}
 
-    <div class="h-top">
-      <a class="h-top-name" href="#about">
-        <img src="{{ '/assets/portrait-96.webp' | relative_url }}" alt="" width="32" height="32">
-        <span><b>{{ site.title }}</b><small data-h-label>About me</small></span>
-      </a>
-      <button class="h-menu-btn" type="button" aria-expanded="false" aria-controls="h-side">Menu <i aria-hidden="true"></i></button>
-    </div>
+    {%- assign u = page.url -%}
+    {%- assign is_home = true %}
+    {% include site-header.html %}
 
     <div class="h-app">
-      <aside class="h-side" id="h-side" aria-label="Sections">
-        <button class="h-close" type="button" aria-label="Close menu">&times;</button>
-        <a class="h-name" href="#about">
-          <img src="{{ '/assets/portrait-96.webp' | relative_url }}" alt="" width="56" height="56">
-          <span><span>Prakhar</span> <span>Singh</span></span>
-        </a>
-        <nav class="h-tabs" aria-label="Sections">
+      <aside class="h-side" id="h-side" aria-label="On this page">
+        <span class="h-side-label">On this page</span>
+        <nav class="h-tabs" aria-label="On this page">
           {% include home-nav.html %}
         </nav>
         <div class="h-reach">
@@ -37,10 +29,6 @@
             <a href="mailto:{{ site.author.email }}">{% include icon.html name="email" %}<span>Email</span></a>
             <a href="https://www.linkedin.com/in/prkhrsingh" rel="me">{% include icon.html name="linkedin" %}<span>LinkedIn</span></a>
             <a href="https://x.com/prkhr" rel="me">{% include icon.html name="x" %}<span>X</span></a>
-            <button class="theme-toggle" type="button" aria-label="Switch colour theme" title="Switch colour theme">
-              <span class="theme-icon theme-icon-sun">{% include icon.html name="sun" %}</span>
-              <span class="theme-icon theme-icon-moon">{% include icon.html name="moon" %}</span>
-            </button>
           </div>
         </div>
       </aside>

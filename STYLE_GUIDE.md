@@ -115,6 +115,7 @@ The eyebrow is the section name (`About`, `Work`, `Personal`, `Building`). Story
 | Buttons | `.button` (navy), `.button.secondary` (outline) | At most one primary per screen |
 | Expandable rows | `.folds` > `details.fold` with `.fold-title` and `.fold-body` | Long text lives here, not on the page |
 | Story band | `<div class="story-art">` around a `card-art.html` poster | The one hero visual on a story page with no screenshot |
+| Site header | `_includes/site-header.html` | The only site nav, on every page including home: name left, About, Work, Personal, Building and the theme toggle right. Page indexes (the home's "On this page" list) sit below it and never repeat the name or the toggle |
 | Section icon | `.tile.tile-<section>` | A plain line icon in muted ink next to section headings. No tinted box. Never inside a card that already has a band |
 
 Card body is always: eyebrow (`--fs-label`, muted), title (`--fs-lead`), one line (`--fs-small`, muted, 15 words or fewer), link text.

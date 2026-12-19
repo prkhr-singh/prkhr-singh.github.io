@@ -1,4 +1,5 @@
-/* Home page (Dec 2026): tabs on the left, rows of cards on the right.
+/* Home page (Dec 2026): the shared site header on top, an "On this page"
+   index on the left, rows of cards on the right.
    Loaded only by _layouts/home.html, after site.css. Uses the site's own
    colour tokens (site.css :root), so both themes work without new colours.
    Every card on the home page starts with one band of the same height
@@ -7,7 +8,12 @@
 .home-tabs {
   --side-w: 17.5rem;
   --band-h: 8.5rem;
+  --head-h: 4.25rem; /* height of the shared .site-header (site.css .header-inner) */
 }
+
+/* The shared header spans the same width as the frame below it, so the name
+   lines up with the index and the nav with the right edge of the rows. */
+.home-tabs .header-inner { max-width: 92rem; padding-left: 1.5rem; padding-right: clamp(1rem, 3vw, 3rem); }
 
 /* ---------- Frame ---------- */
 .h-app {
@@ -15,22 +21,15 @@
   width: 100%; min-width: 0; /* body is a flex column: without this the page grows to the rails' width on phones */
   max-width: 92rem; margin: 0 auto;
 }
-.h-top { display: none; }
-
 .h-side {
-  position: sticky; top: 0; height: 100vh; height: 100dvh;
+  position: sticky; top: var(--head-h); height: calc(100vh - var(--head-h)); height: calc(100dvh - var(--head-h));
   display: flex; flex-direction: column; gap: 1.5rem;
-  padding: 2rem 1rem 1.5rem 1.5rem;
+  padding: 1.5rem 1rem 1.5rem 1.5rem;
   border-right: 1px solid var(--line);
   overflow-y: auto; scrollbar-width: none;
 }
 .h-side::-webkit-scrollbar { display: none; }
-.h-close { display: none; }
-
-.h-name { display: flex; align-items: center; gap: .75rem; color: var(--text); text-decoration: none; }
-.h-name img { width: 3.1rem; height: 3.1rem; border-radius: var(--radius); object-fit: cover; object-position: 50% 20%; border: 1px solid var(--line); }
-.h-name > span { font-family: var(--serif); font-size: var(--fs-lead); font-weight: 600; line-height: 1.05; }
-.h-name > span > span { display: block; }
+.h-side-label { display: block; margin: 0 0 -.75rem .5rem; color: var(--muted); font-size: var(--fs-label); font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
 
 .h-tabs { display: flex; flex-direction: column; gap: .25rem; }
 .h-tab {
@@ -77,16 +76,15 @@
   background: var(--surface); color: var(--muted); font-size: var(--fs-small); text-decoration: none; background-image: none;
 }
 .h-reach a:hover { color: var(--text); border-color: var(--line-strong); }
-.h-reach .theme-toggle { margin-left: auto; }
 
 /* ---------- Stage and panes ---------- */
 .h-stage { min-width: 0; padding: 0 clamp(1rem, 3vw, 3rem); }
 .h-pane {
-  min-height: 100vh; min-height: 100dvh;
+  min-height: calc(100vh - var(--head-h)); min-height: calc(100dvh - var(--head-h));
   display: flex; flex-direction: column; justify-content: center; gap: 1.5rem;
   padding: 4rem 0 3rem;
   border-bottom: 1px solid var(--line);
-  scroll-margin-top: 0;
+  scroll-margin-top: var(--head-h);
 }
 .h-head { max-width: 46rem; }
 .h-head .lede { margin: .5rem 0 0; }
@@ -178,47 +176,13 @@
 }
 @media (max-width: 760px) {
   .home-tabs { --band-h: 7.5rem; }
+  /* Phones use the shared header's nav, like every other page: no side index. */
   .h-app { display: block; }
-  .h-top {
-    position: sticky; top: 0; z-index: 20;
-    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-    padding: .75rem 1rem;
-    background: color-mix(in srgb, var(--bg) 88%, transparent);
-    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--line);
-  }
-  .h-top-name { display: flex; align-items: center; gap: .5rem; min-width: 0; color: var(--text); text-decoration: none; background-image: none; }
-  .h-top-name img { width: 2rem; height: 2rem; border-radius: var(--radius-sm); object-fit: cover; object-position: 50% 20%; }
-  .h-top-name span { display: flex; flex-direction: column; min-width: 0; }
-  .h-top-name b { font-size: var(--fs-small); line-height: 1.15; }
-  .h-top-name small { color: var(--muted); font-size: var(--fs-label); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .h-menu-btn {
-    display: inline-flex; align-items: center; gap: .5rem; flex: none;
-    padding: .5rem .75rem; border-radius: 99px; border: 1px solid var(--line-strong);
-    background: var(--surface); color: var(--text); font: 600 var(--fs-small) var(--sans); cursor: pointer;
-  }
-  .h-menu-btn i, .h-menu-btn i::before { display: block; width: .9rem; height: 2px; background: currentColor; border-radius: 99px; }
-  .h-menu-btn i { position: relative; margin-top: -4px; }
-  .h-menu-btn i::before { content: ""; position: absolute; top: 6px; }
-
-  .h-side {
-    position: fixed; inset: 0; z-index: 30; height: auto; width: auto;
-    padding: 1rem 1rem 1.5rem; border-right: 0;
-    background: var(--bg);
-    visibility: hidden; opacity: 0; transform: translateY(-8px);
-    transition: opacity .25s var(--ease), transform .25s var(--ease), visibility 0s linear .25s;
-  }
-  .menu-open .h-side { visibility: visible; opacity: 1; transform: none; transition: opacity .25s var(--ease), transform .25s var(--ease); }
-  .menu-open { overflow: hidden; }
-  .h-close {
-    display: grid; place-items: center; position: absolute; top: .9rem; right: 1rem;
-    width: 2.4rem; height: 2.4rem; border-radius: 50%; border: 1px solid var(--line-strong);
-    background: var(--surface); color: var(--text); font-size: var(--fs-h2); line-height: 1; cursor: pointer;
-  }
-  .js .h-subs { grid-template-rows: 1fr; }
+  .h-side { display: none; }
+  .home-tabs .header-inner { padding-left: 1rem; padding-right: 1rem; }
 
   .h-stage { padding: 0 1rem; }
-  .h-pane { min-height: 0; justify-content: flex-start; padding: 2rem 0 2rem; gap: 1rem; scroll-margin-top: 3.5rem; }
+  .h-pane { min-height: 0; justify-content: flex-start; padding: 2rem 0 2rem; gap: 1rem; scroll-margin-top: 6rem; }
   .h-hello { align-items: flex-start; gap: 1rem; }
   .h-hello img { width: 4.6rem; height: 5.75rem; }
   .h-meta { gap: .5rem 1.5rem; }
@@ -227,11 +191,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .h-subs, .h-tab, .h-side { transition: none; }
+  .h-subs, .h-tab { transition: none; }
   .h-rail { scroll-behavior: auto; }
 }
 @media print {
-  .h-side, .h-top, .h-rail-ctl { display: none !important; }
+  .h-side, .h-rail-ctl { display: none !important; }
   .h-app { display: block; }
   .h-rail { grid-auto-flow: row; grid-template-columns: repeat(2, 1fr); overflow: visible; }
 }
