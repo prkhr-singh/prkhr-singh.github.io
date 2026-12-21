@@ -15,8 +15,8 @@
 #     figure cards.json already publishes, as a percentage, a change in points, a time or a count.
 #     Never money, Uber counts or share levels. A word is fine when the best result has no public figure.
 #   skills: labels shown on the card and page, from Decide, Plan, Deliver, Build with AI.
-#   also (lead story only, optional): one more line of results on the Work card.
-#   part: what I owned. Results are often shared, so this keeps the claim fair.
+#   also (15 words): one more line of results on the Work card.
+#   part: what I owned, shown on the card and the page. Results are often shared, so this keeps the claim fair.
 #   steps: how it went, 3 or 4 of { label, text }. results: what changed, as plain sentences.
 #   related (optional): { title, url } of a side project shown on the story page.
 # Rules: nothing sensitive, and no figure or claim that cards.json doesn't already make.
@@ -32,7 +32,7 @@
   chart: milestones
   chart_opts: { count: 6 }
   markets: Australia, New Zealand
-  part: The strategy workstream in a seven-function program, the exit playbook, and governance across six functions. Results are shared across the teams.
+  part: I led the strategy workstream in a seven-function program, wrote the exit playbook and ran governance across six functions. Results are shared across the teams.
   steps:
     - label: Spot
       text: Regional areas lagged metro on restaurant choice and competitive position. City averages were too coarse to act on, so I led ANZ’s move to smaller area clusters.
@@ -54,12 +54,13 @@
   meta: Uber One APAC · 2026
   skills: [Plan, Deliver, Build with AI]
   line: Japan’s price change landed on the planned date, after tests caught a plan defect.
+  also: Five markets’ asks became one regional plan. Every global test got a clear decision.
   stat: 4 of 7
   stat_label: regional asks funded, in full or in part
   chart: segments
   chart_opts: { count: 7, "on": "1,2,3,4" }
   markets: Australia, New Zealand, Japan, Taiwan, Sri Lanka
-  part: The region’s membership product champion. I co-wrote the global price-change playbook with two colleagues and owned Japan’s public page update.
+  part: I was the region’s membership product champion. I co-wrote the global price-change playbook with two colleagues and owned Japan’s public page update.
   steps:
     - label: Spot
       text: Five markets asked for different things, at different levels of detail, ahead of one planning deadline.
@@ -79,6 +80,7 @@
   meta: Uber Eats ANZ · 2023–26
   skills: [Decide]
   line: Targeted offers in Sydney and against McDonald’s $0.99 fee. The broad cut was never needed.
+  also: The market report informed consumer fee changes, city investment and a payment launch.
   stat: Global
   stat_label: strategy guidelines adopted my rule for reading share moves
   chart: signal
@@ -105,6 +107,7 @@
   meta: Uber APAC · 2026
   skills: [Build with AI]
   line: Live in about four weeks. Its cohort data fed the regional capital-allocation review.
+  also: 20 people used it in the first five weeks, and 70% came back.
   stat: "21"
   stat_label: leaders given one view of five markets
   chart: converge
@@ -131,6 +134,7 @@
   meta: NRI Consulting · 2018–23
   skills: [Decide, Deliver]
   line: An entry plan for 40+ cities, then an eight-partner pilot that enabled the launch.
+  also: It took consumer surveys in 10+ cities and partnership talks with 50+ firms.
   stat: Launched
   stat_label: the client’s business in India, after the pilot I ran
   chart: full

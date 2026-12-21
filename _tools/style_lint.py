@@ -267,7 +267,7 @@ def check_card_lengths():
                     report(rel, 0, f"{p} is {len(words(v))} words, limit {LIMITS[kind]}: {v[:60]!r}")
     # Work stories: each says what I owned and what changed, so a shared result stays fair.
     for s in yaml.safe_load(open(os.path.join(ROOT, "_data/work_featured.yml"))):
-        for k in ("slug", "cases", "title", "meta", "skills", "line", "stat", "stat_label", "chart", "markets", "part", "steps", "results"):
+        for k in ("slug", "cases", "title", "meta", "skills", "line", "also", "stat", "stat_label", "chart", "markets", "part", "steps", "results"):
             if not s.get(k):
                 report("_data/work_featured.yml", 0, f"{s.get('title')!r}: story has no `{k}`")
         if not 3 <= len(s.get("steps") or []) <= 4:

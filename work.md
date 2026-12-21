@@ -27,16 +27,14 @@ description: "Strategy and operations work at Uber and NRI: regional growth, fun
 
 <section class="stories stagger" aria-label="Selected work">
 {%- for s in stories %}
-  <article class="card has-stat story{% if forloop.first or forloop.last %} story-wide{% endif %} reveal">
+  <article class="card has-stat story reveal">
     {% include stat-band.html value=s.stat label=s.stat_label chart=s.chart from=s.chart_opts.from to=s.chart_opts.to count=s.chart_opts.count on=s.chart_opts.on %}
     <div class="story-body">
       <span class="eyebrow">{{ s.meta }}</span>
       <h2><a class="card-link" href="{{ '/work/cases/' | append: s.slug | append: '/' | relative_url }}">{{ s.title }}</a></h2>
       <p>{{ s.line }}</p>
-      {%- if s.also %}
       <p>{{ s.also }}</p>
       <p class="story-part"><strong>My part</strong> {{ s.part }}</p>
-      {%- endif %}
       <p class="story-skills">{{ s.skills | join: " · " }}</p>
       <span class="card-arrow">Read the story {% include icon.html name="arrow" %}</span>
     </div>

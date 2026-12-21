@@ -15,7 +15,7 @@ next_url: /work/cases/rivals/
 next_title: "Responding to rivals without overspending"
 skills: "Plan, Deliver, Build with AI"
 markets: "Australia, New Zealand, Japan, Taiwan, Sri Lanka"
-part: "The region’s membership product champion. I co-wrote the global price-change playbook with two colleagues and owned Japan’s public page update."
+part: "I was the region’s membership product champion. I co-wrote the global price-change playbook with two colleagues and owned Japan’s public page update."
 tools: "React/TypeScript, Claude Code, SQL (Presto/Hive), Google Sheets modelling"
 ---
 

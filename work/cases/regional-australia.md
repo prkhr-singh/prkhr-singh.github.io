@@ -14,7 +14,7 @@ next_url: /work/cases/apac-membership/
 next_title: "Setting membership priorities across five APAC markets"
 skills: "Decide, Plan, Deliver"
 markets: "Australia, New Zealand"
-part: "The strategy workstream in a seven-function program, the exit playbook, and governance across six functions. Results are shared across the teams."
+part: "I led the strategy workstream in a seven-function program, wrote the exit playbook and ran governance across six functions. Results are shared across the teams."
 tools: "Google Sheets modelling, SQL specification, AI-assisted dashboard building, governed data tables"
 ---
 

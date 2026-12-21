@@ -356,8 +356,8 @@ html:not(.js) .gallery-item[hidden] { display: list-item; }
 .ch-head h2 { margin: 0; font-size: var(--fs-h2); line-height: 1.2; }
 .ch-head p { margin: .25rem 0 0; color: var(--muted); font-size: var(--fs-small); }
 
-/* Work stories (Dec 2026): the lead story wide, three in a row, then NRI wide. */
-.stories { display: grid; gap: 1rem; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0 0 clamp(2rem, 5vw, 3rem); }
+/* Work stories (Dec 2026): one wide card each, all the same, in rank order. */
+.stories { display: grid; gap: 1rem; margin: 0 0 clamp(2rem, 5vw, 3rem); }
 .story-body { display: flex; flex-direction: column; flex: 1; }
 .story .stat-value { white-space: nowrap; }
 .story h2 { font-size: var(--fs-lead); line-height: 1.25; margin: 0 0 .5rem; }
@@ -365,25 +365,18 @@ html:not(.js) .gallery-item[hidden] { display: list-item; }
 .story .story-part { padding-top: .75rem; margin-top: .25rem; border-top: 1px solid var(--line); }
 .story .story-part strong { color: var(--text); }
 .story .story-skills { color: var(--faint); }
-.story-wide { grid-column: 1 / -1; }
 @media (min-width: 701px) {
-  .story-wide { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); padding: 0; }
-  .story-wide .stat-band { margin: 0; padding: 1.5rem; min-height: 11rem; }
-  .story-wide .story-body { padding: 1.5rem; }
-  .story-wide .stat-label { max-width: 16rem; }
-  .story-wide:first-child .stat-band { flex-direction: column; align-items: flex-start; justify-content: space-between; }
-  .story-wide:first-child .stat-chart { flex: none; align-self: flex-end; width: 70%; }
-  .story-wide:first-child h2 { font-size: var(--fs-h2); line-height: 1.2; }
-  .story-wide:first-child .story-body p { font-size: var(--fs-body); }
-  .story-wide:first-child .story-body :is(.story-part, .story-skills) { font-size: var(--fs-small); }
-}
-@media (max-width: 1100px) {
-  .stories { grid-template-columns: minmax(0, 1fr); }
-}
-@media (min-width: 701px) and (max-width: 1100px) {
   .story { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); padding: 0; }
-  .story .stat-band { margin: 0; padding: 1.5rem; }
+  .story .stat-band { margin: 0; padding: 1.5rem; min-height: 11rem; flex-direction: column; align-items: flex-start; justify-content: space-between; }
+  .story .stat-label { max-width: 16rem; }
+  .story .stat-chart { flex: none; align-self: flex-end; width: 70%; }
   .story .story-body { padding: 1.5rem; }
+  .story h2 { font-size: var(--fs-h2); line-height: 1.2; }
+  .story .story-body p { font-size: var(--fs-body); }
+  .story .story-body :is(.story-part, .story-skills) { font-size: var(--fs-small); }
+}
+@media (min-width: 1101px) {
+  .story .stat-chart text { font-size: 6px; } /* style-ok: SVG drawing units, shown at about 13px because the chart is scaled up here */
 }
 
 .pf-before { display: flex; gap: 1rem; align-items: flex-start; padding: 1rem 1rem; margin: 0 0 clamp(2rem, 5vw, 3rem); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }

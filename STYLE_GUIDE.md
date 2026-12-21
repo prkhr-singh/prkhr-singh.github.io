@@ -122,13 +122,13 @@ Card body is always: eyebrow (`--fs-label`, muted), title (`--fs-lead`), one lin
 
 ## Work stories
 
-Added 22 Dec 2026. Work is told as a few stories in `_data/work_featured.yml`, ordered by what they moved. The lead story is wide, the next three share a row, and NRI is wide at the end.
+Added 22 Dec 2026. Work is told as a few stories in `_data/work_featured.yml`, ordered by what they moved. Every story gets the same wide card: the figure and chart on the left, then title, two lines of results, my part and skills on the right. Order alone shows rank.
 
 - **Rank by the impact ladder**, highest rung first: 5 moved the market (share, growth, customers), 4 moved money (funding won, spend avoided or cut), 3 changed how others work (adopted beyond my team), 2 shipped (launched, used), 1 made (a document, model or tool with no result yet). Ties go to how much I owned, then how solid the proof is.
 - **One result, one story.** Cases that share a result sit in the same story, so no number is told twice. A case belongs to one story only.
 - **The band takes the highest-rung public figure.** Figures about process (on time, sources traced, return visits) go on the story page. When the best result has no public figure, one plain word can take its place: Global, Launched.
 - **The title says what I did, the line says the next result.** Skills are labels on the card (Decide, Plan, Deliver, Build with AI), not headings that split a story.
-- **Say what I owned.** Every story has a "My part", shown on its page and on the lead card, because most results are shared.
+- **Say what I owned.** Every story has a "My part", shown on its card and its page, because most results are shared.
 
 ## Illustrations: layered poster
 
