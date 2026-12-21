@@ -1,11 +1,12 @@
 # The left pane on every page (_includes/side-pane.html), in home-page order.
-# anchor: the home section the tab scrolls to (Work uses the first of home.yml work_rows).
+# anchor: the home section the tab scrolls to.
 # url: the section's full page. Home shows it as the ↗ link; other pages link the tab to it.
 - key: work
   sec: work
   icon: briefcase
   title: Work
   blurb: What I do, with cases
+  anchor: work
   url: /work/
 - key: ai
   sec: ai

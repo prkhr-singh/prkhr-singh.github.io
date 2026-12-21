@@ -6,8 +6,8 @@ description: "Prakhar Singh turns ambiguous problems into clear strategy, backed
 ---
 {%- comment -%}
   Home page (Dec 2026): the site's left pane (_includes/side-pane.html), and one story told
-  in six rows of cards that scroll sideways: Work (two rows), Building, About, Personal,
-  then contact. The hero sits on top of the first Work row, so the claim is followed by proof
+  in five rows of cards that scroll sideways: Work, Building, About, Personal, then
+  contact. The hero sits on top of the Work row, so the claim is followed by proof
   (recruiter-first order, Dec 2026). Each row proves part of the hero line. Every card starts with a band of the
   same height in its section's hue (figure, icon, illustration or photo).
   Content comes from _data/ (home.yml, work_featured.yml, ai_experiments.yml,
@@ -23,11 +23,8 @@ description: "Prakhar Singh turns ambiguous problems into clear strategy, backed
   </div>
 {%- endcapture -%}
 
-{%- comment -%} ===== Work: two rows, two chapters of work_featured.yml each ===== {%- endcomment %}
-{%- assign chapters = site.data.work_featured -%}
-{%- for row in home.work_rows %}
-<section class="h-pane" id="work-{{ row.key }}" data-sec="work" data-label="Work · {{ row.short }}" aria-labelledby="work-{{ row.key }}-heading">
-  {%- if forloop.first %}
+{%- comment -%} ===== Work: one row, the five stories of work_featured.yml in rank order ===== {%- endcomment %}
+<section class="h-pane" id="work" data-sec="work" data-label="Work" aria-labelledby="work-heading">
   <header class="h-head h-intro">
     <div class="h-hello">
       <img src="{{ '/assets/portrait-240.webp' | relative_url }}" alt="Portrait of Prakhar Singh" width="400" height="400" fetchpriority="high">
@@ -37,35 +34,27 @@ description: "Prakhar Singh turns ambiguous problems into clear strategy, backed
       </div>
     </div>
   </header>
-  {%- endif %}
   <header class="h-head reveal">
-    <span class="eyebrow">Work · {{ row.eyebrow }}</span>
-    <h2 id="work-{{ row.key }}-heading" class="h-title"><span class="tile tile-sm tile-work">{% include icon.html name="briefcase" %}</span>{{ row.title }}</h2>
-    <p class="lede">{{ row.lead }}</p>
-    {%- if forloop.first %}
+    <span class="eyebrow">Work</span>
+    <h2 id="work-heading" class="h-title"><span class="tile tile-sm tile-work">{% include icon.html name="briefcase" %}</span>{{ home.work_title }}</h2>
+    <p class="lede">{{ home.work_lead }}</p>
     <dl class="h-meta">
       <div><dt>NRI · 2018–23</dt><dd>Management consulting</dd></div>
       <div><dt>Uber · 2023–</dt><dd>Strategy, Planning and Operations</dd></div>
       <div><dt>Nov 2026</dt><dd><a href="{{ '/cv/' | relative_url }}">My CV {{ arrow }}</a></dd></div>
     </dl>
-    {%- endif %}
   </header>
   <div class="h-rail-wrap">
-    <div class="h-rail" aria-label="{{ row.short }}: cases">
-      {%- for n in row.chapters %}
-      {%- assign ch = chapters[n] -%}
-      {%- assign label = row.labels[forloop.index0] %}
-      {%- for p in ch.projects %}
+    <div class="h-rail" aria-label="Work stories">
+      {%- for s in site.data.work_featured %}
       <article class="card has-stat h-card">
-        {% include stat-band.html value=p.stat label=p.stat_label chart=p.chart from=p.chart_opts.from to=p.chart_opts.to count=p.chart_opts.count on=p.chart_opts.on %}
-        <span class="eyebrow">{{ label }} · {{ p.meta | remove: "Featured · " | split: " · " | first }}</span>
-        <h3><a class="card-link" href="{{ '/work/cases/' | append: p.id | downcase | append: '/' | relative_url }}">{{ p.title }}</a></h3>
-        <p>{{ p.outcome }}</p>
-        <span class="card-arrow">Read the case {{ arrow }}</span>
+        {% include stat-band.html value=s.stat label=s.stat_label chart=s.chart from=s.chart_opts.from to=s.chart_opts.to count=s.chart_opts.count on=s.chart_opts.on %}
+        <span class="eyebrow">{{ s.meta | split: " · " | first }}</span>
+        <h3><a class="card-link" href="{{ '/work/cases/' | append: s.slug | append: '/' | relative_url }}">{{ s.title }}</a></h3>
+        <p>{{ s.line }}</p>
+        <span class="card-arrow">Read the story {{ arrow }}</span>
       </article>
       {%- endfor %}
-      {%- endfor %}
-      {%- if forloop.last %}
       <article class="card has-art h-card h-last">
         {% include card-art.html name="poster-briefcase" hue="work" %}
         <span class="eyebrow">67 cases</span>
@@ -73,12 +62,10 @@ description: "Prakhar Singh turns ambiguous problems into clear strategy, backed
         <p>Filter by company, market and theme.</p>
         <span class="card-arrow">See them all {{ arrow }}</span>
       </article>
-      {%- endif %}
     </div>
     {{ rail_ctl }}
   </div>
 </section>
-{%- endfor %}
 
 {%- comment -%} ===== Things I'm building: one row from home.yml `building` ===== {%- endcomment %}
 {%- assign experiments = site.data.ai_experiments %}

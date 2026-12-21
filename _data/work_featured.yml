@@ -1,93 +1,149 @@
-# Work page (/work/): four chapters, each a skill, with project cards.
-# Short, redacted versions of cards in work/cards.json (keep `id` matching a
-# card there; "Read the case" opens its page, work/cases/<id>/, which
-# bin/build-portfolio.py generates from cards.json. Rerun it after any change here).
-# Rules: nothing sensitive; outcomes described in words.
-# Each card leads with one figure in a teal band (_includes/stat-band.html):
-#   stat / stat_label: the figure and a few words. Use only a figure that
-#     work/cards.json already publishes for that card, as a percentage, time or
-#     count of markets/cities/months/asks; never money, Uber counts or share levels.
-#   chart: a chart name from stat-band.html, plus its options under chart_opts.
-#   related (optional): { title, url } of a side project shown on the case page.
-# Every chapter is a grid of two result cards (STYLE_GUIDE.md: one card style).
-# Copy limits, checked by _tools/style_lint.py: title 8 words, outcome 15 words.
-- icon: target
-  title: Turn a vague problem into a decision
-  sub: Where to grow, and how hard to respond.
-  projects:
-    - id: C20
-      title: Picking the regional cities worth winning
-      meta: Featured · Uber Eats ANZ · 2024–26
-      outcome: It became a named priority in the annual plan. Regional share rose within a year.
-      stat: "~50%"
-      stat_label: regional trips growth in a year
-      chart: rise
-      chart_opts: { from: 100, to: 150 }
-    - id: C45
-      title: Answering McDonald’s $0.99 delivery fee
-      meta: Uber Eats Australia · 2026
-      outcome: I found who was exposed and offered them a trial. Triggers held back the rest.
-      stat: "0"
-      stat_label: blanket fee cuts needed, after a targeted trial
-      chart: segments
-      chart_opts: { count: 6, "on": "" }
-- icon: calendar
-  title: Run planning and leadership reporting
-  sub: Getting many asks into one plan that gets funded.
-  projects:
-    - id: C28
-      title: Turning five markets’ asks into one funded plan
-      meta: Uber One APAC · 2026
-      outcome: Most of the region’s asks made it into next year’s product plan.
-      stat: 4 of 7
-      stat_label: regional asks funded in next year’s plan
-      chart: segments
-      chart_opts: { count: 7, "on": "1,2,3,4" }
-    - id: C02
-      title: Rebuilding the monthly market-intelligence report
-      meta: Uber Eats ANZ · 2023–26
-      outcome: It was leadership’s source of truth for 2.5 years. Global strategy adopted its margin-of-error rule.
-      stat: "3"
-      stat_label: "decisions it informed: fees, city investment, a payments launch"
-      chart: segments
-      chart_opts: { count: 3, "on": "1,2,3" }
-- icon: rocket
-  title: Get cross-functional teams to deliver under pressure
-  sub: Launches with named owners, on a fixed date.
-  projects:
-    - id: C23
-      title: Launching six teams 48h after a rival’s exit
-      meta: Uber Eats ANZ · 2025
-      outcome: The playbook was ready months ahead. We won most of the share left behind.
-      stat: 30–50%
-      stat_label: rise in weekly first-time customers, restaurants and couriers
-      chart: rise
-      chart_opts: { from: 100, to: 140 }
-    - id: C33
-      title: Repricing Uber One in Japan, on schedule
-      meta: Uber One APAC · 2026
-      outcome: Every Japan member moved on the planned date, with no incidents.
-      stat: 100%
-      stat_label: of Japan members moved on the planned date
-      chart: full
-- icon: stars
-  title: Build the analysis myself, with AI
-  sub: Production-grade numbers, from one person.
-  projects:
-    - id: C80
-      title: Building a five-market dashboard, solo, with AI
-      meta: Uber APAC · 2026
-      outcome: Five markets in one view, used by 21 regional leaders. Its data fed capital allocation.
-      stat: 70%
-      stat_label: of first users came back
-      chart: segments
-      chart_opts: { count: 10, "on": "1,2,3,4,5,6,7" }
-      related: { title: "How this site was built, the same way", url: /ai/how-this-site-was-built/ }
-    - id: C83
-      title: Writing the rulebook for AI-built executive decks
-      meta: Uber APAC · 2026
-      outcome: 12 rules and a 12-check quality gate. I apply it to my executive briefs.
-      stat: 178 of 178
-      stat_label: figures in a 44-slide deck traced to a source
-      chart: full
-      related: { title: "How I AI: my monthly self-audit of working with AI", url: /ai/how-i-ai/ }
+# Work page (/work/) and the home Work row: five stories, in rank order.
+# Each story joins related cards from work/cards.json, so one result is told once.
+# bin/build-portfolio.py writes a page per story (work/cases/<slug>.md) from this file
+# plus the full text of its cards. Rerun it after any change here.
+#
+# Ranking (STYLE_GUIDE.md, "Work stories"): what the work moved, highest rung first.
+#   5 moved the market · 4 moved money · 3 changed how others work · 2 shipped · 1 made.
+#   Ties go to how much I owned, then how solid the proof is.
+#
+# Fields:
+#   slug: the page's address, /work/cases/<slug>/. Don't change one once it is live.
+#   cases: card ids, most important first. The first gives the page its "What I learned".
+#   title (8 words), line (15 words): the card. The title says what I did, the line the next result.
+#   stat / stat_label / chart / chart_opts: the band (_includes/stat-band.html). The highest-rung
+#     figure cards.json already publishes, as a percentage, a change in points, a time or a count.
+#     Never money, Uber counts or share levels. A word is fine when the best result has no public figure.
+#   skills: labels shown on the card and page, from Decide, Plan, Deliver, Build with AI.
+#   also (lead story only, optional): one more line of results on the Work card.
+#   part: what I owned. Results are often shared, so this keeps the claim fair.
+#   steps: how it went, 3 or 4 of { label, text }. results: what changed, as plain sentences.
+#   related (optional): { title, url } of a side project shown on the story page.
+# Rules: nothing sensitive, and no figure or claim that cards.json doesn't already make.
+- slug: regional-australia
+  cases: [C20, C23, C14, C09, C25]
+  title: Winning regional Australia, before and after Menulog left
+  meta: Uber Eats ANZ · 2024–26
+  skills: [Decide, Plan, Deliver]
+  line: I picked the cities, wrote the exit playbook early and launched six teams in 48h.
+  also: Won most of the share Menulog left. Regional trips grew about 50%.
+  stat: +24 pts
+  stat_label: regional category position in a year
+  chart: milestones
+  chart_opts: { count: 6 }
+  markets: Australia, New Zealand
+  part: The strategy workstream in a seven-function program, the exit playbook, and governance across six functions. The results are shared.
+  steps:
+    - label: Spot
+      text: Regional areas lagged metro on restaurant choice and competitive position. City averages were too coarse to act on, so I led ANZ’s move to smaller area clusters.
+    - label: Decide
+      text: I set entry rules and ranked about 30 priority cities. The country GM approved the plan, and it became a named priority for 2026.
+    - label: Prepare
+      text: I wrote the playbook for a Menulog exit months ahead and ran two drills, so every team knew its offers, owners and triggers.
+    - label: Deliver
+      text: When the exit was announced, six teams had offers live within 48h. All of them worked from one tracker.
+  results:
+    - Regional Australia category position rose about 24 points in a year. That includes the lift from Menulog’s exit.
+    - Uber Eats won most of the share Menulog left. Regional category position rose about 11 points in five weeks.
+    - Regional trips grew about 50%, and active stores in priority areas about 35%.
+    - Weekly first-time customers, restaurants and couriers rose 30–50%.
+    - Restaurant choice against the nearest competitor went from parity to about 1.35x.
+- slug: apac-membership
+  cases: [C28, C33, C30, C39]
+  title: Setting membership priorities across five APAC markets
+  meta: Uber One APAC · 2026
+  skills: [Plan, Deliver, Build with AI]
+  line: Japan’s price change landed on the planned date, after tests caught a plan defect.
+  stat: 4 of 7
+  stat_label: regional asks funded, in full or in part
+  chart: segments
+  chart_opts: { count: 7, "on": "1,2,3,4" }
+  markets: Australia, New Zealand, Japan, Taiwan, Sri Lanka
+  part: The region’s membership product champion. I co-wrote the global price-change playbook with two colleagues and owned Japan’s public page update.
+  steps:
+    - label: Spot
+      text: Five markets asked for different things, at different levels of detail, ahead of one planning deadline.
+    - label: Decide
+      text: I merged 8 market asks into 7 regional ones and wrote the priorities memo. Each global test got a clear yes or no from every market.
+    - label: Deliver
+      text: The price-change playbook carried lessons from Taiwan into Japan, where its tests caught a plan defect before customers saw it.
+    - label: Build
+      text: I built a budget simulator with AI for a tiered membership idea. The concept didn’t launch, but the simulator became the working budget tool.
+  results:
+    - 4 of the 7 regional asks were funded or part-funded in the following year’s product plan.
+    - Every Japan member moved to the new price on the planned date, with no operational incident.
+    - Every global test in the period had a recorded decision from each of the five markets.
+    - Detailed retention and economics results are withheld.
+- slug: rivals
+  cases: [C45, C02, C06, C01]
+  title: Responding to rivals without overspending
+  meta: Uber Eats ANZ · 2023–26
+  skills: [Decide]
+  line: Targeted offers in Sydney and against McDonald’s $0.99 fee. The broad cut was never needed.
+  stat: Global
+  stat_label: strategy guidelines adopted my rule for reading share moves
+  chart: signal
+  markets: Australia, New Zealand
+  part: I ran the monthly market report for 2.5 years, led the city deep dives and co-wrote the McDonald’s response with the account team.
+  steps:
+    - label: Set the rule
+      text: Act on a share change only when it is bigger than the margin of error and lasts two periods.
+    - label: Sydney
+      text: The diagnosis moved the city from “monitor” to “act”, with offers aimed at new, infrequent and lapsed customers.
+    - label: McDonald’s
+      text: A membership trial for the most exposed customers, with the broad fee cut held behind a clear trigger.
+    - label: Our own spend
+      text: The same discipline applied to research vendors. Two contracts ended and one was cut by about two-thirds, without losing data teams used.
+  results:
+    - The global strategy team wrote the margin-of-error rule into its guidelines for reading share data.
+    - The broad fee cut against McDonald’s was never needed.
+    - Sydney moved from broad promotions to targeted offers.
+    - Other markets picked up my competitor-response framework.
+    - The market report informed consumer fee changes, city investment and a payment launch.
+- slug: analytics-with-ai
+  cases: [C80, C83, C22]
+  title: Building production analytics alone, with AI
+  meta: Uber APAC · 2026
+  skills: [Build with AI]
+  line: Live in about four weeks. Its cohort data fed the regional capital-allocation review.
+  stat: "21"
+  stat_label: leaders given one view of five markets
+  chart: converge
+  chart_opts: { count: 5 }
+  markets: Australia, New Zealand, Japan, Taiwan, Sri Lanka
+  part: I built the dashboard end to end, with Claude Code as a pair. The analytics team built the AI analyst bot, and I set its metric definitions.
+  steps:
+    - label: Build
+      text: About 19 governed SQL queries, a daily job and validation checks. It went from mock-up to live data in about four weeks.
+    - label: Check
+      text: I compared numbers with finance tables and business-review sheets until settled months tied to finance reporting.
+    - label: Reuse
+      text: The same discipline went into a rulebook for AI-built decks. In one 44-slide deck, all 178 figures traced to a source.
+    - label: Extend
+      text: I defined the metrics for an AI analyst bot that drafts weekly-review commentary for a teammate and two to three analysts.
+  results:
+    - The dashboard launched to 21 regional leaders and market leads.
+    - 20 people used it in the first five weeks, and 70% came back.
+    - Its cohort data fed the regional capital-allocation review.
+  related: { title: "How I AI: my monthly self-audit of working with AI", url: /ai/how-i-ai/ }
+- slug: battery-swapping
+  cases: [C51, C50]
+  title: Taking battery swapping from strategy to launch
+  meta: NRI Consulting · 2018–23
+  skills: [Decide, Deliver]
+  line: An entry plan for 40+ cities, then an eight-partner pilot that enabled the launch.
+  stat: Launched
+  stat_label: the client’s business in India, after the pilot I ran
+  chart: full
+  markets: India
+  part: I led a two-tier team of consultants on the strategy, then a five-person project office on the pilot.
+  steps:
+    - label: Size
+      text: Consumer surveys in 10+ cities, with market, feasibility and profitability models by customer segment.
+    - label: Decide
+      text: Target customers, pricing and a phased entry plan covering 40+ cities, plus partnership talks with 50+ firms.
+    - label: Deliver
+      text: A six-month pilot of electric three-wheelers with eight partners, one issue tracker and a named owner for every open issue.
+  results:
+    - The pilot ran to completion and enabled the client’s business launch.
+    - The client’s projected revenue and the pilot budget are withheld.

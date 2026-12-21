@@ -147,4 +147,12 @@
       });
     });
   }
+
+  /* A link to a row that opens (#c20 on a Work story) opens it. */
+  var openTarget = function () {
+    var el = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    if (el && el.matches('details.fold')) { el.open = true; el.scrollIntoView(); }
+  };
+  openTarget();
+  window.addEventListener('hashchange', openTarget);
 })();

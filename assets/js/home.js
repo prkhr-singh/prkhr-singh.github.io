@@ -1,4 +1,4 @@
-/* Home page (Dec 2026): marks the tab and sub-tab in view, runs the
+/* Home page (Dec 2026): marks the tab in view, runs the
    previous/next buttons on each row of cards. The phone menu is in site.js.
    The page works without it: tabs are plain links to sections. */
 (function () {
@@ -7,24 +7,17 @@
 
   var panes = [].slice.call(document.querySelectorAll('.h-pane'));
   var tabs = [].slice.call(document.querySelectorAll('.h-tab'));
-  var subs = [].slice.call(document.querySelectorAll('.h-sub'));
   var label = document.querySelector('[data-h-label]');
 
   /* The section in view sets the colour wash, the open tab and the phone label. */
   function show(pane) {
     var sec = pane.getAttribute('data-sec');
-    var id = '#' + pane.id;
     body.setAttribute('data-sec', sec);
     tabs.forEach(function (t) {
       var isContactTab = t.getAttribute('href') === '#contact';
       var on = pane.id === 'contact' ? isContactTab : (!isContactTab && t.getAttribute('data-sec') === sec);
       t.classList.toggle('on', on);
       if (on) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current');
-    });
-    subs.forEach(function (s) {
-      var on = s.getAttribute('href') === id;
-      s.classList.toggle('on', on);
-      if (on) s.setAttribute('aria-current', 'true'); else s.removeAttribute('aria-current');
     });
     if (label) label.textContent = pane.getAttribute('data-label') || '';
   }

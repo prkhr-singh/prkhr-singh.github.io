@@ -87,9 +87,9 @@ Every page is one of four templates.
 
 | Template | Pages | Width | Shape |
 | --- | --- | --- | --- |
-| Home | `/` | home | Left tabs, six sideways rows that tell one story: Work (two rows, the hero on top), Building, About, Personal, contact. About 20 cards in all. A new card replaces one, it does not add a row |
-| Hub | About, Work, Personal, Things I'm building | home | Page head, then a grid of cards. Nothing else above the fold |
-| Story | Each experiment page, Fitness, posts | text | Page head, one hero visual, then three short sections |
+| Home | `/` | home | Left tabs, five sideways rows that tell one story: Work (the hero on top), Building, About, Personal, contact. About 20 cards in all. A new card replaces one, it does not add a row |
+| Hub | About, Work, Personal, Things I'm building | home | Page head, then a grid of cards. Nothing else above the fold. Work also has its career strip, and its cards are the ranked stories below |
+| Story | Each experiment page, each Work story, Fitness, posts | text | Page head, one hero visual, then three short sections. Work stories end with their full cases as rows that open |
 | Atlas | Travel, Hikes, Reading and listening, All projects | wide or text | Page head, one stat row, one map or list, filters above it |
 
 **Page head**, the same on every page:
@@ -109,7 +109,7 @@ The eyebrow is the section name (`About`, `Work`, `Personal`, `Building`). Story
 | Component | Markup | Rules |
 | --- | --- | --- |
 | Picture card | `.card.has-art` with a photo or `card-art.html` band first | The default card. Eyebrow, title, at most one line, link |
-| Result card | `.card.has-stat` with `stat-band.html` first | Work only. One figure already public in `work/cards.json`, plus a small chart, drawn on the illustration paper with a faint contour hill so it sits with the posters. Charts rotate four pigment pairs (base + warm accent on the key mark) down the page |
+| Result card | `.card.has-stat` with `stat-band.html` first | Work only. One figure already public in `work/cards.json` (or one word, see Work stories), plus a small chart, drawn on the illustration paper with a faint contour hill so it sits with the posters. Charts rotate four pigment pairs (base + warm accent on the key mark) down the page |
 | Stat row | `.travel-stats`, `.hikes-stats` | Once per page, under the page head. No boxes around each figure |
 | Chips | `.chip` | Filters only. Never on top of a photo |
 | Buttons | `.button` (navy), `.button.secondary` (outline) | At most one primary per screen |
@@ -119,6 +119,16 @@ The eyebrow is the section name (`About`, `Work`, `Personal`, `Building`). Story
 | Section icon | `.tile.tile-<section>` | A plain line icon in muted ink next to section headings. No tinted box. Never inside a card that already has a band |
 
 Card body is always: eyebrow (`--fs-label`, muted), title (`--fs-lead`), one line (`--fs-small`, muted, 15 words or fewer), link text.
+
+## Work stories
+
+Added 22 Dec 2026. Work is told as a few stories in `_data/work_featured.yml`, ordered by what they moved. The lead story is wide, the next three share a row, and NRI is wide at the end.
+
+- **Rank by the impact ladder**, highest rung first: 5 moved the market (share, growth, customers), 4 moved money (funding won, spend avoided or cut), 3 changed how others work (adopted beyond my team), 2 shipped (launched, used), 1 made (a document, model or tool with no result yet). Ties go to how much I owned, then how solid the proof is.
+- **One result, one story.** Cases that share a result sit in the same story, so no number is told twice. A case belongs to one story only.
+- **The band takes the highest-rung public figure.** Figures about process (on time, sources traced, return visits) go on the story page. When the best result has no public figure, one plain word can take its place: Global, Launched.
+- **The title says what I did, the line says the next result.** Skills are labels on the card (Decide, Plan, Deliver, Build with AI), not headings that split a story.
+- **Say what I owned.** Every story has a "My part", shown on its page and on the lead card, because most results are shared.
 
 ## Illustrations: layered poster
 
@@ -171,7 +181,7 @@ Short, plain, first person, specific. It should read like Prakhar explaining his
 - Same thing, same word, on every page:
   - The AI section is **Things I'm building**. Nav label `Things I’m building`, eyebrow `Building`, URL `/ai/`.
   - The reading page is **Reading and listening** (`/personal/consumption/`).
-  - Links: "Read the case" (Work), "Open" (building), "See the gallery" (travel).
+  - Links: "Read the story" (Work), "Open" (building), "See the gallery" (travel).
 - Writing stays hidden from home and the Personal hub until there are at least two posts (`site.posts.size >= 2`).
 - Editing pass for any page: read it aloud, cut every sentence that would not be missed, then cut the adjectives.
 

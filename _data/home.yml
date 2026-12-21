@@ -39,24 +39,9 @@ about_chapters:
       - { year: "2019", title: Met Cearet }
       - { year: "2023", title: Moved to Melbourne }
 
-# Work: two rows, each holding two chapters of work_featured.yml (by position, from 0).
-# Every case card shows its chapter's `label` in the eyebrow. Row copy limits, checked
-# by _tools/style_lint.py: lead 15 words.
-work_rows:
-  - key: decide
-    short: Decide and plan
-    eyebrow: Decide
-    title: I find the decision in the noise.
-    lead: Where to grow, how hard to respond, and which asks get funded.
-    chapters: [0, 1]
-    labels: [Decide, Plan]
-  - key: deliver
-    short: Deliver and build
-    eyebrow: Deliver
-    title: Then I make it ship.
-    lead: Teams launch on a fixed date. The analysis, I build myself with AI.
-    chapters: [2, 3]
-    labels: [Deliver, Build with AI]
+# Work row header. The cards are the five stories in work_featured.yml, in rank order.
+work_title: I find the decision, then make it ship.
+work_lead: Five stories, ranked by what they moved.
 
 # Things I'm building: one row. Each card says plainly what the project does; its name
 # goes in the eyebrow. `url` must match an entry in ai_experiments.yml. Card bands are

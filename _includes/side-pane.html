@@ -12,7 +12,6 @@
 {%- elsif u contains '/personal/' or u contains '/writing/' or page.layout == 'post' -%}{%- assign cur = 'personal' -%}
 {%- endif -%}
 {%- assign home_url = '/' | relative_url -%}
-{%- assign first_work = site.data.home.work_rows.first.key -%}
 {%- capture out -%}{% include icon.html name="arrow-up-right" %}{%- endcapture -%}
 
     <div class="h-top">
@@ -32,7 +31,7 @@
       <nav class="h-tabs" aria-label="Main">
         {%- for t in site.data.side_nav %}
         {%- if is_home -%}
-          {%- if t.key == 'work' -%}{%- assign href = '#work-' | append: first_work -%}{%- else -%}{%- assign href = '#' | append: t.anchor -%}{%- endif -%}
+          {%- assign href = '#' | append: t.anchor -%}
         {%- elsif t.url -%}
           {%- assign href = t.url | relative_url -%}
         {%- else -%}
@@ -44,13 +43,6 @@
           <a class="h-out" href="{{ t.url | relative_url }}" aria-label="Open the {{ t.title }} page" title="Open the full page">{{ out }}</a>
           {%- endif %}
         </div>
-        {%- if is_home and t.key == 'work' %}
-        <div class="h-subs" data-sec="work"><div>
-          {%- for row in site.data.home.work_rows %}
-          <a class="h-sub" href="#work-{{ row.key }}">{{ row.short }}</a>
-          {%- endfor %}
-        </div></div>
-        {%- endif %}
         {%- endfor %}
       </nav>
       <div class="h-reach">
