@@ -4,7 +4,8 @@
   Usage, as the first child of a `.card.has-stat`:
     {% include stat-band.html value="~50%" label="regional trips growth" chart="rise" %}
   Charts: rise (from/to), bars (values="3,5,2"), milestones (count), clock, full,
-  converge (count), segments (count, on), months (count), dots (count, on).
+  converge (count), segments (count, on), months (count), dots (count, on),
+  signal (points inside a noise band, then two outside it).
   Shapes are schematic; only `rise` and `bars` are drawn to scale from their
   inputs. Figures must already be public (see _data/work_featured.yml).
   Drawn on the illustration paper with a faint contour hill (contour relief, Dec 16 2026),
@@ -99,6 +100,16 @@
     {%- if on contains key -%}{%- assign op = 1 -%}{%- else -%}{%- assign op = 0.22 -%}{%- endif -%}
   <rect x="{{ x }}" y="{{ 80 | minus: h }}" width="{{ step | times: 0.66 | round: 1 }}" height="{{ h }}" rx="2" fill="currentColor" fill-opacity="{{ op }}"/>
   {%- endfor -%}
+{%- when "signal" -%}
+  <rect x="4" y="42" width="132" height="22" rx="4" fill="currentColor" fill-opacity=".2"/>
+  <circle cx="16" cy="54" r="3.5" fill="currentColor" fill-opacity=".6"/>
+  <circle cx="36" cy="48" r="3.5" fill="currentColor" fill-opacity=".6"/>
+  <circle cx="56" cy="57" r="3.5" fill="currentColor" fill-opacity=".6"/>
+  <circle cx="76" cy="50" r="3.5" fill="currentColor" fill-opacity=".6"/>
+  <circle cx="98" cy="26" r="6" fill="currentColor"/>
+  <circle cx="120" cy="18" r="6" fill="currentColor"/>
+  <text x="4" y="79">Noise</text>
+  <text x="84" y="16" text-anchor="end">Act</text>
 {%- when "months" -%}
   {%- assign n = include.count | default: 30 | plus: 0 -%}
   {%- for i in (1..n) -%}

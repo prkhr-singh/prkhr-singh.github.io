@@ -34,7 +34,7 @@ COPY_SKIP = {"_includes/sublease-head.html", "README.md", "AGENTS.md", "STYLE_GU
 
 # Words that keep their capitals in a sentence-case title.
 PROPER = r"""AI|I|I'm|I’m|Sukoon|Uber|Uber One|Uber Eats|ANZ|APAC|NRI|IIT|IIT Bombay|IIT-JEE|Bombay|Melbourne|India|Indian|
-Australia|Australian|Japan|Japan's|Japan’s|Taiwan|Sri Lanka|Madhya Pradesh|Kota|Goldman Sachs|Indus Insights|Cearet|
+Australia|Australian|Japan|Japan's|Japan’s|Taiwan|Sri Lanka|Madhya Pradesh|Kota|Goldman Sachs|Indus Insights|Cearet|Menulog|
 Claude|Wheel or Wire|The Next Jobs|The Next Republic|Next Jobs|Next Republic|How I AI|After AI|The Digital Self|Digital Self|
 Mercor|Waurnvale|Abbotsford|McDonald's|McDonald’s|Jekyll|GitHub|Google|X|CV|EV|SQL|GM|PMO|Hello|World"""
 PROPER_RE = re.compile(r"\b(" + "|".join(p.strip() for p in PROPER.split("|") if p.strip()) + r")\b")
@@ -250,11 +250,10 @@ def check_card_lengths():
         print("note: PyYAML not installed, card length checks skipped")
         return
     rules = {
-        "_data/home.yml": [(r"\.work_rows\[\d+\]\.title$", "title"), (r"\.work_rows\[\d+\]\.lead$", "line"),
+        "_data/home.yml": [(r"\.work_title$", "title"), (r"\.work_lead$", "line"),
                            (r"\.building_lead$", "line"), (r"\.(building|personal)_title$", "title"), (r"\.personal_lead$", "line"), (r"\.building\[\d+\]\.title$", "title"),
                            (r"\.building\[\d+\]\.text$", "line"), (r"\.about_chapters\[\d+\]\.title$", "line")],
-        "_data/work_featured.yml": [(r"\.projects\[\d+\]\.title$", "title"), (r"\.projects\[\d+\]\.outcome$", "line"),
-                                    (r"\[\d+\]\.sub$", "line")],
+        "_data/work_featured.yml": [(r"^\[\d+\]\.title$", "title"), (r"^\[\d+\]\.(line|also)$", "line")],
         "_data/ai_experiments.yml": [(r"\.tagline$", "line")],
         "_data/ai_groups.yml": [(r"\.intro$", "line")],
     }
@@ -266,6 +265,13 @@ def check_card_lengths():
             for pat, kind in checks:
                 if re.search(pat, p) and len(words(v)) > LIMITS[kind]:
                     report(rel, 0, f"{p} is {len(words(v))} words, limit {LIMITS[kind]}: {v[:60]!r}")
+    # Work stories: each says what I owned and what changed, so a shared result stays fair.
+    for s in yaml.safe_load(open(os.path.join(ROOT, "_data/work_featured.yml"))):
+        for k in ("slug", "cases", "title", "meta", "skills", "line", "also", "stat", "stat_label", "chart", "markets", "part", "steps", "results"):
+            if not s.get(k):
+                report("_data/work_featured.yml", 0, f"{s.get('title')!r}: story has no `{k}`")
+        if not 3 <= len(s.get("steps") or []) <= 4:
+            report("_data/work_featured.yml", 0, f"{s.get('title')!r}: a story has 3 or 4 steps")
     # Things I'm building is grouped by kind: every experiment names a section in ai_groups.yml.
     groups = {g["key"] for g in yaml.safe_load(open(os.path.join(ROOT, "_data/ai_groups.yml")))}
     for x in yaml.safe_load(open(os.path.join(ROOT, "_data/ai_experiments.yml"))):

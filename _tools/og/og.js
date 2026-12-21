@@ -1,6 +1,6 @@
 // Link preview images (Open Graph, 1200x630) in the site's own look.
 // Build the site, serve it (e.g. `python3 -m http.server 4000` in _site), then run:
-//   node _tools/og/og.js http://localhost:4000 assets/og
+//   node _tools/og/og.js http://localhost:4000 assets/og [case-]   (the last part draws only names that start with it)
 // Each card borrows a poster from a built page, so the art always matches the live site.
 const { chromium } = require('playwright');
 const path = require('path');
@@ -28,12 +28,13 @@ const CARDS = [
   { out: 'mercor', from: '/ai/', poster: 'rubric', hue: 'ai', eyebrow: 'Building', title: 'Mercor rubrics bootcamp', line: 'Notes on how AI gets graded.' },
 ];
 
-// One card per featured Work case, with its result band (work/cases/*.md front matter).
+// One card per Work story, with its result band (work/cases/*.md front matter). Forwarding pages have no band.
 const CASES_DIR = path.join(__dirname, '..', '..', 'work', 'cases');
 if (fs.existsSync(CASES_DIR)) {
   for (const f of fs.readdirSync(CASES_DIR).filter(f => f.endsWith('.md')).sort()) {
     const fm = fs.readFileSync(path.join(CASES_DIR, f), 'utf8').split('---')[1];
     const get = k => { const m = fm.match(new RegExp('^' + k + ': (.*)$', 'm')); return m ? m[1].replace(/^"|"$/g, '') : ''; };
+    if (!get('stat')) continue;
     CARDS.push({ out: 'case-' + f.replace('.md', ''), from: get('permalink'), band: true, eyebrow: get('eyebrow').replace(/^Work · /, 'Work · '), title: get('title'), line: get('lede') });
   }
 }
@@ -64,10 +65,10 @@ const CSS = `
 `;
 
 (async () => {
-  const [base, outDir] = process.argv.slice(2);
+  const [base, outDir, only = ''] = process.argv.slice(2);
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1, colorScheme: 'light', reducedMotion: 'reduce' });
-  for (const c of CARDS) {
+  for (const c of CARDS.filter(c => c.out.startsWith(only))) {
     await page.goto(base + c.from, { waitUntil: 'load' });
     await page.evaluate(async ({ c, css }) => {
       const s = document.createElement('style'); s.textContent = css; document.head.appendChild(s);

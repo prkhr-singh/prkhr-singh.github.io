@@ -58,9 +58,37 @@
 - Waurnvale interiors, July 2026: I knew when I liked a sofa or a rug in a shop. I had almost no idea whether they would like each other, or my house. This became a way to test colours, proportions and complete rooms before buying anything. https://prakharsingh.com/ai/waurnvale-interiors/
 - Home buying command center, May 2026: I had to compare property types, suburbs, contracts, valuations, inspections, personal taste and finances, often all at once. I built one working system to hold the research and still help me make a decision. https://prakharsingh.com/ai/home-buying-command-center/
 
+## Selected work, in order of impact
+> Each story joins related cards below, so a result shared by two cards is counted once.
+### Winning regional Australia, before and after Menulog left
+- Uber Eats ANZ · 2024–26 · Skills: Decide, Plan, Deliver · Cards: C20, C23, C14, C09, C25
+- My part: I led the strategy workstream in a seven-function program, wrote the exit playbook and ran governance across six functions. Results are shared across the teams.
+- Results: Regional Australia category position rose about 24 points in a year. That includes the lift from Menulog’s exit. Uber Eats won most of the share Menulog left. Regional category position rose about 11 points in five weeks. Regional trips grew about 50%, and active stores in priority areas about 35%. Weekly first-time customers, restaurants and couriers rose 30–50%. Restaurant choice against the nearest competitor went from parity to about 1.35x.
+- Page: https://prakharsingh.com/work/cases/regional-australia/
+### Setting membership priorities across five APAC markets
+- Uber One APAC · 2026 · Skills: Plan, Deliver, Build with AI · Cards: C28, C33, C30, C39
+- My part: I was the region’s membership product champion. I co-wrote the global price-change playbook with two colleagues and owned Japan’s public page update.
+- Results: 4 of the 7 regional asks were funded or part-funded in the following year’s product plan. Every Japan member moved to the new price on the planned date, with no operational incident. Every global test in the period had a recorded decision from each of the five markets.
+- Page: https://prakharsingh.com/work/cases/apac-membership/
+### Responding to rivals without overspending
+- Uber Eats ANZ · 2023–26 · Skills: Decide · Cards: C45, C02, C06, C01
+- My part: I ran the monthly market report for 2.5 years, led the city deep dives and co-wrote the McDonald’s response with the account team.
+- Results: The global strategy team wrote the margin-of-error rule into its guidelines for reading share data. The broad fee cut against McDonald’s was never needed. Sydney moved from broad promotions to targeted offers. Other markets picked up my competitor-response framework. The market report informed consumer fee changes, city investment and a payment launch.
+- Page: https://prakharsingh.com/work/cases/rivals/
+### Building production analytics alone, with AI
+- Uber APAC · 2026 · Skills: Build with AI · Cards: C80, C83, C22
+- My part: I built the dashboard end to end, with Claude Code as a pair. The analytics team built the AI analyst bot, and I set its metric definitions.
+- Results: The dashboard launched to 21 regional leaders and market leads. 20 people used it in the first five weeks, and 70% came back. Its cohort data fed the regional capital-allocation review.
+- Page: https://prakharsingh.com/work/cases/analytics-with-ai/
+### Taking battery swapping from strategy to launch
+- NRI Consulting · 2018–23 · Skills: Decide, Deliver · Cards: C51, C50
+- My part: I led a two-tier team of consultants on the strategy, then a five-person project office on the pilot.
+- Results: The pilot ran to completion and enabled the client’s business launch in India.
+- Page: https://prakharsingh.com/work/cases/battery-swapping/
+
 ## C20 — Growing Uber Eats in underserved regional areas of Australia and New Zealand
 - Rank: 1
-- Case page: https://prakharsingh.com/work/cases/c20/
+- Part of the story: Winning regional Australia, before and after Menulog left (https://prakharsingh.com/work/cases/regional-australia/#c20)
 - Period: 2024-03 to 2026-05
 - Role: Uber Eats · ANZ Strategy & Planning
 - Markets: Australia, New Zealand
@@ -83,7 +111,7 @@
 
 ## C23 — Preparing for and responding to Menulog's exit from Australia
 - Rank: 2
-- Case page: https://prakharsingh.com/work/cases/c23/
+- Part of the story: Winning regional Australia, before and after Menulog left (https://prakharsingh.com/work/cases/regional-australia/#c23)
 - Period: 2024-08 to 2026-05
 - Role: Uber Eats · ANZ Strategy & Planning
 - Markets: Australia
@@ -106,7 +134,7 @@
 
 ## C33 — Rolling out Uber One price and benefit changes in Japan and Taiwan
 - Rank: 3
-- Case page: https://prakharsingh.com/work/cases/c33/
+- Part of the story: Setting membership priorities across five APAC markets (https://prakharsingh.com/work/cases/apac-membership/#c33)
 - Period: 2026-06 to 2026-09
 - Role: Uber · APAC Consumer Strategy
 - Markets: Japan, Taiwan
@@ -128,6 +156,7 @@
 
 ## C06 — Diagnosing growth by city, category and brand
 - Rank: 4
+- Part of the story: Responding to rivals without overspending (https://prakharsingh.com/work/cases/rivals/#c06)
 - Period: 2023-09 to 2026-05
 - Role: Uber Eats · ANZ Strategy & Planning
 - Markets: Australia, New Zealand
@@ -150,7 +179,7 @@
 
 ## C80 — Building the APAC consumer dashboard end to end with AI
 - Rank: 5
-- Case page: https://prakharsingh.com/work/cases/c80/
+- Part of the story: Building production analytics alone, with AI (https://prakharsingh.com/work/cases/analytics-with-ai/#c80)
 - Period: 2026-09 to present
 - Role: Uber · APAC Consumer Strategy
 - Markets: Australia, New Zealand, Japan, Taiwan, Sri Lanka
@@ -173,7 +202,7 @@
 
 ## C02 — Rebuilding the ANZ market-intelligence report and tracking
 - Rank: 6
-- Case page: https://prakharsingh.com/work/cases/c02/
+- Part of the story: Responding to rivals without overspending (https://prakharsingh.com/work/cases/rivals/#c02)
 - Period: 2023-08 to 2026-05
 - Role: Uber Eats · ANZ Strategy & Planning
 - Markets: Australia, New Zealand
@@ -216,7 +245,7 @@
 
 ## C45 — Responding proportionately to McDonald's $0.99 delivery promotion
 - Rank: 8
-- Case page: https://prakharsingh.com/work/cases/c45/
+- Part of the story: Responding to rivals without overspending (https://prakharsingh.com/work/cases/rivals/#c45)
 - Period: 2026-03 to 2026-05
 - Role: Uber Eats · ANZ Strategy & Planning
 - Markets: Australia
@@ -239,7 +268,7 @@
 
 ## C28 — Consolidating regional membership priorities for annual planning
 - Rank: 9
-- Case page: https://prakharsingh.com/work/cases/c28/
+- Part of the story: Setting membership priorities across five APAC markets (https://prakharsingh.com/work/cases/apac-membership/#c28)
 - Period: 2026-06 to 2026-09
 - Role: Uber · APAC Consumer Strategy
 - Markets: Multi-market
@@ -260,6 +289,7 @@
 
 ## C30 — Modelling the economics of a tiered membership and member benefits
 - Rank: 10
+- Part of the story: Setting membership priorities across five APAC markets (https://prakharsingh.com/work/cases/apac-membership/#c30)
 - Period: 2026-06 to 2026-10
 - Role: Uber · APAC Consumer Strategy
 - Markets: Multi-market
@@ -282,6 +312,7 @@
 
 ## C50 — Battery-swapping market entry strategy in India for a Japan-based multinational
 - Rank: 11
+- Part of the story: Taking battery swapping from strategy to launch (https://prakharsingh.com/work/cases/battery-swapping/#c50)
 - Period: 2018 to 2023
 - Role: NRI India · Automotive Industry Consulting
 - Markets: India, Southeast Asia
@@ -304,6 +335,7 @@
 
 ## C25 — Adopting hexagon-based area clusters as ANZ's planning layer
 - Rank: 12
+- Part of the story: Winning regional Australia, before and after Menulog left (https://prakharsingh.com/work/cases/regional-australia/#c25)
 - Period: 2024-10 to 2026-05
 - Role: Uber Eats · ANZ Strategy & Planning
 - Markets: Australia, New Zealand
@@ -326,6 +358,7 @@
 
 ## C09 — Building ANZ's city strategy dashboards and tracker
 - Rank: 13
+- Part of the story: Winning regional Australia, before and after Menulog left (https://prakharsingh.com/work/cases/regional-australia/#c09)
 - Period: 2023-09 to 2026-05
 - Role: Uber Eats · ANZ Strategy & Planning
 - Markets: Australia, New Zealand
@@ -348,6 +381,7 @@
 
 ## C22 — Bringing AI into market-intelligence reporting
 - Rank: 14
+- Part of the story: Building production analytics alone, with AI (https://prakharsingh.com/work/cases/analytics-with-ai/#c22)
 - Period: 2024-10 to 2026-05
 - Role: Uber Eats · ANZ Strategy & Planning
 - Markets: Australia, New Zealand
@@ -392,7 +426,7 @@
 
 ## C83 — An executive-ready analysis playbook and AI deck-quality guide
 - Rank: 16
-- Case page: https://prakharsingh.com/work/cases/c83/
+- Part of the story: Building production analytics alone, with AI (https://prakharsingh.com/work/cases/analytics-with-ai/#c83)
 - Period: 2026-10 to 2026-11
 - Role: Uber · APAC Consumer Strategy
 - Markets: Multi-market
@@ -436,6 +470,7 @@
 
 ## C01 — Running the consumer satisfaction program and rationalising research vendors
 - Rank: 18
+- Part of the story: Responding to rivals without overspending (https://prakharsingh.com/work/cases/rivals/#c01)
 - Period: 2023-08 to 2025-05
 - Role: Uber Eats · ANZ Strategy & Planning
 - Markets: Australia, New Zealand
@@ -499,6 +534,7 @@
 
 ## C51 — Running an electric three-wheeler battery-swap pilot end to end
 - Rank: 21
+- Part of the story: Taking battery swapping from strategy to launch (https://prakharsingh.com/work/cases/battery-swapping/#c51)
 - Period: 2020 to 2021
 - Role: NRI India · Automotive Industry Consulting
 - Markets: India
@@ -520,6 +556,7 @@
 
 ## C14 — Feeding geo strategy into ANZ annual and half-year planning
 - Rank: 22
+- Part of the story: Winning regional Australia, before and after Menulog left (https://prakharsingh.com/work/cases/regional-australia/#c14)
 - Period: 2023-12 to 2026-05
 - Role: Uber Eats · ANZ Strategy & Planning
 - Markets: Australia, New Zealand
@@ -542,6 +579,7 @@
 
 ## C39 — Coordinating which APAC markets join global membership features and tests
 - Rank: 23
+- Part of the story: Setting membership priorities across five APAC markets (https://prakharsingh.com/work/cases/apac-membership/#c39)
 - Period: 2026-06 to 2026-10
 - Role: Uber · APAC Consumer Strategy
 - Markets: Multi-market

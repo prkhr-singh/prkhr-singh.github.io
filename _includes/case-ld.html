@@ -1,5 +1,5 @@
 {%- comment -%}
-  Structured data for a case page (work/cases/<id>.md): an Article by the same Person as person-ld.html.
+  Structured data for a Work story page (work/cases/<slug>.md): an Article by the same Person as person-ld.html.
 {%- endcomment -%}
 <script type="application/ld+json">
 {
@@ -9,7 +9,6 @@
   "description": {{ page.description | jsonify }},
   "url": "{{ page.url | absolute_url }}",
   "image": "{{ page.image | absolute_url }}",
-  "about": {{ page.chapter | jsonify }},
   "keywords": {{ page.skills | jsonify }},
   "author": { "@type": "Person", "@id": "{{ '/' | absolute_url }}#person", "name": "Prakhar Singh", "url": "{{ '/' | absolute_url }}" }
 }
