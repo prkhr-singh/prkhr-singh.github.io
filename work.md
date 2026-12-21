@@ -4,7 +4,7 @@ title: Work
 permalink: /work/
 width: home
 image: /assets/og/work.jpg
-description: "Five strategy and operations stories, in order of what they moved: regional growth, funded plans, measured responses to rivals, AI-built analytics and a launch."
+description: "Strategy and operations work at Uber and NRI: regional growth, funded plans, measured responses to rivals, AI-built analytics and a launch."
 ---
 {%- assign stories = site.data.work_featured -%}
 {%- assign cv = '/assets/cv/Prakhar%20Singh%20-%20Redacted%20CV%20for%20Website%20-%20Nov%202026.pdf?v=2' | relative_url -%}
@@ -25,7 +25,7 @@ description: "Five strategy and operations stories, in order of what they moved:
   <li><span class="tile tile-xs tile-work">{% include icon.html name="globe" %}</span><span><strong>Strategy, Planning and Operations</strong><small>Uber · 2023–</small></span></li>
 </ol>
 
-<section class="stories stagger" aria-label="Selected work, in order of impact">
+<section class="stories stagger" aria-label="Selected work">
 {%- for s in stories %}
   <article class="card has-stat story{% if forloop.first or forloop.last %} story-wide{% endif %} reveal">
     {% include stat-band.html value=s.stat label=s.stat_label chart=s.chart from=s.chart_opts.from to=s.chart_opts.to count=s.chart_opts.count on=s.chart_opts.on %}

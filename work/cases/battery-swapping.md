@@ -2,7 +2,7 @@
 layout: case
 title: "Taking battery swapping from strategy to launch"
 permalink: /work/cases/battery-swapping/
-description: "An entry plan for 40+ cities, then an eight-partner pilot that enabled the launch. The pilot ran to completion and enabled the client’s business launch."
+description: "An entry plan for 40+ cities, then an eight-partner pilot that enabled the launch. The pilot ran to completion and enabled the client’s business launch in India."
 image: /assets/og/case-battery-swapping.jpg
 eyebrow: "Work · NRI Consulting · 2018–23"
 lede: "An entry plan for 40+ cities, then an eight-partner pilot that enabled the launch."
@@ -27,8 +27,7 @@ tools: "Excel modelling"
 
 ## The result
 
-- The pilot ran to completion and enabled the client’s business launch.
-- The client’s projected revenue and the pilot budget are withheld.
+The pilot ran to completion and enabled the client’s business launch in India.
 
 ## What I learned
 

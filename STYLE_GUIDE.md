@@ -174,6 +174,7 @@ Short, plain, first person, specific. It should read like Prakhar explaining his
 
 - Sentence case for every heading and title, including after a colon: "Sukoon: a memory for every home". Proper nouns and published titles keep their capitals.
 - Lead with the result or the thing, then how.
+- Talk to the reader about the work. Never explain how the page is put together ("five stories, ranked by impact", "grouped by theme").
 - Numbers as digits, with units: 48h, 5 markets, 4 of 7.
 - No em dashes, semicolons, exclamation marks or emoji in site copy.
 - Avoid "not X but Y" framing, and words he doesn't use: leverage (the verb), delve, passionate, journey, game-changer, stakeholders (say "cross-functional teams").

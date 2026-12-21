@@ -342,7 +342,7 @@ def write_cases(data):
             fm += [f"related_title: {q(s['related']['title'])}", f"related_url: {s['related']['url']}"]
         fm += ["---", "", note, "", "## How it went", ""]
         fm += [f"- **{b['label']}.** {b['text']}" for b in s["steps"]]
-        fm += ["", "## The result", ""] + [f"- {r}" for r in s["results"]]
+        fm += ["", "## The result", ""] + ([f"- {r}" for r in s["results"]] if len(s["results"]) > 1 else s["results"])
         fm += ["", "## What I learned", "", own[0]["learning"], "", "## The cases behind it", "", '<div class="folds case-folds">']
         for c in own:
             fm += case_fold(c)

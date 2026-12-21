@@ -62,13 +62,13 @@
 > Each story joins related cards below, so a result shared by two cards is counted once.
 ### Winning regional Australia, before and after Menulog left
 - Uber Eats ANZ · 2024–26 · Skills: Decide, Plan, Deliver · Cards: C20, C23, C14, C09, C25
-- My part: The strategy workstream in a seven-function program, the exit playbook, and governance across six functions. The results are shared.
+- My part: The strategy workstream in a seven-function program, the exit playbook, and governance across six functions. Results are shared across the teams.
 - Results: Regional Australia category position rose about 24 points in a year. That includes the lift from Menulog’s exit. Uber Eats won most of the share Menulog left. Regional category position rose about 11 points in five weeks. Regional trips grew about 50%, and active stores in priority areas about 35%. Weekly first-time customers, restaurants and couriers rose 30–50%. Restaurant choice against the nearest competitor went from parity to about 1.35x.
 - Page: https://prakharsingh.com/work/cases/regional-australia/
 ### Setting membership priorities across five APAC markets
 - Uber One APAC · 2026 · Skills: Plan, Deliver, Build with AI · Cards: C28, C33, C30, C39
 - My part: The region’s membership product champion. I co-wrote the global price-change playbook with two colleagues and owned Japan’s public page update.
-- Results: 4 of the 7 regional asks were funded or part-funded in the following year’s product plan. Every Japan member moved to the new price on the planned date, with no operational incident. Every global test in the period had a recorded decision from each of the five markets. Detailed retention and economics results are withheld.
+- Results: 4 of the 7 regional asks were funded or part-funded in the following year’s product plan. Every Japan member moved to the new price on the planned date, with no operational incident. Every global test in the period had a recorded decision from each of the five markets.
 - Page: https://prakharsingh.com/work/cases/apac-membership/
 ### Responding to rivals without overspending
 - Uber Eats ANZ · 2023–26 · Skills: Decide · Cards: C45, C02, C06, C01
@@ -83,7 +83,7 @@
 ### Taking battery swapping from strategy to launch
 - NRI Consulting · 2018–23 · Skills: Decide, Deliver · Cards: C51, C50
 - My part: I led a two-tier team of consultants on the strategy, then a five-person project office on the pilot.
-- Results: The pilot ran to completion and enabled the client’s business launch. The client’s projected revenue and the pilot budget are withheld.
+- Results: The pilot ran to completion and enabled the client’s business launch in India.
 - Page: https://prakharsingh.com/work/cases/battery-swapping/
 
 ## C20 — Growing Uber Eats in underserved regional areas of Australia and New Zealand

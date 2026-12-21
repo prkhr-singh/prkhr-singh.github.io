@@ -33,7 +33,6 @@ tools: "React/TypeScript, Claude Code, SQL (Presto/Hive), Google Sheets modellin
 - 4 of the 7 regional asks were funded or part-funded in the following year’s product plan.
 - Every Japan member moved to the new price on the planned date, with no operational incident.
 - Every global test in the period had a recorded decision from each of the five markets.
-- Detailed retention and economics results are withheld.
 
 ## What I learned
 

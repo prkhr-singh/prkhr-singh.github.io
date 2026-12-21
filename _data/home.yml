@@ -41,7 +41,7 @@ about_chapters:
 
 # Work row header. The cards are the five stories in work_featured.yml, in rank order.
 work_title: I find the decision, then make it ship.
-work_lead: Five stories, ranked by what they moved.
+work_lead: Where to grow, how hard to respond to rivals, and what gets funded.
 
 # Things I'm building: one row. Each card says plainly what the project does; its name
 # goes in the eyebrow. `url` must match an entry in ai_experiments.yml. Card bands are
