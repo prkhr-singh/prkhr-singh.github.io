@@ -1,0 +1,6 @@
+{%- comment -%}
+  A home section's heading. It starts with the section's menu name and an arrow, and the whole
+  heading opens that section's page. Needs `key` (from _data/nav.yml) and `id`. Optional `title`.
+{%- endcomment -%}
+{%- assign way = site.data.nav | where: "key", include.key | first -%}
+<h2 id="{{ include.id }}" class="way"><a href="{{ way.url | relative_url }}"><span class="way-name">{{ way.title }} {% include icon.html name="arrow" %}</span>{% if include.title %} <span class="way-title">{{ include.title }}</span>{% endif %}</a></h2>

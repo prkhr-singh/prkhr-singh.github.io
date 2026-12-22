@@ -19,6 +19,8 @@ Added 22 Dec 2026. **Every page opens in the sky and ends in the ground.** The l
 
 - **Home is the whole landscape**, read from the top down: sky (who I am, the portrait as the sun), five hills (the Work stories, one figure on each, in rank order), the gold field (five side projects as objects), the path, one full-width photo, and the ground (Personal links and contact). Lighter is higher, darker is deeper. There are five hills, so there are at most five stories.
 - **A hill shows one figure, a title and a line.** The rest opens in place: three results, how it went, my part, and a link to the story. The first hill is open on wide screens. On phones all are closed.
+- **Home previews, pages tell the whole.** Scrolling home shows a taste of each section. The menu and each section's heading open the full page, and a longer section ends with a link to it too. The hero has one quiet text cue, “See how”, that moves down to the work. It is never a button.
+- **One mark, one meaning:** → opens a page, ↓ moves down this page, + opens in place.
 - **Other pages** use the same land in small: the page head sits in the sky and ends in hills, and the ground carries the contact line and links. The page itself stays plain between them.
 - **Silhouettes** stand on the ridge and say something about the layer: five flags for five markets, a signpost for a choice of response, a dish for watching, a three-wheeler for battery swapping. Page heads have a signpost (Work), dish (Building), windpump (About) or tent (Personal). One idea per ridge, no people, in `--thing-N`.
 - **Contour lines** follow the ridge and stay faint. They live only in hills and posters, never behind body text on other pages.
@@ -96,7 +98,7 @@ Padding, margin and gap in rem come from one scale: **0, .25, .5, .75, 1, 1.5, 2
 - Space between groups is at least twice the space inside a group.
 - Corners: `var(--radius-sm)` (8px) for small things, `var(--radius)` (14px) for cards, `99px` for chips and buttons, `50%` for circles.
 - Borders are solid hairlines (`1px solid var(--line)`) or nothing. No dashed or dotted lines.
-- Phone: one column for reading, card padding 1rem, and no page longer than about six screens (home is 5.9 on a 390 px phone).
+- Phone: one column for reading, card padding 1rem, and no page longer than about six screens (home is 6.0 on a 390 px phone).
 
 ## Page templates
 
@@ -133,7 +135,8 @@ The eyebrow is the section name (`About`, `Work`, `Personal`, `Building`). Story
 | Buttons | `.button` (deep teal), `.button.secondary` (outline) | At most one primary per screen |
 | Expandable rows | `.folds` > `details.fold` with `.fold-title` and `.fold-body` | Long text lives here, not on the page |
 | Story band | `<div class="story-art">` around a `card-art.html` poster | The one hero visual on a story page with no screenshot |
-| Header | `_includes/site-header.html`, sections in `_data/nav.yml` | The site's only menu, the same on every page: name, Work, Building, About, Personal, theme toggle, My CV. On home a section scrolls into view, elsewhere it opens its page. It slides away on the way down and returns on the way up. Phones show the four sections on a second line, with no menu button |
+| Header | `_includes/site-header.html`, sections in `_data/nav.yml` | The site's only menu, the same on every page: name, Work, Building, About, Personal, theme toggle, My CV. A section always opens its page, from home too, so a word in the menu means one thing. It slides away on the way down and returns on the way up. Phones show the four sections on a second line, with no menu button |
+| Section heading | `{% include section-way.html key="work" id="…" %}` | Home only, at the start of each of the four sections. The section's menu name and an arrow, then the heading if there is one, all one link to its page |
 | Hill | `details.hill` in `index.html` | Home only, one per Work story (see Landscape) |
 | Ground | `_includes/ground.html` | The foot of every page: the contact line, Email me, my links, the small print. A page can set its own line with `talk:`. No other contact band |
 | Section icon | `.tile.tile-<section>` | A plain line icon in muted ink next to section headings. No tinted box. Never inside a card that already has a band |
@@ -212,7 +215,7 @@ Short, plain, first person, specific. It should read like Prakhar explaining his
 
 - CSS: a font size that isn't a `--fs-*` token, a weight, letter-spacing, radius, shadow or rem spacing value off the lists above, a shadow on a card, a dashed or dotted border, a hover that lifts, tilts or zooms, a raw colour outside the token blocks, or any gradient besides link underlines.
 - Illustrations: any `card-art.html` entry that isn't a `poster-*`, or a reference to a drawing that doesn't exist.
-- Landscape: a page head without its hills, an object that isn't drawn, more than five stories, or a drawn include that no longer matches `landscape.py`.
+- Landscape: a page head without its hills, a home section without its linked heading, an object that isn't drawn, more than five stories, or a drawn include that no longer matches `landscape.py`.
 - Motion: keyframes that aren't poster motion (`pm-*`), an animation that loops, or a missing reduced-motion block.
 - Copy: em dashes, semicolons, avoided words, titles and headings not in sentence case, ledes over 15 words, and card titles and lines over their limits in `_data/home.yml`, `_data/work_featured.yml` and `_data/ai_experiments.yml`.
 
