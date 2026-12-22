@@ -36,7 +36,7 @@ COPY_SKIP = {"_includes/sublease-head.html", "README.md", "AGENTS.md", "STYLE_GU
 PROPER = r"""AI|I|I'm|I’m|Sukoon|Uber|Uber One|Uber Eats|ANZ|APAC|NRI|IIT|IIT Bombay|IIT-JEE|Bombay|Melbourne|India|Indian|
 Australia|Australian|Japan|Japan's|Japan’s|Taiwan|Sri Lanka|Madhya Pradesh|Kota|Goldman Sachs|Indus Insights|Cearet|Menulog|
 Claude|Wheel or Wire|The Next Jobs|The Next Republic|Next Jobs|Next Republic|How I AI|After AI|The Digital Self|Digital Self|
-Mercor|Waurnvale|Abbotsford|McDonald's|McDonald’s|Jekyll|GitHub|Google|X|CV|EV|SQL|GM|PMO|Hello|World"""
+Mercor|Waurnvale|Abbotsford|Jekyll|GitHub|Google|X|CV|EV|SQL|GM|PMO|Hello|World"""
 PROPER_RE = re.compile(r"\b(" + "|".join(p.strip() for p in PROPER.split("|") if p.strip()) + r")\b")
 # Words the guide rules out of site copy (see "Voice and copy"). "Leverage" the noun is fine, the verb is not.
 BANNED = re.compile(r"\b(leverag(?:ing|ed|es)|delv(?:e|es|ing)|passionate|journey|game[- ]changer\w*|stakeholders?)\b", re.I)

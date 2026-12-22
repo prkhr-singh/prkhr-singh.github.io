@@ -2,10 +2,10 @@
 layout: case
 title: "Responding to rivals without overspending"
 permalink: /work/cases/rivals/
-description: "Targeted offers in Sydney and against McDonald’s $0.99 fee. The broad cut was never needed. The global strategy team wrote the margin-of-error rule into its guidelines for reading share data."
+description: "Targeted offers in Sydney and against a fast-food giant’s $0.99 fee. No broad cut needed. The global strategy team wrote the margin-of-error rule into its guidelines for reading share data."
 image: /assets/og/case-rivals.jpg
 eyebrow: "Work · Uber Eats ANZ · 2023–26"
-lede: "Targeted offers in Sydney and against McDonald’s $0.99 fee. The broad cut was never needed."
+lede: "Targeted offers in Sydney and against a fast-food giant’s $0.99 fee. No broad cut needed."
 stat: "Global"
 stat_label: "strategy guidelines adopted my rule for reading share moves"
 chart: "signal"
@@ -13,7 +13,7 @@ next_url: /work/cases/analytics-with-ai/
 next_title: "Building production analytics alone, with AI"
 skills: "Decide"
 markets: "Australia, New Zealand"
-part: "I ran the monthly market report for 2.5 years, led the city deep dives and co-wrote the McDonald’s response with the account team."
+part: "I ran the monthly market report for 2.5 years, led the city deep dives and co-wrote the response to the fast-food chain’s $0.99 fee with the account team."
 tools: "SQL (Presto/Hive), experiment design (control and placebo groups), SQL specification, scripted data refresh, Google Sheets modelling, survey tools"
 ---
 
@@ -23,13 +23,13 @@ tools: "SQL (Presto/Hive), experiment design (control and placebo groups), SQL s
 
 - **Set the rule.** Act on a share change only when it is bigger than the margin of error and lasts two periods.
 - **Sydney.** The diagnosis moved the city from “monitor” to “act”, with offers aimed at new, infrequent and lapsed customers.
-- **McDonald’s.** A membership trial for the most exposed customers, with the broad fee cut held behind a clear trigger.
+- **The $0.99 fee.** A membership trial for the most exposed customers, with the broad fee cut held behind a clear trigger.
 - **Our own spend.** The same discipline applied to research vendors. Two contracts ended and one was cut by about two-thirds, without losing data teams used.
 
 ## The result
 
 - The global strategy team wrote the margin-of-error rule into its guidelines for reading share data.
-- The broad fee cut against McDonald’s was never needed.
+- The broad fee cut against the global fast-food chain was never needed.
 - Sydney moved from broad promotions to targeted offers.
 - Other markets picked up my competitor-response framework.
 - The market report informed consumer fee changes, city investment and a payment launch.
@@ -42,19 +42,19 @@ A credible response doesn't have to be immediate or broad. Uptake of the trial c
 
 <div class="folds case-folds">
 <details class="fold" id="c45">
-<summary><span class="fold-title">Responding proportionately to McDonald's $0.99 delivery promotion</span><span class="fold-toggle" aria-hidden="true"></span></summary>
+<summary><span class="fold-title">Responding proportionately to a global fast-food chain's $0.99 delivery promotion</span><span class="fold-toggle" aria-hidden="true"></span></summary>
 <div class="fold-body" markdown="1">
 
 *Mar 2026 to May 2026*
 
-McDonald's launched a $0.99 delivery fee on its own channel in 2026, and leaders wanted to know how exposed Uber Eats customers were and how hard to respond.
+A global fast-food chain launched a $0.99 delivery fee on its own channel in 2026, and leaders wanted to know how exposed Uber Eats customers were and how hard to respond.
 
 **The job:** Tell real competitive pressure apart from normal ups and downs, and avoid an expensive broad response that the evidence didn't justify.
 
-- **Find who is exposed.** Segmented customers by membership, McDonald's loyalty and Uber Eats order frequency to find which groups were most at risk.
+- **Find who is exposed.** Segmented customers by membership, loyalty to the chain and Uber Eats order frequency to find which groups were most at risk.
 - **Target instead of blanket.** Recommended a 6-month Uber One trial for high-loyalty, high-frequency non-members rather than a broad $0 delivery fee.
 - **Set trigger points.** Built monitoring with control and placebo groups, and held the broad fee cut behind a clear trigger instead of launching it pre-emptively.
-- **Write it for the GM.** Co-wrote the response deck for the country GM with the McDonald's account team.
+- **Write it for the GM.** Co-wrote the response deck for the country GM with the account team for that chain.
 
 **The result:** The targeted trial went live, the trigger-based monitoring ran as designed, and the broad fee cut was never needed.
 
