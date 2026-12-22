@@ -1,6 +1,6 @@
 {%- comment -%}
   The site's one menu, the same on every page: name, four sections, theme toggle, My CV.
-  On home the sections scroll, elsewhere they open their page and the current one is marked.
+  A section always opens its page, from home too, and the current one is marked.
   It slides away while you scroll down and comes back when you scroll up (site.js).
   Needs `is_home` (true on /) and `u` (page.url).
 {%- endcomment -%}
@@ -15,7 +15,7 @@
         <a class="site-name" href="{{ '/' | relative_url }}"{% if is_home %} aria-current="page"{% endif %}>{{ site.title }}</a>
         <nav class="site-nav" aria-label="Main">
           {%- for t in site.data.nav %}
-          <a href="{% if is_home %}#{{ t.anchor }}{% else %}{{ t.url | relative_url }}{% endif %}"{% if cur == t.key %} aria-current="{% if u == t.url %}page{% else %}true{% endif %}"{% endif %}>{{ t.title }}</a>
+          <a href="{{ t.url | relative_url }}"{% if cur == t.key %} aria-current="{% if u == t.url %}page{% else %}true{% endif %}"{% endif %}>{{ t.title }}</a>
           {%- endfor %}
         </nav>
         <div class="site-tools">

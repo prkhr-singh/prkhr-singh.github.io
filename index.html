@@ -7,8 +7,8 @@ description: "Prakhar Singh turns ambiguous problems into clear strategy, backed
 {%- comment -%}
   Home page (Dec 2026): one landscape, read from the sky down. Sky (who I am), five hills (the
   Work stories, a figure on each, in rank order), the gold field (side projects), the path, a photo,
-  and the ground (Personal links and contact). Each story opens in place, and every layer links to
-  its full page. Content comes from _data/ (home.yml, work_featured.yml, ai_experiments.yml,
+  and the ground (Personal links and contact). Each story opens in place, and every section starts
+  with a link to its full page. Content comes from _data/ (home.yml, work_featured.yml, ai_experiments.yml,
   hikes.json, travel_*, consumption.yml). Ridges: _includes/ridge.html. Styles: assets/css/home.css.
 {%- endcomment -%}
 {%- assign home = site.data.home -%}
@@ -22,6 +22,7 @@ description: "Prakhar Singh turns ambiguous problems into clear strategy, backed
     <div>
       <p class="sky-role">{{ home.hero_role }}</p>
       <h1 id="hero-heading">Hi, I’m Prakhar. I turn ambiguous problems into clear strategy, backed by data and real conversations.</h1>
+      <a class="sky-how" href="#work"><span>See how<span class="sr-only"> in my work, on this page</span></span>{% include icon.html name="arrow-down" %}</a>
     </div>
     <div class="sun"><img src="{{ '/assets/portrait.jpg' | relative_url }}" alt="Portrait of Prakhar Singh" width="400" height="400" fetchpriority="high"></div>
   </div>
@@ -29,11 +30,13 @@ description: "Prakhar Singh turns ambiguous problems into clear strategy, backed
 
 {%- comment -%} ===== Work: five hills, the stories of work_featured.yml in rank order ===== {%- endcomment %}
 <section id="work" aria-labelledby="work-heading">
-  <h2 id="work-heading" class="sr-only">Work</h2>
   {%- for s in site.data.work_featured %}
   {%- capture layer -%}land-{{ forloop.index }}{%- endcapture %}
   <div class="lay lay-{{ forloop.index }}{% if forloop.index > 3 %} on-deep{% endif %}">
     {% include ridge.html name=layer %}
+    {%- if forloop.first %}
+    <div class="wrap">{% include section-way.html key="work" id="work-heading" %}</div>
+    {%- endif %}
     <details class="wrap hill" id="{{ s.slug }}">
       <summary>
         <span class="fig"><strong>{% if s.stat contains ' pts' %}{{ s.stat | remove: ' pts' }} <small>pts</small>{% else %}{{ s.stat }}{% endif %}</strong><span>{{ s.stat_label }}</span></span>
@@ -72,15 +75,13 @@ description: "Prakhar Singh turns ambiguous problems into clear strategy, backed
 <section class="lay lay-gold" id="build" aria-labelledby="build-heading">
   {% include ridge.html name="gold" %}
   <div class="wrap">
-    <div class="lay-head">
-      <h2 id="build-heading">{{ home.building_title }}</h2>
-      <a class="go" href="{{ '/ai/' | relative_url }}">See all {{ experiments.size }} experiments</a>
-    </div>
+    {% include section-way.html key="ai" id="build-heading" title=home.building_title %}
     <ul class="objects">
       {%- for c in home.building %}
       <li><a href="{{ c.url | relative_url }}">{% include land-object.html name=c.object %}<span class="object-name">{{ c.name }}</span><h3>{{ c.title }}</h3></a></li>
       {%- endfor %}
     </ul>
+    <a class="go" href="{{ '/ai/' | relative_url }}">See all {{ experiments.size }} experiments</a>
   </div>
 </section>
 
@@ -88,7 +89,7 @@ description: "Prakhar Singh turns ambiguous problems into clear strategy, backed
 <section class="lay lay-6 on-deep" id="about" aria-labelledby="about-heading">
   {% include ridge.html name="land-6" %}
   <div class="wrap">
-    <h2 id="about-heading">{{ home.about_title }}</h2>
+    {% include section-way.html key="about" id="about-heading" title=home.about_title %}
     <svg class="trail" viewBox="0 0 1240 120" preserveAspectRatio="none" aria-hidden="true"><path d="M8 92C90 100 150 30 318 46S520 112 628 84 800 10 938 34 1130 96 1236 40"/></svg>
     <ol class="chapters-row">
       {%- for c in home.about_chapters %}
@@ -111,7 +112,8 @@ description: "Prakhar Singh turns ambiguous problems into clear strategy, backed
 
 {%- comment -%} ===== The ground: Personal links, then contact (_includes/ground.html) ===== {%- endcomment %}
 {%- capture outside %}
-        <ul class="outside" aria-label="Outside work">
+        {% include section-way.html key="personal" id="personal-heading" %}
+        <ul class="outside" aria-labelledby="personal-heading">
           <li><a href="{{ '/personal/hikes/' | relative_url }}"><b>{{ hike_count }} trails</b><span>{{ hike_km | round }} km on foot. Latest: {{ site.data.hikes.last.title }}</span></a></li>
           <li><a href="{{ '/personal/travel-photography/' | relative_url }}"><b>{{ site.data.travel_countries.size }} countries</b><span>{{ site.data.travel_places.size }} places on one map, with photos</span></a></li>
           <li><a href="{{ '/personal/consumption/' | relative_url }}"><b>Reading</b><span>Latest: {{ latest_book.title }}</span></a></li>

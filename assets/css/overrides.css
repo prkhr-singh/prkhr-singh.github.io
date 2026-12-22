@@ -287,7 +287,7 @@ html:not(.js) .gallery-item[hidden] { display: list-item; }
 /* Hikes page (reuses the travel atlas styles above) */
 .hikes-map { width: 100%; aspect-ratio: 16 / 9; min-height: 320px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--map-bg); z-index: 0; }
 .hikes-pin { display: flex; align-items: center; justify-content: center; }
-.hikes-pin span { display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; border: 2px solid var(--on-photo); border-radius: 50%; background: var(--hue-personal); color: var(--on-photo); font-size: var(--fs-label); font-weight: 600; line-height: 1; box-shadow: var(--shadow); }
+.hikes-pin span { display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; border: 2px solid var(--on-photo); border-radius: 50%; background: var(--hue-personal); color: var(--on-accent); font-size: var(--fs-label); font-weight: 600; line-height: 1; box-shadow: var(--shadow); }
 .hikes-pin.is-dim { opacity: .28; }
 .hikes-pop { font-size: var(--fs-small); line-height: 1.4; color: var(--text); }
 .hikes-pop-eyebrow { margin: 0 0 .25rem !important; color: var(--muted); font-size: var(--fs-label); font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }

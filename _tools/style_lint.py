@@ -285,8 +285,8 @@ def check_card_lengths():
 
 # ---- Landscape -------------------------------------------------------------------------------
 def check_landscape():
-    """Every page opens in the sky: a page head ends in hills. The five objects on home exist, and the
-    drawn includes match the tool that draws them."""
+    """Every page opens in the sky: a page head ends in hills. Each menu section on home starts with
+    a link to its page, the five objects exist, and the drawn includes match the tool that draws them."""
     pages = [f for g in ("*.md", "ai/*.md", "personal/*.md", "work/*.md", "_layouts/*.html") for f in glob.glob(os.path.join(ROOT, g))]
     for f in pages:
         rel = os.path.relpath(f, ROOT)
@@ -300,6 +300,10 @@ def check_landscape():
     for n in re.findall(r"object: ([\w-]+)", open(os.path.join(ROOT, "_data/home.yml")).read()):
         if n not in objects:
             report("_data/home.yml", 0, f"unknown object '{n}' (draw it in _includes/land-object.html)")
+    home = open(os.path.join(ROOT, "index.html")).read()
+    for key in re.findall(r"key: (\w+)", open(os.path.join(ROOT, "_data/nav.yml")).read()):
+        if f'section-way.html key="{key}"' not in home:
+            report("index.html", 0, f"no linked heading for '{key}': start its section with {{% include section-way.html key=\"{key}\" %}}")
     sys.path.insert(0, os.path.join(ROOT, "_tools/illustrations"))
     import landscape
     for name, text in landscape.drawings().items():
