@@ -72,8 +72,8 @@
 - Page: https://prakharsingh.com/work/cases/apac-membership/
 ### Responding to rivals without overspending
 - Uber Eats ANZ · 2023–26 · Skills: Decide · Cards: C45, C02, C06, C01
-- My part: I ran the monthly market report for 2.5 years, led the city deep dives and co-wrote the McDonald’s response with the account team.
-- Results: The global strategy team wrote the margin-of-error rule into its guidelines for reading share data. The broad fee cut against McDonald’s was never needed. Sydney moved from broad promotions to targeted offers. Other markets picked up my competitor-response framework. The market report informed consumer fee changes, city investment and a payment launch.
+- My part: I ran the monthly market report for 2.5 years, led the city deep dives and co-wrote the response to the fast-food chain’s $0.99 fee with the account team.
+- Results: The global strategy team wrote the margin-of-error rule into its guidelines for reading share data. The broad fee cut against the global fast-food chain was never needed. Sydney moved from broad promotions to targeted offers. Other markets picked up my competitor-response framework. The market report informed consumer fee changes, city investment and a payment launch.
 - Page: https://prakharsingh.com/work/cases/rivals/
 ### Building production analytics alone, with AI
 - Uber APAC · 2026 · Skills: Build with AI · Cards: C80, C83, C22
@@ -243,7 +243,7 @@
 - What I learned: Agree who decides and how metrics are defined before investing in the build. A coordination role earns its place by giving teams tools, not by taking decisions from them.
 - Related: C80, C81, C16
 
-## C45 — Responding proportionately to McDonald's $0.99 delivery promotion
+## C45 — Responding proportionately to a global fast-food chain's $0.99 delivery promotion
 - Rank: 8
 - Part of the story: Responding to rivals without overspending (https://prakharsingh.com/work/cases/rivals/#c45)
 - Period: 2026-03 to 2026-05
@@ -253,14 +253,14 @@
 - Relevant to: Strategy & Ops, Growth & Monetization, BizOps
 - Skills: cohort segmentation, scenario framing, monitoring design, targeting
 - Tools: SQL (Presto/Hive), experiment design (control and placebo groups)
-- Headline: Co-wrote the response to McDonald's $0.99 delivery promotion in Australia: segmented exposed customers, recommended a targeted membership trial over a broad fee cut, and set trigger-based monitoring.
-- Context: McDonald's launched a $0.99 delivery fee on its own channel in 2026, and leaders wanted to know how exposed Uber Eats customers were and how hard to respond.
+- Headline: Co-wrote the response to a global fast-food chain's $0.99 delivery promotion in Australia: segmented exposed customers, recommended a targeted membership trial over a broad fee cut, and set trigger-based monitoring.
+- Context: A global fast-food chain launched a $0.99 delivery fee on its own channel in 2026, and leaders wanted to know how exposed Uber Eats customers were and how hard to respond.
 - Problem: Tell real competitive pressure apart from normal ups and downs, and avoid an expensive broad response that the evidence didn't justify.
 - What I did:
-  - Find who is exposed: Segmented customers by membership, McDonald's loyalty and Uber Eats order frequency to find which groups were most at risk.
+  - Find who is exposed: Segmented customers by membership, loyalty to the chain and Uber Eats order frequency to find which groups were most at risk.
   - Target instead of blanket: Recommended a 6-month Uber One trial for high-loyalty, high-frequency non-members rather than a broad $0 delivery fee.
   - Set trigger points: Built monitoring with control and placebo groups, and held the broad fee cut behind a clear trigger instead of launching it pre-emptively.
-  - Write it for the GM: Co-wrote the response deck for the country GM with the McDonald's account team.
+  - Write it for the GM: Co-wrote the response deck for the country GM with the account team for that chain.
 - Artifacts: Customer segmentation, scenario model, monitoring plan with triggers, leadership deck.
 - Outcome (launched): The targeted trial went live, the trigger-based monitoring ran as designed, and the broad fee cut was never needed.
 - What I learned: A credible response doesn't have to be immediate or broad. Uptake of the trial came in far below the full-uptake assumption in my cost model, so I now model opt-in explicitly.
@@ -460,7 +460,7 @@
 - Problem: Avoid two traps: a pile of disconnected updates, or a big-picture story that couldn't be traced back to evidence.
 - What I did:
   - Organise by meaning: Structured the first-half story by consumer, marketplace, merchant and finance lens rather than by data source.
-  - Bring the outside in: Added competitor moves, McDonald's $0.99 promotion, global trends and the macro picture.
+  - Bring the outside in: Added competitor moves, a global fast-food chain's $0.99 promotion, global trends and the macro picture.
   - Frame choices, not answers: Ended with second-half scenarios written to start a discussion, and flagged where evidence didn't support a firm conclusion.
   - Keep the base current: Maintained the annual insights packs behind earlier leadership planning offsites.
 - Artifacts: Offsite deck, annual insights packs, research notes.
