@@ -1,0 +1,29 @@
+{%- comment -%}
+  The site's one menu, the same on every page: name, four sections, theme toggle, My CV.
+  On home the sections scroll, elsewhere they open their page and the current one is marked.
+  It slides away while you scroll down and comes back when you scroll up (site.js).
+  Needs `is_home` (true on /) and `u` (page.url).
+{%- endcomment -%}
+{%- assign cur = '' -%}
+{%- if u contains '/work/' or u == '/cv/' -%}{%- assign cur = 'work' -%}
+{%- elsif u contains '/ai/' or page.sublease_page -%}{%- assign cur = 'ai' -%}
+{%- elsif u contains '/about/' -%}{%- assign cur = 'about' -%}
+{%- elsif u contains '/personal/' or u contains '/writing/' or page.layout == 'post' -%}{%- assign cur = 'personal' -%}
+{%- endif %}
+    <header class="site-top">
+      <div class="site-top-in">
+        <a class="site-name" href="{{ '/' | relative_url }}"{% if is_home %} aria-current="page"{% endif %}>{{ site.title }}</a>
+        <nav class="site-nav" aria-label="Main">
+          {%- for t in site.data.nav %}
+          <a href="{% if is_home %}#{{ t.anchor }}{% else %}{{ t.url | relative_url }}{% endif %}"{% if cur == t.key %} aria-current="{% if u == t.url %}page{% else %}true{% endif %}"{% endif %}>{{ t.title }}</a>
+          {%- endfor %}
+        </nav>
+        <div class="site-tools">
+          <button class="theme-toggle" type="button" aria-label="Switch colour theme" title="Switch colour theme">
+            <span class="theme-icon theme-icon-sun">{% include icon.html name="sun" %}</span>
+            <span class="theme-icon theme-icon-moon">{% include icon.html name="moon" %}</span>
+          </button>
+          <a class="button site-cv" href="{{ '/cv/' | relative_url }}"{% if u == '/cv/' %} aria-current="page"{% endif %}>My CV</a>
+        </div>
+      </div>
+    </header>

@@ -11,6 +11,7 @@ image: /assets/og/mercor.jpg
   <span class="eyebrow">Building · September 2025</span>
   <h1>I tried a data‑labeling bootcamp. Here’s what I learned.</h1>
   <p class="lede">Field notes from Mercor’s Rubrics Bootcamp, the onboarding before real projects.</p>
+  {% include horizon.html sec="ai" %}
 </header>
 
 <div class="story-art">{% include card-art.html name="poster-rubric" hue="ai" %}</div>

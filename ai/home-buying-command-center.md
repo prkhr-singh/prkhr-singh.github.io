@@ -9,6 +9,7 @@ description: "One system for buying a home in Melbourne: property comparison, in
 <header class="page-head">
   <span class="eyebrow">Building · May 2026</span>
   <h1>Home buying command center</h1>
+  {% include horizon.html sec="ai" %}
 </header>
 
 <div class="experiment-artifact">

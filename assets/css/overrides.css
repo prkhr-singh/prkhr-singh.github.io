@@ -194,7 +194,7 @@
 .travel-stats > a { color: inherit; text-decoration: none; }
 .travel-stats > a:hover span { color: var(--hue-personal); }
 .travel-stats strong, .travel-stats span { display: block; }
-.travel-stats strong { color: var(--hue-personal); font-family: var(--serif); font-size: var(--fs-h2); font-weight: 520; line-height: 1.1; }
+.travel-stats strong { color: var(--hue-personal); font-family: var(--serif); font-size: var(--fs-h2); font-weight: 600; line-height: 1.1; }
 .travel-stats span { margin-top: .25rem; color: var(--muted); font-size: var(--fs-small); }
 .travel-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: 0 0 .75rem; }
 .travel-toolbar label { margin-right: .25rem; color: var(--muted); font-size: var(--fs-small); font-weight: 600; }
@@ -235,7 +235,7 @@
 .travel-regions { margin: 1.5rem 0 2rem; border-top: 1px solid var(--line); }
 .travel-region { min-width: 0; border-bottom: 1px solid var(--line); }
 .travel-region[hidden], .travel-region li[hidden] { display: none; }
-.travel-region summary { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; padding: .5rem 0; cursor: pointer; font-family: var(--serif); font-size: var(--fs-lead); font-weight: 520; list-style: none; }
+.travel-region summary { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; padding: .5rem 0; cursor: pointer; font-family: var(--serif); font-size: var(--fs-lead); font-weight: 600; list-style: none; }
 .travel-region summary::-webkit-details-marker { display: none; }
 .travel-region summary::before { content: '+'; width: 1.5rem; font-family: var(--sans); color: var(--hue-personal); }
 .travel-region[open] summary::before { content: '−'; }
@@ -265,9 +265,9 @@ html:not(.js) .gallery-item[hidden] { display: list-item; }
 .lightbox::backdrop { background: var(--scrim); }
 .lightbox figure { display: flex; flex-direction: column; align-items: center; max-width: min(92vw, 1600px); margin: 0; }
 .lightbox img { display: block; max-width: 100%; max-height: calc(100dvh - 7rem); width: auto; height: auto; border-radius: var(--radius-sm); }
-.lightbox figcaption { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem .75rem; margin-top: .75rem; color: var(--on-navy-muted); font-size: var(--fs-small); text-align: center; }
+.lightbox figcaption { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem .75rem; margin-top: .75rem; color: var(--on-photo-muted); font-size: var(--fs-small); text-align: center; }
 .lightbox figcaption strong { color: var(--on-photo); font-weight: 600; }
-.lightbox-pos { color: var(--on-navy-muted); font-variant-numeric: tabular-nums; }
+.lightbox-pos { color: var(--on-photo-muted); font-variant-numeric: tabular-nums; }
 .lightbox-btn { position: absolute; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid var(--scrim-soft); border-radius: 50%; background: var(--scrim-soft); color: var(--on-photo); font: 400 var(--fs-h2)/1 var(--sans); cursor: pointer; transition: background .2s var(--ease); }
 .lightbox-btn:hover, .lightbox-btn:focus-visible { background: var(--scrim-soft); }
 .lightbox-close { top: 1rem; right: 1rem; }
@@ -345,6 +345,7 @@ html:not(.js) .gallery-item[hidden] { display: list-item; }
 
 .pf-more { margin-top: 0; }
 .pf-more .card { padding-top: 0; }
+.pf-more .card-art { height: 12rem; }
 .pf-more .card .tile { margin-bottom: 1rem; }
 .pf-more .card h2 { font-size: var(--fs-lead); }
 .pf-note { margin-top: 2rem; text-align: center; font-size: var(--fs-small); }
@@ -427,7 +428,7 @@ html:not(.js) .gallery-item[hidden] { display: list-item; }
 /* CV page (/cv/): the same text as the PDF (_includes/cv-body.html), in the site's type */
 .cv h2 { font-size: var(--fs-label); font-family: var(--sans); font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--line); padding-bottom: .5rem; margin: 3rem 0 1.5rem; }
 .cv h2:first-child { margin-top: 2rem; }
-.cv .org { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; font-family: var(--serif); font-size: var(--fs-lead); font-weight: 520; margin-top: 2rem; }
+.cv .org { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; font-family: var(--serif); font-size: var(--fs-lead); font-weight: 600; margin-top: 2rem; }
 .cv .org:first-of-type { margin-top: 0; }
 .cv .sub { color: var(--muted); font-size: var(--fs-small); margin: .25rem 0 .5rem; }
 .cv .role { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; font-weight: 600; margin-top: .75rem; }
@@ -454,15 +455,12 @@ html:not(.js) .gallery-item[hidden] { display: list-item; }
 .case-next { margin: 3rem 0 0; }
 .case-next-card { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .25rem 1rem; padding: 1.5rem; text-align: left; color: var(--text); text-decoration: none; }
 .case-next-card .eyebrow { grid-column: 1 / -1; }
-.case-next-title { font-family: var(--serif); font-size: var(--fs-lead); font-weight: 520; }
+.case-next-title { font-family: var(--serif); font-size: var(--fs-lead); font-weight: 600; }
 .case-next-card:hover { border-color: var(--line-strong); }
 .case-next-card:hover .icon-arrow { transform: translateX(3px); }
 .case-next .note { margin-top: 1rem; }
 
 /* Contact band at the end of Work and each case */
-.pf-contact { margin-top: 3rem; }
-.case > .contact { margin: 3rem 0 0; }
-.about-next + .contact { margin-top: 1.5rem; }
 
 /* ---------- The Feed (/ai/the-feed/): a graphic novel drawn as inline SVG panels ---------- */
 /* The hand lettering is part of the drawn panels only, like SVG text in a chart. Site text stays Inter and Source Serif 4. */

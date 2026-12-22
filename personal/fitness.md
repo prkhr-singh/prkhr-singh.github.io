@@ -10,6 +10,7 @@ description: "Prakhar Singh's weekly fitness routine: zone-2 cardio, strength an
   <span class="eyebrow">Personal</span>
   <h1>Fitness</h1>
   <p class="lede">Functional fitness for a long healthspan, not for looks.</p>
+  {% include horizon.html sec="personal" %}
 </header>
 
 <div class="story-art">{% include card-art.html name="poster-run" hue="personal" %}</div>

@@ -7,7 +7,7 @@ const path = require('path');
 const fs = require('fs');
 
 const CARDS = [
-  { out: 'home', from: '/', portrait: true, eyebrow: 'Strategy and operations · Consumer tech · Melbourne', title: 'Hi, I’m Prakhar.', line: 'I turn ambiguous problems into clear strategy, backed by data and real conversations.' },
+  { out: 'home', from: '/', portrait: true, eyebrow: 'Strategy and operations in consumer tech, Melbourne', title: 'Hi, I’m Prakhar. I turn ambiguous problems into clear strategy, backed by data and real conversations.', line: '' },
   { out: 'about', from: '/about/', poster: 'railway', hue: 'about', eyebrow: 'About', title: 'The path so far', line: 'A railway childhood, IIT Bombay, a detour for impact, then consulting and Melbourne.' },
   { out: 'work', from: '/work/', poster: 'briefcase', hue: 'work', eyebrow: 'Work', title: 'Selected work', line: 'Ambiguous problems turned into decisions, then run across teams.' },
   { out: 'cv', from: '/work/', poster: 'cv', hue: 'about', eyebrow: 'Work', title: 'CV', line: 'Strategy and operations at Uber and NRI Consulting. IIT Bombay.' },
@@ -41,13 +41,13 @@ if (fs.existsSync(CASES_DIR)) {
 
 const CSS = `
   body > *:not(.og):not(svg[aria-hidden]) { display: none !important; }
-  body { margin: 0; background: var(--bg); }
+  body { margin: 0; background: var(--sky); }
   .og { position: fixed; inset: 0; width: 1200px; height: 630px; display: grid; grid-template-columns: 1fr 540px;
         gap: 56px; align-items: center; padding: 0 72px; box-sizing: border-box; font-family: var(--sans); color: var(--text); }
-  .og-who { display: flex; align-items: center; gap: 14px; font-family: var(--serif); font-size: 30px; font-weight: 520; }
+  .og-who { display: flex; align-items: center; gap: 14px; font-family: var(--serif); font-size: 30px; font-weight: 600; }
   .og-who img { width: 52px; height: 52px; border-radius: 50%; }
   .og-eyebrow { display: block; margin-top: 64px; font-size: 18px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-  .og h1 { font-family: var(--serif); font-weight: 520; font-size: 64px; line-height: 1.05; letter-spacing: -0.02em; margin: 14px 0 22px; }
+  .og h1 { font-family: var(--serif); font-weight: 600; font-size: 62px; line-height: 1.05; letter-spacing: -0.02em; margin: 14px 0 22px; }
   .og p { font-size: 27px; line-height: 1.4; color: var(--muted); margin: 0; max-width: 30ch; }
   .og-art { width: 540px; height: 260px; border-radius: 22px; overflow: hidden; border: 1px solid var(--line); background: var(--art-paper); position: relative; }
   .og-art .card-art { position: absolute; inset: 0; height: 100% !important; margin: 0; border: 0; }
@@ -58,10 +58,13 @@ const CSS = `
   .og-band .stat-label { font-size: 20px; }
   .og-band .stat-chart { flex-basis: 200px; }
   .og-art > img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .og.is-home { grid-template-columns: 1fr 360px; }
-  .og.is-home .og-art { width: 360px; height: 420px; }
-  .og.is-home h1 { font-size: 72px; }
-  .og.is-home p { font-size: 36px; font-family: var(--serif); font-weight: 400; color: var(--muted); line-height: 1.25; max-width: 22ch; }
+  .og.is-home { grid-template-columns: 1fr 400px; gap: 40px; align-items: start; padding-top: 64px; overflow: hidden; }
+  .og.is-home .og-eyebrow { margin: 0; text-transform: none; letter-spacing: 0; font-weight: 400; font-size: 23px; }
+  .og.is-home h1 { font-size: 59px; line-height: 1.09; margin: 18px 0 0; }
+  .og.is-home .og-art { width: 400px; height: 400px; margin-top: 70px; box-sizing: border-box; padding: 15px; border: 0; border-radius: 50%; background: var(--sun); }
+  .og.is-home .og-art img { border-radius: 50%; }
+  .og-land { position: absolute; inset: 0; --lay: var(--land-1); --thing: var(--thing-1); }
+  .og-land .ridge { top: auto; bottom: 0; height: 190px; }
 `;
 
 (async () => {
@@ -91,7 +94,11 @@ const CSS = `
       el.querySelector('.og-eyebrow').textContent = c.eyebrow;
       el.querySelector('h1').textContent = c.title;
       el.querySelector('p').textContent = c.line;
-      if (c.portrait) el.querySelector('.og-who').remove();
+      if (c.portrait) { // the home card is the top of the landscape: the portrait as the sun behind the first hill
+        el.querySelector('.og-who').remove();
+        const land = document.createElement('div'); land.className = 'og-land';
+        land.innerHTML = document.querySelector('.lay-1 .ridge').outerHTML; el.appendChild(land);
+      }
       document.body.appendChild(el);
       await document.fonts.ready;
       await Promise.all([...el.querySelectorAll('img')].map(i => i.decode().catch(() => {})));

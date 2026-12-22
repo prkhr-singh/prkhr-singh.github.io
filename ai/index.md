@@ -17,6 +17,7 @@ description: "Side projects built with AI, from idea to working version: Sukoon,
   <span class="eyebrow">Building · {{ site.data.ai_experiments | size }} experiments</span>
   <h1>Things I’m <span class="soft">building</span></h1>
   <p class="lede">Real problems I gave AI, and what came of it.</p>
+  {% include horizon.html sec="ai" %}
 </header>
 
 {%- for g in site.data.ai_groups %}

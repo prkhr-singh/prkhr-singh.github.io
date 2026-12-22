@@ -11,6 +11,7 @@ description: "Travel, hikes, fitness and reading: what Prakhar Singh does outsid
 <header class="page-head">
   <span class="eyebrow">Personal</span>
   <h1>Personal <span class="soft">pursuits</span></h1>
+  {% include horizon.html sec="personal" %}
 </header>
 
 {%- assign mosaic = "mountains/fuji-through-a-torii-mount-fuji,activities/balloons-lighting-up-cappadocia,architecture/golden-temple-at-night-amritsar" | split: "," %}

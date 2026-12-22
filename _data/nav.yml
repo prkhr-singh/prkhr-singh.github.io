@@ -1,0 +1,7 @@
+# The menu at the top of every page (_includes/site-header.html), in home-page order.
+# anchor: the home section it scrolls to when you are on the home page.
+# url: the page it opens from anywhere else.
+- { key: work, title: Work, anchor: work, url: /work/ }
+- { key: ai, title: Building, anchor: build, url: /ai/ }
+- { key: about, title: About, anchor: about, url: /about/ }
+- { key: personal, title: Personal, anchor: personal, url: /personal/ }

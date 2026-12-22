@@ -30,12 +30,15 @@ Local preview (optional):
 ## Structure Overview
 - `_config.yml`: Site metadata, theme, plugins, SEO/analytics tokens, social links, `logo`, `favicon`.
 - `_layouts/`
-  - `default.html`: Base layout: the left pane (`_includes/side-pane.html`), then `<main>` and the footer with social links to its right.
+  - `default.html`: Base layout: the header (`_includes/site-header.html`), `<main>`, then the ground (`_includes/ground.html`).
   - `post.html`: Post layout (eyebrow, title, date, content).
-  - `home.html`: Home page only: left tabs, rows of cards, phone menu (see Home below).
+  - `home.html`: Home page only: the header, then the landscape built in `index.html` (see Home below).
 - `_includes/`
   - `site-head.html`: Everything inside `<head>`, shared by `default.html` and `home.html`.
-  - `side-pane.html`: The site's one navigation, on every page: name, section tabs (from `_data/side_nav.yml`), Reach me links and the theme toggle. On home the tabs scroll to rows and a ↗ opens each section's full page; elsewhere the tabs are page links and the current section is marked. Phones get a top bar with a Menu button that opens the same pane (script in `site.js`).
+  - `site-header.html`: The site's one menu, on every page: name, four sections (from `_data/nav.yml`), theme toggle, My CV. On home the sections scroll, elsewhere they are page links and the current one is marked. It slides away on scroll down and returns on scroll up (`site.js` sets `.top-away` and `.top-over` on `<html>`). Phones show the sections on a second line, so there is no menu button.
+  - `ground.html`: The foot of every page: contact line, Email me, social links, small print. `talk:` in a page's or layout's front matter changes the line. Home passes its Personal links in as `outside`.
+  - `ridge.html`, `horizon.html`, `foothills.html`: The land, drawn by `_tools/illustrations/landscape.py` (run it after an edit, the style check compares). `ridge.html name="land-1"` is the top edge of a home layer with its silhouettes, `horizon.html sec="work"` ends every page head, `foothills.html` sits above the ground.
+  - `land-object.html`: The five objects on the gold field (house, comic, scope, steps, car).
   - `card-art.html`: The layered poster illustrations (`poster-*` only). `stat-band.html`: the result band for Work cards (figure + chart on the illustration paper with a faint contour hill). `art-defs.html`: the contour patterns the posters use (included once by both layouts).
   - `person-ld.html`: schema.org ProfilePage/Person JSON-LD (home, About, Work). Keep its facts in step with `work/cards.json` `profile.at_a_glance`.
   - `head-custom.html`: llms.txt links, favicon tags, verification + analytics snippets.
@@ -44,11 +47,11 @@ Local preview (optional):
 - `assets/`
   - `css/site.css`: Design tokens (light + dark colours, fonts), base typography, layout, header/footer, shared components (`.card`, `.button`, `.eyebrow`, `.grid`, `.entry-list`, `.chip`, `.folds`/`.fold` expandable rows, `.story-art` poster band, About `.chapters`/`.path`). The type scale (`--fs-*`) and radii live in `:root`.
   - `css/overrides.css`: Page-specific components (AI experiment pages, portfolio explorer, travel atlas, hikes). Uses the tokens from site.css; don't hard-code colours, or dark mode breaks.
-  - `js/site.js`: Theme toggle, header hairline on scroll, `.reveal` fade-ins, AI page filter chips.
+  - `js/site.js`: Theme toggle, the header that hides and returns, `.reveal` fade-ins, AI page filter chips.
   - `og/*.jpg`: Link preview images (1200×630), one per section and story page, set with `image:` in each page's front matter (default `og/home.jpg` in `_config.yml`). Drawn from the live posters by `_tools/og/og.js` (build, serve `_site`, then `node _tools/og/og.js http://localhost:4000 assets/og`); add a `CARDS` entry for a new page (Work stories are picked up from `work/cases/` automatically; rerun `bin/build-portfolio.py` after so the pages point at them). `og.png` is a copy of `og/home.jpg` for old links.
   - `cv/Prakhar Singh - Redacted CV for Website - Nov 2026.pdf`: CV file linked from Work page.
 - Pages
-  - `index.md`: Home, `layout: home` (tabs on the left, rows of cards on the right; see Home below).
+  - `index.html`: Home, `layout: home` (one landscape, see Home below). It is HTML, not Markdown, so indented markup is safe.
   - `about.md`: About page: four chapters (poster, years and first-person title from `_data/home.yml` `about_chapters`), each a list of one-line milestones that open (`<details>`) to the full story.
   - `work.md`: Work page: career strip, five story cards in rank order (from `_data/work_featured.yml`), All projects + CV cards.
   - `personal.md`: Personal pursuits hub: a photo-led Travel card plus poster cards. Writing is hidden until there are at least two posts:
@@ -59,7 +62,7 @@ Local preview (optional):
     - Hikes → `/personal/hikes/` (Leaflet map; data in `_data/hikes.json`, script `assets/js/hikes-map.js`; shows season + year only, never exact dates)
     - Reading and listening → `/personal/consumption/` (Books grid, then Podcasts, Columnists, Newsletters, Watching and Habits as expandable rows)
   - `writing.md`: All posts list (not in top nav, still useful as an archive).
-  - `ai/index.md`: Things I'm building landing (nav label `Building`, URL stays `/ai/`). Cards + filter chips are generated from `_data/ai_experiments.yml` (newest first; `format` must match a key in `_data/ai_formats.yml`). The home page shows the four in `_data/home.yml` `building` as their own rows, and the rest in a More experiments row.
+  - `ai/index.md`: Things I'm building landing (menu label `Building`, URL stays `/ai/`). Cards + filter chips are generated from `_data/ai_experiments.yml` (newest first; `format` must match a key in `_data/ai_formats.yml`). The home page shows the five in `_data/home.yml` `building` as objects on the gold field.
   - `ai/how-this-site-was-built.md`: Details on the site build workflow.
   - `ai/the-digital-self.md`: The AI autobiography project.
   - `404.md`: Friendly not‑found page.
@@ -67,24 +70,24 @@ Local preview (optional):
 - Root extras: `robots.txt`, `sitemap.xml` (see note below), `google82a9247e862f3f74.html` (verification).
 
 ## Layout & Presentation
-- Content sits to the right of the sticky left pane (on phones, under a top bar with a Menu button). Page width comes from front matter `width:` — `text` (default, ~44rem prose), `home` (~72rem, used by home, work, personal, ai), or `wide` (~80rem; set automatically for travel, hikes, portfolio and sublease pages).
+- Every page opens in the sky and ends in the ground (STYLE_GUIDE.md, "Landscape"). Page width comes from front matter `width:`: `text` (default, 44rem prose), or `home` / `wide` (both `--page-width`, 77.5rem; wide is set automatically for travel, hikes, portfolio and sublease pages).
 - Colour theme: follows the visitor's system setting; the header toggle saves a choice in localStorage. The initial theme is set by an inline script in `<head>` to avoid a flash.
-- Palette (Dec 16 2026, editorial): warm paper background (`--bg #f6f4ef`), near-white cards, CV navy accent (`#1f3a5f`), muted section hues, and illustration pigments (`--art-*`, `--pig-*`). UI chrome stays neutral; colour lives in the art. Tokens at the top of site.css.
+- Palette (Dec 22 2026, Landscape): pale sky (`--sky`), seven land colours from light to deep (`--land-1` to `--land-7`), one gold field (`--gold`), misty page background (`--bg #f3f8f8`), white cards, deep teal accent (`#1d5552`), section hues, and illustration pigments (`--art-*`, `--pig-*`) in the same family. Tokens at the top of site.css. The CV PDF keeps its own navy.
 - Section icons: `<span class="tile tile-ai">{% include icon.html name="stars" %}</span>` renders a plain muted line icon (no tinted box). The `tile-<section>` class also sets `--ink`/`--tint` for result bands and picks the poster pigment set: `tile-about`, `tile-work`, `tile-personal` (olive), `tile-ai`; add `tile-sm` for the small size.
 - AI page: the first entry in `_data/ai_experiments.yml` becomes the featured card; the rest are art-led cards. Each entry needs a `tagline` (one line, 15 words or fewer, shown on /ai/) and a `poster` (a `poster-*` name from card-art.html). Experiment pages start with a page head whose eyebrow is `Building · <date>`.
 - Visual-first rule (Dec 2026): landing pages (home, About, Personal, AI) lead with visuals and keep copy minimal: cards are art + title (+ a short eyebrow), no paragraphs. About is four poster chapters of one-line milestones; each opens (`<details>`) to the full story. Each format has an icon in `_data/ai_formats.yml`.
 - Typography: serif (Source Serif 4) for headings, Inter for text. Use `<span class="eyebrow">` for small uppercase labels and `<p class="lede">` for intro paragraphs.
 - Motion: add `class="reveal"` to fade an element in on scroll; a parent with `stagger` staggers its children. Everything respects `prefers-reduced-motion`. Poster motion (Dec 2026): every poster carries class hooks and its own far-hill contour pattern from `_tools/illustrations/poster.py` (`motion()`, per-poster moves in `MOVES`, list a poster's parts with `python3 -I poster.py --list <name>`); site.css plays them once on scroll-in and again on hover, site.js starts them and staggers a row. Result bands (`stat-band.html`) use the same script: the figure counts up and the chart builds (CSS in the same Motion part of site.css). Rules in STYLE_GUIDE.md, Motion.
-- Nav (left pane, `_includes/side-pane.html` + `_data/side_nav.yml`): Work, Things I’m building, About me, Personal, Get in touch (Home via the name). The current section is highlighted via `aria-current`. There is no top nav.
+- Menu (`_includes/site-header.html` + `_data/nav.yml`): Work, Building, About, Personal, My CV (home via the name). The current section is marked with `aria-current`. There is no left pane.
   - If you change permalinks, update the nav links accordingly.
-- Home (`index.md`, Dec 2026): its own layout `_layouts/home.html` (the shared left pane from `_includes/side-pane.html`, styles `assets/css/home.css`, script `assets/js/home.js`). The right side tells one story in five sections (`.h-pane`), each proving part of the hero line: About (one row: about.md folded into four chapters, each with a poster illustration and a first-person title), Work (one row: the five stories of `_data/work_featured.yml`, then an All projects tile; every story card leads with a figure and a chart), Things I’m building (one row from `home.yml` `building`: cards say plainly what each project does, its name goes in the eyebrow, then an All experiments tile), Personal (one row: travel, hikes, fitness, reading and writing), and contact. Each row scrolls sideways. Every card starts with one band of the same height in its section's hue: `stat-band.html` (Work), `card-art.html` (a poster) or a photo. Home-only copy lives in `_data/home.yml`; everything else is read from the same data files as the full pages, so they stay in step. The `<head>` is shared with `default.html` through `_includes/site-head.html`. The hero omits the current employer and role on purpose.
+- Home (`index.html`, Dec 22 2026): one landscape, styles in `assets/css/home.css`. Top to bottom: the sky (role line, headline, portrait as the sun), five hills (`#work`, one per story in `_data/work_featured.yml`, each a `<details class="hill">` that opens in place with the story's `proof`, the first sentence of each step and My part), the gold field (`#build`, `home.yml` `building`), the path (`#about`, `home.yml` `about_chapters`), a full-width photo (`#personal`), and the ground (Personal links and contact, `#contact`). Every layer links to its full page. A layer is a `.lay` whose ridge rises over the layer above by `--ridge-up`, and that layer leaves `--ridge-room` for it. A small inline script opens the first hill on wide screens before paint. `/#rivals` opens and scrolls to that story. Home-only copy lives in `_data/home.yml`. The hero omits the current employer on purpose.
 - Illustrations (Dec 2026, Prakhar's pick): one style across the site, "layered poster". Where a card has no photo, screenshot or figure, draw a `poster-*` entry in `_includes/card-art.html` (generator: `_tools/illustrations/poster.py`). Rules: 300×118 viewBox with `preserveAspectRatio="xMidYMid slice"`; only `currentColor` (the section hue) at set opacities: sun or moon disc .14, far hills .12, near hills .22, ground .3, the one subject as a solid silhouette at 1; windows, doors and other cut-outs in `var(--tint)` so they read as holes; small extras (birds, smoke, dotted paths) at .12–.6 with 1.4px strokes; people are pictograms of thick round strokes. One clear subject per card, no outlines, no text, no gradients. Draw in `currentColor` only; site.css recolours the layers by opacity into pigments with contour lines (contour relief, patterns in `_includes/art-defs.html`, included once by both layouts), so the art reads the same in light and dark themes.
-- Result cards (style A, Dec 2026): `{% include stat-band.html value="…" label="…" chart="…" %}` as the first child of a `.card.has-stat` gives a teal band with one big figure and a small schematic chart (charts and options listed in the include). Used by the home page, the Work page (`_data/work_featured.yml`: five stories, fields listed at the top of the file; only figures and claims cards.json already publishes; styles `.stories`, `.story*` in overrides.css). How stories are ranked and written: STYLE_GUIDE.md, "Work stories".
+- Result cards (style A, Dec 2026): `{% include stat-band.html value="…" label="…" chart="…" %}` as the first child of a `.card.has-stat` gives a teal band with one big figure and a small schematic chart (charts and options listed in the include). Used by the Work page and story pages (`_data/work_featured.yml`: five stories, fields listed at the top of the file; only figures and claims cards.json already publishes; styles `.stories`, `.story*` in overrides.css). How stories are ranked and written: STYLE_GUIDE.md, "Work stories".
 - Card illustrations: `{% include card-art.html name="..." hue="work" %}` as the first child of a `.card.has-art` gives a tinted poster band. Every name is a `poster-*` (listed in the file's `when` clauses); the style check fails on anything else. Don't put a section tile inside a card that already has a band.
-- Two-tone headings: wrap the second half of an `h1` in `<span class="soft">`; the gradient follows the page's section (`sec-*` body class set in the layout). Tagline comes from `site.tagline` (footer); SEO description remains in `site.description`.
+- Two-tone headings: wrap the second half of an `h1` in `<span class="soft">`; it takes the muted ink, never a gradient. SEO description remains in `site.description`.
 
 ## Content Model
-- Homepage (`index.md`) links to sections; copy may change freely.
+- Homepage (`index.html`) links to sections; copy may change freely.
 - Personal hub (`personal.md`) shows picture cards (title and eyebrow only) linking to detail pages; details live on their own URLs.
 - Writing archive (`writing.md`) lists all posts and uses `layout: default` (not in top nav).
 - Work (`work.md`) contains a CV subsection that links directly to the PDF.
@@ -123,7 +126,7 @@ Local preview (optional):
   permalink: /page-name/
   ---
   Then the standard page head (see STYLE_GUIDE.md, "Page templates") and content.
-- Add it to `_data/side_nav.yml` if it should be top‑level.
+- Add it to `_data/nav.yml` if it should be top‑level.
 
 3) Update social links
 - Edit `_config.yml` → `author.links` (label, icon, url). `icon` is a name from `_includes/icon.html`.
@@ -150,8 +153,8 @@ Local preview (optional):
 
 ## Gotchas & Conventions
 - Front matter must be wrapped with `---` at both start and end; missing the opening `---` will render YAML as page text.
-- Nav lives in `_data/side_nav.yml`. Ensure links reflect actual permalinks.
-- `page.url == '/'` logic controls homepage‑only elements; keep this in mind when changing permalinks of `index.md`.
+- The menu lives in `_data/nav.yml`. Ensure links reflect actual permalinks.
+- `page.url == '/'` logic controls homepage‑only elements; keep this in mind when changing permalinks of `index.html`.
 - No icon font: use `_includes/icon.html`.
 - Use the CSS custom properties (`var(--text)`, `var(--muted)`, `var(--line)`, `var(--surface)`, `var(--accent)`, `var(--hue-personal)`…) for any new colour so dark mode keeps working. `--warm` was retired in Dec 2026: travel and hikes use the Personal hue. Check new pages in both themes.
 

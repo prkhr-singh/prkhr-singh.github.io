@@ -10,6 +10,7 @@ description: "The Digital Self: an AI autobiography written from 5,384 tweets."
   <span class="eyebrow">Building · September 2025</span>
   <h1>The Digital Self: an AI autobiography</h1>
   <p class="lede">An LLM read my 5,384 tweets from 2011 to 2025 and wrote my life story.</p>
+  {% include horizon.html sec="ai" %}
 </header>
 
 <div class="story-art">{% include card-art.html name="poster-self" hue="ai" %}</div>

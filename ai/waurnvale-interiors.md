@@ -9,6 +9,7 @@ description: "An interior concept study for a new Melbourne home: six rooms, fou
 <header class="page-head">
   <span class="eyebrow">Building · July 2026</span>
   <h1>Waurnvale interiors</h1>
+  {% include horizon.html sec="ai" %}
 </header>
 
 <div class="experiment-artifact">
