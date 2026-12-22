@@ -19,6 +19,7 @@ For a new country, also add it to _data/travel_countries.yml. Counts, filters an
     <span class="eyebrow">Personal</span>
     <h1>Travel &amp; photography</h1>
     <p class="lede">Every place in my photo library on one map, and a hundred favourite photos.</p>
+    {% include horizon.html sec="personal" %}
   </header>
 
   <div class="travel-stats" aria-label="Map summary">

@@ -17,7 +17,7 @@ This is a minimal, fast, and low-maintenance personal site using **GitHub Pages*
 - Set **CNAME** at your domain registrar to your GitHub Pages hostname (e.g., `username.github.io`) and enable HTTPS.
 
 ## Editing content
-- Add/edit pages in Markdown (`.md`): `index.md`, `about.md`, `work.md`, `personal.md` (and optionally `writing.md` for blog posts).
+- Add/edit pages in Markdown (`.md`): `index.html`, `about.md`, `work.md`, `personal.md` (and optionally `writing.md` for blog posts).
 - New posts go in `_posts/` with filenames like `YYYY-MM-DD-title.md`.
 - Your CV PDF lives at `assets/cv/Prakhar Singh - Redacted CV for Website - Nov 2026.pdf`. Link to it from the Work page.
 

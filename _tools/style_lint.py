@@ -18,17 +18,17 @@ CSS_FILES = ["assets/css/site.css", "assets/css/overrides.css", "assets/css/home
 
 # ---- The guide, as data ---------------------------------------------------------------
 FONT_SIZES = {"inherit", "1em", "100%"}                       # plus var(--fs-*)
-FONT_WEIGHTS = {"400", "520", "600", "inherit", "normal"}
-LETTER_SPACING = {"-0.02em", "-0.01em", "0", ".1em", "normal", "inherit"}
+FONT_WEIGHTS = {"400", "600", "inherit", "normal"}
+LETTER_SPACING = {"-0.04em", "-0.02em", "-0.01em", "0", ".1em", "normal", "inherit"}
 RADII = {"var(--radius)", "var(--radius-sm)", "99px", "50%", "0", "inherit"}
 SPACING_REM = {0, .25, .5, .75, 1, 1.5, 2, 3, 4, 6}         # the spacing scale, in rem
 TOKEN_BLOCKS = {":root", ':root[data-theme="dark"]', ":root:not([data-theme])"}
-# Gradients are allowed only for link underlines (the wallpaper's fade is a mask, which is not checked).
+# Gradients are allowed only for link underlines.
 GRADIENT_OK = re.compile(r"h[1-4] a\b")
 # Cards are flat (Dec 2026, editorial): no shadow on a card, nothing lifts, tilts or zooms on hover.
-CARD_SEL = re.compile(r"\.(card|featured|h-card|pf-path|nri-card|h-tab)\b")
+CARD_SEL = re.compile(r"\.(card|featured|pf-path|nri-card)\b")
 
-COPY_GLOBS = ["*.md", "ai/*.md", "personal/*.md", "work/*.md", "_posts/*.md",
+COPY_GLOBS = ["index.html", "*.md", "ai/*.md", "personal/*.md", "work/*.md", "_posts/*.md",
               "_data/*.yml", "_includes/*.html", "_layouts/*.html"]
 COPY_SKIP = {"_includes/sublease-head.html", "README.md", "AGENTS.md", "STYLE_GUIDE.md", "CLAUDE.md"}
 
@@ -46,6 +46,7 @@ SMALL = {"a", "an", "the", "and", "or", "of", "to", "in", "on", "for", "with", "
 LIMITS = {
     "title": 8,      # card titles
     "line": 15,      # card lines, taglines, outcomes, ledes
+    "figure": 3,     # the three results under an open hill on the home page
 }
 
 problems = []
@@ -91,11 +92,11 @@ def check_css(path):
                     report(path, line, f"font shorthand {val_nc} in '{sel}': size must be a --fs-* token")
                 w = re.match(r"(\d{3})\b", val_nc)
                 if w and w.group(1) not in FONT_WEIGHTS:
-                    report(path, line, f"font weight {w.group(1)} in '{sel}': use 400, 520 or 600")
+                    report(path, line, f"font weight {w.group(1)} in '{sel}': use 400 or 600")
             elif prop == "font-weight" and val_nc not in FONT_WEIGHTS:
-                report(path, line, f"font-weight {val_nc} in '{sel}': use 400, 520 or 600")
+                report(path, line, f"font-weight {val_nc} in '{sel}': use 400 or 600")
             elif prop == "letter-spacing" and val_nc not in LETTER_SPACING:
-                report(path, line, f"letter-spacing {val_nc} in '{sel}': use -0.02em, -0.01em, 0 or .1em")
+                report(path, line, f"letter-spacing {val_nc} in '{sel}': use -0.04em (hill figures only), -0.02em, -0.01em, 0 or .1em")
             elif prop == "border-radius":
                 parts = val_nc.split()
                 if not all(p in RADII for p in parts):
@@ -119,7 +120,7 @@ def check_css(path):
                 report(path, line, f"raw colour in '{sel}' ({prop}): use a colour token from :root")
             if "gradient(" in val_nc and not prop.endswith("mask") and not GRADIENT_OK.search(sel) \
                     and "currentColor, currentColor" not in val_nc:
-                report(path, line, f"gradient in '{sel}': no gradients (only the wallpaper mask and link underlines)")
+                report(path, line, f"gradient in '{sel}': no gradients (only link underlines)")
 
 
 # ---- Illustrations -------------------------------------------------------------------------
@@ -250,10 +251,9 @@ def check_card_lengths():
         print("note: PyYAML not installed, card length checks skipped")
         return
     rules = {
-        "_data/home.yml": [(r"\.work_title$", "title"), (r"\.work_lead$", "line"),
-                           (r"\.building_lead$", "line"), (r"\.(building|personal)_title$", "title"), (r"\.personal_lead$", "line"), (r"\.building\[\d+\]\.title$", "title"),
-                           (r"\.building\[\d+\]\.text$", "line"), (r"\.about_chapters\[\d+\]\.title$", "line")],
-        "_data/work_featured.yml": [(r"^\[\d+\]\.title$", "title"), (r"^\[\d+\]\.(line|also)$", "line")],
+        "_data/home.yml": [(r"\.hero_role$", "title"), (r"\.(building|about)_title$", "title"), (r"\.building\[\d+\]\.title$", "title"),
+                           (r"\.about_chapters\[\d+\]\.(title|line)$", "line")],
+        "_data/work_featured.yml": [(r"^\[\d+\]\.title$", "title"), (r"^\[\d+\]\.(line|also)$", "line"), (r"^\[\d+\]\.proof\[\d+\]\.text$", "line"), (r"^\[\d+\]\.proof\[\d+\]\.figure$", "figure")],
         "_data/ai_experiments.yml": [(r"\.tagline$", "line")],
         "_data/ai_groups.yml": [(r"\.intro$", "line")],
     }
@@ -267,16 +267,44 @@ def check_card_lengths():
                     report(rel, 0, f"{p} is {len(words(v))} words, limit {LIMITS[kind]}: {v[:60]!r}")
     # Work stories: each says what I owned and what changed, so a shared result stays fair.
     for s in yaml.safe_load(open(os.path.join(ROOT, "_data/work_featured.yml"))):
-        for k in ("slug", "cases", "title", "meta", "skills", "line", "also", "stat", "stat_label", "chart", "markets", "part", "steps", "results"):
+        for k in ("slug", "cases", "title", "meta", "skills", "line", "also", "stat", "stat_label", "chart", "markets", "part", "steps", "results", "proof"):
             if not s.get(k):
                 report("_data/work_featured.yml", 0, f"{s.get('title')!r}: story has no `{k}`")
         if not 3 <= len(s.get("steps") or []) <= 4:
             report("_data/work_featured.yml", 0, f"{s.get('title')!r}: a story has 3 or 4 steps")
+        if len(s.get("proof") or []) != 3:
+            report("_data/work_featured.yml", 0, f"{s.get('title')!r}: a story has 3 `proof` results")
+    if len(yaml.safe_load(open(os.path.join(ROOT, "_data/work_featured.yml")))) > 5:
+        report("_data/work_featured.yml", 0, "more than five stories: the home page has five hills")
     # Things I'm building is grouped by kind: every experiment names a section in ai_groups.yml.
     groups = {g["key"] for g in yaml.safe_load(open(os.path.join(ROOT, "_data/ai_groups.yml")))}
     for x in yaml.safe_load(open(os.path.join(ROOT, "_data/ai_experiments.yml"))):
         if x.get("group") not in groups:
             report("_data/ai_experiments.yml", 0, f"{x.get('title')!r}: group {x.get('group')!r} is not a key in _data/ai_groups.yml")
+
+
+# ---- Landscape -------------------------------------------------------------------------------
+def check_landscape():
+    """Every page opens in the sky: a page head ends in hills. The five objects on home exist, and the
+    drawn includes match the tool that draws them."""
+    pages = [f for g in ("*.md", "ai/*.md", "personal/*.md", "work/*.md", "_layouts/*.html") for f in glob.glob(os.path.join(ROOT, g))]
+    for f in pages:
+        rel = os.path.relpath(f, ROOT)
+        if rel in COPY_SKIP:
+            continue
+        text = open(f).read()
+        for m in re.finditer(r'<header class="(?:page|post)-head">.*?</header>', text, re.S):
+            if "include horizon.html" not in m.group(0):
+                report(rel, text.count("\n", 0, m.start()) + 1, "page head without hills: end it with {% include horizon.html sec=\"...\" %}")
+    objects = set(re.findall(r'when "([^"]+)"', open(os.path.join(ROOT, "_includes/land-object.html")).read()))
+    for n in re.findall(r"object: ([\w-]+)", open(os.path.join(ROOT, "_data/home.yml")).read()):
+        if n not in objects:
+            report("_data/home.yml", 0, f"unknown object '{n}' (draw it in _includes/land-object.html)")
+    sys.path.insert(0, os.path.join(ROOT, "_tools/illustrations"))
+    import landscape
+    for name, text in landscape.drawings().items():
+        if open(os.path.join(ROOT, "_includes", name)).read() != text:
+            report("_includes/" + name, 0, "differs from its drawing: edit _tools/illustrations/landscape.py and rerun it")
 
 
 # ---- Motion ----------------------------------------------------------------------------------
@@ -300,6 +328,7 @@ def main():
         check_css(f)
     check_art()
     check_motion()
+    check_landscape()
     check_copy()
     check_card_lengths()
     if problems:

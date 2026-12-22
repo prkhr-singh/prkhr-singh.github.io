@@ -11,6 +11,7 @@ description: "Filter Prakhar Singh's project cards by company, geography, indust
   <span class="eyebrow">Work</span>
   <h1>All projects</h1>
   <p class="lede">Every case from NRI and Uber. Filter the list, then open a case.</p>
+  {% include horizon.html sec="work" %}
 </header>
 <p><a href="{{ '/work/' | relative_url }}">← Back to Work</a></p>
 

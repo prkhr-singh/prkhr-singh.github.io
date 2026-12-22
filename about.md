@@ -16,6 +16,7 @@ description: "A railway childhood, IIT Bombay, a detour for impact, then consult
   <span class="eyebrow">About</span>
   <h1>The path <span class="soft">so far</span></h1>
   <p class="lede">A railway childhood, IIT Bombay, a detour for impact, then consulting and Melbourne.</p>
+  {% include horizon.html sec="about" %}
 </header>
 
 <div class="chapters">
@@ -145,5 +146,3 @@ Moved to Melbourne when my wife began her master’s. The shift in geography als
     {% include icon.html name="arrow" %}
   </a>
 </nav>
-
-{% include contact.html cv=true %}

@@ -15,6 +15,7 @@ image: /assets/og/hikes.jpg
     <span class="eyebrow">Personal</span>
     <h1>Hikes</h1>
     <p class="lede">Every trail I’ve completed, from Melbourne river loops to New Zealand.</p>
+    {% include horizon.html sec="personal" %}
   </header>
 
   <div class="travel-stats" aria-label="Hiking summary">

@@ -1,42 +1,21 @@
 <!DOCTYPE html>
 {%- comment -%}
-  Home page layout (Dec 2026): the site's left pane (_includes/side-pane.html,
-  same as every page) and rows of cards on the right. The rows are built in
-  index.md; this file is the frame around them.
+  Home page layout (Dec 2026): the site header, then one landscape built in index.md.
+  index.md closes <main> itself, because the ground at its foot is the page's footer.
 {%- endcomment %}
 <html lang="{{ site.lang | default: "en-US" }}">
   <head>
 {% include site-head.html %}
     <link rel="stylesheet" href="{{ "/assets/css/home.css?v=" | append: site.github.build_revision | relative_url }}">
   </head>
-  <body class="has-pane home home-tabs" data-sec="about">
+  <body class="home">
     <a class="skip-link" href="#main">Skip to content</a>
-    {% include art-defs.html %}
-
     {%- assign u = page.url -%}
     {%- assign is_home = true %}
-    <div class="h-app">
-{% include side-pane.html %}
+{% include site-header.html %}
 
-      <main id="main" class="h-stage">
-        {{ content }}
-
-        <footer class="h-footer">
-          <ul class="footer-links">
-            {% for link in site.author.links %}
-            <li><a href="{{ link.url }}" rel="me">{% include icon.html name=link.icon %}<span>{{ link.label }}</span></a></li>
-            {% endfor %}
-            <li><a href="mailto:{{ site.author.email }}">{% include icon.html name="email" %}<span>Email</span></a></li>
-          </ul>
-          <div class="footer-meta">
-            <span>&copy; {{ site.time | date: "%Y" }} {{ site.title }} &middot; Melbourne</span>
-            <span>{% if site.posts.size >= 2 %}<a href="{{ '/writing/' | relative_url }}">Writing</a> &middot; {% endif %}<a href="{{ '/feed.xml' | relative_url }}">RSS</a> &middot; <a href="#main" class="to-top">Back to top &uarr;</a></span>
-          </div>
-        </footer>
-      </main>
-    </div>
+{{ content }}
 
     <script src="{{ "/assets/js/site.js?v=" | append: site.github.build_revision | relative_url }}" defer></script>
-    <script src="{{ "/assets/js/home.js?v=" | append: site.github.build_revision | relative_url }}" defer></script>
   </body>
 </html>

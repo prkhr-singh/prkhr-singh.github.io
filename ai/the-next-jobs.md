@@ -9,6 +9,7 @@ description: "A 100-slide deck that reads two earlier technological revolutions 
 <header class="page-head">
   <span class="eyebrow">Building · November 2026 · <a href="{{ '/ai/after-ai/' | relative_url }}">After AI</a>, part 1 of 2</span>
   <h1>The Next Jobs: work after AI</h1>
+  {% include horizon.html sec="ai" %}
 </header>
 
 <div class="experiment-artifact">

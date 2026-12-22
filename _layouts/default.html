@@ -4,45 +4,21 @@
 {% include site-head.html %}
   </head>
   {%- assign is_home = false -%}
-  {%- if page.url == '/' -%}{%- assign is_home = true -%}{%- endif -%}
   {%- assign width = page.width | default: 'text' -%}
   {%- if page.sublease_page or page.work_nri_page or page.work_explorer_page or page.travel_map_page -%}{%- assign width = 'wide' -%}{%- endif -%}
-  {%- if is_home -%}{%- assign width = 'home' -%}{%- endif -%}
   {%- assign u = page.url -%}
   {%- assign sec = 'about' -%}
   {%- if u contains '/work/' -%}{%- assign sec = 'work' -%}{%- elsif u contains '/personal/' or u contains '/writing/' or page.layout == 'post' -%}{%- assign sec = 'personal' -%}{%- elsif u contains '/ai/' -%}{%- assign sec = 'ai' -%}{%- endif -%}
-  <body class="has-pane {% if is_home %}home{% else %}subpage sec-{{ sec }}{% endif %} width-{{ width }}{% if page.sublease_page %} has-sublease{% endif %}{% if page.work_nri_page or page.work_explorer_page %} has-nri-work{% endif %}{% if page.travel_map_page %} has-travel-map{% endif %}{% if page.body_class %} {{ page.body_class }}{% endif %}">
+  <body class="subpage sec-{{ sec }} width-{{ width }}{% if page.sublease_page %} has-sublease{% endif %}{% if page.work_nri_page or page.work_explorer_page %} has-nri-work{% endif %}{% if page.travel_map_page %} has-travel-map{% endif %}{% if page.body_class %} {{ page.body_class }}{% endif %}">
     <a class="skip-link" href="#main">Skip to content</a>
     {% include art-defs.html %}
-    <div class="h-app">
-{% include side-pane.html %}
-
-      <div class="h-stage">
+{% include site-header.html %}
 
     <main id="main" class="container page-{{ width }}">
       {{ content }}
     </main>
 
-    <footer class="site-footer">
-      <div class="container footer-inner">
-        <div class="footer-about">
-          <p class="footer-name">{{ site.title }}</p>
-          <p class="footer-tagline">{{ site.tagline }}</p>
-        </div>
-        <ul class="footer-links">
-          {% for link in site.author.links %}
-          <li><a href="{{ link.url }}" rel="me">{% include icon.html name=link.icon %}<span>{{ link.label }}</span></a></li>
-          {% endfor %}
-          <li><a href="mailto:{{ site.author.email }}">{% include icon.html name="email" %}<span>Email</span></a></li>
-        </ul>
-      </div>
-      <div class="container footer-meta">
-        <span>&copy; {{ site.time | date: "%Y" }} {{ site.title }} &middot; Melbourne</span>
-        <span><a href="{{ '/feed.xml' | relative_url }}">RSS</a> &middot; <a href="#main" class="to-top">Back to top &uarr;</a></span>
-      </div>
-    </footer>
-      </div>
-    </div>
+{% include ground.html %}
     <script src="{{ "/assets/js/site.js?v=" | append: site.github.build_revision | relative_url }}" defer></script>
   </body>
 </html>

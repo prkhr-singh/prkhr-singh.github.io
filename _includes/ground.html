@@ -1,0 +1,23 @@
+{%- comment -%}
+  The ground at the foot of every page: one line, the ways to reach me, and the small print.
+  A page or layout can set its own line with `talk:` in the front matter.
+  On home it also holds the Personal links (index.html captures them as `outside`).
+{%- endcomment %}
+    <footer class="ground" id="contact" aria-labelledby="contact-heading">
+      {% if include.outside %}{% include ridge.html name="land-7" %}{% else %}{% include foothills.html %}{% endif %}
+      <div class="ground-in">
+        {{ include.outside }}
+        <h2 class="ground-talk" id="contact-heading">{{ page.talk | default: layout.talk | default: 'Got an ambiguous problem? Let’s talk.' }}</h2>
+        <div class="ground-ways">
+          <a class="button" href="mailto:{{ site.author.email }}">Email me</a>
+          {%- for link in site.author.links %}
+          <a href="{{ link.url }}" rel="me">{{ link.label }}</a>
+          {%- endfor %}
+          <a href="{{ '/cv/' | relative_url }}">My CV</a>
+        </div>
+        <p class="ground-meta">
+          <span>&copy; {{ site.time | date: "%Y" }} {{ site.title }} &middot; Melbourne</span>
+          <span>{% if site.posts.size >= 2 %}<a href="{{ '/writing/' | relative_url }}">Writing</a> &middot; {% endif %}<a href="{{ '/feed.xml' | relative_url }}">RSS</a> &middot; <a href="#top">Back to top</a></span>
+        </p>
+      </div>
+    </footer>

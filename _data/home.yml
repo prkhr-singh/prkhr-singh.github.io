@@ -1,77 +1,39 @@
-# Home page (index.md, _layouts/home.html): tabs on the left, rows of cards on the right.
-# Most rows are built from other data files (work_featured.yml, ai_experiments.yml,
-# hikes.json, travel_photos.yml, consumption.yml). This file holds what those don't.
-# Every card leads with a band of the same height, tinted with its section's hue:
-#   a figure (stat-band.html), an icon and a label (home-band.html), an illustration
-#   (card-art.html) or a photo. Same facts as the pages they link to; no new figures.
+# Home page (index.html, _layouts/home.html): one landscape, read from the sky down.
+# Sky (hero), five hills (the Work stories, from work_featured.yml), the gold field (side
+# projects), the path, a photo, and the ground (personal links and contact).
+# This file holds only what the other data files don't. Same facts as the pages, no new figures.
 
-# About: about.md folded into four chapters. Milestone titles match about.md.
+# Hero: role in a few words, no employer (the hero never names one).
+hero_role: Strategy and operations in consumer tech, Melbourne
+
+# The gold field: five side projects. `url` must match an entry in ai_experiments.yml.
+# `object` is a drawing in _includes/land-object.html. The name is the small label and the
+# title says plainly what the project does (8 words).
+building_title: I do the same on my own problems
+building:
+  - { url: /ai/sukoon/, name: Sukoon, object: house, title: Turning inspection reports into home-upkeep plans }
+  - { url: /ai/the-feed/, name: The Feed, object: comic, title: Redrawing 15 years of tweets as a comic }
+  - { url: /ai/after-ai/, name: After AI, object: scope, title: Reasoning about jobs and democracy after AI }
+  - { url: /ai/how-i-ai/, name: How I AI, object: steps, title: Redesigning my own job around AI }
+  - { url: /ai/wheel-or-wire-tco/, name: Wheel or Wire, object: car, title: Finding the true cost of a car }
+
+# The path: about.md in four chapters. Titles, years and posters are shared with the About page.
+# line (15 words): what the chapter was, on the home page only.
+about_title: The path that got me here
 about_chapters:
   - years: "1990s–2009"
     title: I grew up on the move, thanks to the railways
-    icon: globe
     art: poster-railway
-    milestones:
-      - { year: "1990s", title: Born in Madhya Pradesh }
-      - { year: "2000s", title: A railway childhood }
-      - { year: "2009", title: "Kota, for IIT-JEE" }
+    line: Dad worked for Indian Railways. We had free passes, and moved every 3–4 years.
   - years: "2011–15"
     title: I found my feet at IIT Bombay
-    icon: school
     art: poster-campus
-    milestones:
-      - { year: "2011", title: IIT Bombay }
-      - { year: "2014", title: Internship at Goldman Sachs }
-      - { year: "2015", title: Data analyst at Indus Insights }
+    line: A chemical engineering degree, then code at Goldman Sachs and data at Indus Insights.
   - years: "2016–17"
     title: I went looking for impact off the corporate path
-    icon: rocket
     art: poster-crossroads
-    milestones:
-      - { year: "2016", title: Building a startup with friends }
-      - { year: "2017", title: A shot at the civil services }
+    line: A startup with friends, then a shot at the civil services exam.
   - years: "2018–23"
     title: I learned structure in consulting, then made Melbourne home
-    icon: home
     art: poster-melbourne
-    milestones:
-      - { year: "2018", title: Management consulting }
-      - { year: "2019", title: Met Cearet }
-      - { year: "2023", title: Moved to Melbourne }
-
-# Work row header. The cards are the five stories in work_featured.yml, in rank order.
-work_title: I find the decision, then make it ship.
-work_lead: Where to grow, how hard to respond to rivals, and what gets funded.
-
-# Things I'm building: one row. Each card says plainly what the project does; its name
-# goes in the eyebrow. `url` must match an entry in ai_experiments.yml. Card bands are
-# poster-* illustrations. Title 8 words, text 15 words.
-building_title: I do the same on my own problems.
-building_lead: Side projects, built with AI from idea to working version.
-
-# Hero eyebrow: role in a few words, no employer (the hero never names one).
-hero_role: Strategy and operations · Consumer tech · Melbourne
-
-# About row header (the row sits after Building: claim, proof, then the path).
-about_title: Here’s the path that got me here.
-about_lead: A railway childhood, IIT Bombay, a detour for impact, then consulting and Melbourne.
-
-# Personal row header.
-personal_title: And I keep exploring.
-personal_lead: Travel, hikes, fitness and reading.
-building:
-  - url: /ai/sukoon/
-    eyebrow: Sukoon · Interactive tool
-    art: poster-house-pins
-    title: Turning inspection reports into home-upkeep plans
-    text: It prices every fix, groups it by tradie and spreads it over a year.
-  - url: /ai/after-ai/
-    eyebrow: After AI · Two slide decks
-    art: poster-telescope
-    title: Reasoning about jobs and democracy after AI
-    text: I take rules from past revolutions, test them on AI, then predict.
-  - url: /ai/how-i-ai/
-    eyebrow: How I AI · Monthly deck
-    art: poster-steps
-    title: Redesigning my own job around AI
-    text: A monthly audit of eight leadership jobs. AI produces. I judge.
+    line: Five years of consulting in India. In 2023 I moved, and joined Uber.

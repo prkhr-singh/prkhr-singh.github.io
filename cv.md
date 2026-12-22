@@ -15,6 +15,7 @@ image: /assets/og/cv.jpg
     <a class="button" href="{{ pdf }}" target="_blank" rel="noopener">Download the PDF {% include icon.html name="download" %}</a>
     <a class="button secondary" href="mailto:{{ site.author.email }}">Email me</a>
   </div>
+  {% include horizon.html sec="work" %}
 </header>
 
 <article class="cv">

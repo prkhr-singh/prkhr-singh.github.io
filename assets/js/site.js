@@ -1,4 +1,4 @@
-/* Site-wide behaviour: theme toggle, phone menu, gentle reveals, AI filters. */
+/* Site-wide behaviour: theme toggle, header, gentle reveals, AI filters. */
 (function () {
   var root = document.documentElement;
 
@@ -30,25 +30,19 @@
     if (mq.addEventListener) mq.addEventListener('change', onChange);
   }
 
-  /* Phone menu: the Menu button opens the left pane (_includes/side-pane.html). */
-  var body = document.body;
-  var btn = document.querySelector('.h-menu-btn');
-  var side = document.getElementById('h-side');
-  var close = document.querySelector('.h-close');
-  function setMenu(open) {
-    body.classList.toggle('menu-open', open);
-    if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    if (open && close) close.focus();
-    else if (!open && btn && side && side.contains(document.activeElement)) btn.focus();
+  /* The header slides away while you scroll down and comes back when you scroll up. */
+  var lastY = window.scrollY, ticking = false;
+  function placeHeader() {
+    ticking = false;
+    var y = window.scrollY;
+    if (Math.abs(y - lastY) < 6 && y > 0) return;
+    root.classList.toggle('top-away', y > lastY && y > 160);
+    root.classList.toggle('top-over', y > 80);
+    lastY = y;
   }
-  if (btn) btn.addEventListener('click', function () { setMenu(!body.classList.contains('menu-open')); });
-  if (close) close.addEventListener('click', function () { setMenu(false); });
-  if (side) side.addEventListener('click', function (e) {
-    if (e.target.closest && e.target.closest('.h-tab, .h-sub, .h-name, .h-out')) body.classList.remove('menu-open'), btn && btn.setAttribute('aria-expanded', 'false');
-  });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && body.classList.contains('menu-open')) setMenu(false);
-  });
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(placeHeader); }
+  }, { passive: true });
 
   /* Reveal on scroll. Elements with .reveal fade up once; siblings stagger slightly. */
   var items = document.querySelectorAll('.reveal');
@@ -133,7 +127,7 @@
       svg.querySelectorAll('.stat-chart > *').forEach(function (c, i) { c.style.setProperty('--i', i); }); // build order
       aio.observe(svg);
       pio.observe(svg);
-      var card = svg.closest('.card, .h-card, a') || svg.parentNode;
+      var card = svg.closest('.card, a') || svg.parentNode;
       card.addEventListener('mouseenter', function () { playPoster(svg); });
       card.addEventListener('focusin', function () { playPoster(svg); });
     });
@@ -148,10 +142,10 @@
     });
   }
 
-  /* A link to a row that opens (#c20 on a Work story) opens it. */
+  /* A link to a row or story that opens (#c20 on a Work story, /#rivals on home) opens it. */
   var openTarget = function () {
     var el = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
-    if (el && el.matches('details.fold')) { el.open = true; el.scrollIntoView(); }
+    if (el && el.matches('details')) { el.open = true; el.scrollIntoView(); }
   };
   openTarget();
   window.addEventListener('hashchange', openTarget);

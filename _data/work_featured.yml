@@ -1,4 +1,4 @@
-# Work page (/work/) and the home Work row: five stories, in rank order.
+# Work page (/work/) and the five hills on the home page: five stories, in rank order.
 # Each story joins related cards from work/cards.json, so one result is told once.
 # bin/build-portfolio.py writes a page per story (work/cases/<slug>.md) from this file
 # plus the full text of its cards. Rerun it after any change here.
@@ -18,6 +18,8 @@
 #   also (15 words): one more line of results on the Work card.
 #   part: what I owned, shown on the card and the page. Results are often shared, so this keeps the claim fair.
 #   steps: how it went, 3 or 4 of { label, text }. results: what changed, as plain sentences.
+#   proof: three more public results shown when the story opens on the home page, as { figure, text }.
+#     A figure can be a word. Results only, never effort.
 #   related (optional): { title, url } of a side project shown on the story page.
 # Rules: nothing sensitive, and no figure or claim that cards.json doesn't already make.
 - slug: regional-australia
@@ -33,6 +35,10 @@
   chart_opts: { count: 6 }
   markets: Australia, New Zealand
   part: I led the strategy workstream in a seven-function program, wrote the exit playbook and ran governance across six functions. Results are shared across the teams.
+  proof:
+    - { figure: "About 50%", text: "more regional trips" }
+    - { figure: "About 35%", text: "more active stores in priority areas" }
+    - { figure: "About 1.35x", text: "restaurant choice against the nearest rival, up from parity" }
   steps:
     - label: Spot
       text: Regional areas lagged metro on restaurant choice and competitive position. City averages were too coarse to act on, so I led ANZ’s move to smaller area clusters.
@@ -61,6 +67,10 @@
   chart_opts: { count: 7, "on": "1,2,3,4" }
   markets: Australia, New Zealand, Japan, Taiwan, Sri Lanka
   part: I was the region’s membership product champion. I co-wrote the global price-change playbook with two colleagues and owned Japan’s public page update.
+  proof:
+    - { figure: "On the day", text: "every Japan member moved to the new price as planned" }
+    - { figure: "0", text: "operational incidents in the price change" }
+    - { figure: "5 of 5", text: "markets gave a clear decision on every global test" }
   steps:
     - label: Spot
       text: Five markets asked for different things, at different levels of detail, ahead of one planning deadline.
@@ -86,6 +96,10 @@
   chart: signal
   markets: Australia, New Zealand
   part: I ran the monthly market report for 2.5 years, led the city deep dives and co-wrote the McDonald’s response with the account team.
+  proof:
+    - { figure: "Not needed", text: "the broad fee cut against McDonald’s" }
+    - { figure: "Targeted", text: "offers replaced broad promotions in Sydney" }
+    - { figure: "3", text: "research contracts ended or cut, without losing data teams used" }
   steps:
     - label: Set the rule
       text: Act on a share change only when it is bigger than the margin of error and lasts two periods.
@@ -114,6 +128,10 @@
   chart_opts: { count: 5 }
   markets: Australia, New Zealand, Japan, Taiwan, Sri Lanka
   part: I built the dashboard end to end, with Claude Code as a pair. The analytics team built the AI analyst bot, and I set its metric definitions.
+  proof:
+    - { figure: "About 4 weeks", text: "from mock-up to live data" }
+    - { figure: "70%", text: "of the 20 people who used it in the first five weeks came back" }
+    - { figure: "178", text: "figures in one AI-built deck, all traced to a source" }
   steps:
     - label: Build
       text: About 19 governed SQL queries, a daily job and validation checks. It went from mock-up to live data in about four weeks.
@@ -140,6 +158,10 @@
   chart: full
   markets: India
   part: I led a two-tier team of consultants on the strategy, then a five-person project office on the pilot.
+  proof:
+    - { figure: "40+", text: "cities in the phased entry plan" }
+    - { figure: "50+", text: "firms in partnership talks" }
+    - { figure: "8", text: "partners in the six-month pilot" }
   steps:
     - label: Size
       text: Consumer surveys in 10+ cities, with market, feasibility and profitability models by customer segment.

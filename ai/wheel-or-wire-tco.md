@@ -9,6 +9,7 @@ description: "An editable five-year cost model for buying a car in Australia: ne
 <header class="page-head">
   <span class="eyebrow">Building · August 2026</span>
   <h1>Wheel or Wire: total cost of ownership</h1>
+  {% include horizon.html sec="ai" %}
 </header>
 
 <div class="experiment-artifact">

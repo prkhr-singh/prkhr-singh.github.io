@@ -1,0 +1,121 @@
+---
+layout: home
+title: Prakhar Singh
+image: /assets/og/home.jpg
+description: "Prakhar Singh turns ambiguous problems into clear strategy, backed by data and real conversations. Work, side projects built with AI, and travel."
+---
+{%- comment -%}
+  Home page (Dec 2026): one landscape, read from the sky down. Sky (who I am), five hills (the
+  Work stories, a figure on each, in rank order), the gold field (side projects), the path, a photo,
+  and the ground (Personal links and contact). Each story opens in place, and every layer links to
+  its full page. Content comes from _data/ (home.yml, work_featured.yml, ai_experiments.yml,
+  hikes.json, travel_*, consumption.yml). Ridges: _includes/ridge.html. Styles: assets/css/home.css.
+{%- endcomment -%}
+{%- assign home = site.data.home -%}
+{%- assign experiments = site.data.ai_experiments -%}
+{%- assign hike_count = 0 -%}{%- assign hike_km = 0 -%}
+{%- for trip in site.data.hikes -%}{%- assign hike_count = hike_count | plus: trip.trails.size -%}{%- for t in trip.trails -%}{%- assign hike_km = hike_km | plus: t.km -%}{%- endfor -%}{%- endfor -%}
+{%- assign latest_book = site.data.consumption.books | first -%}
+<main id="main">
+<section class="sky" aria-labelledby="hero-heading">
+  <div class="wrap sky-in">
+    <div>
+      <p class="sky-role">{{ home.hero_role }}</p>
+      <h1 id="hero-heading">Hi, I’m Prakhar. I turn ambiguous problems into clear strategy, backed by data and real conversations.</h1>
+    </div>
+    <div class="sun"><img src="{{ '/assets/portrait.jpg' | relative_url }}" alt="Portrait of Prakhar Singh" width="400" height="400" fetchpriority="high"></div>
+  </div>
+</section>
+
+{%- comment -%} ===== Work: five hills, the stories of work_featured.yml in rank order ===== {%- endcomment %}
+<section id="work" aria-labelledby="work-heading">
+  <h2 id="work-heading" class="sr-only">Work</h2>
+  {%- for s in site.data.work_featured %}
+  {%- capture layer -%}land-{{ forloop.index }}{%- endcapture %}
+  <div class="lay lay-{{ forloop.index }}{% if forloop.index > 3 %} on-deep{% endif %}">
+    {% include ridge.html name=layer %}
+    <details class="wrap hill" id="{{ s.slug }}">
+      <summary>
+        <span class="fig"><strong>{% if s.stat contains ' pts' %}{{ s.stat | remove: ' pts' }} <small>pts</small>{% else %}{{ s.stat }}{% endif %}</strong><span>{{ s.stat_label }}</span></span>
+        <span class="hill-say">
+          <h3>{{ s.title }}</h3>
+          <span class="hill-line">{{ s.line }}</span>
+          <span class="hill-more"><i aria-hidden="true"></i>{{ s.meta }}</span>
+        </span>
+      </summary>
+      <div class="hill-open">
+        <dl class="proof">
+          {%- for p in s.proof %}
+          <div><dt>{{ p.figure }}</dt><dd>{{ p.text }}</dd></div>
+          {%- endfor %}
+        </dl>
+        <ol class="how">
+          {%- for step in s.steps %}
+          <li><b>{{ step.label }}</b>{% assign bits = step.text | split: '. ' %}{{ bits[0] }}{% if bits.size > 1 %}.{% endif %}</li>
+          {%- endfor %}
+        </ol>
+        <p class="hill-part"><b>My part</b> {{ s.part }}</p>
+        <a class="go" href="{{ '/work/cases/' | append: s.slug | append: '/' | relative_url }}">Read the story<span class="sr-only">: {{ s.title }}</span></a>
+      </div>
+    </details>
+    {%- if forloop.first %}
+    <script>if (matchMedia('(min-width: 821px)').matches) document.getElementById('{{ s.slug }}').open = true;</script>
+    {%- endif %}
+    {%- if forloop.last %}
+    <p class="wrap all-work"><a class="go" href="{{ '/work/' | relative_url }}">See all my work</a><a class="go" href="{{ '/work/portfolio/' | relative_url }}">Browse all 67 projects</a></p>
+    {%- endif %}
+  </div>
+  {%- endfor %}
+</section>
+
+{%- comment -%} ===== Building: the gold field, home.yml `building` ===== {%- endcomment %}
+<section class="lay lay-gold" id="build" aria-labelledby="build-heading">
+  {% include ridge.html name="gold" %}
+  <div class="wrap">
+    <div class="lay-head">
+      <h2 id="build-heading">{{ home.building_title }}</h2>
+      <a class="go" href="{{ '/ai/' | relative_url }}">See all {{ experiments.size }} experiments</a>
+    </div>
+    <ul class="objects">
+      {%- for c in home.building %}
+      <li><a href="{{ c.url | relative_url }}">{% include land-object.html name=c.object %}<span class="object-name">{{ c.name }}</span><h3>{{ c.title }}</h3></a></li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+{%- comment -%} ===== About: the path, home.yml `about_chapters` ===== {%- endcomment %}
+<section class="lay lay-6 on-deep" id="about" aria-labelledby="about-heading">
+  {% include ridge.html name="land-6" %}
+  <div class="wrap">
+    <h2 id="about-heading">{{ home.about_title }}</h2>
+    <svg class="trail" viewBox="0 0 1240 120" preserveAspectRatio="none" aria-hidden="true"><path d="M8 92C90 100 150 30 318 46S520 112 628 84 800 10 938 34 1130 96 1236 40"/></svg>
+    <ol class="chapters-row">
+      {%- for c in home.about_chapters %}
+      <li>
+        <svg class="trail-down" aria-hidden="true"><line x1="2" y1="4" x2="2" y2="100%"/></svg>
+        <span class="years">{{ c.years }}</span>
+        <h3>{{ c.title }}</h3>
+        <p>{{ c.line }}</p>
+      </li>
+      {%- endfor %}
+    </ol>
+    <a class="go" href="{{ '/about/' | relative_url }}">Read the whole path</a>
+  </div>
+</section>
+
+<section class="vista" id="personal" aria-label="Outside work">
+  <img src="{{ '/assets/img/travel/water/milford-sound-fiordland-1600.webp' | relative_url }}" srcset="{{ '/assets/img/travel/water/milford-sound-fiordland-1000.webp' | relative_url }} 1000w, {{ '/assets/img/travel/water/milford-sound-fiordland-1600.webp' | relative_url }} 1600w" sizes="100vw" alt="Milford Sound in Fiordland, New Zealand, from the water" loading="lazy" decoding="async">
+</section>
+</main>
+
+{%- comment -%} ===== The ground: Personal links, then contact (_includes/ground.html) ===== {%- endcomment %}
+{%- capture outside %}
+        <ul class="outside" aria-label="Outside work">
+          <li><a href="{{ '/personal/hikes/' | relative_url }}"><b>{{ hike_count }} trails</b><span>{{ hike_km | round }} km on foot. Latest: {{ site.data.hikes.last.title }}</span></a></li>
+          <li><a href="{{ '/personal/travel-photography/' | relative_url }}"><b>{{ site.data.travel_countries.size }} countries</b><span>{{ site.data.travel_places.size }} places on one map, with photos</span></a></li>
+          <li><a href="{{ '/personal/consumption/' | relative_url }}"><b>Reading</b><span>Latest: {{ latest_book.title }}</span></a></li>
+          <li><a href="{{ '/personal/fitness/' | relative_url }}"><b>Training</b><span>Zone-2 cardio, strength and yoga each week</span></a></li>
+        </ul>
+{%- endcapture %}
+{% include ground.html outside=outside %}

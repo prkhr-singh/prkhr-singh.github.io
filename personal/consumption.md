@@ -12,6 +12,7 @@ image: /assets/og/reading.jpg
   <span class="eyebrow">Personal</span>
   <h1>Reading and listening</h1>
   <p class="lede">What I read, listen to and watch, mostly as audio and always long-form.</p>
+  {% include horizon.html sec="personal" %}
 </header>
 
 <div class="travel-stats" aria-label="What's on the list">

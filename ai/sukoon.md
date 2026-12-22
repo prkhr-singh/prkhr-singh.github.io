@@ -11,6 +11,7 @@ description: "Sukoon turns a home inspection report into a plan for the house: e
 <header class="page-head">
   <span class="eyebrow">Building · December 2026</span>
   <h1>Sukoon: a memory for every home</h1>
+  {% include horizon.html sec="ai" %}
 </header>
 
 <div class="experiment-artifact">

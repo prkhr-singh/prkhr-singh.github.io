@@ -17,6 +17,7 @@ description: "Strategy and operations work at Uber and NRI: regional growth, fun
     <a class="button" href="{{ cv }}" target="_blank" rel="noopener">Download my CV {% include icon.html name="download" %}</a>
     <a class="button secondary" href="mailto:{{ site.author.email }}">Email me</a>
   </div>
+  {% include horizon.html sec="work" %}
 </header>
 
 <ol class="pf-path" aria-label="Career path">
@@ -62,10 +63,6 @@ description: "Strategy and operations work at Uber and NRI: regional growth, fun
     <p>My roles and results, with exact figures left out.</p>
     <span class="card-arrow">Read it here {% include icon.html name="arrow" %}</span>
   </article>
-</section>
-
-<section class="pf-contact" aria-label="Contact">
-  {% include contact.html %}
 </section>
 
 <p class="note pf-note">For AI agents: <a href="{{ '/llms.txt' | relative_url }}">llms.txt</a> · <a href="{{ '/work/cards.json' | relative_url }}">cards.json</a></p>
