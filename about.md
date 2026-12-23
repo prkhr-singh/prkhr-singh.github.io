@@ -64,7 +64,7 @@ One of the pivotal decisions for me was to enrol myself in IIT-JEE coaching in K
   <h2 id="chapter-2">{{ c.title }}</h2>
   <ol class="path">
   <li><details>
-    <summary><span class="path-year">2011</span><span class="path-title">IIT Bombay</span><span class="path-toggle" aria-hidden="true"></span></summary>
+    <summary><span class="path-year">2011</span><span class="path-title">IIT Bombay</span>{% include org-logo.html name="iitb" %}<span class="path-toggle" aria-hidden="true"></span></summary>
 <div class="path-body" markdown="1">
 I joined IIT Bombay for B.Tech. in Chemical Engineering. It was the time of my life there. I loved the institute and the peers. I had ample time to explore a ton of things, notably leadership roles and writing activities.
 
@@ -115,7 +115,7 @@ I became fixated on impact. I appeared for the UPSC Civil Services Examination w
   <h2 id="chapter-4">{{ c.title }}</h2>
   <ol class="path">
   <li><details>
-    <summary><span class="path-year">2018</span><span class="path-title">Management consulting</span><span class="path-toggle" aria-hidden="true"></span></summary>
+    <summary><span class="path-year">2018</span><span class="path-title">Management consulting</span>{% include org-logo.html name="nri" label="Nomura Research Institute" %}<span class="path-toggle" aria-hidden="true"></span></summary>
 <div class="path-body" markdown="1">
 Returned to corporate life and lucked into a management consulting role. The learning curve in structured thinking was steep, but a supportive peer group and great managers kept me going. Over time, I grew to love consulting: exposure to different industries, structured problem-solving, the importance of documentation, the thrill of presenting to senior management, the joy of project travel and air miles, and, most of all, leading energetic, smart juniors.
 
@@ -129,7 +129,7 @@ Started dating Cearet, my first girlfriend and my eventual wife. Clearly, she wa
 </div>
   </details></li>
   <li><details>
-    <summary><span class="path-year">2023</span><span class="path-title">Moved to Melbourne</span><span class="path-toggle" aria-hidden="true"></span></summary>
+    <summary><span class="path-year">2023</span><span class="path-title">Moved to Melbourne</span>{% include org-logo.html name="uber" label="Uber" %}<span class="path-toggle" aria-hidden="true"></span></summary>
 <div class="path-body" markdown="1">
 Moved to Melbourne when my wife began her master’s. The shift in geography also presented opportunities to explore new things professionally. Joined a strategy and planning role at a tech company. Loving the city: great quality of life (infrastructure, pace, culture, things to do) and warm, welcoming people. Loving the work: aligned to my interests and past experience, surrounded by very smart colleagues, in a high-growth environment.
 

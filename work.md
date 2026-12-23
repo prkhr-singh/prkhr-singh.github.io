@@ -20,10 +20,10 @@ description: "Strategy and operations work at Uber and NRI: regional growth, ans
   {% include horizon.html sec="work" %}
 </header>
 
-<ol class="pf-path" aria-label="Career path">
-  <li><span class="tile tile-xs tile-about">{% include icon.html name="school" %}</span><span><strong>IIT Bombay</strong><small>B.Tech · 2011–15</small></span></li>
-  <li><span class="tile tile-xs tile-about">{% include icon.html name="briefcase" %}</span><span><strong>Management consulting</strong><small>Senior Consultant · NRI · 2018–23</small></span></li>
-  <li><span class="tile tile-xs tile-work">{% include icon.html name="globe" %}</span><span><strong>Strategy, Planning and Operations</strong><small>Uber · 2023–</small></span></li>
+<ol class="pf-path" aria-label="Where I have studied and worked">
+  <li>{% include org-logo.html name="iitb" %}<span><strong>IIT Bombay</strong><small>B.Tech · 2011–15</small></span></li>
+  <li>{% include org-logo.html name="nri" %}<span><strong>Management consulting</strong><small>Senior Consultant · NRI · 2018–23</small></span></li>
+  <li>{% include org-logo.html name="uber" %}<span><strong>Strategy, Planning and Operations</strong><small>Uber · 2023–</small></span></li>
 </ol>
 
 <section class="stories stagger" aria-label="Selected work">

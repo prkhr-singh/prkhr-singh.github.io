@@ -45,6 +45,7 @@ Local preview (optional):
   - `person-ld.html`: schema.org ProfilePage/Person JSON-LD (home, About, Work). Keep its facts in step with `work/cards.json` `profile.at_a_glance`.
   - `head-custom.html`: llms.txt links, favicon tags, verification + analytics snippets.
   - `icon.html`: Inline SVG icons (Bootstrap Icons, MIT). Names are listed in the file's `when` clauses (social, arrows, section and format icons). Usage `{% include icon.html name="arrow" %}`.
+  - `org-logo.html`: IIT Bombay, NRI and Uber logos in one ink colour, for the career strip on Work and the matching milestones on About. IIT Bombay is a mask image in `assets/img/logos/`. Rules in STYLE_GUIDE.md, Components.
   - `digital_self_bio.md`: Long include used by `ai/the-digital-self.md`.
 - `assets/`
   - `css/site.css`: Design tokens (light + dark colours, fonts), base typography, layout, header/footer, shared components (`.card`, `.button`, `.eyebrow`, `.grid`, `.entry-list`, `.chip`, `.folds`/`.fold` expandable rows, `.story-art` poster band, About `.chapters`/`.path`). The type scale (`--fs-*`) and radii live in `:root`.
