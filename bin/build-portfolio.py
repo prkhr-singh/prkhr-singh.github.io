@@ -43,6 +43,12 @@ GENERIC = [
     (r"\b\d+(\.\d+)?\s?%\s+(market\s+)?(share|category position)\b", "share level"),
     (r"\b(over|above|below|under|ahead of|vs\.?|versus)\s+plan\b", "plan comparison"),
 ]
+# Phrases the patterns above would stop, each with the reason it is fine. Keep them exact.
+APPROVED = [
+    "50 million members",                    # Uber's own figure, reported May 2026
+    "55 million members",                    # Uber's own figure, Q3 2026 prepared remarks
+    "millions of dollars",                   # Prakhar, Dec 23 2026: "millions is a safe number to say". Never a number
+]
 
 
 def card_text(c):
@@ -50,6 +56,14 @@ def card_text(c):
     parts += [b.get("summary", "") + " " + b.get("detail", "") for b in c.get("what_i_did", [])]
     parts += c.get("skills", []) + c.get("tools", [])
     return "\n".join(parts)
+
+
+def magnitudes(text):
+    """What the generic patterns find in a text, once the approved phrases are taken out."""
+    text = text.replace("\u00a0", " ")
+    for phrase in APPROVED:
+        text = text.replace(phrase, "")
+    return [(why, m.group(0)) for pat, why in GENERIC for m in re.finditer(pat, text)]
 
 
 def load_blocklist():
@@ -108,9 +122,7 @@ def lint(data):
     blobs = [(c["id"], card_text(c)) for c in data["cards"]]
     blobs.append(("profile", json.dumps(data.get("profile", {}), ensure_ascii=False)))
     for cid, text in blobs:
-        for pat, why in GENERIC:
-            for m in re.finditer(pat, text):
-                errs.append(f"{cid}: {why}: '{m.group(0)}'")
+        errs += [f"{cid}: {why}: '{hit}'" for why, hit in magnitudes(text)]
         for t in terms:
             if re.search(r"(?<![\w-])" + re.escape(t) + r"(?![\w-])", text, re.IGNORECASE):
                 errs.append(f"{cid}: private term: '{t}'")
@@ -161,11 +173,15 @@ def render_side_projects():
 def render_stories():
     """The Work page's stories: the short version of the work, in order of what it moved."""
     out = ["## Selected work, in order of impact",
-           "> Each story joins related cards below, so a result shared by two cards is counted once."]
+           "> Each story leads to one result. The cards behind it are in full below."]
     for s in stories():
         out += [f"### {s['title']}",
-                f"- {s['meta']} · Skills: {', '.join(s['skills'])} · Cards: {', '.join(s['cases'])}",
-                f"- My part: {s['part']}",
+                f"- {s['meta']} · Skills: {', '.join(story_skills(s))} · Cards: {', '.join(s['cases'])}"]
+        if s.get("hook"):
+            out += [f"- The problem: {plain(s['hook'])} {s['question']}",
+                    f"- What I did: {' '.join(plain(b['text']) for b in s['steps'])}",
+                    f"- {s['record']['label'].rstrip('?')}: {plain(s['record']['text'])}"]
+        out += [f"- My part: {s['part']}",
                 f"- Results: {' '.join(s['results'])}",
                 f"- Page: https://prakharsingh.com{story_url(s)}"]
     out.append("")
@@ -240,8 +256,8 @@ def render_llms(data):
 
 CASES_DIR = os.path.join(ROOT, "work", "cases")
 
-# Until Dec 2026 each of these cards had its own page, /work/cases/<id>/. Those addresses now
-# forward to the story that holds the card. Keep the list: the old links are out in the world.
+# Until Dec 2026 each of these cards had its own page, /work/cases/<id>/. Those addresses now forward to
+# the story that holds the card, or to the card in All projects. Keep the list: the old links are out in the world.
 OLD_CASE_PAGES = ["C02", "C20", "C23", "C28", "C33", "C45", "C80", "C83"]
 SKILLS = ["Decide", "Plan", "Deliver", "Build with AI"]
 
@@ -250,6 +266,16 @@ def stories():
     """The Work page's stories (_data/work_featured.yml), in rank order."""
     import yaml
     return yaml.safe_load(open(os.path.join(ROOT, "_data", "work_featured.yml"), encoding="utf-8"))
+
+
+def story_skills(s):
+    """The strength each step shows, or the older story's skill labels."""
+    return s.get("skills") or [b["strength"] for b in s["steps"]]
+
+
+def plain(html):
+    """Story text without its links, for llms.txt and descriptions."""
+    return re.sub(r"<[^>]+>", "", html).replace("\u00a0", " ")
 
 
 def story_url(s):
@@ -267,16 +293,15 @@ def check_stories(data):
             if cid in seen:
                 errs.append(f"story {s['slug']}: {cid} is already in {seen[cid]}")
             seen[cid] = s["slug"]
-        bad = set(s["skills"]) - set(SKILLS)
+        bad = set(s.get("skills", [])) - set(SKILLS)
         if bad:
             errs.append(f"story {s['slug']}: unknown skills {sorted(bad)}")
         text = json.dumps(s, ensure_ascii=False)
-        for pat, why in GENERIC:
-            errs += [f"story {s['slug']}: {why}: '{m.group(0)}'" for m in re.finditer(pat, text)]
+        errs += [f"story {s['slug']}: {why}: '{hit}'" for why, hit in magnitudes(text)]
         for t in load_blocklist() or []:
             if re.search(r"(?<![\w-])" + re.escape(t) + r"(?![\w-])", text, re.IGNORECASE):
                 errs.append(f"story {s['slug']}: private term: '{t}'")
-    errs += [f"{cid}: had its own page, so it needs a story to forward to" for cid in OLD_CASE_PAGES if cid not in seen]
+    errs += [f"{cid}: had its own page, so it must stay in cards.json" for cid in OLD_CASE_PAGES if cid not in ids]
     return errs
 
 
@@ -331,28 +356,31 @@ def write_cases(data):
         tools = list(dict.fromkeys(t for c in own for t in c["tools"]))
         tools = [t for t in tools if not any(t != o and o.startswith(t) for o in tools)]  # "Google Sheets modelling" covers "Google Sheets"
         fm = ["---", "layout: case", f"title: {q(s['title'])}", f"permalink: {story_url(s)}",
-              f"description: {q(s['line'] + ' ' + s['results'][0])}", f"image: /assets/og/{og}.jpg",
+              f"description: {q(plain(s['hook']) + ' ' + s['line'] if s.get('hook') else s['line'] + ' ' + s['results'][0])}", f"image: /assets/og/{og}.jpg",
               f"eyebrow: {q('Work · ' + s['meta'])}", f"lede: {q(s['line'])}",
               f"stat: {q(s['stat'])}", f"stat_label: {q(s['stat_label'])}", f"chart: {q(s['chart'])}"]
         fm += [f"chart_{k}: {q(opts[k])}" for k in ("from", "to", "count", "on") if k in opts]
         fm += [f"next_url: {story_url(nxt)}", f"next_title: {q(nxt['title'])}",
-               f"skills: {q(', '.join(s['skills']))}", f"markets: {q(s['markets'])}",
+               f"skills: {q(', '.join(story_skills(s)))}", f"markets: {q(s['markets'])}",
                f"part: {q(s['part'])}", f"tools: {q(', '.join(tools))}"]
         if s.get("related"):
             fm += [f"related_title: {q(s['related']['title'])}", f"related_url: {s['related']['url']}"]
-        fm += ["---", "", note, "", "## How it went", ""]
-        fm += [f"- **{b['label']}.** {b['text']}" for b in s["steps"]]
-        fm += ["", "## The result", ""] + ([f"- {r}" for r in s["results"]] if len(s["results"]) > 1 else s["results"])
-        fm += ["", "## What I learned", "", own[0]["learning"], "", "## The cases behind it", "", '<div class="folds case-folds">']
+        if s.get("hook"):   # the opening, the steps and the result are in the picture (_includes/story-head.html)
+            fm += [f"story: {s['slug']}", "---", "", note]
+        else:
+            fm += ["---", "", note, "", "## How it went", ""]
+            fm += [f"- **{b['label']}.** {b['text']}" for b in s["steps"]]
+            fm += ["", "## The result", ""] + ([f"- {r}" for r in s["results"]] if len(s["results"]) > 1 else s["results"])
+        fm += ["", "## What I learned", "", own[0]["learning"], "", "## The cases behind it" if len(own) > 1 else "## The full case", "", '<div class="folds case-folds">']
         for c in own:
             fm += case_fold(c)
         fm += ["</div>", ""]
         pages[s["slug"] + ".md"] = "\n".join(withheld(l) for l in fm)
-        for cid in s["cases"]:
-            if cid in OLD_CASE_PAGES:
-                pages[cid.lower() + ".md"] = "\n".join([
-                    "---", "layout: forward", f"title: {q(s['title'])}", f"permalink: /work/cases/{cid.lower()}/",
-                    f"to: {story_url(s)}", f"anchor: {cid.lower()}", "sitemap: false", "---", "", note, ""])
+    for cid in OLD_CASE_PAGES:
+        s = next((s for s in items if cid in s["cases"]), None)
+        pages[cid.lower() + ".md"] = "\n".join([
+            "---", "layout: forward", f"title: {q(s['title'] if s else cards[cid]['title'])}", f"permalink: /work/cases/{cid.lower()}/",
+            f"to: {story_url(s) if s else '/work/portfolio/'}", f"anchor: {cid.lower()}", "sitemap: false", "---", "", note, ""])
     for name, text in pages.items():
         open(os.path.join(CASES_DIR, name), "w", encoding="utf-8").write(text)
     for fn in os.listdir(CASES_DIR):

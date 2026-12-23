@@ -15,14 +15,14 @@ Identity guard: a pale sky, teal hills with contour lines, one gold field, and c
 
 ## Landscape
 
-Added 22 Dec 2026. **Every page opens in the sky and ends in the ground.** The land is drawn in code by `_tools/illustrations/landscape.py`, which writes `_includes/ridge.html`, `horizon.html` and `foothills.html`. Edit the tool and rerun it, never the includes (the style check compares them).
+Added 22 Dec 2026. **Every page opens in the sky and ends in the ground.** The land is drawn in code by `_tools/illustrations/landscape.py`, which writes `_includes/ridge.html`, `horizon.html` and `foothills.html`. The picture on a Work story page comes from `_tools/illustrations/story_scenes.py`. Edit the tool and rerun it, never the includes (the style check compares them).
 
 - **Home is the whole landscape**, read from the top down: sky (who I am, the portrait as the sun), five hills (the Work stories, one figure on each, in rank order), the gold field (five side projects as objects), the path, one full-width photo, and the ground (Personal links and contact). Lighter is higher, darker is deeper. There are five hills, so there are at most five stories.
 - **A hill shows one figure, a title and a line.** The rest opens in place: three results, how it went, my part, and a link to the story. The first hill is open on wide screens. On phones all are closed.
 - **Home previews, pages tell the whole.** Scrolling home shows a taste of each section. The menu and each section's heading open the full page, and a longer section ends with a link to it too. The hero has one quiet text cue, “See how”, that moves down to the work. It is never a button.
 - **One mark, one meaning:** → opens a page, ↓ moves down this page, + opens in place.
 - **Other pages** use the same land in small: the page head sits in the sky and ends in hills, and the ground carries the contact line and links. The page itself stays plain between them.
-- **Silhouettes** stand on the ridge and say something about the layer: five flags for five markets, a signpost for a choice of response, a dish for watching, a three-wheeler for battery swapping. Page heads have a signpost (Work), dish (Building), windpump (About) or tent (Personal). One idea per ridge, no people, in `--thing-N`.
+- **Silhouettes** stand on the ridge and say something about the layer: a signpost for a choice of response, a dish for watching the numbers, a goose and its egg for a success nobody wants to break, a three-wheeler for battery swapping. Page heads have a signpost (Work), dish (Building), windpump (About) or tent (Personal). One idea per ridge, no people, in `--thing-N`.
 - **Contour lines** follow the ridge and stay faint. They live only in hills and posters, never behind body text on other pages.
 - **Gold is for one thing per screen**: the gold field, the portrait's ring, or the email button on the ground.
 
@@ -108,7 +108,7 @@ Every page is one of four templates.
 | --- | --- | --- | --- |
 | Home | `/` | home | One landscape: sky, five hills, gold field, path, photo, ground (see Landscape). Five stories, five objects, four chapters. A new one replaces one, it does not add a layer |
 | Hub | About, Work, Personal, Things I'm building | home | Page head, then a grid of cards. Nothing else above the fold. Work also has its career strip, and its cards are the ranked stories below |
-| Story | Each experiment page, each Work story, Fitness, posts | text | Page head, one hero visual, then three short sections. Work stories end with their full cases as rows that open |
+| Story | Each experiment page, each Work story, Fitness, posts | text | Page head, one hero visual, then three short sections. Work stories end with their full cases as rows that open. A Work story told through its tension opens with its scene (see Work stories) |
 | Atlas | Travel, Hikes, Reading and listening, All projects | wide or text | Page head, one stat row, one map or list, filters above it |
 
 **Page head**, the same on every page:
@@ -135,6 +135,7 @@ The eyebrow is the section name (`About`, `Work`, `Personal`, `Building`). Story
 | Buttons | `.button` (deep teal), `.button.secondary` (outline) | At most one primary per screen |
 | Expandable rows | `.folds` > `details.fold` with `.fold-title` and `.fold-body` | Long text lives here, not on the page |
 | Story band | `<div class="story-art">` around a `card-art.html` poster | The one hero visual on a story page with no screenshot |
+| Story scene | `_includes/story-head.html` with a picture from `story_scenes.py` | Work stories told through their tension only. Headline and question in the sky, the result in the sun, four steps in the ground, then the public record and My part. It replaces the page head |
 | Header | `_includes/site-header.html`, sections in `_data/nav.yml` | The site's only menu, the same on every page: name, Work, Building, About, Personal, theme toggle, My CV. A section always opens its page, from home too, so a word in the menu means one thing. It slides away on the way down and returns on the way up. Phones show the four sections on a second line, with no menu button |
 | Section heading | `{% include section-way.html key="work" id="…" %}` | Home only, at the start of each of the four sections. The section's menu name and an arrow, then the heading if there is one, all one link to its page |
 | Hill | `details.hill` in `index.html` | Home only, one per Work story (see Landscape) |
@@ -145,13 +146,24 @@ Card body is always: eyebrow (`--fs-label`, muted), title (`--fs-lead`), one lin
 
 ## Work stories
 
-Added 22 Dec 2026. Work is told as a few stories in `_data/work_featured.yml`, ordered by what they moved. Every story gets the same wide card: the figure and chart on the left, then title, two lines of results, my part and skills on the right. Order alone shows rank.
+Added 22 Dec 2026. Work is told as a few stories in `_data/work_featured.yml`, ordered by what they moved. Every story gets the same wide card: the figure and chart on the left, then the headline, the question or a line of results, my part and the strengths on the right. Order alone shows rank.
 
 - **Rank by the impact ladder**, highest rung first: 5 moved the market (share, growth, customers), 4 moved money (funding won, spend avoided or cut), 3 changed how others work (adopted beyond my team), 2 shipped (launched, used), 1 made (a document, model or tool with no result yet). Ties go to how much I owned, then how solid the proof is.
 - **One result, one story.** Cases that share a result sit in the same story, so no number is told twice. A case belongs to one story only.
-- **The band takes the highest-rung public figure.** Figures about process (on time, sources traced, return visits) go on the story page. When the best result has no public figure, one plain word can take its place: Global, Launched.
-- **The title says what I did, the line says the next result.** Skills are labels on the card (Decide, Plan, Deliver, Build with AI), not headings that split a story.
-- **Say what I owned.** Every story has a "My part", shown on its card and its page, because most results are shared.
+- **One story, one thread.** A card belongs in a story only if its result needed it. Test it by taking the card away: if the ending would still have happened, the card stands on its own in All projects.
+- **The band takes the highest-rung public figure.** Figures about process (on time, sources traced, return visits) go on the story page. When the best result has no public figure, one or two plain words can take its place: Launched, Never needed, No incidents. Money is never an exact sum. "Millions" is as close as it gets.
+- **Say what I owned.** Every story has a "My part", shown on its card and its page, because most results are shared. When someone else made the final call, it says so.
+
+### Telling a story through its tension
+
+Added 23 Dec 2026, and the way every Work story is going. Regional Australia and battery swapping keep the older form (skills labels and a second line of results) until they are rewritten.
+
+- **Open with the tension.** The headline (`hook`, 20 words) is a problem people already know, or two facts that pull against each other. The question under it (`question`, 15 words) is what I had to answer. The same headline is used on home, on the Work card and on the story page.
+- **Four steps, each one a decision.** A small label says when or what was being asked, then a short verb-led title, two or three short sentences, and the strength it shows (`strength`, 3 words). Strengths are shown where they were used, never as a list of skills.
+- **The scene.** The page opens in the sky with the headline. The sun holds the result. A gold path runs along the ground past one landmark per step and climbs to the sun, and the steps are written in the ground under their landmarks. On phones each step carries its own landmark. One idea per landmark, no people, no logos, colours from the land tokens.
+- **Back it with public links.** The band under the steps (`record`) links to what companies have said publicly, or says plainly what stuck.
+- **Never name a partner.** Describe them by size ("a global fast-food giant"). A public link may name them.
+- The question is set in the serif at 400: `--fs-h3` on the story page, `--fs-lead` on the card.
 
 ## Illustrations: layered poster
 
@@ -215,7 +227,8 @@ Short, plain, first person, specific. It should read like Prakhar explaining his
 
 - CSS: a font size that isn't a `--fs-*` token, a weight, letter-spacing, radius, shadow or rem spacing value off the lists above, a shadow on a card, a dashed or dotted border, a hover that lifts, tilts or zooms, a raw colour outside the token blocks, or any gradient besides link underlines.
 - Illustrations: any `card-art.html` entry that isn't a `poster-*`, or a reference to a drawing that doesn't exist.
-- Landscape: a page head without its hills, a home section without its linked heading, an object that isn't drawn, more than five stories, or a drawn include that no longer matches `landscape.py`.
+- Landscape: a page head without its hills, a home section without its linked heading, an object that isn't drawn, more than five stories, or a drawn include that no longer matches `landscape.py` or `story_scenes.py`.
+- Work stories: a missing field, a story with a `hook` that doesn't have a question, four full steps, a `record` and a scene.
 - Motion: keyframes that aren't poster motion (`pm-*`), an animation that loops, or a missing reduced-motion block.
 - Copy: em dashes, semicolons, avoided words, titles and headings not in sentence case, ledes over 15 words, and card titles and lines over their limits in `_data/home.yml`, `_data/work_featured.yml` and `_data/ai_experiments.yml`.
 

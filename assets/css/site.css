@@ -286,7 +286,7 @@ input::placeholder { color: var(--faint); }
 .container { width: 100%; max-width: calc(var(--page-width) + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter); }
 
 main.container { flex: 1; padding-bottom: 3rem; }
-main.container:not(:has(.page-head, .post-head)) { padding-top: 2rem; }
+main.container:not(:has(.page-head, .post-head, .story-head)) { padding-top: 2rem; }
 main.page-text { max-width: calc(var(--text-width) + 2 * var(--gutter)); }
 
 .sr-only { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

@@ -39,10 +39,10 @@ description: "Prakhar Singh turns ambiguous problems into clear strategy, backed
     {%- endif %}
     <details class="wrap hill" id="{{ s.slug }}">
       <summary>
-        <span class="fig"><strong>{% if s.stat contains ' pts' %}{{ s.stat | remove: ' pts' }} <small>pts</small>{% else %}{{ s.stat }}{% endif %}</strong><span>{{ s.stat_label }}</span></span>
+        <span class="fig"><strong{% if s.hook and s.stat contains ' ' %} class="fig-words"{% endif %}>{% if s.stat contains ' pts' %}{{ s.stat | remove: ' pts' }} <small>pts</small>{% else %}{{ s.stat }}{% endif %}</strong><span>{{ s.stat_label }}</span></span>
         <span class="hill-say">
-          <h3>{{ s.title }}</h3>
-          <span class="hill-line">{{ s.line }}</span>
+          <h3>{{ s.hook | default: s.title }}</h3>
+          <span class="hill-line">{{ s.question | default: s.line }}</span>
           <span class="hill-more"><i aria-hidden="true"></i>{{ s.meta }}</span>
         </span>
       </summary>
@@ -54,7 +54,7 @@ description: "Prakhar Singh turns ambiguous problems into clear strategy, backed
         </dl>
         <ol class="how">
           {%- for step in s.steps %}
-          <li><b>{{ step.label }}</b>{% assign bits = step.text | split: '. ' %}{{ bits[0] }}{% if bits.size > 1 %}.{% endif %}</li>
+          <li><b>{{ step.label }}</b>{% if step.strength %}{{ step.text }}</li>{% continue %}{% endif %}{% assign bits = step.text | split: '. ' %}{{ bits[0] }}{% if bits.size > 1 %}.{% endif %}</li>
           {%- endfor %}
         </ol>
         <p class="hill-part"><b>My part</b> {{ s.part }}</p>

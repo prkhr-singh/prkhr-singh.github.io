@@ -5,7 +5,7 @@
     {% include stat-band.html value="~50%" label="regional trips growth" chart="rise" %}
   Charts: rise (from/to), bars (values="3,5,2"), milestones (count), clock, full,
   converge (count), segments (count, on), months (count), dots (count, on),
-  signal (points inside a noise band, then two outside it).
+  signal (points inside a noise band, then two outside it), trigger (a line that stays under its limit).
   Shapes are schematic; only `rise` and `bars` are drawn to scale from their
   inputs. Figures must already be public (see _data/work_featured.yml).
   Drawn on the illustration paper with a faint contour hill (contour relief, Dec 16 2026),
@@ -110,6 +110,13 @@
   <circle cx="120" cy="18" r="6" fill="currentColor"/>
   <text x="4" y="79">Noise</text>
   <text x="84" y="16" text-anchor="end">Act</text>
+{%- when "trigger" -%}
+  <line x1="4" y1="24.5" x2="136" y2="24.5" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 4"/>
+  <path d="M8 66 C 26 62, 34 48, 50 46 S 74 62, 92 60 S 116 52, 128 54" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="2"/>
+  <circle cx="50" cy="46" r="3.5" fill="currentColor" fill-opacity=".6"/>
+  <circle cx="92" cy="60" r="3.5" fill="currentColor" fill-opacity=".6"/>
+  <circle cx="128" cy="54" r="6" fill="currentColor"/>
+  <text x="4" y="17">Trigger</text>
 {%- when "months" -%}
   {%- assign n = include.count | default: 30 | plus: 0 -%}
   {%- for i in (1..n) -%}
