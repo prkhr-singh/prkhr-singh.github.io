@@ -28,14 +28,15 @@ const CARDS = [
   { out: 'mercor', from: '/ai/', poster: 'rubric', hue: 'ai', eyebrow: 'Building', title: 'Mercor rubrics bootcamp', line: 'Notes on how AI gets graded.' },
 ];
 
-// One card per Work story, with its result band (work/cases/*.md front matter). Forwarding pages have no band.
+// One card per Work story, with its picture or its result band (work/cases/*.md front matter). Forwarding pages have no band.
 const CASES_DIR = path.join(__dirname, '..', '..', 'work', 'cases');
 if (fs.existsSync(CASES_DIR)) {
   for (const f of fs.readdirSync(CASES_DIR).filter(f => f.endsWith('.md')).sort()) {
     const fm = fs.readFileSync(path.join(CASES_DIR, f), 'utf8').split('---')[1];
     const get = k => { const m = fm.match(new RegExp('^' + k + ': (.*)$', 'm')); return m ? m[1].replace(/^"|"$/g, '') : ''; };
     if (!get('stat')) continue;
-    CARDS.push({ out: 'case-' + f.replace('.md', ''), from: get('permalink'), band: true, eyebrow: get('eyebrow').replace(/^Work · /, 'Work · '), title: get('title'), line: get('lede') });
+    // A story told through its tension opens with its picture, so its card is the top of its page.
+    CARDS.push({ out: 'case-' + f.replace('.md', ''), from: get('permalink'), band: !get('story'), story: !!get('story'), eyebrow: get('eyebrow').replace(/^Work · /, 'Work · '), title: get('title'), line: get('lede') });
   }
 }
 
@@ -63,6 +64,16 @@ const CSS = `
   .og.is-home h1 { font-size: 59px; line-height: 1.09; margin: 18px 0 0; }
   .og.is-home .og-art { width: 400px; height: 400px; margin-top: 70px; box-sizing: border-box; padding: 15px; border: 0; border-radius: 50%; background: var(--sun); }
   .og.is-home .og-art img { border-radius: 50%; }
+  .og.is-story { display: block; padding: 40px 48px; overflow: hidden; }
+  .og.is-story .og-who { font-size: 26px; }
+  .og.is-story .og-who img { width: 44px; height: 44px; }
+  .og.is-story .og-eyebrow { margin-top: 28px; }
+  .og.is-story h1 { width: 780px; font-size: 50px; line-height: 1.1; margin: 12px 0 14px; text-wrap: balance; }
+  .og.is-story .og-say p { max-width: 700px; font-family: var(--serif); color: var(--accent); text-wrap: balance; }
+  .og.is-story .story-scene { left: 48px; bottom: 44px; width: 1104px; }
+  .og.is-story .story-sun { max-width: none; font-size: 20px; line-height: 1.35; color: var(--on-sun); }
+  .og.is-story .story-sun strong { font-size: 54px; }
+  .og-ground { position: absolute; left: 0; right: 0; bottom: 0; height: 60px; background: var(--land-6); }
   .og-land { position: absolute; inset: 0; --lay: var(--land-1); --thing: var(--thing-1); }
   .og-land .ridge { top: auto; bottom: 0; height: 190px; }
 `;
@@ -78,6 +89,7 @@ const CSS = `
       document.documentElement.setAttribute('data-theme', 'light');
       let art = '';
       if (c.portrait) art = `<img src="/assets/portrait.jpg" alt="">`;
+      else if (c.story) art = '';
       else if (c.band) { const b = document.querySelector('.case-band .stat-band').cloneNode(true); b.classList.remove('is-armed'); art = `<div class="og-band">${b.outerHTML}</div>`; }
       else if (c.photo) { const im = document.querySelector(c.photo); art = `<img src="${im.currentSrc || im.src}" alt="">`; }
       else {
@@ -88,6 +100,7 @@ const CSS = `
         art = clone.outerHTML;
       }
       const el = document.createElement('div');
+      const story = c.story && document.querySelector('.story-head');
       el.className = 'og' + (c.portrait ? ' is-home' : '');
       el.innerHTML = `<div><div class="og-who"><img src="/assets/portrait.jpg" alt="">Prakhar Singh</div>
         <span class="og-eyebrow"></span><h1></h1><p></p></div><div class="og-art">${art}</div>`;
@@ -98,6 +111,16 @@ const CSS = `
         el.querySelector('.og-who').remove();
         const land = document.createElement('div'); land.className = 'og-land';
         land.innerHTML = document.querySelector('.lay-1 .ridge').outerHTML; el.appendChild(land);
+      }
+      if (story) {
+        el.classList.add('is-story');
+        el.querySelector('.og-art').remove();
+        el.firstElementChild.classList.add('og-say');
+        el.querySelector('h1').textContent = story.querySelector('h1').textContent;
+        el.querySelector('p').textContent = story.querySelector('.story-ask').textContent;
+        const ground = document.createElement('div'); ground.className = 'og-ground';
+        el.prepend(ground, story.querySelector('.story-scene').cloneNode(true));
+        el.lastElementChild.style.position = 'relative';
       }
       document.body.appendChild(el);
       await document.fonts.ready;

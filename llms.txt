@@ -59,27 +59,36 @@
 - Home buying command center, May 2026: I had to compare property types, suburbs, contracts, valuations, inspections, personal taste and finances, often all at once. I built one working system to hold the research and still help me make a decision. https://prakharsingh.com/ai/home-buying-command-center/
 
 ## Selected work, in order of impact
-> Each story joins related cards below, so a result shared by two cards is counted once.
+> Each story leads to one result. The cards behind it are in full below.
 ### Winning regional Australia, before and after Menulog left
 - Uber Eats ANZ · 2024–26 · Skills: Decide, Plan, Deliver · Cards: C20, C23, C14, C09, C25
 - My part: I led the strategy workstream in a seven-function program, wrote the exit playbook and ran governance across six functions. Results are shared across the teams.
 - Results: Regional Australia category position rose about 24 points in a year. That includes the lift from Menulog’s exit. Uber Eats won most of the share Menulog left. Regional category position rose about 11 points in five weeks. Regional trips grew about 50%, and active stores in priority areas about 35%. Weekly first-time customers, restaurants and couriers rose 30–50%. Restaurant choice against the nearest competitor went from parity to about 1.35x.
 - Page: https://prakharsingh.com/work/cases/regional-australia/
-### Setting membership priorities across five APAC markets
-- Uber One APAC · 2026 · Skills: Plan, Deliver, Build with AI · Cards: C28, C33, C30, C39
-- My part: I was the region’s membership product champion. I co-wrote the global price-change playbook with two colleagues and owned Japan’s public page update.
-- Results: 4 of the 7 regional asks were funded or part-funded in the following year’s product plan. Every Japan member moved to the new price on the planned date, with no operational incident. Every global test in the period had a recorded decision from each of the five markets.
-- Page: https://prakharsingh.com/work/cases/apac-membership/
-### Responding to rivals without overspending
-- Uber Eats ANZ · 2023–26 · Skills: Decide · Cards: C45, C02, C06, C01
-- My part: I ran the monthly market report for 2.5 years, led the city deep dives and co-wrote the response to the fast-food chain’s $0.99 fee with the account team.
-- Results: The global strategy team wrote the margin-of-error rule into its guidelines for reading share data. The broad fee cut against the global fast-food chain was never needed. Sydney moved from broad promotions to targeted offers. Other markets picked up my competitor-response framework. The market report informed consumer fee changes, city investment and a payment launch.
+### Partner and rival: answering 99 cent delivery
+- Uber Eats Australia · 2026 · Skills: Partner economics, Customer segmentation, Commercial judgement, Cross-functional influence · Cards: C45
+- The problem: A global fast-food giant sells on Uber Eats. Then it launched 99 cent delivery in its own app. How do you answer a rival who is also a key partner?
+- What I did: We modelled what the offer cost the chain. It could keep going for a long time, so we ruled out a price war. I found the frequent customers we could lose, and recommended six months of Uber One for them. A $0 fee for everyone stayed ready behind a clear trigger. The trigger never came. We made the case to the global team in talks with the chain: deliver for its own app too, and nobody needs a price war.
+- What we fed into: In November 2026, the chain and Uber announced a wider partnership. Uber will deliver most orders from the chain’s own app, in markets including Australia.
+- My part: I found the customers at risk, and co-wrote the response with the partner’s account team for the country GM. A global team negotiated the partnership.
+- Results: The targeted trial went live, and the broad fee cut was never needed. In November 2026, the chain and Uber announced a wider partnership. A global team negotiated it, and we had made our case to them.
 - Page: https://prakharsingh.com/work/cases/rivals/
-### Building production analytics alone, with AI
-- Uber APAC · 2026 · Skills: Build with AI · Cards: C80, C83, C22
-- My part: I built the dashboard end to end, with Claude Code as a pair. The analytics team built the AI analyst bot, and I set its metric definitions.
-- Results: The dashboard launched to 21 regional leaders and market leads. 20 people used it in the first five weeks, and 70% came back. Its cohort data fed the regional capital-allocation review.
+### Settling the numbers: one view, built with AI
+- Uber APAC · 2026 · Skills: Ownership, Data strategy, Building with AI, Commercial judgement · Cards: C80, C81, C82
+- The problem: When every team brings its own number, the meeting is about the number. How do you get leaders from debating the data to acting on it?
+- What I did: Data teams had global priorities. Operations needed a regional view. Nobody owned the gap, so I did. Numbers stopped matching once we cut them by market or customer. I set standard cuts, and matched them to finance. With Claude Code, I got it live in about four weeks. AI now drafts the weekly notes, and a person checks them. One baseline let us compare promotions. We changed who gets them, which ones we run, and the limits.
+- Did it stick: 20 people used it in the first five weeks, 70% of them came back, and its data fed the region’s review of where to invest. The problem is a known one: Uber’s engineers wrote in 2021 about the same metric showing different numbers in different tools.
+- My part: I took this on myself and built it end to end, from the data queries to the app and its daily checks. Market teams own the promotion decisions.
+- Results: The dashboard gave the region one baseline. The analysis built on it changed the promotions, which freed up millions of dollars across APAC. 20 people used it in the first five weeks, and 70% came back. Its cohort data fed the regional capital-allocation review.
 - Page: https://prakharsingh.com/work/cases/analytics-with-ai/
+### Raising the price of a success
+- Uber One, Taiwan and Japan · 2026 · Skills: Pricing strategy, Membership economics, Customer perspective, Operational excellence · Cards: C33
+- The problem: Uber One passed 50 million members. Its price had never gone up. How do you raise the price of a success without breaking it?
+- What I did: We first set rules for when, where and how to raise a price. Loyalty is long term, so rises had to be rare. We modelled the new price against the members we could lose. It had to hold, so we wouldn’t need to move it often. We planned how to keep the members likely to leave, and how to explain the change, before anyone heard about it. A first for product, legal and web teams. Groups switched on set dates, and tests caught a fault before launch.
+- On the record: Uber announced new prices in Taiwan in June 2026 and Japan in July, both with more benefits. By November, Uber One had about 55 million members worldwide.
+- My part: With two colleagues, I co-wrote the global playbook for price changes, and we updated it after launch. I owned Japan’s public page, set how we measured the change, and wrote the regional read-out.
+- Results: Members in Taiwan and Japan moved to a new price with no operational incident. Tests built from the playbook caught a plan defect before customers saw it.
+- Page: https://prakharsingh.com/work/cases/apac-membership/
 ### Taking battery swapping from strategy to launch
 - NRI Consulting · 2018–23 · Skills: Decide, Deliver · Cards: C51, C50
 - My part: I led a two-tier team of consultants on the strategy, then a five-person project office on the pilot.
@@ -134,29 +143,28 @@
 
 ## C33 — Rolling out Uber One price and benefit changes in Japan and Taiwan
 - Rank: 3
-- Part of the story: Setting membership priorities across five APAC markets (https://prakharsingh.com/work/cases/apac-membership/#c33)
+- Part of the story: Raising the price of a success (https://prakharsingh.com/work/cases/apac-membership/#c33)
 - Period: 2026-06 to 2026-09
 - Role: Uber · APAC Consumer Strategy
 - Markets: Japan, Taiwan
 - Tags: Uber · APAC · Marketplace · Subscriptions & loyalty · Measurement · Execution
 - Relevant to: Growth & Monetization, Product Ops, Strategy & Ops
-- Skills: pricing change governance, cohort measurement design, launch readiness, cross-market synthesis
-- Headline: Co-wrote the global playbook for Uber One price-and-benefit changes and applied it to the public Japan and Taiwan changes. The full Japan member base moved over on the planned date with no operational incident.
-- Context: Uber One prices and benefits changed in Taiwan and then Japan in 2026 (public changes). The region needed a repeatable way to run these changes and to judge whether they worked.
+- Skills: pricing strategy, pricing change governance, churn planning, cohort measurement design, launch readiness, cross-market synthesis
+- Headline: Co-wrote the global playbook for raising Uber One's price and applied it in Taiwan and Japan, the first rises since the membership launched. Members in both markets moved to the new price with no operational incident.
+- Context: Uber One prices and benefits changed in Taiwan and then Japan in 2026 (public changes). The membership was a global success and its price had never gone up, so the region needed a careful, repeatable way to run these changes and to judge whether they worked.
 - Problem: Announcement reactions, new sign-ups and renewals by existing members all happen at different times, so early numbers can look healthy before renewals come due. Each change also involved several product, legal, localisation and web teams, with different customer groups switching on different dates.
 - What I did:
-  - Codify the change playbook: Co-wrote the global playbook for membership price changes with two regional colleagues, covering communications timing, ownership, annual-plan treatment, test users and go/no-go checks. Carried the lessons from Taiwan into Japan's readiness checks.
-  - Measure at the renewal point: Set measurement rules that kept notices, opt-outs, new sign-ups, active and passive cancellations and renewal-based retention separate, measured annual plans on their own, and labelled cohorts whose renewals hadn't happened yet as 'not yet due', not as lost.
-  - Run the page like a launch: Owned the Japan public Uber One page update: mapped the review chain (product, legal, localisation, web operations), the cutover timing and the pre-publish checks, and kept 'configured' separate from 'seen working in production'.
-  - Write the regional read-out: Wrote the regional impact memo (13 findings across acquisition, opt-outs, churn, engagement and economics), proposed a price-setting framework for the next markets, and briefed regional leadership.
+  - Write the rules first: Before the first launch, set out when, where and how to raise the price, so that rises stay rare and protect long-term loyalty. Co-wrote the global playbook with two regional colleagues, covering communications timing, ownership, annual-plan treatment, test users and go/no-go checks. Updated it after launch with more operating detail.
+  - Plan for who might leave: Modelled the new price against the members we could lose, and planned how to keep them and how to explain the change before it was announced.
+  - Run it like a launch: Owned the Japan public Uber One page update: mapped the review chain (product, legal, localisation, web operations), the cutover timing and the pre-publish checks. Carried the lessons from Taiwan into Japan's readiness checks, and kept 'configured' separate from 'seen working in production'.
+  - Measure at the renewal point: Set measurement rules that kept notices, opt-outs, new sign-ups, active and passive cancellations and renewal-based retention separate, and labelled cohorts whose renewals hadn't happened yet as 'not yet due', not as lost. Wrote the regional impact memo (13 findings across acquisition, opt-outs, churn, engagement and economics) and briefed regional leadership.
 - Artifacts: Global price-change playbook, regional impact memo, measurement definitions, public-page review map and launch checklists.
-- Outcome (launched): The full Japan member base moved to the new price on the planned date with no operational incident, and Japan's pre-launch tests, built from the playbook, caught a plan defect before customers saw it. Detailed retention and economics results: <redacted>.
+- Outcome (launched): Members in Taiwan and Japan moved to the new price with no operational incident, and Japan's pre-launch tests, built from the playbook, caught a plan defect before customers saw it. Detailed retention and economics results: <redacted>.
 - What I learned: Measure customers at the point they actually renew, and treat a price change as a launch with named owners, live evidence and a rollback plan. Announcement-week numbers aren't a retention result.
 - Related: C30, C36
 
 ## C06 — Diagnosing growth by city, category and brand
 - Rank: 4
-- Part of the story: Responding to rivals without overspending (https://prakharsingh.com/work/cases/rivals/#c06)
 - Period: 2023-09 to 2026-05
 - Role: Uber Eats · ANZ Strategy & Planning
 - Markets: Australia, New Zealand
@@ -179,7 +187,7 @@
 
 ## C80 — Building the APAC consumer dashboard end to end with AI
 - Rank: 5
-- Part of the story: Building production analytics alone, with AI (https://prakharsingh.com/work/cases/analytics-with-ai/#c80)
+- Part of the story: Settling the numbers: one view, built with AI (https://prakharsingh.com/work/cases/analytics-with-ai/#c80)
 - Period: 2026-09 to present
 - Role: Uber · APAC Consumer Strategy
 - Markets: Australia, New Zealand, Japan, Taiwan, Sri Lanka
@@ -188,21 +196,20 @@
 - Skills: metric governance, data reconciliation, dashboard design, AI-assisted engineering
 - Tools: SQL (Presto/Hive), Python, Claude Code, git and pull-request review
 - Headline: Built a single consumer dashboard for five APAC markets end to end with AI-assisted coding: about 108 governed metrics, daily refresh and AI-drafted weekly commentary, live within about four weeks of plan.
-- Context: Global and market reports didn't give one comparable regional view of consumers, so performance discussions started from different numbers.
+- Context: Global and market reports didn't give one comparable regional view of consumers, so performance discussions started from different numbers. Data teams had global priorities, operations needed a regional view, and nobody owned the gap between them, so I took it on.
 - Problem: The dashboard had to be trusted. Every metric had to tie back to finance and business-review definitions, refresh reliably, and be maintainable by one person.
 - What I did:
   - Write the source of truth: Wrote about 19 governed SQL queries (Presto/Hive, window functions, grouping sets, chunked backfills) covering active eaters, trips per user, lifecycle, membership, promotions and finance, all reviewed through pull requests.
   - Ship it, then iterate: Built the app, daily job and validation checks with Claude Code as a pair. It went from mock-up to live on real data in about four weeks, followed by about 120 pull requests of improvements.
-  - Reconcile before you publish: Checked numbers against finance tables, the business-review sheets and a peer team's metric catalogue, fixed our own queries, and flagged upstream issues to their owners until settled months tied to finance reporting.
+  - Reconcile before you publish: Set standard cuts by market and customer group, so numbers still matched when split. Checked numbers against finance tables, the business-review sheets and a peer team's metric catalogue, fixed our own queries, and flagged upstream issues to their owners until settled months tied to finance reporting.
   - Automate the commentary: Added an AI-drafted weekly commentary section at the regional operations head's request, with a human check before it's shared.
 - Artifacts: Live dashboard, governed query library, validation checks, metric definitions and weekly commentary.
-- Outcome (launched): Launched to 21 regional leaders and market leads, with 20 users in the first five weeks and 70% coming back. Its cohort data fed the regional capital-allocation review. It aims to be the business-review reference, but no forum is confirmed to run on it yet.
+- Outcome (launched): Launched to 21 regional leaders and market leads, with 20 users in the first five weeks and 70% coming back. Its cohort data fed the regional capital-allocation review, and it gave later pricing and promotion analysis one baseline (C81). It aims to be the business-review reference, but no forum is confirmed to run on it yet.
 - What I learned: With AI as a pair, one person can build and maintain production-grade analytics, but only if every number is reconciled to a second source before anyone sees it.
 - Related: C47, C81, C82
 
 ## C02 — Rebuilding the ANZ market-intelligence report and tracking
 - Rank: 6
-- Part of the story: Responding to rivals without overspending (https://prakharsingh.com/work/cases/rivals/#c02)
 - Period: 2023-08 to 2026-05
 - Role: Uber Eats · ANZ Strategy & Planning
 - Markets: Australia, New Zealand
@@ -245,30 +252,29 @@
 
 ## C45 — Responding proportionately to a global fast-food chain's $0.99 delivery promotion
 - Rank: 8
-- Part of the story: Responding to rivals without overspending (https://prakharsingh.com/work/cases/rivals/#c45)
+- Part of the story: Partner and rival: answering 99 cent delivery (https://prakharsingh.com/work/cases/rivals/#c45)
 - Period: 2026-03 to 2026-05
 - Role: Uber Eats · ANZ Strategy & Planning
 - Markets: Australia
 - Tags: Uber · ANZ · Marketplace · Subscriptions & loyalty · Analysis · Measurement · Strategy
 - Relevant to: Strategy & Ops, Growth & Monetization, BizOps
-- Skills: cohort segmentation, scenario framing, monitoring design, targeting
+- Skills: partner economics, cohort segmentation, scenario framing, monitoring design, cross-functional influence
 - Tools: SQL (Presto/Hive), experiment design (control and placebo groups)
-- Headline: Co-wrote the response to a global fast-food chain's $0.99 delivery promotion in Australia: segmented exposed customers, recommended a targeted membership trial over a broad fee cut, and set trigger-based monitoring.
-- Context: A global fast-food chain launched a $0.99 delivery fee on its own channel in 2026, and leaders wanted to know how exposed Uber Eats customers were and how hard to respond.
+- Headline: Co-wrote the response to a global fast-food chain's $0.99 delivery promotion in Australia: modelled the offer from the chain's side, protected the customers at risk, held a broad fee cut behind a trigger, and made the partnership case to the global team.
+- Context: A global fast-food chain that also sells on Uber Eats launched a $0.99 delivery fee on its own channel in 2026. Leaders wanted to know how exposed Uber Eats customers were and how hard to respond to a rival who is also a key partner.
 - Problem: Tell real competitive pressure apart from normal ups and downs, and avoid an expensive broad response that the evidence didn't justify.
 - What I did:
-  - Find who is exposed: Segmented customers by membership, loyalty to the chain and Uber Eats order frequency to find which groups were most at risk.
-  - Target instead of blanket: Recommended a 6-month Uber One trial for high-loyalty, high-frequency non-members rather than a broad $0 delivery fee.
-  - Set trigger points: Built monitoring with control and placebo groups, and held the broad fee cut behind a clear trigger instead of launching it pre-emptively.
-  - Write it for the GM: Co-wrote the response deck for the country GM with the account team for that chain.
+  - See it from the chain's side: Modelled what the offer cost the chain. It could sustain the promotion for a long time, so we ruled out a price war.
+  - Protect the few at risk: Segmented customers by membership, loyalty to the chain and Uber Eats order frequency to find who was most at risk, then recommended a 6-month Uber One trial for high-loyalty, high-frequency non-members rather than a broad $0 delivery fee.
+  - Hold the big cut back: Built monitoring with control and placebo groups, and held the broad fee cut behind a clear trigger instead of launching it pre-emptively.
+  - Argue for shared incentives: Co-wrote the response deck for the country GM with the account team for that chain, and made the case to the global team in partnership talks: deliver for the chain's own app too, so both sides want the same thing.
 - Artifacts: Customer segmentation, scenario model, monitoring plan with triggers, leadership deck.
-- Outcome (launched): The targeted trial went live, the trigger-based monitoring ran as designed, and the broad fee cut was never needed.
+- Outcome (launched): The targeted trial went live, the trigger-based monitoring ran as designed, and the broad fee cut was never needed. In November 2026 the chain and Uber announced a wider partnership, negotiated by a global team, with Uber delivering most orders from the chain's own app in markets including Australia.
 - What I learned: A credible response doesn't have to be immediate or broad. Uptake of the trial came in far below the full-uptake assumption in my cost model, so I now model opt-in explicitly.
 - Related: C23, C07
 
 ## C28 — Consolidating regional membership priorities for annual planning
 - Rank: 9
-- Part of the story: Setting membership priorities across five APAC markets (https://prakharsingh.com/work/cases/apac-membership/#c28)
 - Period: 2026-06 to 2026-09
 - Role: Uber · APAC Consumer Strategy
 - Markets: Multi-market
@@ -289,7 +295,6 @@
 
 ## C30 — Modelling the economics of a tiered membership and member benefits
 - Rank: 10
-- Part of the story: Setting membership priorities across five APAC markets (https://prakharsingh.com/work/cases/apac-membership/#c30)
 - Period: 2026-06 to 2026-10
 - Role: Uber · APAC Consumer Strategy
 - Markets: Multi-market
@@ -381,7 +386,6 @@
 
 ## C22 — Bringing AI into market-intelligence reporting
 - Rank: 14
-- Part of the story: Building production analytics alone, with AI (https://prakharsingh.com/work/cases/analytics-with-ai/#c22)
 - Period: 2024-10 to 2026-05
 - Role: Uber Eats · ANZ Strategy & Planning
 - Markets: Australia, New Zealand
@@ -404,6 +408,7 @@
 
 ## C81 — Diagnosing consumer pricing and promotion effectiveness across APAC
 - Rank: 15
+- Part of the story: Settling the numbers: one view, built with AI (https://prakharsingh.com/work/cases/analytics-with-ai/#c81)
 - Period: 2026-10 to present
 - Role: Uber · APAC Consumer Strategy
 - Markets: Multi-market
@@ -411,7 +416,7 @@
 - Relevant to: Growth & Monetization, Strategy & Ops, BizOps
 - Skills: pricing analysis, promotion effectiveness, cohort strategy, scenario simulation, executive storytelling
 - Tools: SQL (Presto/Hive), Claude Code, React/TypeScript
-- Headline: Led a set of hands-on pricing and promotion diagnostics across five APAC markets: what drives active eaters and frequency, whether fee changes hurt growth, and whether promo spend reaches the intended customers.
+- Headline: Led a set of hands-on pricing and promotion diagnostics across five APAC markets, built on one consumer dashboard. The work changed who gets promotions, which ones run and their limits, and freed up millions of dollars in promotions.
 - Context: Regional leadership asked what was holding back active eaters and trips per user, and whether fees and promotions were working as intended.
 - Problem: Fee and promo decisions are owned by pricing and market teams, so the work had to inform them without duplicating their analyses. Pricing effects are also confounded by the wider economy and overlapping changes.
 - What I did:
@@ -420,13 +425,12 @@
   - Follow the promo money: Compared where fee and promotion spend actually goes by customer cohort against the global strategy's intent, and built a start-of-month promotion spend workbook for regional leadership.
   - Propose a cohort plan: Built a margin-neutral lever simulator for one market and a cohort-level fee and promotion plan (10 cohorts, 15 months, interactive explorer) for market teams to react to.
 - Artifacts: Executive briefs, a pricing-impact review, a lever simulator, a cohort plan explorer and a promotion spend workbook.
-- Outcome (in progress): In progress: the analyses feed the market teams' monthly pricing and promotion reviews and next year's plans, but no pricing decision is traced to them yet.
+- Outcome (adopted): The analyses changed who gets promotions, which promotions run and the limits on each, across APAC. That freed up millions of dollars in promotions to use elsewhere. Market teams own those decisions. The work also feeds their monthly pricing and promotion reviews and next year's plans.
 - What I learned: In a coordination role, the fastest path to impact is pre-wiring the decision owners and filling their gaps, not publishing a parallel answer.
 - Related: C80, C82, C83
 
 ## C83 — An executive-ready analysis playbook and AI deck-quality guide
 - Rank: 16
-- Part of the story: Building production analytics alone, with AI (https://prakharsingh.com/work/cases/analytics-with-ai/#c83)
 - Period: 2026-10 to 2026-11
 - Role: Uber · APAC Consumer Strategy
 - Markets: Multi-market
@@ -470,7 +474,6 @@
 
 ## C01 — Running the consumer satisfaction program and rationalising research vendors
 - Rank: 18
-- Part of the story: Responding to rivals without overspending (https://prakharsingh.com/work/cases/rivals/#c01)
 - Period: 2023-08 to 2025-05
 - Role: Uber Eats · ANZ Strategy & Planning
 - Markets: Australia, New Zealand
@@ -579,7 +582,6 @@
 
 ## C39 — Coordinating which APAC markets join global membership features and tests
 - Rank: 23
-- Part of the story: Setting membership priorities across five APAC markets (https://prakharsingh.com/work/cases/apac-membership/#c39)
 - Period: 2026-06 to 2026-10
 - Role: Uber · APAC Consumer Strategy
 - Markets: Multi-market
@@ -643,6 +645,7 @@
 
 ## C82 — Consumer inputs to regional planning, capital allocation and geo strategy
 - Rank: 26
+- Part of the story: Settling the numbers: one view, built with AI (https://prakharsingh.com/work/cases/analytics-with-ai/#c82)
 - Period: 2026-10 to present
 - Role: Uber · APAC Consumer Strategy
 - Markets: Multi-market

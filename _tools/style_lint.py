@@ -47,6 +47,9 @@ LIMITS = {
     "title": 8,      # card titles
     "line": 15,      # card lines, taglines, outcomes, ledes
     "figure": 3,     # the three results under an open hill on the home page
+    "hook": 20,      # a Work story's opening line
+    "question": 15,  # the question under it
+    "strength": 3,   # the strength a story step shows
 }
 
 problems = []
@@ -253,7 +256,8 @@ def check_card_lengths():
     rules = {
         "_data/home.yml": [(r"\.hero_role$", "title"), (r"\.(building|about)_title$", "title"), (r"\.building\[\d+\]\.title$", "title"),
                            (r"\.about_chapters\[\d+\]\.(title|line)$", "line")],
-        "_data/work_featured.yml": [(r"^\[\d+\]\.title$", "title"), (r"^\[\d+\]\.(line|also)$", "line"), (r"^\[\d+\]\.proof\[\d+\]\.text$", "line"), (r"^\[\d+\]\.proof\[\d+\]\.figure$", "figure")],
+        "_data/work_featured.yml": [(r"^\[\d+\]\.title$", "title"), (r"^\[\d+\]\.(line|also)$", "line"), (r"^\[\d+\]\.proof\[\d+\]\.text$", "line"), (r"^\[\d+\]\.proof\[\d+\]\.figure$", "figure"),
+                                     (r"^\[\d+\]\.hook$", "hook"), (r"^\[\d+\]\.question$", "question"), (r"\.strength$", "strength")],
         "_data/ai_experiments.yml": [(r"\.tagline$", "line")],
         "_data/ai_groups.yml": [(r"\.intro$", "line")],
     }
@@ -265,12 +269,23 @@ def check_card_lengths():
             for pat, kind in checks:
                 if re.search(pat, p) and len(words(v)) > LIMITS[kind]:
                     report(rel, 0, f"{p} is {len(words(v))} words, limit {LIMITS[kind]}: {v[:60]!r}")
-    # Work stories: each says what I owned and what changed, so a shared result stays fair.
+    # Work stories: each says what I owned and what changed, so a shared result stays fair. A story with a
+    # `hook` is told through its tension: a question, four steps with a strength each, public links and a picture.
+    scenes = open(os.path.join(ROOT, "_includes/story-scene.html")).read()
     for s in yaml.safe_load(open(os.path.join(ROOT, "_data/work_featured.yml"))):
-        for k in ("slug", "cases", "title", "meta", "skills", "line", "also", "stat", "stat_label", "chart", "markets", "part", "steps", "results", "proof"):
+        steps = s.get("steps") or []
+        for k in ("slug", "cases", "title", "meta", "line", "stat", "stat_label", "chart", "markets", "part", "steps", "results", "proof") + \
+                (("question", "record") if s.get("hook") else ("skills", "also")):
             if not s.get(k):
                 report("_data/work_featured.yml", 0, f"{s.get('title')!r}: story has no `{k}`")
-        if not 3 <= len(s.get("steps") or []) <= 4:
+        if s.get("hook"):
+            if len(steps) != 4 or not all(st.get(k) for st in steps for k in ("ask", "label", "text", "strength")):
+                report("_data/work_featured.yml", 0, f"{s.get('title')!r}: a story with a hook has 4 steps, each with ask, label, text and strength")
+            if not all((s.get("record") or {}).get(k) for k in ("label", "text")):
+                report("_data/work_featured.yml", 0, f"{s.get('title')!r}: `record` needs a label and text")
+            if f'when "{s.get("slug")}"' not in scenes:
+                report("_data/work_featured.yml", 0, f"{s.get('title')!r}: no picture (draw it in _tools/illustrations/story_scenes.py)")
+        elif not 3 <= len(steps) <= 4:
             report("_data/work_featured.yml", 0, f"{s.get('title')!r}: a story has 3 or 4 steps")
         if len(s.get("proof") or []) != 3:
             report("_data/work_featured.yml", 0, f"{s.get('title')!r}: a story has 3 `proof` results")
@@ -306,9 +321,11 @@ def check_landscape():
             report("index.html", 0, f"no linked heading for '{key}': start its section with {{% include section-way.html key=\"{key}\" %}}")
     sys.path.insert(0, os.path.join(ROOT, "_tools/illustrations"))
     import landscape
-    for name, text in landscape.drawings().items():
-        if open(os.path.join(ROOT, "_includes", name)).read() != text:
-            report("_includes/" + name, 0, "differs from its drawing: edit _tools/illustrations/landscape.py and rerun it")
+    import story_scenes
+    for tool in (landscape, story_scenes):
+        for name, text in tool.drawings().items():
+            if open(os.path.join(ROOT, "_includes", name)).read() != text:
+                report("_includes/" + name, 0, f"differs from its drawing: edit _tools/illustrations/{tool.__name__}.py and rerun it")
 
 
 # ---- Motion ----------------------------------------------------------------------------------

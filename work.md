@@ -4,7 +4,7 @@ title: Work
 permalink: /work/
 width: home
 image: /assets/og/work.jpg
-description: "Strategy and operations work at Uber and NRI: regional growth, funded plans, measured responses to rivals, AI-built analytics and a launch."
+description: "Strategy and operations work at Uber and NRI: regional growth, answering a rival, AI-built analytics, a first price rise and a launch."
 ---
 {%- assign stories = site.data.work_featured -%}
 {%- assign cv = '/assets/cv/Prakhar%20Singh%20-%20Redacted%20CV%20for%20Website%20-%20Nov%202026.pdf?v=2' | relative_url -%}
@@ -32,11 +32,18 @@ description: "Strategy and operations work at Uber and NRI: regional growth, fun
     {% include stat-band.html value=s.stat label=s.stat_label chart=s.chart from=s.chart_opts.from to=s.chart_opts.to count=s.chart_opts.count on=s.chart_opts.on %}
     <div class="story-body">
       <span class="eyebrow">{{ s.meta }}</span>
-      <h2><a class="card-link" href="{{ '/work/cases/' | append: s.slug | append: '/' | relative_url }}">{{ s.title }}</a></h2>
+      <h2><a class="card-link" href="{{ '/work/cases/' | append: s.slug | append: '/' | relative_url }}">{{ s.hook | default: s.title }}</a></h2>
+      {%- if s.question %}
+      <p class="story-ask">{{ s.question }}</p>
+      {%- endif %}
       <p>{{ s.line }}</p>
+      {%- if s.also %}
       <p>{{ s.also }}</p>
+      {%- endif %}
       <p class="story-part"><strong>My part</strong> {{ s.part }}</p>
-      <p class="story-skills">{{ s.skills | join: " · " }}</p>
+      {%- assign strengths = s.steps | map: "strength" %}
+      {%- assign skills = s.skills | default: strengths %}
+      <p class="story-skills">{% for k in skills %}<span>{{ k }}{% unless forloop.last %} ·{% endunless %}</span> {% endfor %}</p>
       <span class="card-arrow">Read the story {% include icon.html name="arrow" %}</span>
     </div>
   </article>

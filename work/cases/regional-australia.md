@@ -10,8 +10,8 @@ stat: "+24 pts"
 stat_label: "regional category position in a year"
 chart: "milestones"
 chart_count: "6"
-next_url: /work/cases/apac-membership/
-next_title: "Setting membership priorities across five APAC markets"
+next_url: /work/cases/rivals/
+next_title: "Partner and rival: answering 99 cent delivery"
 skills: "Decide, Plan, Deliver"
 markets: "Australia, New Zealand"
 part: "I led the strategy workstream in a seven-function program, wrote the exit playbook and ran governance across six functions. Results are shared across the teams."

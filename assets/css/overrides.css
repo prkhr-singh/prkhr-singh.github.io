@@ -360,21 +360,24 @@ html:not(.js) .gallery-item[hidden] { display: list-item; }
 /* Work stories (Dec 2026): one wide card each, all the same, in rank order. */
 .stories { display: grid; gap: 1rem; margin: 0 0 clamp(2rem, 5vw, 3rem); }
 .story-body { display: flex; flex-direction: column; flex: 1; }
-.story .stat-value { white-space: nowrap; }
 .story h2 { font-size: var(--fs-lead); line-height: 1.25; margin: 0 0 .5rem; }
 .story .story-body p { font-size: var(--fs-small); line-height: 1.5; margin: 0 0 .5rem; }
+.story .story-body .story-ask { font-size: var(--fs-body); line-height: 1.35; }
 .story .story-part { padding-top: .75rem; margin-top: .25rem; border-top: 1px solid var(--line); }
 .story .story-part strong { color: var(--text); }
 .story .story-skills { color: var(--faint); }
+.story-skills span { white-space: nowrap; }
 @media (min-width: 701px) {
   .story { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); padding: 0; }
   .story .stat-band { margin: 0; padding: 1.5rem; min-height: 11rem; flex-direction: column; align-items: flex-start; justify-content: space-between; }
+  .story .stat-value { white-space: nowrap; }
   .story .stat-label { max-width: 16rem; }
   .story .stat-chart { flex: none; align-self: flex-end; width: 70%; }
   .story .story-body { padding: 1.5rem; }
   .story h2 { font-size: var(--fs-h2); line-height: 1.2; }
   .story .story-body p { font-size: var(--fs-body); }
   .story .story-body :is(.story-part, .story-skills) { font-size: var(--fs-small); }
+  .story .story-body .story-ask { font-size: var(--fs-lead); }
 }
 @media (min-width: 1101px) {
   .story .stat-chart text { font-size: 6px; } /* style-ok: SVG drawing units, shown at about 13px because the chart is scaled up here */
@@ -443,7 +446,69 @@ html:not(.js) .gallery-item[hidden] { display: list-item; }
 /* Fitness: the week at a glance under the hero poster */
 .fitness-week { margin: 2rem 0 0; }
 
-/* Work story pages (/work/cases/<slug>/): the result band is the hero */
+/* A Work story told through its tension (Dec 2026, _includes/story-head.html): the opening line in the sky,
+   the result as the sun, four steps in the ground under their landmarks. The scene is drawn 1104 by 462 units
+   for the page's full width, so its parts are placed in shares of that. */
+.story-head, .story-ground, .story-record, .story-mine { width: 100vw; margin-left: calc(50% - 50vw); }
+.story-head { overflow: clip; background: var(--sky); }
+.story-sky { position: relative; display: grid; min-height: calc(min(100vw - 2 * var(--gutter), var(--page-width)) * .4185); }
+.story-say { position: relative; z-index: 1; width: 69%; padding: 1.5rem 0 calc(min(100vw, var(--page-width)) * .13); }
+.story-say h1 { margin: .75rem 0 0; }
+.story-ask { margin: 1rem 0 0; color: var(--accent); font-family: var(--serif); font-size: var(--fs-h3); line-height: 1.3; text-wrap: balance; }
+.story-scene { position: absolute; left: 0; bottom: 0; width: 100%; aspect-ratio: 1104 / 462; }
+.scene { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.hill-far { fill: var(--land-1); }
+.hill-mid { fill: var(--land-2); }
+.hill-near, .scene-things { fill: var(--land-6); }
+.scene-sun, .scene-things .egg { fill: var(--sun); }
+.scene-path path { fill: none; stroke: var(--sun); stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
+path.scene-path { fill: none; stroke: var(--sun); stroke-width: 4.5; stroke-linecap: round; }
+.scene-path circle { fill: var(--sun); stroke: var(--land-6); stroke-width: 4; }
+.story-sun { position: absolute; left: 73.9%; top: 7.8%; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 25.7%; height: 61.5%; margin: 0; padding: 0 2.5% 1.5%; color: var(--on-sun); font-size: var(--fs-small); line-height: 1.35; text-align: center; text-wrap: balance; }
+.story-sun strong { margin-bottom: .5rem; font-family: var(--serif); font-size: var(--fs-h1); line-height: 1; letter-spacing: -0.02em; }
+.story-ground { background: var(--land-6); color: var(--on-deep); }
+.story-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 4.35%; padding-top: 1.5rem; padding-bottom: 2rem; list-style: none; }
+.story-steps li { display: grid; grid-row: span 4; grid-template-rows: subgrid; align-content: start; margin: 0; }
+.story-steps .eyebrow { color: var(--sun); }
+.story-steps h2 { margin: .5rem 0; color: inherit; font-size: var(--fs-h3); }
+.story-steps p { margin: 0 0 1rem; color: var(--on-deep-muted); line-height: 1.5; }
+.story-steps strong { padding-top: .75rem; border-top: 1px solid color-mix(in srgb, var(--on-deep) 28%, transparent); font-size: var(--fs-small); }
+.scene-part { display: none; }
+.story-record { background: var(--land-1); }
+.story-record .container { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3.35fr); gap: 0 4.35%; align-items: baseline; padding-top: 1.5rem; padding-bottom: 1.5rem; }
+.story-record h2 { margin: 0; font-size: var(--fs-h3); }
+.story-record p { max-width: 52rem; margin: 0; }
+.story-record a { color: inherit; text-decoration-color: currentColor; }
+.story-mine { margin-bottom: 3rem; background: var(--land-7); color: var(--on-deep-muted); font-size: var(--fs-small); }
+.story-mine .container { display: block; padding-top: 1rem; padding-bottom: 1rem; }
+.story-mine strong { margin-right: .5rem; color: var(--on-deep); }
+.story-ground :focus-visible { outline-color: var(--sun); }
+@media (max-width: 1100px) {
+  .story-say .story-ask { max-width: 24rem; }   /* two short lines, clear of the hills */
+  .story-sun strong { font-size: var(--fs-h2); }
+}
+@media (max-width: 820px) {
+  .story-sky { display: block; min-height: 0; }
+  .story-say { width: auto; padding: 1rem 0 0; }
+  .story-say .story-ask { max-width: none; }
+  .story-scene { position: relative; left: calc(100% - 50rem); width: 50rem; }
+  .story-scene .scene-things, .story-scene .scene-path circle { display: none; }
+  .story-sun strong { font-size: var(--fs-h1); }
+  .story-steps { display: block; padding-top: .5rem; }
+  .story-steps li { display: block; padding-bottom: 2rem; }
+  .story-steps li:last-child { padding-bottom: 0; }
+  .story-steps strong { display: block; }
+  .scene-part { display: block; width: 100%; height: 8rem; margin-bottom: 1rem; border-radius: var(--radius-sm); background: var(--sky); }
+  .story-record .container { display: block; }
+  .story-record h2 { margin-bottom: .5rem; }
+}
+@media print {
+  .story-scene .scene, .scene-part { display: none; }
+  .story-scene, .story-sun { position: static; width: auto; aspect-ratio: auto; align-items: start; text-align: left; }
+  .story-head, .story-ground, .story-record, .story-mine { width: auto; margin-left: 0; background: none; color: inherit; }
+}
+
+/* Work story pages (/work/cases/<slug>/): the result band is the hero of the older ones */
 .case-band { --pad: 1.5rem; margin: 0 0 1.5rem; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
 .case-band .stat-band { min-height: 11rem; margin: 0; padding: 1.5rem var(--pad); }
 .case-band .stat-chart { flex-basis: 10rem; }

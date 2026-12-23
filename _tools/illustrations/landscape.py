@@ -18,8 +18,9 @@ W = 1440
 
 
 class Ridge:
-    def __init__(self, points):
-        self.p = [(x * W, y) for x, y in points]
+    def __init__(self, points, width=W):
+        self.w = width
+        self.p = [(x * width, y) for x, y in points]
         p = self.p
         self.m = []                                    # slope at each point
         for i in range(len(p)):
@@ -28,7 +29,7 @@ class Ridge:
 
     def y(self, share):
         """Height of the line at a share of the width."""
-        x = share * W
+        x = share * self.w
         i = min(max(bisect.bisect_right([a for a, _ in self.p], x) - 1, 0), len(self.p) - 2)
         (x0, y0), (x1, y1) = self.p[i], self.p[i + 1]
         h = x1 - x0
@@ -63,13 +64,14 @@ RICKSHAW = ('<path fill-rule="evenodd" d="M-46-10V-52Q-46-64-34-64H14Q24-64 30-5
 SWAP = ('<path fill-rule="evenodd" d="M-24 0V-76H24V0ZM-16-68V-52H-3V-68ZM3-68V-52H16V-68ZM-16-46V-30H-3V-46ZM3-46V-30H16V-46Z"/>')
 TENT = '<path fill-rule="evenodd" d="M-40 0-3-54-8-61-3-64 0-59 3-64 8-61 3-54 40 0ZM-9 0H9L0-26Z"/>'
 
-
-def flag(h):
-    return f'<path d="M-1.5 0V-{h}H1.5V0Z"/><path d="M1-{h} 26-{h - 8} 1-{h - 16}Z"/>'
+# A goose facing right, with its egg behind it (.egg takes its own colour where a drawing wants one)
+GOOSE = ('<path d="M-66-52C-50-50-36-56-18-56C0-56 12-50 20-46C26-56 20-70 22-84C24-98 42-102 50-90L66-84 49-80C40-80 36-76 38-66'
+         'C42-48 46-28 28-16C12-6-20-6-38-18C-52-28-60-40-66-52Z"/><path d="M-6-14H-2V-2H6V1H-6ZM10-14H14V-2H22V1H10Z"/>'
+         '<ellipse class="egg" cx="-66" cy="-13" rx="11" ry="14.5"/>')
 
 
 def stand(ridge, share, scale, shape, sink=3, dy=0):
-    return f'<g transform="translate({share * W:.0f} {ridge.y(share) + sink + dy:.1f}) scale({scale})">{shape}</g>'
+    return f'<g transform="translate({share * ridge.w:.0f} {ridge.y(share) + sink + dy:.1f}) scale({scale})">{shape}</g>'
 
 
 # ---- Home: one ridge per layer --------------------------------------------------------------
@@ -89,12 +91,12 @@ ON_HOME = {
     "land-1": (stand(r["land-1"], .12, .8, TREE) + stand(r["land-1"], .15, .6, TREE) + stand(r["land-1"], .39, .7, TREE)
                + '<g class="land-town">' + stand(r["land-1"], .53, 1, WINDPUMP) + stand(r["land-1"], .497, .72, HOUSE)
                + stand(r["land-1"], .446, .6, HOUSE) + stand(r["land-1"], .472, .8, TREE) + "</g>"),
-    # Five markets
-    "land-2": "".join(stand(r["land-2"], .30 + k * .024, 1, flag(62 - abs(k - 2) * 5)) for k in range(5)),
     # Which way to respond
-    "land-3": stand(r["land-3"], .62, 1.1, SIGN) + stand(r["land-3"], .19, .9, TREE) + stand(r["land-3"], .215, .7, TREE),
+    "land-2": stand(r["land-2"], .35, 1.1, SIGN) + stand(r["land-2"], .31, .9, TREE) + stand(r["land-2"], .288, .7, TREE),
     # Watching five markets from one place
-    "land-4": stand(r["land-4"], .66, 1.1, DOME) + stand(r["land-4"], .615, .8, TREE),
+    "land-3": stand(r["land-3"], .64, 1.1, DOME) + stand(r["land-3"], .595, .8, TREE),
+    # The goose that lays golden eggs: a success nobody wanted to break
+    "land-4": stand(r["land-4"], .65, .9, GOOSE),
     # Battery swapping: the three-wheeler and its station
     "land-5": stand(r["land-5"], .5, 1, RICKSHAW) + stand(r["land-5"], .555, .9, SWAP),
 }
