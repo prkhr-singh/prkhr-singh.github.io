@@ -28,15 +28,15 @@ const CARDS = [
   { out: 'mercor', from: '/ai/', poster: 'rubric', hue: 'ai', eyebrow: 'Building', title: 'Mercor rubrics bootcamp', line: 'Notes on how AI gets graded.' },
 ];
 
-// One card per Work story, with its picture or its result band (work/cases/*.md front matter). Forwarding pages have no band.
+// One card per Work story, with its picture (work/cases/*.md front matter). Forwarding pages have no result.
 const CASES_DIR = path.join(__dirname, '..', '..', 'work', 'cases');
 if (fs.existsSync(CASES_DIR)) {
   for (const f of fs.readdirSync(CASES_DIR).filter(f => f.endsWith('.md')).sort()) {
     const fm = fs.readFileSync(path.join(CASES_DIR, f), 'utf8').split('---')[1];
     const get = k => { const m = fm.match(new RegExp('^' + k + ': (.*)$', 'm')); return m ? m[1].replace(/^"|"$/g, '') : ''; };
     if (!get('stat')) continue;
-    // A story told through its tension opens with its picture, so its card is the top of its page.
-    CARDS.push({ out: 'case-' + f.replace('.md', ''), from: get('permalink'), band: !get('story'), story: !!get('story'), eyebrow: get('eyebrow').replace(/^Work · /, 'Work · '), title: get('title'), line: get('lede') });
+    // A story opens with its picture, so its card is the top of its page.
+    CARDS.push({ out: 'case-' + f.replace('.md', ''), from: get('permalink'), story: true, eyebrow: get('eyebrow').replace(/^Work · /, 'Work · '), title: get('title'), line: get('lede') });
   }
 }
 
@@ -53,11 +53,6 @@ const CSS = `
   .og-art { width: 540px; height: 260px; border-radius: 22px; overflow: hidden; border: 1px solid var(--line); background: var(--art-paper); position: relative; }
   .og-art .card-art { position: absolute; inset: 0; height: 100% !important; margin: 0; border: 0; }
   .og-art .card-art svg { width: 100%; height: 100%; }
-  .og-band { position: absolute; inset: 0; display: flex; }
-  .og-band .stat-band { --pad: 32px; flex: 1; margin: 0; padding: 32px; min-height: 0; }
-  .og-band .stat-value { font-size: 72px; }
-  .og-band .stat-label { font-size: 20px; }
-  .og-band .stat-chart { flex-basis: 200px; }
   .og-art > img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .og.is-home { grid-template-columns: 1fr 400px; gap: 40px; align-items: start; padding-top: 64px; overflow: hidden; }
   .og.is-home .og-eyebrow { margin: 0; text-transform: none; letter-spacing: 0; font-weight: 400; font-size: 23px; }
@@ -90,7 +85,6 @@ const CSS = `
       let art = '';
       if (c.portrait) art = `<img src="/assets/portrait.jpg" alt="">`;
       else if (c.story) art = '';
-      else if (c.band) { const b = document.querySelector('.case-band .stat-band').cloneNode(true); b.classList.remove('is-armed'); art = `<div class="og-band">${b.outerHTML}</div>`; }
       else if (c.photo) { const im = document.querySelector(c.photo); art = `<img src="${im.currentSrc || im.src}" alt="">`; }
       else {
         const svg = document.querySelector(`svg[data-motion="${c.poster}"]`);

@@ -133,12 +133,12 @@
     "Consulting"
    ],
    "headline": "Led the strategy workstream for a seven-function program to grow Uber Eats in underserved regional Australia and New Zealand. The country GM approved the plan and regional category position rose about 24 points in a year.",
-   "trigger": "Growth was uneven, and regional areas lagged metro on restaurant choice and competitive position.",
-   "problem": "Turn a broad 'grow regional' ambition into a ranked city list with entry rules that five teams could act on, without reducing it to one number, and keep it current as the market changed.",
+   "trigger": "Growth was uneven, and regional areas lagged metro on restaurant choice and competitive position. In the United States, a rival had built its lead from the suburbs, and Uber Eats didn't want a repeat here.",
+   "problem": "Turn a broad 'grow regional' ambition into a ranked city list with entry rules that five teams could act on, without losing ground in the big cities or reducing it to one number, and keep it current as the market changed.",
    "what_i_did": [
     {
      "summary": "Set the entry rules",
-     "detail": "Designed city-prioritisation criteria combining merchant coverage, trip potential and competitive position, then applied them to about 30 priority cities and 34 second-tier cities in Australia, and 12 priority cities in New Zealand."
+     "detail": "Sorted places by what it takes to bring in restaurants, customers and couriers. Designed city-prioritisation criteria combining merchant coverage, trip potential and competitive position, then applied them to about 30 priority cities and 34 second-tier cities in Australia, and 12 priority cities in New Zealand."
     },
     {
      "summary": "Re-plan when the market moves",
@@ -149,8 +149,8 @@
      "detail": "Matched each city tier to specific levers (sales coverage, consumer offers, delivery reliability and speed standards), so each team knew what it owned."
     },
     {
-     "summary": "Run one shared tracker",
-     "detail": "Wrote the fortnightly working-group pack for Acquisition, Consumer, Marketplace, Marketing and Merchant Ops, and built the city-level tracker the group worked from."
+     "summary": "Bring seven functions onto one plan",
+     "detail": "Each team had its own targets, so I put them on one plan and one tracker. Wrote the fortnightly working-group pack for Acquisition, Consumer, Marketplace, Marketing and Merchant Ops, and built the city-level tracker the group worked from."
     }
    ],
    "artifacts": "Prioritisation framework, revised annual plan, project plan, city and area tracker, working-group packs.",
@@ -225,7 +225,7 @@
     }
    ],
    "artifacts": "Response playbook, drill materials, dated response tracker, summary decks, look-back review.",
-   "outcome": "Uber Eats captured the large majority of the share Menulog left. Regional Australia category position rose about 11 percentage points in five weeks, and weekly first-time restaurants, customers and couriers rose 30–50% (shared results across six functions).",
+   "outcome": "Uber Eats captured the large majority of the share Menulog left. Regional Australia category position rose about 11 percentage points in five weeks, and weekly first-time restaurants, customers and couriers rose 30–50% (shared results across six functions). Uber's corporate development team led the public deal that sent Menulog's customers to Uber Eats, drawing on what we knew about Menulog on the ground.",
    "outcome_status": "launched",
    "learning": "The response was fast because the decisions were made before the event. A disciplined tracker and an honest look-back turn one-off firefighting into a reusable playbook.",
    "related": [
@@ -828,25 +828,25 @@
     "Strategy & Ops",
     "Growth & Monetization"
    ],
-   "headline": "Built the India market-entry strategy for a Japan-based multinational's EV battery-swapping business, from consumer surveys in 10+ cities to an entry plan for 40+ cities and partnership talks with 50+ firms.",
-   "trigger": "A Japan-based multinational wanted to know whether battery-as-a-service (riders swap or subscribe to batteries instead of buying them) could become a real business in India.",
-   "problem": "The strategy had to tie together demand, customer needs, pricing, operations and partners. A single adoption forecast wasn't enough, and the model hadn't been proven at scale in India.",
+   "headline": "Built the India market-entry strategy for the EV battery-swapping business of a Japan-based multinational in the Fortune Global 100, from consumer surveys in 10+ cities to an entry plan for 40+ cities and partnership talks with 50+ firms.",
+   "trigger": "A Japan-based multinational already made batteries, and wanted to know where they could win in India over the long term.",
+   "problem": "A battery can serve homes, the grid or vehicles, and the choice had to fit the client's strengths. The strategy then had to tie together demand, customer needs, pricing, operations and partners. A single adoption forecast wasn't enough, and the model hadn't been proven at scale in India.",
    "what_i_did": [
     {
+     "summary": "Start from the client's strengths",
+     "detail": "Weighed about 20 uses for the client's battery, from home storage to the grid, by where it had a right to play and win. Chose battery swapping (riders swap or subscribe to batteries instead of buying them), and three-wheelers first, because drivers earn only while they are on the move."
+    },
+    {
      "summary": "Size it city by city",
-     "detail": "Ran consumer research with surveys across 10+ cities, and built market, feasibility and profitability models by customer segment."
+     "detail": "Ran consumer research with surveys across 10+ cities, and built market, feasibility and profitability models by customer segment, down to the trips to start with."
     },
     {
      "summary": "Turn research into choices",
-     "detail": "Compared business-model assumptions and turned them into decisions on target customers, pricing, sales strategy and a phased entry plan covering 40+ cities."
+     "detail": "Compared business-model assumptions and turned them into decisions on target customers, pricing, sales strategy and a phased entry plan covering 40+ cities. Led a two-tier team of consultants through the research, modelling and recommendations."
     },
     {
      "summary": "Line up the partners",
-     "detail": "Facilitated partnership discussions with CXOs of 50+ leading private and public-sector firms to secure the partners the model depended on."
-    },
-    {
-     "summary": "Lead a two-tier team",
-     "detail": "Led a two-tier team of consultants through the research, modelling and recommendation work."
+     "detail": "Facilitated partnership discussions with CXOs of 50+ leading private and public-sector firms, from vehicle makers to metro operators, to secure the partners the model depended on."
     }
    ],
    "artifacts": "Market and city models, survey findings, commercial scenarios, a phased entry plan and a partner pipeline.",
@@ -1492,7 +1492,7 @@
    ],
    "headline": "Ran a six-month battery-swap pilot for electric three-wheelers end to end, leading a five-person PMO across eight domestic and international partners. The pilot enabled the client's business launch.",
    "trigger": "The battery-swapping entry strategy (C50) needed real-world proof. Vehicles, batteries, swap stations and daily operations had to work together on the road before the client committed to launch.",
-   "problem": "The pilot would only teach something useful if readiness, daily operations, problems and partner responsibilities were tracked in one place, across partners with different incentives.",
+   "problem": "The batteries also had to stand up to Indian weather and daily handling. The pilot would only teach something useful if readiness, daily operations, problems and partner responsibilities were tracked in one place, across partners with different incentives.",
    "what_i_did": [
     {
      "summary": "Set up the PMO",

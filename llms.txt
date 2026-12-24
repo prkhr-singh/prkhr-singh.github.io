@@ -60,9 +60,12 @@
 
 ## Selected work, in order of impact
 > Each story leads to one result. The cards behind it are in full below.
-### Winning regional Australia, before and after Menulog left
-- Uber Eats ANZ · 2024–26 · Skills: Decide, Plan, Deliver · Cards: C20, C23, C14, C09, C25
-- My part: I led the strategy workstream in a seven-function program, wrote the exit playbook and ran governance across six functions. Results are shared across the teams.
+### Winning regional Australia without losing the cities
+- Uber Eats ANZ · 2024–26 · Skills: Marketplace strategy, Strategic trade-offs, Cross-functional leadership, Scenario planning · Cards: C20, C23, C14, C09, C25
+- The problem: DoorDash won the suburbs, then America. Uber Eats didn’t want a repeat in Australia. How do you win regional Australia without losing the big cities?
+- What I did: I sorted places by what it takes to bring in restaurants, customers and couriers. Each type got its own plan. Big cities had to hold while the regions grew. We put money where it counted, and cut one long list to 12. Each team had its own targets. I brought seven functions onto one plan and one tracker, and it became a named 2026 priority. Months before Menulog quit, I wrote the response and ran two drills. When it did, six teams were live in 48 hours.
+- On the record: In 2019, DoorDash’s CEO credited the suburbs for its lead in America. In 2026, Uber’s CEO told investors that delivery was growing faster in less dense areas, and pointed to the size of Australia’s. When Menulog closed, it sent its customers to Uber Eats. Uber’s corporate development team led that deal, using what we knew about Menulog on the ground.
+- My part: I led the strategy in a seven-function program, wrote the Menulog response and ran governance across six functions. Results are shared, and include the lift from Menulog’s exit.
 - Results: Regional Australia category position rose about 24 points in a year. That includes the lift from Menulog’s exit. Uber Eats won most of the share Menulog left. Regional category position rose about 11 points in five weeks. Regional trips grew about 50%, and active stores in priority areas about 35%. Weekly first-time customers, restaurants and couriers rose 30–50%. Restaurant choice against the nearest competitor went from parity to about 1.35x.
 - Page: https://prakharsingh.com/work/cases/regional-australia/
 ### Partner and rival: answering 99 cent delivery
@@ -89,15 +92,18 @@
 - My part: With two colleagues, I co-wrote the global playbook for price changes, and we updated it after launch. I owned Japan’s public page, set how we measured the change, and wrote the regional read-out.
 - Results: Members in Taiwan and Japan moved to a new price with no operational incident. Tests built from the playbook caught a plan defect before customers saw it.
 - Page: https://prakharsingh.com/work/cases/apac-membership/
-### Taking battery swapping from strategy to launch
-- NRI Consulting · 2018–23 · Skills: Decide, Deliver · Cards: C51, C50
-- My part: I led a two-tier team of consultants on the strategy, then a five-person project office on the pilot.
+### Battery swapping in India, from strategy to launch
+- NRI Consulting, India · 2018–23 · Skills: Corporate strategy, Customer insight, Partnerships, Pilot delivery · Cards: C51, C50
+- The problem: An electric rickshaw takes hours to charge. A parked rickshaw earns nothing. Of about 20 uses for a battery in India, why bet on this one?
+- What I did: Our client, a Japan-based Fortune Global 100 company, made batteries. We tested about 20 uses against its strengths. Drivers earn only on the move, so three-wheelers came first. We surveyed 10+ cities and sized the best trips. It needed vehicles to fit the battery and places to swap. We met 50+ firms, from vehicle makers to metro operators. Eight partners ran it for six months, through Indian weather and daily handling. We fixed faults as we went.
+- On the record: In December 2022, rickshaw swapping opened at five metro stations in Bengaluru. The same network now lists Delhi and Mumbai too. India’s government drafted a swapping policy that year. It says charging takes at least 3 to 4 hours, and swapping takes minutes.
+- My part: I led a two-tier consulting team on the strategy, then a five-person project office on the pilot.
 - Results: The pilot ran to completion and enabled the client’s business launch in India.
 - Page: https://prakharsingh.com/work/cases/battery-swapping/
 
 ## C20 — Growing Uber Eats in underserved regional areas of Australia and New Zealand
 - Rank: 1
-- Part of the story: Winning regional Australia, before and after Menulog left (https://prakharsingh.com/work/cases/regional-australia/#c20)
+- Part of the story: Winning regional Australia without losing the cities (https://prakharsingh.com/work/cases/regional-australia/#c20)
 - Period: 2024-03 to 2026-05
 - Role: Uber Eats · ANZ Strategy & Planning
 - Markets: Australia, New Zealand
@@ -106,13 +112,13 @@
 - Skills: geo strategy, prioritisation frameworks, working-group leadership, performance tracking
 - Tools: Google Sheets modelling, SQL specification
 - Headline: Led the strategy workstream for a seven-function program to grow Uber Eats in underserved regional Australia and New Zealand. The country GM approved the plan and regional category position rose about 24 points in a year.
-- Context: Growth was uneven, and regional areas lagged metro on restaurant choice and competitive position.
-- Problem: Turn a broad 'grow regional' ambition into a ranked city list with entry rules that five teams could act on, without reducing it to one number, and keep it current as the market changed.
+- Context: Growth was uneven, and regional areas lagged metro on restaurant choice and competitive position. In the United States, a rival had built its lead from the suburbs, and Uber Eats didn't want a repeat here.
+- Problem: Turn a broad 'grow regional' ambition into a ranked city list with entry rules that five teams could act on, without losing ground in the big cities or reducing it to one number, and keep it current as the market changed.
 - What I did:
-  - Set the entry rules: Designed city-prioritisation criteria combining merchant coverage, trip potential and competitive position, then applied them to about 30 priority cities and 34 second-tier cities in Australia, and 12 priority cities in New Zealand.
+  - Set the entry rules: Sorted places by what it takes to bring in restaurants, customers and couriers. Designed city-prioritisation criteria combining merchant coverage, trip potential and competitive position, then applied them to about 30 priority cities and 34 second-tier cities in Australia, and 12 priority cities in New Zealand.
   - Re-plan when the market moves: When Menulog announced its exit in November 2025, widened the plan from 15 to about 30 priority cities to include places where Uber Eats wasn't yet leading, and pushed back on an over-broad New Zealand proposal, narrowing it to 12 cities.
   - Give each tier its levers: Matched each city tier to specific levers (sales coverage, consumer offers, delivery reliability and speed standards), so each team knew what it owned.
-  - Run one shared tracker: Wrote the fortnightly working-group pack for Acquisition, Consumer, Marketplace, Marketing and Merchant Ops, and built the city-level tracker the group worked from.
+  - Bring seven functions onto one plan: Each team had its own targets, so I put them on one plan and one tracker. Wrote the fortnightly working-group pack for Acquisition, Consumer, Marketplace, Marketing and Merchant Ops, and built the city-level tracker the group worked from.
 - Artifacts: Prioritisation framework, revised annual plan, project plan, city and area tracker, working-group packs.
 - Outcome (adopted): The country GM approved the plan in November 2025 and it became a named growth priority in the 2026 annual plan. Regional Australia category position rose about 24 percentage points year on year, regional trips grew about 50%, active stores in priority areas grew about 35%, and restaurant selection against the nearest competitor went from parity to about 1.35x (program results, shared with Acquisition, Consumer and Marketplace, and includes the lift from Menulog's exit). After handover, priority cities kept outgrowing other regional cities on bookings and share (<redacted>).
 - What I learned: Explicit entry criteria and staged decisions keep multi-team investment debates grounded when evidence is incomplete. A plan also needs a trigger for re-planning, not just a start date.
@@ -120,7 +126,7 @@
 
 ## C23 — Preparing for and responding to Menulog's exit from Australia
 - Rank: 2
-- Part of the story: Winning regional Australia, before and after Menulog left (https://prakharsingh.com/work/cases/regional-australia/#c23)
+- Part of the story: Winning regional Australia without losing the cities (https://prakharsingh.com/work/cases/regional-australia/#c23)
 - Period: 2024-08 to 2026-05
 - Role: Uber Eats · ANZ Strategy & Planning
 - Markets: Australia
@@ -137,7 +143,7 @@
   - Run one dated tracker: Kept a dated tracker separating our actions from market changes, with written assumptions, so teams worked from one picture instead of competing stories.
   - Review what really worked: Ran a look-back review across the response to separate what drove the gains from what just happened at the same time.
 - Artifacts: Response playbook, drill materials, dated response tracker, summary decks, look-back review.
-- Outcome (launched): Uber Eats captured the large majority of the share Menulog left. Regional Australia category position rose about 11 percentage points in five weeks, and weekly first-time restaurants, customers and couriers rose 30–50% (shared results across six functions).
+- Outcome (launched): Uber Eats captured the large majority of the share Menulog left. Regional Australia category position rose about 11 percentage points in five weeks, and weekly first-time restaurants, customers and couriers rose 30–50% (shared results across six functions). Uber's corporate development team led the public deal that sent Menulog's customers to Uber Eats, drawing on what we knew about Menulog on the ground.
 - What I learned: The response was fast because the decisions were made before the event. A disciplined tracker and an honest look-back turn one-off firefighting into a reusable playbook.
 - Related: C20, C45, C26
 
@@ -317,7 +323,7 @@
 
 ## C50 — Battery-swapping market entry strategy in India for a Japan-based multinational
 - Rank: 11
-- Part of the story: Taking battery swapping from strategy to launch (https://prakharsingh.com/work/cases/battery-swapping/#c50)
+- Part of the story: Battery swapping in India, from strategy to launch (https://prakharsingh.com/work/cases/battery-swapping/#c50)
 - Period: 2018 to 2023
 - Role: NRI India · Automotive Industry Consulting
 - Markets: India, Southeast Asia
@@ -325,14 +331,14 @@
 - Relevant to: Consulting, Strategy & Ops, Growth & Monetization
 - Skills: market sizing, consumer research, pricing and sales strategy, partnership development, go-to-market planning
 - Tools: Excel modelling
-- Headline: Built the India market-entry strategy for a Japan-based multinational's EV battery-swapping business, from consumer surveys in 10+ cities to an entry plan for 40+ cities and partnership talks with 50+ firms.
-- Context: A Japan-based multinational wanted to know whether battery-as-a-service (riders swap or subscribe to batteries instead of buying them) could become a real business in India.
-- Problem: The strategy had to tie together demand, customer needs, pricing, operations and partners. A single adoption forecast wasn't enough, and the model hadn't been proven at scale in India.
+- Headline: Built the India market-entry strategy for the EV battery-swapping business of a Japan-based multinational in the Fortune Global 100, from consumer surveys in 10+ cities to an entry plan for 40+ cities and partnership talks with 50+ firms.
+- Context: A Japan-based multinational already made batteries, and wanted to know where they could win in India over the long term.
+- Problem: A battery can serve homes, the grid or vehicles, and the choice had to fit the client's strengths. The strategy then had to tie together demand, customer needs, pricing, operations and partners. A single adoption forecast wasn't enough, and the model hadn't been proven at scale in India.
 - What I did:
-  - Size it city by city: Ran consumer research with surveys across 10+ cities, and built market, feasibility and profitability models by customer segment.
-  - Turn research into choices: Compared business-model assumptions and turned them into decisions on target customers, pricing, sales strategy and a phased entry plan covering 40+ cities.
-  - Line up the partners: Facilitated partnership discussions with CXOs of 50+ leading private and public-sector firms to secure the partners the model depended on.
-  - Lead a two-tier team: Led a two-tier team of consultants through the research, modelling and recommendation work.
+  - Start from the client's strengths: Weighed about 20 uses for the client's battery, from home storage to the grid, by where it had a right to play and win. Chose battery swapping (riders swap or subscribe to batteries instead of buying them), and three-wheelers first, because drivers earn only while they are on the move.
+  - Size it city by city: Ran consumer research with surveys across 10+ cities, and built market, feasibility and profitability models by customer segment, down to the trips to start with.
+  - Turn research into choices: Compared business-model assumptions and turned them into decisions on target customers, pricing, sales strategy and a phased entry plan covering 40+ cities. Led a two-tier team of consultants through the research, modelling and recommendations.
+  - Line up the partners: Facilitated partnership discussions with CXOs of 50+ leading private and public-sector firms, from vehicle makers to metro operators, to secure the partners the model depended on.
 - Artifacts: Market and city models, survey findings, commercial scenarios, a phased entry plan and a partner pipeline.
 - Outcome (delivered): Delivered the entry strategy and city roll-out plan, which led into a multi-stakeholder pilot (C51) that enabled the client's launch. The client's projected revenue from the business: <redacted>.
 - What I learned: Test business-model assumptions against how things actually run. A promising technology needs a clear customer use and a believable path to repeat revenue.
@@ -340,7 +346,7 @@
 
 ## C25 — Adopting hexagon-based area clusters as ANZ's planning layer
 - Rank: 12
-- Part of the story: Winning regional Australia, before and after Menulog left (https://prakharsingh.com/work/cases/regional-australia/#c25)
+- Part of the story: Winning regional Australia without losing the cities (https://prakharsingh.com/work/cases/regional-australia/#c25)
 - Period: 2024-10 to 2026-05
 - Role: Uber Eats · ANZ Strategy & Planning
 - Markets: Australia, New Zealand
@@ -363,7 +369,7 @@
 
 ## C09 — Building ANZ's city strategy dashboards and tracker
 - Rank: 13
-- Part of the story: Winning regional Australia, before and after Menulog left (https://prakharsingh.com/work/cases/regional-australia/#c09)
+- Part of the story: Winning regional Australia without losing the cities (https://prakharsingh.com/work/cases/regional-australia/#c09)
 - Period: 2023-09 to 2026-05
 - Role: Uber Eats · ANZ Strategy & Planning
 - Markets: Australia, New Zealand
@@ -537,7 +543,7 @@
 
 ## C51 — Running an electric three-wheeler battery-swap pilot end to end
 - Rank: 21
-- Part of the story: Taking battery swapping from strategy to launch (https://prakharsingh.com/work/cases/battery-swapping/#c51)
+- Part of the story: Battery swapping in India, from strategy to launch (https://prakharsingh.com/work/cases/battery-swapping/#c51)
 - Period: 2020 to 2021
 - Role: NRI India · Automotive Industry Consulting
 - Markets: India
@@ -546,7 +552,7 @@
 - Skills: pilot management, PMO setup, partner coordination, kaizen and agile methods, issue tracking
 - Headline: Ran a six-month battery-swap pilot for electric three-wheelers end to end, leading a five-person PMO across eight domestic and international partners. The pilot enabled the client's business launch.
 - Context: The battery-swapping entry strategy (C50) needed real-world proof. Vehicles, batteries, swap stations and daily operations had to work together on the road before the client committed to launch.
-- Problem: The pilot would only teach something useful if readiness, daily operations, problems and partner responsibilities were tracked in one place, across partners with different incentives.
+- Problem: The batteries also had to stand up to Indian weather and daily handling. The pilot would only teach something useful if readiness, daily operations, problems and partner responsibilities were tracked in one place, across partners with different incentives.
 - What I did:
   - Set up the PMO: Set up and ran a five-person project management office covering timelines, resource plans, reporting and partner updates.
   - Coordinate eight partners: Kept eight domestic and international stakeholders across the vehicle, battery, station and operations workstreams aligned, with a named owner for every open issue.
@@ -559,7 +565,7 @@
 
 ## C14 — Feeding geo strategy into ANZ annual and half-year planning
 - Rank: 22
-- Part of the story: Winning regional Australia, before and after Menulog left (https://prakharsingh.com/work/cases/regional-australia/#c14)
+- Part of the story: Winning regional Australia without losing the cities (https://prakharsingh.com/work/cases/regional-australia/#c14)
 - Period: 2023-12 to 2026-05
 - Role: Uber Eats · ANZ Strategy & Planning
 - Markets: Australia, New Zealand

@@ -12,7 +12,7 @@ chart: "dots"
 chart_count: "40"
 chart_on: "40"
 next_url: /work/cases/battery-swapping/
-next_title: "Taking battery swapping from strategy to launch"
+next_title: "Battery swapping in India, from strategy to launch"
 skills: "Pricing strategy, Membership economics, Customer perspective, Operational excellence"
 markets: "Taiwan, Japan"
 part: "With two colleagues, I co-wrote the global playbook for price changes, and we updated it after launch. I owned Japan’s public page, set how we measured the change, and wrote the regional read-out."
