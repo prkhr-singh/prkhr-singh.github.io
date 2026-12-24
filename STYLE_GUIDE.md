@@ -108,7 +108,7 @@ Every page is one of four templates.
 | --- | --- | --- | --- |
 | Home | `/` | home | One landscape: sky, five hills, gold field, path, photo, ground (see Landscape). Five stories, five objects, four chapters. A new one replaces one, it does not add a layer |
 | Hub | About, Work, Personal, Things I'm building | home | Page head, then a grid of cards. Nothing else above the fold. Work also has its career strip, and its cards are the ranked stories below |
-| Story | Each experiment page, each Work story, Fitness, posts | text | Page head, one hero visual, then three short sections. Work stories end with their full cases as rows that open. A Work story told through its tension opens with its scene (see Work stories) |
+| Story | Each experiment page, each Work story, Fitness, posts | text | Page head, one hero visual, then three short sections. Work stories end with their full cases as rows that open. A Work story opens with its scene (see Work stories) |
 | Atlas | Travel, Hikes, Reading and listening, All projects | wide or text | Page head, one stat row, one map or list, filters above it |
 
 **Page head**, the same on every page:
@@ -135,7 +135,7 @@ The eyebrow is the section name (`About`, `Work`, `Personal`, `Building`). Story
 | Buttons | `.button` (deep teal), `.button.secondary` (outline) | At most one primary per screen |
 | Expandable rows | `.folds` > `details.fold` with `.fold-title` and `.fold-body` | Long text lives here, not on the page |
 | Story band | `<div class="story-art">` around a `card-art.html` poster | The one hero visual on a story page with no screenshot |
-| Story scene | `_includes/story-head.html` with a picture from `story_scenes.py` | Work stories told through their tension only. Headline and question in the sky, the result in the sun, four steps in the ground, then the public record and My part. It replaces the page head |
+| Story scene | `_includes/story-head.html` with a picture from `story_scenes.py` | Work stories only. Headline and question in the sky, the result in the sun, four steps in the ground, then the public record and My part. It replaces the page head |
 | Header | `_includes/site-header.html`, sections in `_data/nav.yml` | The site's only menu, the same on every page: name, Work, Building, About, Personal, theme toggle, My CV. A section always opens its page, from home too, so a word in the menu means one thing. It slides away on the way down and returns on the way up. Phones show the four sections on a second line, with no menu button |
 | Section heading | `{% include section-way.html key="work" id="…" %}` | Home only, at the start of each of the four sections. The section's menu name and an arrow, then the heading if there is one, all one link to its page |
 | Hill | `details.hill` in `index.html` | Home only, one per Work story (see Landscape) |
@@ -147,7 +147,7 @@ Card body is always: eyebrow (`--fs-label`, muted), title (`--fs-lead`), one lin
 
 ## Work stories
 
-Added 22 Dec 2026. Work is told as a few stories in `_data/work_featured.yml`, ordered by what they moved. Every story gets the same wide card: the figure and chart on the left, then the headline, the question or a line of results, my part and the strengths on the right. Order alone shows rank.
+Added 22 Dec 2026. Work is told as a few stories in `_data/work_featured.yml`, ordered by what they moved. Every story gets the same wide card: the figure and chart on the left, then the headline, the question, one line on what happened, my part and the strengths on the right. Order alone shows rank.
 
 - **Rank by the impact ladder**, highest rung first: 5 moved the market (share, growth, customers), 4 moved money (funding won, spend avoided or cut), 3 changed how others work (adopted beyond my team), 2 shipped (launched, used), 1 made (a document, model or tool with no result yet). Ties go to how much I owned, then how solid the proof is.
 - **One result, one story.** Cases that share a result sit in the same story, so no number is told twice. A case belongs to one story only.
@@ -157,13 +157,13 @@ Added 22 Dec 2026. Work is told as a few stories in `_data/work_featured.yml`, o
 
 ### Telling a story through its tension
 
-Added 23 Dec 2026, and the way every Work story is going. Regional Australia and battery swapping keep the older form (skills labels and a second line of results) until they are rewritten.
+Added 23 Dec 2026. Every Work story is told this way since 25 Dec 2026, when regional Australia and battery swapping were rewritten. The older form, with skill labels and a result band as the hero, is gone, and the style check no longer accepts it.
 
 - **Open with the tension.** The headline (`hook`, 20 words) is a problem people already know, or two facts that pull against each other. The question under it (`question`, 15 words) is what I had to answer. The same headline is used on home, on the Work card and on the story page.
 - **Four steps, each one a decision.** A small label says when or what was being asked, then a short verb-led title, two or three short sentences, and the strength it shows (`strength`, 3 words). Strengths are shown where they were used, never as a list of skills.
 - **The scene.** The page opens in the sky with the headline. The sun holds the result. A gold path runs along the ground past one landmark per step and climbs to the sun, and the steps are written in the ground under their landmarks. On phones each step carries its own landmark. One idea per landmark, no people, no logos, colours from the land tokens.
 - **Back it with public links.** The band under the steps (`record`) links to what companies have said publicly, or says plainly what stuck.
-- **Never name a partner.** Describe them by size ("a global fast-food giant"). A public link may name them.
+- **Never name a partner or a client.** Describe them by size ("a global fast-food giant", "a Japan-based Fortune Global 100 company"). A public link may name them. Growth that came after the work is told as what happened since, never as its result.
 - The question is set in the serif at 400: `--fs-h3` on the story page, `--fs-lead` on the card.
 
 ## Illustrations: layered poster

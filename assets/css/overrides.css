@@ -523,11 +523,7 @@ path.scene-path { fill: none; stroke: var(--sun); stroke-width: 4.5; stroke-line
   .story-head, .story-ground, .story-record, .story-mine { width: auto; margin-left: 0; background: none; color: inherit; }
 }
 
-/* Work story pages (/work/cases/<slug>/): the result band is the hero of the older ones */
-.case-band { --pad: 1.5rem; margin: 0 0 1.5rem; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
-.case-band .stat-band { min-height: 11rem; margin: 0; padding: 1.5rem var(--pad); }
-.case-band .stat-chart { flex-basis: 10rem; }
-.case-band .stat-value { font-size: var(--fs-h1); }
+/* Work story pages (/work/cases/<slug>/), under the scene */
 .case-related { margin: 1.5rem 0 0; color: var(--muted); font-size: var(--fs-small); }
 .case-related .eyebrow { display: block; margin-bottom: .25rem; }
 .case-folds { margin: 1rem 0 0; }
@@ -571,7 +567,6 @@ path.scene-path { fill: none; stroke: var(--sun); stroke-width: 4.5; stroke-line
 
 /* Story facts: skills, markets, my part, tools. A hairline grid under the result band. */
 .case-facts { display: grid; grid-template-columns: 1fr 2fr; gap: 1rem 2rem; margin: 0 0 3rem; padding: 0 0 1.5rem; border-bottom: 1px solid var(--line); }
-.case-facts .wide { grid-column: 1 / -1; }
 .case-facts dt { margin: 0; }
 .case-facts dd { margin: .25rem 0 0; font-size: var(--fs-small); }
 @media (max-width: 600px) { .case-facts { grid-template-columns: 1fr; } }

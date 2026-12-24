@@ -14,7 +14,7 @@ Colours are tokens from site.css, never values.
 """
 import os
 
-from landscape import GOOSE, NOTE, ROOT, TREE, Ridge
+from landscape import GOOSE, NOTE, RICKSHAW, ROOT, SWAP, TREE, WINDPUMP, Ridge
 
 W = 1200                     # shares and x positions are out of 1200, and the content runs from 48 to 1152
 LEFT, WIDTH, HEIGHT = 48, 1104, 462
@@ -70,6 +70,22 @@ SIGNPOST = '<path d="M-3.5 0V-124H3.5V0Z"/>' + "".join(
     for k, y in enumerate([-108, -88, -68, -48, -28]))
 FUJI = ('<path fill="var(--thing-1)" d="M560 420C650 372 690 288 714 270Q730 277 746 270C770 288 810 372 900 420Z"/>'
         f'<path fill="{CUT}" d="M714 270Q730 277 746 270C754 276 764 288 774 303L760 298 748 312 734 298 718 312 704 297 686 302C696 288 705 276 714 270Z"/>')
+
+SILO = ('<path d="M-13 0V-58A13 13 0 0 1 13-58V0Z"/><path d="M17 0V-44A10 10 0 0 1 37-44V0Z"/>')
+LIGHTHOUSE = ('<path fill-rule="evenodd" d="M-15 0-9-72H9L15 0ZM-11.5-42-10.5-54H10.5L11.5-42ZM-13.5-18-12.5-30H12.5L13.5-18Z"/>'
+              '<path d="M-13-76H13V-71H-13ZM-9-92 0-102 9-92Z"/>' + gold("M-7-91H7V-77H-7Z"))
+SEESAW = ('<path d="M-17 0 0-27 17 0Z"/><path d="M-104-31H104V-25H-104Z"/><circle cx="0" cy="-28" r="6"/>')
+BELL = ('<path d="M-34 0V-104H-29V0ZM29 0V-104H34V0ZM-42-104H42V-98H-42ZM-2.5-98H2.5V-86H-2.5Z"/>'
+        + gold("M-22-40C-16-46-16-54-16-66A16 18 0 0 1 16-66C16-54 16-46 22-40Z") + '<circle cx="0" cy="-36" r="5"/>')
+ENGINE = ('<path fill-rule="evenodd" d="M-22-7V-46H-2V-28H10V-40H17V-28H21Q26-28 26-20V-7ZM-17-40V-29H-7V-40Z"/><path d="M-25-50H1V-45H-25ZM7-44H20V-39H7Z"/>'
+          '<circle cx="-13" cy="-6" r="6"/><circle cx="3" cy="-6" r="6"/><circle cx="18" cy="-6" r="6"/>')
+WAGON = '<path d="M-13-8V-28H13V-8Z"/><path d="M-18-12H18V-9H-18Z"/><circle cx="-7" cy="-5" r="5"/><circle cx="7" cy="-5" r="5"/>'
+
+PYLON = ink("M-18 0-5-112H5L18 0M-14-34 10-60M14-34-10-60M-9-74 6-96M9-74-6-96M-30-84H30M-24-66H24")
+BATTERY = '<path d="M-14 0V-58H14V0ZM-6-58V-65H6V-58Z"/>' + gold("M2-46-7-26H-1L-3-12 7-32H1Z")
+METRO = ('<path d="M-112-74H112V-64H-112ZM-86-66H-74V0H-86ZM74-66H86V0H74Z"/>'
+         '<path fill-rule="evenodd" d="M-92-78V-102Q-92-110-84-110H60Q78-110 86-90L90-78ZM52-104V-92H76Q70-104 60-104Z"/>'
+         + gold("M-84-104H-66V-92H-84ZM-58-104H-40V-92H-58ZM-32-104H-14V-92H-32ZM-6-104H12V-92H-6ZM20-104H38V-92H20Z"))
 
 
 def phone(screen):
@@ -193,8 +209,51 @@ def analytics():
     return s
 
 
+def regional():
+    """Three kinds of town, a city and a farm in balance, seven carriages on one track, and a bell with six flags up."""
+    s = Scene(hill([(0, 348), (.22, 324), (.45, 342), (.66, 316), (.86, 286), (1, 306)], (342, 320, 354), (338, 312, 344)),
+              hill([(0, 390), (.2, 368), (.42, 384), (.62, 364), (.84, 298), (1, 318)], (382, 358, 394), (356, 334, 368)),
+              hill([(0, 446), (.24, 440), (.46, 446), (.64, 442), (.82, 436), (1, 434)], (440, 448, 442), (440, 446, 438)))
+    s.put(1, 92, 1, LIGHTHOUSE)
+    s.put(1, 152, .82, WINDPUMP)
+    s.put(1, 184, .95, SILO)
+    for x, scale in ((246, .95), (280, 1.1), (314, .95)):
+        s.put(1, x, scale, SMALL_HOUSE)
+    s.put(2, 460, 1, SEESAW + f'<g transform="translate(0 -31)"><g transform="translate(-86 0) scale(.66)">{office(104, 20)}</g>'
+          f'<g transform="translate(-58 0) scale(.66)">{office(76, 20)}</g><g transform="translate(58 0) scale(.62)">{HOUSE}</g>'
+          f'<g transform="translate(88 0) scale(.72)">{TREE}</g></g>')
+    s.put(3, 826, 1, ENGINE, sink=1)
+    for k in range(6):
+        s.put(3, 784 - 33 * k, 1, WAGON + (gold("M-9-25H9V-12H-9Z") if k % 2 == 0 else ""), sink=1)
+    s.put(4, 976, .92, BELL)
+    for k in range(6):
+        s.put(4, 1022 + 19 * k, .62, gold_flag([92, 104, 88, 100, 94, 106][k]))
+    return s
+
+
+def battery():
+    """A battery that could serve a home or the grid, a rickshaw under the metro, a web of partners, and a swap station on the road."""
+    s = Scene(hill([(0, 350), (.2, 326), (.42, 346), (.62, 318), (.84, 284), (1, 304)], (344, 322, 356), (336, 310, 344)),
+              hill([(0, 388), (.2, 366), (.42, 380), (.62, 366), (.84, 298), (1, 318)], (380, 358, 392), (354, 332, 368)),
+              hill([(0, 448), (.24, 440), (.5, 446), (.76, 436), (1, 430)], (442, 450, 444), (438, 444, 434)))
+    s.put(1, 92, 1, HOUSE)
+    s.put(1, 170, 1.3, BATTERY)
+    s.put(1, 254, .95, PYLON)
+    s.put(2, 458, 1, METRO)
+    s.put(2, 458, .86, RICKSHAW, sink=0)
+    nodes = [(0, 40), (34, 10), (72, 34), (66, -22), (112, -4), (150, 28), (152, -26), (192, 4)]
+    links = [(0, 1), (1, 2), (1, 3), (2, 4), (3, 4), (4, 5), (4, 6), (5, 7), (6, 7), (3, 6)]
+    s.add(3, ink("".join(f"M{652 + nodes[a][0]} {378 + nodes[a][1]}L{652 + nodes[b][0]} {378 + nodes[b][1]}" for a, b in links)))
+    s.add(3, "".join(f'<circle cx="{652 + x}" cy="{378 + y}" r="11" fill="{GOLD}" stroke="{INK}" stroke-width="4"/>' for x, y in nodes))
+    s.put(4, 964, 1.2, SWAP + gold("M3-68H16V-52H3ZM-16-46H-3V-30H-16Z"), sink=0)
+    s.put(4, 1066, 1.18, RICKSHAW, sink=0)
+    return s
+
+
 # By story slug (_data/work_featured.yml)
-SCENES = {"rivals": rivals, "apac-membership": membership, "analytics-with-ai": analytics}
+SCENES = {"regional-australia": regional, "rivals": rivals, "apac-membership": membership,
+          "analytics-with-ai": analytics,
+          "battery-swapping": battery}
 
 
 def drawings():

@@ -177,11 +177,10 @@ def render_stories():
     for s in stories():
         out += [f"### {s['title']}",
                 f"- {s['meta']} · Skills: {', '.join(story_skills(s))} · Cards: {', '.join(s['cases'])}"]
-        if s.get("hook"):
-            out += [f"- The problem: {plain(s['hook'])} {s['question']}",
-                    f"- What I did: {' '.join(plain(b['text']) for b in s['steps'])}",
-                    f"- {s['record']['label'].rstrip('?')}: {plain(s['record']['text'])}"]
-        out += [f"- My part: {s['part']}",
+        out += [f"- The problem: {plain(s['hook'])} {s['question']}",
+                f"- What I did: {' '.join(plain(b['text']) for b in s['steps'])}",
+                f"- {s['record']['label'].rstrip('?')}: {plain(s['record']['text'])}",
+                f"- My part: {s['part']}",
                 f"- Results: {' '.join(s['results'])}",
                 f"- Page: https://prakharsingh.com{story_url(s)}"]
     out.append("")
@@ -259,7 +258,6 @@ CASES_DIR = os.path.join(ROOT, "work", "cases")
 # Until Dec 2026 each of these cards had its own page, /work/cases/<id>/. Those addresses now forward to
 # the story that holds the card, or to the card in All projects. Keep the list: the old links are out in the world.
 OLD_CASE_PAGES = ["C02", "C20", "C23", "C28", "C33", "C45", "C80", "C83"]
-SKILLS = ["Decide", "Plan", "Deliver", "Build with AI"]
 
 
 def stories():
@@ -269,8 +267,8 @@ def stories():
 
 
 def story_skills(s):
-    """The strength each step shows, or the older story's skill labels."""
-    return s.get("skills") or [b["strength"] for b in s["steps"]]
+    """The strength each step shows."""
+    return [b["strength"] for b in s["steps"]]
 
 
 def plain(html):
@@ -293,9 +291,6 @@ def check_stories(data):
             if cid in seen:
                 errs.append(f"story {s['slug']}: {cid} is already in {seen[cid]}")
             seen[cid] = s["slug"]
-        bad = set(s.get("skills", [])) - set(SKILLS)
-        if bad:
-            errs.append(f"story {s['slug']}: unknown skills {sorted(bad)}")
         text = json.dumps(s, ensure_ascii=False)
         errs += [f"story {s['slug']}: {why}: '{hit}'" for why, hit in magnitudes(text)]
         for t in load_blocklist() or []:
@@ -356,7 +351,7 @@ def write_cases(data):
         tools = list(dict.fromkeys(t for c in own for t in c["tools"]))
         tools = [t for t in tools if not any(t != o and o.startswith(t) for o in tools)]  # "Google Sheets modelling" covers "Google Sheets"
         fm = ["---", "layout: case", f"title: {q(s['title'])}", f"permalink: {story_url(s)}",
-              f"description: {q(plain(s['hook']) + ' ' + s['line'] if s.get('hook') else s['line'] + ' ' + s['results'][0])}", f"image: /assets/og/{og}.jpg",
+              f"description: {q(plain(s['hook']) + ' ' + s['line'])}", f"image: /assets/og/{og}.jpg",
               f"eyebrow: {q('Work · ' + s['meta'])}", f"lede: {q(s['line'])}",
               f"stat: {q(s['stat'])}", f"stat_label: {q(s['stat_label'])}", f"chart: {q(s['chart'])}"]
         fm += [f"chart_{k}: {q(opts[k])}" for k in ("from", "to", "count", "on") if k in opts]
@@ -365,12 +360,8 @@ def write_cases(data):
                f"part: {q(s['part'])}", f"tools: {q(', '.join(tools))}"]
         if s.get("related"):
             fm += [f"related_title: {q(s['related']['title'])}", f"related_url: {s['related']['url']}"]
-        if s.get("hook"):   # the opening, the steps and the result are in the picture (_includes/story-head.html)
-            fm += [f"story: {s['slug']}", "---", "", note]
-        else:
-            fm += ["---", "", note, "", "## How it went", ""]
-            fm += [f"- **{b['label']}.** {b['text']}" for b in s["steps"]]
-            fm += ["", "## The result", ""] + ([f"- {r}" for r in s["results"]] if len(s["results"]) > 1 else s["results"])
+        # the opening, the steps and the result are in the picture (_includes/story-head.html)
+        fm += [f"story: {s['slug']}", "---", "", note]
         fm += ["", "## What I learned", "", own[0]["learning"], "", "## The cases behind it" if len(own) > 1 else "## The full case", "", '<div class="folds case-folds">']
         for c in own:
             fm += case_fold(c)

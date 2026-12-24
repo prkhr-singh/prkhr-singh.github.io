@@ -32,17 +32,11 @@ description: "Strategy and operations work at Uber and NRI: regional growth, ans
     {% include stat-band.html value=s.stat label=s.stat_label chart=s.chart from=s.chart_opts.from to=s.chart_opts.to count=s.chart_opts.count on=s.chart_opts.on %}
     <div class="story-body">
       <span class="eyebrow">{{ s.meta }}</span>
-      <h2><a class="card-link" href="{{ '/work/cases/' | append: s.slug | append: '/' | relative_url }}">{{ s.hook | default: s.title }}</a></h2>
-      {%- if s.question %}
+      <h2><a class="card-link" href="{{ '/work/cases/' | append: s.slug | append: '/' | relative_url }}">{{ s.hook }}</a></h2>
       <p class="story-ask">{{ s.question }}</p>
-      {%- endif %}
       <p>{{ s.line }}</p>
-      {%- if s.also %}
-      <p>{{ s.also }}</p>
-      {%- endif %}
       <p class="story-part"><strong>My part</strong> {{ s.part }}</p>
-      {%- assign strengths = s.steps | map: "strength" %}
-      {%- assign skills = s.skills | default: strengths %}
+      {%- assign skills = s.steps | map: "strength" %}
       <p class="story-skills">{% for k in skills %}<span>{{ k }}{% unless forloop.last %} ·{% endunless %}</span> {% endfor %}</p>
       <span class="card-arrow">Read the story {% include icon.html name="arrow" %}</span>
     </div>
