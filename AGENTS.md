@@ -34,6 +34,7 @@ Local preview (optional):
   - `post.html`: Post layout (eyebrow, title, date, content).
   - `home.html`: Home page only: the header, then the landscape built in `index.html` (see Home below).
 - `_includes/`
+  - `site-scripts.html`: The scripts at the end of `<body>`, shared by both layouts.
   - `site-head.html`: Everything inside `<head>`, shared by `default.html` and `home.html`.
   - `site-header.html`: The site's one menu, on every page: name, four sections (from `_data/nav.yml`), theme toggle, My CV. The sections are page links everywhere, home included, and the current one is marked. It slides away on scroll down and returns on scroll up (`site.js` sets `.top-away` and `.top-over` on `<html>`). Phones show the sections on a second line, so there is no menu button.
   - `section-way.html`: A home section's heading: the menu name with an arrow (from `_data/nav.yml`) and an optional title, all one link to the section's page.
@@ -103,6 +104,7 @@ Local preview (optional):
 - Custom `sitemap.xml` file also exists. Avoid duplication:
   - Prefer the plugin and remove `sitemap.xml`, OR
   - Keep `sitemap.xml` and remove `jekyll-sitemap` in `_config.yml`.
+- Visitor counts (Dec 2026): `assets/js/visits.js` sends what people do (views, opened stories, film plays, CV downloads, contact clicks) to a Cloudflare Worker on `/e`, which stores it in a D1 database in Prakhar's Cloudflare account. No cookies. Worker, table, events and queries: `_tools/analytics/README.md`. Cloudflare's own Web Analytics also runs (Cloudflare adds its script) and covers speed. To count something new, add it in `visits.js`, the Worker's list and the README together.
 - Verification/analytics:
   - Set in `_config.yml`: `google_site_verification`, `bing_site_verification`, `google_analytics_id` (GA4), or `plausible_domain`.
   - `head-custom.html` injects tags/snippets only when IDs are present.

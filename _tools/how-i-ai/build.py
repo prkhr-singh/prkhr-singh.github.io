@@ -589,6 +589,7 @@ def render():
 </script>
 <script>window.HOWIAI_EDITIONS = {json.dumps([{k: e[k] for k in ("id", "n", "label", "note", "url")} for e in EDITIONS])};</script>
 {SWITCHER.format(id=EDITION['id'])}
+<script src="/assets/js/visits.js" defer></script>
 </body></html>
 """
 
