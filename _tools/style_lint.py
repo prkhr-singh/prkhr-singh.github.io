@@ -374,6 +374,15 @@ def check_motion():
         report("assets/css/site.css", 0, "the prefers-reduced-motion block is missing")
 
 
+# ---- Page dates ------------------------------------------------------------------------------
+def check_dates():
+    """The sitemap's dates (_data/page_dates.yml) move when a page's words do."""
+    sys.path.insert(0, os.path.join(ROOT, "_tools"))
+    import page_dates
+    for url in page_dates.stale():
+        report(page_dates.OUT, 0, f"{url} changed, or is new or gone: run python3 _tools/page_dates.py")
+
+
 def main():
     for f in CSS_FILES:
         check_css(f)
@@ -382,6 +391,7 @@ def main():
     check_landscape()
     check_copy()
     check_card_lengths()
+    check_dates()
     if problems:
         print(f"Style check: {len(problems)} problem(s). See STYLE_GUIDE.md.\n")
         print("\n".join(problems))

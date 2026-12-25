@@ -99,11 +99,10 @@ Local preview (optional):
 - Work (`work.md`) contains a CV subsection that links directly to the PDF.
 
 ## SEO & Analytics
-- Enabled: `jekyll-seo-tag`, `jekyll-feed`, `jekyll-sitemap`.
-- `robots.txt` references `{{ site.url }}/sitemap.xml`.
-- Custom `sitemap.xml` file also exists. Avoid duplication:
-  - Prefer the plugin and remove `sitemap.xml`, OR
-  - Keep `sitemap.xml` and remove `jekyll-sitemap` in `_config.yml`.
+- Enabled: `jekyll-seo-tag`, `jekyll-feed`. The sitemap is our own `sitemap.xml`, linked from `robots.txt`.
+- Page dates: `sitemap.xml` and the structured data say when each page last changed, from `_data/page_dates.yml`. After changing a page or its data, run `python3 _tools/page_dates.py` (last, after `bin/build-portfolio.py`). The style check fails if you forget. A page that shows a new data file needs it listed under `USES` in the script. `sitemap: false` in front matter keeps a page out.
+- Titles: a page's `title` is what a search result shows, so say what the page holds (“Strategy and operations work at Uber and NRI”), not only its menu name.
+- Google Search Console covers the whole domain (`sc-domain:prakharsingh.com`), in Prakhar's Google account.
 - Visitor counts (Dec 2026): `assets/js/visits.js` sends what people do (views, opened stories, film plays, CV downloads, contact clicks) to a Cloudflare Worker on `/e`, which stores it in a D1 database in Prakhar's Cloudflare account. No cookies. Worker, table, events and queries: `_tools/analytics/README.md`. Cloudflare's own Web Analytics also runs (Cloudflare adds its script) and covers speed. To count something new, add it in `visits.js`, the Worker's list and the README together.
 - Verification/analytics:
   - Set in `_config.yml`: `google_site_verification`, `bing_site_verification`, `google_analytics_id` (GA4), or `plausible_domain`.
