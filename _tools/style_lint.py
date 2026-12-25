@@ -58,8 +58,9 @@ LIMITS = {
 
 # A Work label: company and years. The names are in STYLE_GUIDE.md, "Names".
 META = r"(Uber|NRI Consulting) · \d{4}(–\d{2})?"
-JOB_TITLE = "APAC Consumer Strategy and Operations"   # the one place APAC is used
-NAME_GLOBS = COPY_GLOBS + ["work/cases/*.md"]
+# Uber roles name the job family and the region, never a level.
+LEVELS = re.compile(r"\b(?:Senior Manager|(?:Senior )?(?:Strategy and Planning|Consumer Strategy and Operations) (?:Associate|Manager))\b", re.I)
+NAME_GLOBS = COPY_GLOBS + ["short.html", "work/cases/*.md"]
 
 problems = []
 
@@ -257,16 +258,20 @@ def walk(obj, path=""):
 
 
 def check_names():
-    """ANZ is never on a page, and APAC only in the current job title."""
+    """Regions are written out on every page, and Uber roles have no level."""
     for path in sorted({p for g in NAME_GLOBS for p in glob.glob(os.path.join(ROOT, g))}):
         rel = os.path.relpath(path, ROOT)
         if rel in COPY_SKIP:
             continue
         for n, line in enumerate(open(path, encoding="utf-8"), 1):
-            for m in re.finditer(r"\b(ANZ|APAC)\b", line.replace(JOB_TITLE, "")):
-                say = "“Australia”, or “Australia and New Zealand”" if m.group(1) == "ANZ" else "“five markets”"
+            for m in re.finditer(r"\b(ANZ|APAC)\b", line):
+                say = "“Australia”, or “Australia and New Zealand”" if m.group(1) == "ANZ" else "“Asia Pacific”, or “five markets”"
                 where = " (edit work/cards.json, then rerun bin/build-portfolio.py)" if rel.startswith("work/cases/") else ""
                 report(rel, n, f"{m.group(1)} on a page: say {say}{where}")
+    for rel in sorted({os.path.relpath(p, ROOT) for g in NAME_GLOBS + ["work/cards.json", "llms.txt"] for p in glob.glob(os.path.join(ROOT, g))} - COPY_SKIP):
+        for n, line in enumerate(open(os.path.join(ROOT, rel), encoding="utf-8"), 1):
+            for m in LEVELS.finditer(line):
+                report(rel, n, f"“{m.group(0)}”: Uber roles have no level, name the job family and region")
 
 
 def check_card_lengths():

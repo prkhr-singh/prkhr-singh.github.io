@@ -184,7 +184,7 @@ Added 25 Dec 2026, when Prakhar asked for a “very basic and simple and plain s
 - **Text only.** One column, one text size (`--fs-body`), Inter 400 and 600, black and grey text on the page background. No menu, land, pictures, cards, icons (but the arrow) or animation.
 - **It opens at once.** Its few styles are in the page, and it loads one font and none of the site's stylesheets. The tokens it repeats have to match `site.css`, which the style check compares.
 - **About 250 words**, or three screens on a phone. To add a line, take one out.
-- **The same facts as the full site**, from the same data files: the five stories with their result, under the employer and my job title, then the five side projects home shows, one line on Personal, and contact. Every item links to its full page.
+- **The same facts as the full site**, from the same data files: the five stories with their result, under the employer and my roles, then the five side projects home shows, one line on Personal, and contact. Every item links to its full page.
 - **Called “Short version”**, never “light”, which people read as the day theme. The way back is “Full version”, and it returns to the page the visitor came from.
 - It follows the theme picked on the full site. Search engines are asked to skip it, so a search for my name still finds the full site.
 
@@ -318,10 +318,9 @@ Added 25 Dec 2026, when Prakhar asked for the names of employers, products and r
 
 - **Two employers in labels:** "Uber" and "NRI Consulting". A label is company · years, with no product and no place. The story's own words say where.
 - **Uber Eats and Uber One** are for sentences where the product is the point: food delivery, or the membership and its price. Never in a label or a job title.
-- **ANZ** is never on a page. In Australia it is a bank first. Say "Australia", or "Australia and New Zealand" when both matter.
-- **APAC** is only in the current job title, "Senior Manager, APAC Consumer Strategy and Operations". Everywhere else say "five markets".
+- **No short forms for regions.** Write "Australia and New Zealand" and "Asia Pacific", never ANZ or APAC, on any page. In Australia, ANZ is a bank first. Both names belong in the two Uber roles, where they show the move to a wider region. In a story, say "Australia" or "five markets".
 - **"Regional"** means regional Australia. For work across countries say "five markets", or leave it out.
-- **Job titles** are the same words on the CV page, the PDF, the structured data and LinkedIn. The employer is on the line above, so a title never repeats it.
+- **Uber roles have no level** (26 Dec 2026). Name the job family and the region: "Consumer Strategy and Operations, Asia Pacific" (since Jun 2026) and "Strategy and Planning, Australia and New Zealand" (Aug 2023 to May 2026). Prakhar found that "associate" reads as junior and "senior manager" as inaccurate, so neither is anywhere on the site, including the CV PDF, the structured data and the files for AI tools.
 - **Nomura Research Institute** is spelled out once on the CV and on the About logo. Never "Nomura" alone, which reads as the bank.
 - **Files for AI tools** (`work/cards.json`, `llms.txt`) keep ANZ and APAC as tags, and in projects that no page shows, so a search for either still finds him.
 
@@ -334,7 +333,7 @@ Added 25 Dec 2026, when Prakhar asked for the names of employers, products and r
 - Landscape: a page head without its hills, a project page without its own illustration, a home section without its linked heading, more than five stories, or a drawn include that no longer matches `landscape.py` or `story_scenes.py`.
 - The gold field: a project with no name, title or illustration of its own, a kind without exactly one lead, a lead without an object for home, or home showing different projects from the leads.
 - Work stories: a missing field, no picture, fewer than four full steps, a step whose `ask` isn't a question, or a `meta` that isn't "Uber · years" or "NRI Consulting · years".
-- Names: ANZ on a page people read, or APAC outside the current job title.
+- Names: an Uber job level anywhere, or ANZ or APAC on a page people read.
 - Motion: keyframes that aren't poster motion (`pm-*`) or a move between pages (`vt-*`), an animation that loops, a missing reduced-motion block, or page changes that don't switch off with reduced motion.
 - Short version: a token that differs from `site.css`, a picture, or no way to it from the menu.
 - Copy: em dashes, semicolons, avoided words, titles and headings not in sentence case, ledes over 15 words, and card titles and lines over their limits in `_data/home.yml`, `_data/work_featured.yml` and `_data/ai_experiments.yml`.

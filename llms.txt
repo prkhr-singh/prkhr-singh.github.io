@@ -8,7 +8,7 @@
 
 ## At a glance
 - Name: Prakhar Singh
-- Current role: Senior Manager, APAC Consumer Strategy and Operations at Uber (Melbourne, Australia), since Jun 2026
+- Current role: Consumer Strategy and Operations, Asia Pacific (APAC), at Uber (Melbourne, Australia), since Jun 2026
 - Experience: 8 years in strategy and operations: management consulting at NRI (2018–2023), then Uber: Strategy and Planning for Uber Eats in Australia and New Zealand (ANZ, 2023–2026), and Consumer Strategy and Operations across five APAC markets (2026–present)
 - Education: IIT Bombay, B.Tech (2011–2015)
 - Works AI-first: builds his own dashboards, simulators and executive documents with Claude Code, Cursor and Codex, and ships side projects with AI (listed below)
@@ -30,8 +30,8 @@
 - Tools: SQL (Presto/Hive), Google Sheets and Excel modelling, Python, R, VBA, BI dashboards, Claude Code, Cursor, Codex, React/TypeScript (AI-assisted), Experiment design
 
 ## Career timeline
-- Uber, Australia: Senior Manager, APAC Consumer Strategy and Operations (Jun 2026 to present). Focused first on Uber One membership strategy across five APAC markets, then leading Consumer Strategy from Sep 2026.
-- Uber, Australia: Senior Strategy and Planning Associate (Sep 2024 to May 2026); Strategy and Planning Associate (Aug 2023 to Sep 2024). Both for Uber Eats in Australia and New Zealand (ANZ).
+- Uber, Australia: Consumer Strategy and Operations, Asia Pacific (APAC) (Jun 2026 to present). Focused first on Uber One membership strategy across five APAC markets, then leading Consumer Strategy from Sep 2026.
+- Uber, Australia: Strategy and Planning, Australia and New Zealand (ANZ) (Aug 2023 to May 2026), for Uber Eats.
 - NRI Consulting India: Senior Consultant (Apr 2022 to Jul 2023); Deputy Senior Consultant, Consultant and Senior Associate Consultant (Jun 2018 to Mar 2022). Fast-track promotions.
 - Indus Insights, India: Associate Consultant (May to Nov 2015). Data analytics and financial modelling.
 
@@ -1020,7 +1020,7 @@
 - Part of the question: Where should the money go first? (https://prakharsingh.com/work/#invest)
 - Period: 2022
 - Role: NRI India · Consulting
-- Markets: India, Asia-Pacific
+- Markets: India, Asia Pacific
 - Tags: NRI · India · APAC · Energy · Analysis · Strategy
 - Relevant to: Consulting, Strategy & Ops
 - Skills: PEST analysis, market screening, target shortlisting
