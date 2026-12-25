@@ -1,7 +1,7 @@
 {%- comment -%}
   The top of a Work story told through its tension (Dec 2026). The opening line and question sit in the
-  sky, the result is the sun, and the four steps stand in the ground under their landmarks. Then the public
-  record and my part. Words come from _data/work_featured.yml, the picture from story-scene.html.
+  sky, the result is the sun, and the four steps stand in the ground under their landmarks. The rows under it
+  are in _layouts/case.html. Words come from _data/work_featured.yml, the picture from story-scene.html.
   Usage (_layouts/case.html): {% raw %}{% include story-head.html slug=page.story %}{% endraw %}
 {%- endcomment -%}
 {%- assign s = site.data.work_featured | where: "slug", include.slug | first -%}
@@ -15,7 +15,7 @@
       </div>
       <div class="story-scene">
         {% include story-scene.html name=s.slug %}
-        <p class="story-sun"><strong>{{ s.stat }}</strong> <span>{{ s.stat_label }}</span></p>
+        {% include story-sun.html story=s %}
       </div>
     </div>
   </div>
@@ -34,10 +34,3 @@
     {%- endfor %}
   </ol>
 </section>
-<section class="story-record" aria-labelledby="story-record">
-  <div class="container">
-    <h2 id="story-record">{{ s.record.label }}</h2>
-    <p>{{ s.record.text }}</p>
-  </div>
-</section>
-<p class="story-mine"><span class="container"><strong>My part</strong> {{ s.part }}</span></p>

@@ -69,12 +69,22 @@ GOOSE = ('<path d="M-66-52C-50-50-36-56-18-56C0-56 12-50 20-46C26-56 20-70 22-84
          'C42-48 46-28 28-16C12-6-20-6-38-18C-52-28-60-40-66-52Z"/><path d="M-6-14H-2V-2H6V1H-6ZM10-14H14V-2H22V1H10Z"/>'
          '<ellipse class="egg" cx="-66" cy="-13" rx="11" ry="14.5"/>')
 
+# An umbrella over a few homes: the customers worth protecting
+UMBRELLA = ('<path d="M-54-58A54 48 0 0 1 54-58Q45-68 36-58Q27-68 18-58Q9-68 0-58Q-9-68-18-58Q-27-68-36-58Q-45-68-54-58Z"/>'
+            '<path d="M-1.8-60V-2H1.8V-60ZM-1.5-114H1.5V-104H-1.5Z"/>')
+# A crane building one view. The load hangs on its own, so a scene can colour it
+CRANE = ('<path d="M-5 0V-120H5V0ZM-34-122H96V-114H-34ZM0-138 5-122H-5ZM-36-122H-18V-104H-36Z"/>'
+         '<path d="M0-137-32-121V-119L0-135 90-119V-121ZM73-115H75V-84H73Z"/>')
+LOAD = '<path d="M60-84H88V-66H60Z"/>'
+FRAME = ('<path fill-rule="evenodd" d="M-34 0V-52H34V0ZM-28-46V-30H-12V-46ZM-7-46V-30H8V-46ZM13-46V-30H28V-46ZM-28-24V-8H-12V-24Z'
+         'M-7-24V-8H8V-24ZM13-24V-8H28V-24Z"/>')
+
 
 def stand(ridge, share, scale, shape, sink=3, dy=0):
     return f'<g transform="translate({share * ridge.w:.0f} {ridge.y(share) + sink + dy:.1f}) scale({scale})">{shape}</g>'
 
 
-# ---- Home: one ridge per layer --------------------------------------------------------------
+# ---- Home: one ridge per layer. A story's hill carries the landmark its card and page show (MARK in story_scenes.py) --------------------------------------------------------------
 HOME = {
     "land-1": Ridge([(0, 120), (.14, 70), (.3, 112), (.5, 62), (.68, 104), (.84, 38), (1, 84)]),
     "land-2": Ridge([(0, 60), (.16, 104), (.34, 48), (.52, 96), (.7, 56), (.86, 110), (1, 72)]),
@@ -91,10 +101,11 @@ ON_HOME = {
     "land-1": (stand(r["land-1"], .12, .8, TREE) + stand(r["land-1"], .15, .6, TREE) + stand(r["land-1"], .39, .7, TREE)
                + '<g class="land-town">' + stand(r["land-1"], .53, 1, WINDPUMP) + stand(r["land-1"], .497, .72, HOUSE)
                + stand(r["land-1"], .446, .6, HOUSE) + stand(r["land-1"], .472, .8, TREE) + "</g>"),
-    # Which way to respond
-    "land-2": stand(r["land-2"], .35, 1.1, SIGN) + stand(r["land-2"], .31, .9, TREE) + stand(r["land-2"], .288, .7, TREE),
-    # Watching five markets from one place
-    "land-3": stand(r["land-3"], .64, 1.1, DOME) + stand(r["land-3"], .595, .8, TREE),
+    # Cover for the customers worth protecting
+    "land-2": (stand(r["land-2"], .54, 1, UMBRELLA) + stand(r["land-2"], .519, .5, HOUSE) + stand(r["land-2"], .561, .5, HOUSE)
+               + stand(r["land-2"], .595, .8, TREE)),
+    # Building one view of five markets
+    "land-3": stand(r["land-3"], .61, .95, CRANE + LOAD) + stand(r["land-3"], .68, .85, FRAME) + stand(r["land-3"], .57, .8, TREE),
     # The goose that lays golden eggs: a success nobody wanted to break
     "land-4": stand(r["land-4"], .65, .9, GOOSE),
     # Battery swapping: the three-wheeler and its station

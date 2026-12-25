@@ -6,20 +6,23 @@ Writes _includes/story-scene.html. Edit this file and rerun, don't edit that one
 
   {% include story-scene.html name="rivals" %}           the whole scene, behind the story's opening line
   {% include story-scene.html name="rivals" part="2" %}  one step's landmark on its own, for phones
+  {% include story-scene.html name="rivals" part="card" %}  the end of the scene, with the story's own landmark, for the Work card
 
 The scene is drawn 1104 units wide, the same as the page's content, so each landmark stands above its
 step's column. The hills carry on past both edges to fill a wide screen. The sun holds the story's
 result (its words are HTML, see _includes/story-head.html), and the gold path climbs to it.
+Each story has one landmark of its own (MARK). It stands on the story's hill on home, on its card and on its page.
 Colours are tokens from site.css, never values.
 """
 import os
 
-from landscape import GOOSE, NOTE, RICKSHAW, ROOT, SWAP, TREE, WINDPUMP, Ridge
+from landscape import CRANE, FRAME, GOOSE, LOAD, NOTE, RICKSHAW, ROOT, SWAP, TREE, UMBRELLA, WINDPUMP, Ridge
 
 W = 1200                     # shares and x positions are out of 1200, and the content runs from 48 to 1152
 LEFT, WIDTH, HEIGHT = 48, 1104, 462
 STEPS = [56, 344, 632, 920]  # where each step's column starts, and the path has a stop
 SUN = (1006, 178, 142)
+CARD = (596, 24, 580, 432)   # the window a Work card shows (.story-pic in overrides.css places the sun's words by it)
 INK, CUT, GOLD = "var(--land-6)", "var(--on-deep)", "var(--sun)"
 
 
@@ -43,8 +46,6 @@ SMALL_HOUSE = '<path d="M-15 0V-17L0-31 15-17V0Z"/>' + gold("M-5-14H5V0H-5Z")
 SHOP = ('<path fill-rule="evenodd" d="M-40 0V-46H40V0ZM-30-34V-12H-6V-34ZM8-34V0H28V-34Z"/><path d="M-46-46-38-66H38L46-46Z"/>'
         + gold("M-46-46H-27.6V-42A9.2 9.2 0 0 1-46-42ZM-9.2-46H9.2V-42A9.2 9.2 0 0 1-9.2-42ZM27.6-46H46V-42A9.2 9.2 0 0 1 27.6-42Z")
         + '<path d="M-27.6-46H-9.2V-42A9.2 9.2 0 0 1-27.6-42ZM9.2-46H27.6V-42A9.2 9.2 0 0 1 9.2-42Z"/>')
-UMBRELLA = ('<path d="M-54-58A54 48 0 0 1 54-58Q45-68 36-58Q27-68 18-58Q9-68 0-58Q-9-68-18-58Q-27-68-36-58Q-45-68-54-58Z"/>'
-            '<path d="M-1.8-60V-2H1.8V-60ZM-1.5-114H1.5V-104H-1.5Z"/>')
 GATE = ('<path d="M-7 0V-60H7V0Z"/>' + gold("M-26-50H122V-38H-26Z")
         + '<path d="M14-50 24-50 14-38 4-38ZM44-50 54-50 44-38 34-38ZM74-50 84-50 74-38 64-38ZM104-50 114-50 104-38 94-38Z"/>'
         '<path d="M-38-54H-22V-34H-38ZM112 0V-36H118V0Z"/>' + f'<circle cx="0" cy="-44" r="5" fill="{GOLD}"/>')
@@ -61,10 +62,6 @@ BRIDGE = ('<path fill-rule="evenodd" d="M-124 0C-90-6-60-52 0-52S90-6 124 0V8H70
           + ink("M-98-32C-70-44-40-72 0-72S70-44 98-32", 4))
 TORII = ('<path d="M-40-84C-20-78 20-78 40-84V-75C20-70-20-70-40-75ZM-32-58H32V-51H-32ZM-24-74H-17L-19 0H-27ZM24-74H17L19 0H27Z'
          'M-3-72H3V-56H-3Z"/>')
-CRANE = ('<path d="M-5 0V-120H5V0ZM-34-122H96V-114H-34ZM0-138 5-122H-5Z"/>' + ink("M0-136-32-120M0-136 90-120M74-114V-84", 2)
-         + '<path d="M-36-122H-18V-104H-36Z"/>' + gold("M60-84H88V-66H60Z"))
-FRAME = ('<path fill-rule="evenodd" d="M-34 0V-52H34V0ZM-28-46V-30H-12V-46ZM-7-46V-30H8V-46ZM13-46V-30H28V-46ZM-28-24V-8H-12V-24Z'
-         'M-7-24V-8H8V-24ZM13-24V-8H28V-24Z"/>')
 SIGNPOST = '<path d="M-3.5 0V-124H3.5V0Z"/>' + "".join(
     f'<path{f" fill={chr(34)}{GOLD}{chr(34)}" if k == 0 else ""} transform="translate(0 {y})" d="{"M-6-9H42L52 0 42 9H-6Z" if k % 2 == 0 else "M6-9H-42L-52 0-42 9H6Z"}"/>'
     for k, y in enumerate([-108, -88, -68, -48, -28]))
@@ -119,15 +116,15 @@ class Scene:
     def add(self, step, drawing):
         self.steps[step - 1] += drawing
 
-    def path(self):
+    def path(self, start=STEPS[0], stops=STEPS):
         """The gold path along the ground, a stop at each step, then up over the hill to the sun."""
-        points = [(x, self.y(x)) for x in range(56, 1149, 12)]
+        points = [(x, self.y(x)) for x in range(start, 1149, 12)]
         x1, y1 = points[-1]
         top = self.mid.y(1040 / W)
         up = (f"M{x1} {y1 + 1:.1f}C1176 {y1 - 1:.0f} 1192 {y1 - 54:.0f} 1120 {y1 - 68:.0f}"
               f"C1060 {y1 - 81:.0f} 1040 {top + 34:.0f} 1040 {top + 2:.0f}")
         line = "M" + " ".join(f"{x} {y + 1:.1f}" for x, y in points)
-        stops = "".join(f'<circle cx="{x}" cy="{self.y(x) + 1:.1f}" r="8"/>' for x in STEPS)
+        stops = "".join(f'<circle cx="{x}" cy="{self.y(x) + 1:.1f}" r="8"/>' for x in stops)
         return f'<path class="scene-path" d="{up}"/>', f'<g class="scene-path"><path d="{line}"/>{stops}</g>'
 
     def hills(self, between="", depth=HEIGHT + 8, lines=(4, 5)):
@@ -142,6 +139,17 @@ class Scene:
         return (f'<svg class="scene" viewBox="{LEFT} 0 {WIDTH} {HEIGHT}" aria-hidden="true">'
                 f'{self.hills(f"<circle class={chr(34)}scene-sun{chr(34)} cx={chr(34)}{x}{chr(34)} cy={chr(34)}{y}{chr(34)} r={chr(34)}{r}{chr(34)}/>")}'
                 f'<g class="scene-way">{up}</g><g class="scene-things">{"".join(self.steps)}</g>'
+                f'<path class="hill-near" d="{self.near.path()}V{HEIGHT + 8}H-1920Z"/><g class="scene-way">{along}</g></svg>')
+
+    def card(self, k):
+        """The last stretch of the scene, from the third stop to the sun, with landmark k moved into it."""
+        x, y, r = SUN
+        dx, dy = STEPS[2] - STEPS[k], self.y(STEPS[2] + 110) - self.y(STEPS[k] + 110)
+        up, along = self.path(560, [STEPS[2]])
+        left, top, width, height = CARD
+        sun = f'<circle class="scene-sun" cx="{x}" cy="{y}" r="{r}"/>'
+        return (f'<svg class="scene" viewBox="{left} {top} {width} {height}" aria-hidden="true">{self.hills(sun, lines=(2, 3))}'
+                f'<g class="scene-way">{up}</g><g class="scene-things"><g transform="translate({dx} {dy:.1f})">{self.steps[k]}</g></g>'
                 f'<path class="hill-near" d="{self.near.path()}V{HEIGHT + 8}H-1920Z"/><g class="scene-way">{along}</g></svg>')
 
     def part(self, k):
@@ -202,7 +210,7 @@ def analytics():
         s.put(2, 372 + k * 34, 1, f'<path d="M-11 0V-{low}H11V0Z"/>' + ink(f"M-10-{low}V-{high}H10V-{low}", 2, "3 5"))
     top = s.y(440) + 4 - level
     s.add(2, gold(f"M352 {top - 3:.1f}H528V{top + 3:.1f}H352Z"))
-    s.put(3, 684, 1.08, CRANE)
+    s.put(3, 684, 1.08, CRANE + LOAD.replace("<path", f'<path fill="{GOLD}"'))
     s.put(3, 776, .95, FRAME)
     s.put(4, 980, .76, SIGNPOST)
     s.put(4, 1056, .9, TREE)
@@ -255,6 +263,9 @@ SCENES = {"regional-australia": regional, "rivals": rivals, "apac-membership": m
           "analytics-with-ai": analytics,
           "battery-swapping": battery}
 
+# The step whose landmark stands for the whole story. landscape.py puts the same one on the story's hill on home.
+MARK = {"regional-australia": 1, "rivals": 2, "analytics-with-ai": 3, "apac-membership": 1, "battery-swapping": 4}
+
 
 def drawings():
     """The include and its text. The style check compares this with what is in the repo."""
@@ -263,6 +274,7 @@ def drawings():
         s = draw()
         out += f'{{%- when "{slug}" -%}}\n{{%- case include.part -%}}\n'
         out += "\n".join(f'{{%- when "{k + 1}" -%}}\n{s.part(k)}' for k in range(4))
+        out += f'\n{{%- when "card" -%}}\n{s.card(MARK[slug] - 1)}'
         out += f"\n{{%- else -%}}\n{s.whole()}\n{{%- endcase -%}}\n"
     return {"story-scene.html": NOTE.replace("landscape.py", "story_scenes.py") + out + "{%- endcase -%}\n"}
 

@@ -179,7 +179,7 @@ def render_stories():
                 f"- {s['meta']} · Skills: {', '.join(story_skills(s))} · Cards: {', '.join(s['cases'])}"]
         out += [f"- The problem: {plain(s['hook'])} {s['question']}",
                 f"- What I did: {' '.join(plain(b['text']) for b in s['steps'])}",
-                f"- {s['record']['label'].rstrip('?')}: {plain(s['record']['text'])}",
+                f"- On the record: {plain(s['record'])}",
                 f"- My part: {s['part']}",
                 f"- Results: {' '.join(s['results'])}",
                 f"- Page: https://prakharsingh.com{story_url(s)}"]
@@ -323,12 +323,15 @@ def withheld(text):
 def case_fold(c):
     """One card in full, as a row that opens on the story page."""
     out = [f'<details class="fold" id="{c["id"].lower()}">',
-           f'<summary><span class="fold-title">{c["title"]}</span><span class="fold-toggle" aria-hidden="true"></span></summary>',
+           f'<summary><span class="fold-title">{c["title"].replace("'", "’")}</span><span class="fold-toggle" aria-hidden="true"></span></summary>',
            '<div class="fold-body" markdown="1">', "",
            f"*{nice_period(c['period'])}*", "",
            c["trigger"], "", "**The job:** " + c["problem"], ""]
     out += [f"- **{b['summary']}.** {b['detail']}" for b in c["what_i_did"]]
-    out += ["", "**The result:** " + c["outcome"], "", "**What I learned:** " + c["learning"], "", "</div>", "</details>"]
+    out += ["", "**The result:** " + c["outcome"], "", "**What I learned:** " + c["learning"], ""]
+    if c["tools"]:
+        out += ["**Tools:** " + ", ".join(c["tools"]), ""]
+    out += ["</div>", "</details>"]
     return out
 
 
@@ -344,25 +347,16 @@ def write_cases(data):
     for i, s in enumerate(items):
         own = [cards[cid] for cid in s["cases"]]
         nxt = items[(i + 1) % len(items)]
-        opts = s.get("chart_opts") or {}
         og = "case-" + s["slug"]
         if not os.path.exists(os.path.join(ROOT, "assets", "og", og + ".jpg")):
             og = "work"
-        tools = list(dict.fromkeys(t for c in own for t in c["tools"]))
-        tools = [t for t in tools if not any(t != o and o.startswith(t) for o in tools)]  # "Google Sheets modelling" covers "Google Sheets"
-        fm = ["---", "layout: case", f"title: {q(s['title'])}", f"permalink: {story_url(s)}",
+        fm = ["---", "layout: case", "width: home", f"title: {q(s['title'])}", f"permalink: {story_url(s)}",
               f"description: {q(plain(s['hook']) + ' ' + s['line'])}", f"image: /assets/og/{og}.jpg",
               f"eyebrow: {q('Work · ' + s['meta'])}", f"lede: {q(s['line'])}",
-              f"stat: {q(s['stat'])}", f"stat_label: {q(s['stat_label'])}", f"chart: {q(s['chart'])}"]
-        fm += [f"chart_{k}: {q(opts[k])}" for k in ("from", "to", "count", "on") if k in opts]
-        fm += [f"next_url: {story_url(nxt)}", f"next_title: {q(nxt['title'])}",
-               f"skills: {q(', '.join(story_skills(s)))}", f"markets: {q(s['markets'])}",
-               f"part: {q(s['part'])}", f"tools: {q(', '.join(tools))}"]
-        if s.get("related"):
-            fm += [f"related_title: {q(s['related']['title'])}", f"related_url: {s['related']['url']}"]
-        # the opening, the steps and the result are in the picture (_includes/story-head.html)
-        fm += [f"story: {s['slug']}", "---", "", note]
-        fm += ["", "## What I learned", "", own[0]["learning"], "", "## The cases behind it" if len(own) > 1 else "## The full case", "", '<div class="folds case-folds">']
+              f"stat: {q(s['stat'])}", f"stat_label: {q(s['stat_label'])}",
+              f"next_story: {nxt['slug']}", f"skills: {q(', '.join(story_skills(s)))}", f"learned: {q(own[0]['learning'])}"]
+        # everything above the full projects comes from work_featured.yml (_layouts/case.html)
+        fm += [f"story: {s['slug']}", "---", "", note, "", '<div class="folds case-folds">']
         for c in own:
             fm += case_fold(c)
         fm += ["</div>", ""]

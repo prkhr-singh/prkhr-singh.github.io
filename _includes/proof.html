@@ -1,0 +1,9 @@
+{%- comment -%}
+  A Work story's three results, the same in the open hill on home and under "What changed" on the story page.
+  Needs `items`, the story's `proof` from _data/work_featured.yml.
+{%- endcomment -%}
+<dl class="proof">
+  {%- for p in include.items %}
+  <div><dt>{{ p.figure }}</dt><dd>{{ p.text }}</dd></div>
+  {%- endfor %}
+</dl>

@@ -28,8 +28,8 @@ description: "Strategy and operations work at Uber and NRI: regional growth, ans
 
 <section class="stories stagger" aria-label="Selected work">
 {%- for s in stories %}
-  <article class="card has-stat story reveal">
-    {% include stat-band.html value=s.stat label=s.stat_label chart=s.chart from=s.chart_opts.from to=s.chart_opts.to count=s.chart_opts.count on=s.chart_opts.on %}
+  <article class="card story reveal">
+    <div class="story-pic"><div class="story-land">{% include story-scene.html name=s.slug part="card" %}{% include story-sun.html story=s %}</div></div>
     <div class="story-body">
       <span class="eyebrow">{{ s.meta }}</span>
       <h2><a class="card-link" href="{{ '/work/cases/' | append: s.slug | append: '/' | relative_url }}">{{ s.hook }}</a></h2>
@@ -52,10 +52,10 @@ description: "Strategy and operations work at Uber and NRI: regional growth, ans
 <section class="grid grid-fit pf-more" aria-label="All projects and CV">
   <article class="card has-art reveal">
     {% include card-art.html name="poster-briefcase" hue="work" %}
-    <span class="eyebrow">Every case</span>
+    <span class="eyebrow">The full list</span>
     <h2 class="card-title"><a class="card-link" href="{{ '/work/portfolio/' | relative_url }}">All projects</a></h2>
-    <p>All 67 cases, 30 of them from NRI. Filter by company, market and theme.</p>
-    <span class="card-arrow">Open the explorer {% include icon.html name="arrow" %}</span>
+    <p>All 67 projects, 30 of them from NRI. Filter by company, market and theme.</p>
+    <span class="card-arrow">See all projects {% include icon.html name="arrow" %}</span>
   </article>
   <article class="card has-art reveal" id="cv">
     {% include card-art.html name="poster-cv" hue="about" %}
