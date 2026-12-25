@@ -295,7 +295,9 @@ main.page-text { max-width: calc(var(--text-width) + 2 * var(--gutter)); }
 
 /* ---------- Header: the site's one menu, on every page ----------
    _includes/site-header.html. It sits in the sky, slides away while you scroll down and
-   comes back when you scroll up (site.js adds .top-away and .top-over to <html>). */
+   comes back when you scroll up (site.js adds .top-away and .top-over to <html>).
+   Two text styles only: the name in the serif, everything else in Inter 400 at body size.
+   The name is at --fs-lead because its small letters then match the links in height. */
 .site-top { position: sticky; top: 0; z-index: 20; background: var(--sky); transition: transform .35s var(--ease); }
 .top-away .site-top:not(:focus-within) { transform: translateY(-101%); }
 .top-over .site-top { box-shadow: 0 0 0 1px var(--line); }
@@ -303,18 +305,17 @@ main.page-text { max-width: calc(var(--text-width) + 2 * var(--gutter)); }
   display: flex; align-items: center; gap: .25rem 2rem;
   max-width: calc(var(--page-width) + 2 * var(--gutter)); margin: 0 auto; padding: 1rem var(--gutter);
 }
-.site-name { margin-right: auto; padding: .5rem 0; color: var(--text); font-family: var(--serif); font-size: var(--fs-h3); font-weight: 600; letter-spacing: -0.01em; line-height: 1.2; text-decoration: none; }
+.site-name { margin-right: auto; padding: .5rem 0; color: var(--text); font-family: var(--serif); font-size: var(--fs-lead); font-weight: 600; letter-spacing: -0.01em; line-height: 1.2; text-decoration: none; }
 .site-name:hover { color: var(--accent); }
 .site-nav { display: flex; gap: 1.5rem; }
 .site-nav a { padding: .75rem 0; color: var(--text); line-height: 1.2; text-decoration: none; }
-.site-nav a:hover, .site-nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .4em; text-decoration-color: currentColor; }
-.site-nav a[aria-current] { font-weight: 600; }
+.site-nav a:hover, .site-nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .4em; text-decoration-color: currentColor; }
+.site-nav a[aria-current] { text-decoration-thickness: 2px; }
 .site-tools { display: flex; align-items: center; gap: .75rem; }
-.site-cv { padding: .75rem 1rem; }
+.site-tools .site-cv { min-height: 2.5rem; padding: 0 1rem; font-weight: 400; }   /* as tall as the theme toggle */
 @media (max-width: 640px) {
   .site-top-in { flex-wrap: wrap; column-gap: .75rem; padding: .75rem var(--gutter) .25rem; }
   .site-nav { order: 3; width: 100%; justify-content: space-between; gap: 1rem; }
-  .site-cv { padding: .5rem 1rem; font-size: var(--fs-small); }
 }
 @media print { .site-top { display: none !important; } }
 
@@ -344,7 +345,7 @@ main.page-text { max-width: calc(var(--text-width) + 2 * var(--gutter)); }
 /* ---------- Theme toggle ---------- */
 .theme-toggle {
   display: inline-grid; place-items: center;
-  width: 2.3rem; height: 2.3rem; margin-left: .25rem;
+  width: 2.5rem; height: 2.5rem;
   border: 1px solid var(--line); border-radius: 50%;
   background: transparent; color: var(--muted); cursor: pointer;
   transition: color .2s var(--ease), border-color .2s var(--ease), transform .5s var(--ease);
