@@ -7,7 +7,7 @@ image: /assets/og/work.jpg
 description: "Strategy and operations work at Uber and NRI: regional growth, answering a rival, AI-built analytics, a first price rise and a launch."
 ---
 {%- assign stories = site.data.work_featured -%}
-{%- assign cv = '/assets/cv/Prakhar%20Singh%20-%20Redacted%20CV%20for%20Website%20-%20Nov%202026.pdf?v=4' | relative_url -%}
+{%- assign cv = '/assets/cv/Prakhar%20Singh%20-%20Redacted%20CV%20for%20Website%20-%20Nov%202026.pdf?v=5' | relative_url -%}
 
 <header class="page-head">
   <span class="eyebrow">Work</span>

@@ -7,7 +7,7 @@ description: "Prakhar Singh in one page of text: strategy and operations at Uber
 ---
 {%- comment -%}
   Stories, projects and figures come from the same data as home and Work, so the two can't tell different stories.
-  Written here only: the job titles (the same words as the CV) and "Before that".
+  Written here only: the roles (the same as the CV) and "Before that".
 {%- endcomment -%}
 {%- assign home = site.data.home -%}
 {%- assign experiments = site.data.ai_experiments -%}
@@ -26,7 +26,7 @@ description: "Prakhar Singh in one page of text: strategy and operations at Uber
 
   <section id="uber">
     <h2>Uber <span>2023 to now</span></h2>
-    <p>Senior Manager, APAC Consumer Strategy and Operations</p>
+    <p>Strategy and Planning for Australia and New Zealand, then Consumer Strategy and Operations for Asia Pacific</p>
     <ul>
       {%- for s in site.data.work_featured %}{% if s.meta contains "Uber" %}
       <li><a href="{{ '/work/cases/' | append: s.slug | append: '/' | relative_url }}">{{ s.title }}</a><b>{{ s.stat }}</b> {{ s.stat_label }}</li>
