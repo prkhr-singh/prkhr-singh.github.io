@@ -80,7 +80,7 @@ I joined IIT Bombay for B.Tech. in Chemical Engineering. It was the time of my l
 </div>
   </details></li>
   <li><details>
-    <summary><span class="path-year">2014</span><span class="path-title">Internship at Goldman Sachs</span><span class="path-toggle" aria-hidden="true"></span></summary>
+    <summary><span class="path-year">2014</span><span class="path-title">Internship at Goldman&nbsp;Sachs</span>{% include org-logo.html name="goldman" %}<span class="path-toggle" aria-hidden="true"></span></summary>
 <div class="path-body" markdown="1">
 Start of my professional career, of sorts, with an internship at Goldman Sachs. I had to code things in Java for the internship project. I felt the project was too far removed from the business impact (or I was too naïve to understand the connection) to make me excited about something that I don't have a natural knack for: coding.
 
