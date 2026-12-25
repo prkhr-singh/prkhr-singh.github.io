@@ -129,7 +129,7 @@ Every page is one of four templates.
 | Template | Pages | Width | Shape |
 | --- | --- | --- | --- |
 | Home | `/` | home | One landscape: sky, five hills, gold field, path, photo, ground (see Landscape). Five stories, five objects, four chapters. A new one replaces one, it does not add a layer |
-| Hub | About, Work, Personal, Things I'm building | home | Page head, then one list. Work has its career strip and the ranked story cards below. The other three are land pages: rows on their layer of home, no cards |
+| Hub | About, Work, Personal, Things I'm building | home | Page head, then one list. Work has its career line and the ranked story cards below. The other three are land pages: rows on their layer of home, no cards |
 | Story | Each experiment page, each Work story, Fitness, posts | text, Work stories `home` | Page head, one hero visual, then three short sections. A Work story has its own set of rows, the same on all five (see Work stories) |
 | Atlas | Travel, Hikes, Reading and listening | wide or text | Page head, one stat row, one map or list, filters above it |
 
@@ -171,7 +171,8 @@ The eyebrow is the section name (`About`, `Work`, `Personal`, `Building`). Story
 | Hill | `details.hill` in `index.html` | Home only, one per Work story (see Landscape) |
 | Ground | `_includes/ground.html` | The foot of every page: the contact line, Email me, my links, the small print. A page can set its own line with `talk:`. No other contact band |
 | Section icon | `.tile.tile-<section>` | A plain line icon in muted ink next to section headings. No tinted box. Never inside a card that already has a band |
-| Logo | `{% include org-logo.html name="uber" %}` | Only places I have studied or worked: IIT Bombay, NRI, Uber. In the career strip on Work and on the matching milestones on About, never on home. One ink colour (`--text`), beside words that say what I did there, so it never reads as an endorsement |
+| Career line | `.pf-path` in `work.md` | Work only, under the page head. One unbroken line from 2011 to now, drawn to scale (columns are years), a deeper teal for each stop. Each stop is its logo and one label of three words or fewer, all below the line. An internship is a darker strip inside the degree. Labels describe, they don't list roles: the CV and About have the detail. Early start-up work has a plain icon. Tablets loosen the scale so the labels fit. Below 820 px the line stands up and the years sit beside each stop |
+| Logo | `{% include org-logo.html name="uber" %}` | Only places I have studied or worked: IIT Bombay, Goldman Sachs, NRI, Uber. On the career line on Work and, all but Goldman Sachs, on the matching milestones on About, never on home. One ink colour (`--text`), beside words that say what I did there, so it never reads as an endorsement. Where the words don't name the company, pass `label` |
 
 Card body is always: eyebrow (`--fs-label`, muted), title (`--fs-lead`), one line (`--fs-small`, muted, 15 words or fewer), link text.
 

@@ -1,8 +1,8 @@
 {%- comment -%}
   Logos of the places I have studied and worked, in one ink colour (styles: .org-logo in overrides.css).
-  Usage: {% raw %}{% include org-logo.html name="uber" %}{% endraw %}, names: iitb, nri, uber.
+  Usage: {% raw %}{% include org-logo.html name="uber" %}{% endraw %}, names: iitb, goldman, nri, uber.
   Where the name isn't in the text beside it, pass label="Uber" so screen readers get it.
-  Artwork: IIT Bombay from iitb.ac.in, NRI from nri.com, Uber from Simple Icons. All are their owners' trademarks. Never redraw or distort them.
+  Artwork: IIT Bombay from iitb.ac.in, Goldman Sachs from goldmansachs.com (its August 2024 wordmark), NRI from nri.com, Uber from Simple Icons. All are their owners' trademarks. Never redraw or distort them.
 {%- endcomment -%}
 <span class="org-logo org-{{ include.name }}"{% if include.label %} role="img" aria-label="{{ include.label }}"{% else %} aria-hidden="true"{% endif %}>
 {%- case include.name -%}
