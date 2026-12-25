@@ -6,10 +6,10 @@ image: /assets/og/waurnvale.jpg
 description: "An interior concept study for a new Melbourne home: six rooms, four design directions and 96 looks to compare before buying."
 ---
 
-<header class="page-head">
+<header class="page-head project-head">
   <span class="eyebrow">Building · July 2026</span>
   <h1>Waurnvale interiors</h1>
-  {% include horizon.html sec="ai" %}
+  {% include project-hill.html %}
 </header>
 
 <div class="experiment-artifact">

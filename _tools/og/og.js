@@ -23,6 +23,7 @@ const CARDS = [
   { out: 'wheel-or-wire', from: '/ai/', poster: 'car', hue: 'ai', eyebrow: 'Building', title: 'Wheel or Wire', line: 'The true cost of a car, new or used, petrol or EV.' },
   { out: 'waurnvale', from: '/ai/', poster: 'room', hue: 'ai', eyebrow: 'Building', title: 'Waurnvale interiors', line: 'Testing whole rooms before buying a thing.' },
   { out: 'home-buying', from: '/ai/', poster: 'houses', hue: 'ai', eyebrow: 'Building', title: 'Home buying command center', line: 'One system for buying a home.' },
+  { out: 'sublease', from: '/ai/', poster: 'apartment', hue: 'ai', eyebrow: 'Building', title: 'Abbotsford sublease landing page', line: 'A rental listing built with AI in an evening.' },
   { out: 'site-build', from: '/ai/', poster: 'browser', hue: 'ai', eyebrow: 'Building', title: 'How this site was built', line: 'I run this site like a product. AI agents do the production.' },
   { out: 'digital-self', from: '/ai/', poster: 'self', hue: 'ai', eyebrow: 'Building', title: 'The Digital Self', line: 'An AI autobiography written from 5,384 tweets.' },
   { out: 'mercor', from: '/ai/', poster: 'rubric', hue: 'ai', eyebrow: 'Building', title: 'Mercor rubrics bootcamp', line: 'Notes on how AI gets graded.' },

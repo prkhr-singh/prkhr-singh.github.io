@@ -8,10 +8,10 @@ image: /assets/og/sukoon.jpg
 description: "Sukoon turns a home inspection report into a plan for the house: every fix priced, grouped by tradie and spread over a year."
 ---
 
-<header class="page-head">
+<header class="page-head project-head">
   <span class="eyebrow">Building · December 2026</span>
   <h1>Sukoon: a memory for every home</h1>
-  {% include horizon.html sec="ai" %}
+  {% include project-hill.html %}
 </header>
 
 <div class="experiment-artifact">

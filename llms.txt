@@ -43,7 +43,7 @@
 > Built outside work, with AI coding and writing tools, from idea to working version. Full list: https://prakharsingh.com/ai/
 ### Building products
 - Sukoon: a memory for every home, December 2026 (Phone app · pitch deck): Every Australian home comes with a long inspection report and no plan. I built a phone app that turns the report into priced jobs, a 3D house and a yearly care plan, and a pitch deck for the business behind it. https://prakharsingh.com/ai/sukoon/
-- Abbotsford sublease landing page, October 2025: A rapid Airbnb-style listing generated with AI prompts, then tuned with real photos, pricing, and context to market our Abbotsford apartment sublease. https://prakharsingh.com/abbotsford-sublease.html
+- Abbotsford sublease landing page, October 2025: A one-page rental listing for a three-month sublease of our apartment, laid out like Airbnb. AI wrote the page in an evening, and I supplied the photos, the price and what the place is like to live in. https://prakharsingh.com/ai/abbotsford-sublease/
 - How this site was built, December 2026: How I run this site like a small product: a written style guide, a lint on every change, illustrations drawn in code, an llms.txt for AI tools, and AI agents making each change as a reviewed pull request. https://prakharsingh.com/ai/how-this-site-was-built/
 ### Storytelling
 - The Feed: my life as a graphic novel, December 2026 (7 chapters · 107 panels): I gave Claude 4,992 of my tweets from 2009 to 2025 and asked for a story, not a summary. We found one: every big door in my life was chosen for me, until I drew my own. The tweets are real, the doors are not. https://prakharsingh.com/ai/the-feed/

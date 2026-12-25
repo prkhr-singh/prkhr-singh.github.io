@@ -22,7 +22,7 @@ Added 22 Dec 2026. **Every page opens in the sky and ends in the ground.** The l
 - **Home previews, pages tell the whole.** Scrolling home shows a taste of each section. The menu and each section's heading open the full page, and a longer section ends with a link to it too. The hero has one quiet text cue, “See how”, that moves down to the work. It is never a button.
 - **One mark, one meaning:** → opens a page, ↓ moves down this page, + opens in place. A link that stands on its own line always carries its arrow, and isn't underlined until hover.
 - **Other pages** use the same land in small: the page head sits in the sky and ends in hills, and the ground carries the contact line and links. The page itself stays plain between them. Things I'm building, About and Personal are the exceptions: each is its layer of home, told in full (see The land pages).
-- **Silhouettes** stand on the ridge and say something about the layer. A story's hill carries that story's own landmark (see Work stories): a windpump for regional Australia, an umbrella over a few homes for the customers worth protecting, a crane for building one view, a goose and its egg for a success nobody wants to break, a three-wheeler for battery swapping. Page heads have a signpost (Work), dish (Building), windpump (About) or tent (Personal). One idea per ridge, no people, in `--thing-N`.
+- **Silhouettes** stand on the ridge and say something about the layer. A story's hill carries that story's own landmark (see Work stories): a windpump for regional Australia, an umbrella over a few homes for the customers worth protecting, a crane for building one view, a goose and its egg for a success nobody wants to break, a three-wheeler for battery swapping. Page heads have a signpost (Work), dish (Building), windpump (About) or tent (Personal). A project page has its own illustration there instead (see Page templates). One idea per ridge, no people, in `--thing-N`.
 - **Contour lines** follow the ridge and stay faint. They live only in hills and posters, never behind body text on other pages.
 - **Gold is for one thing per screen**: the gold field, the portrait's ring, the sun and path of one story, or the email button on the ground.
 
@@ -146,6 +146,8 @@ Every page is one of four templates.
 
 The eyebrow is the section name (`About`, `Work`, `Personal`, `Building`). Story pages may add a date or count after a middle dot (`Building · May 2026`). No breadcrumbs. The lede is optional, one line, 15 words or fewer. The hills come last: `sec` is `work`, `ai`, `about` or `personal`, `field` on Things I'm building and `path` on About.
 
+**On a project page the project's own illustration stands on the far hill** (25 Dec 2026, when Prakhar asked for each project page to have its own). It is the one from Things I'm building, so a visitor who clicks a project sees the same picture grow. The header takes the class `project-head` and ends with `{% include project-hill.html %}` instead of the horizon. As on the land pages there is no frame: the scene is drawn in the colours of the sky and the hill, the subject in the text colour, and only the sun is gold. Below 1400 px it stands under the title, so it never touches the words. No second copy of the illustration further down the page.
+
 ## Components
 
 | Component | Markup | Rules |
@@ -157,7 +159,8 @@ The eyebrow is the section name (`About`, `Work`, `Personal`, `Building`). Story
 | Buttons | `.button` (deep teal), `.button.secondary` (outline) | At most one primary per screen |
 | Expandable rows | `.folds` > `details.fold` with `.fold-title` and `.fold-body` | Long text lives here, not on the page |
 | Question row | `details.fold.ask-row` in `.asks` | Work only, under the stories. Question and answer on the left, one result on the right, three or four examples inside. See The other questions |
-| Story band | `<div class="story-art">` around a `card-art.html` poster | The one hero visual on a story page with no screenshot |
+| Project hill | `_includes/project-hill.html`, last in a `.page-head.project-head` | Project pages only. The hills, with the project's own illustration on the far one. It finds the illustration from the page's address in `_data/ai_experiments.yml` |
+| Story band | `<div class="story-art">` around a `card-art.html` poster | The one hero visual on a story page with no screenshot and no illustration in its head |
 | Story scene | `_includes/story-head.html` with a picture from `story_scenes.py` | Work stories only. Headline and question in the sky, the result in the sun, four steps in the ground. It replaces the page head |
 | Story film | `_includes/story-film.html` | Work stories only, one per page, under the four steps. A still with one play button. See Story films |
 | Story rows | `.case-row` in `_layouts/case.html` | Work stories only. Heading in the first of the four columns, content in the other three. On phones the heading sits on top |
@@ -302,7 +305,7 @@ Added 25 Dec 2026, when Prakhar asked for the names of employers, products and r
 
 - CSS: a font size that isn't a `--fs-*` token, a weight, letter-spacing, radius, shadow or rem spacing value off the lists above, a shadow on a card, a dashed or dotted border, a hover that lifts, tilts or zooms, a raw colour outside the token blocks, or any gradient besides link underlines.
 - Illustrations: any `card-art.html` entry that isn't a `poster-*`, or a reference to a drawing that doesn't exist.
-- Landscape: a page head without its hills, a home section without its linked heading, more than five stories, or a drawn include that no longer matches `landscape.py` or `story_scenes.py`.
+- Landscape: a page head without its hills, a project page without its own illustration, a home section without its linked heading, more than five stories, or a drawn include that no longer matches `landscape.py` or `story_scenes.py`.
 - The gold field: a project with no name, title or illustration of its own, a kind without exactly one lead, a lead without an object for home, or home showing different projects from the leads.
 - Work stories: a missing field, no picture, fewer than four full steps, a step whose `ask` isn't a question, or a `meta` that isn't "Uber · years" or "NRI Consulting · years".
 - Names: ANZ on a page people read, or APAC outside the current job title.

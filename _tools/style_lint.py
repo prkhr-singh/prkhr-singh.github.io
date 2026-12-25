@@ -30,7 +30,7 @@ CARD_SEL = re.compile(r"\.(card|featured|pf-path|nri-card)\b")
 
 COPY_GLOBS = ["index.html", "*.md", "ai/*.md", "personal/*.md", "work/*.md", "_posts/*.md",
               "_data/*.yml", "_includes/*.html", "_layouts/*.html"]
-COPY_SKIP = {"_includes/sublease-head.html", "README.md", "AGENTS.md", "STYLE_GUIDE.md", "CLAUDE.md"}
+COPY_SKIP = {"README.md", "AGENTS.md", "STYLE_GUIDE.md", "CLAUDE.md"}
 
 # Words that keep their capitals in a sentence-case title.
 PROPER = r"""AI|I|I'm|I’m|Sukoon|Uber|Uber One|Uber Eats|ANZ|APAC|NRI|IIT|IIT Bombay|IIT-JEE|Bombay|Melbourne|India|Indian|
@@ -372,16 +372,23 @@ def check_card_lengths():
 
 # ---- Landscape -------------------------------------------------------------------------------
 def check_landscape():
-    """Every page opens in the sky: a page head ends in hills. Each menu section on home starts with
+    """Every page opens in the sky: a page head ends in hills, and on a project page
+    the project's own illustration stands on them. Each menu section on home starts with
     a link to its page, and the drawn includes match the tool that draws them."""
     pages = [f for g in ("*.md", "ai/*.md", "personal/*.md", "work/*.md", "_layouts/*.html") for f in glob.glob(os.path.join(ROOT, g))]
+    projects = set(re.findall(r"\burl: (/ai/[\w-]+/)", open(os.path.join(ROOT, "_data/ai_experiments.yml")).read()))
     for f in pages:
         rel = os.path.relpath(f, ROOT)
         if rel in COPY_SKIP:
             continue
         text = open(f).read()
-        for m in re.finditer(r'<header class="(?:page|post)-head">.*?</header>', text, re.S):
-            if "include horizon.html" not in m.group(0):
+        project = f"/{rel[:-3]}/" in projects
+        for m in re.finditer(r'<header class="(?:page|post)-head[^"]*">.*?</header>', text, re.S):
+            if project and ("project-head" not in m.group(0) or "include project-hill.html" not in m.group(0)):
+                report(rel, text.count("\n", 0, m.start()) + 1, "project page without its illustration: use class \"page-head project-head\" and end it with {% include project-hill.html %}")
+            elif not project and "include project-hill.html" in m.group(0):
+                report(rel, text.count("\n", 0, m.start()) + 1, f"/{rel[:-3]}/ is not a project in _data/ai_experiments.yml, so it has no illustration to show")
+            elif not project and "include horizon.html" not in m.group(0):
                 report(rel, text.count("\n", 0, m.start()) + 1, "page head without hills: end it with {% include horizon.html sec=\"...\" %}")
     home = open(os.path.join(ROOT, "index.html")).read()
     for key in re.findall(r"key: (\w+)", open(os.path.join(ROOT, "_data/nav.yml")).read()):

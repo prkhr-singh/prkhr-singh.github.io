@@ -6,7 +6,7 @@
 {%- endcomment -%}
 {%- assign cur = '' -%}
 {%- if u contains '/work/' or u == '/cv/' -%}{%- assign cur = 'work' -%}
-{%- elsif u contains '/ai/' or page.sublease_page -%}{%- assign cur = 'ai' -%}
+{%- elsif u contains '/ai/' -%}{%- assign cur = 'ai' -%}
 {%- elsif u contains '/about/' -%}{%- assign cur = 'about' -%}
 {%- elsif u contains '/personal/' or u contains '/writing/' or page.layout == 'post' -%}{%- assign cur = 'personal' -%}
 {%- endif %}

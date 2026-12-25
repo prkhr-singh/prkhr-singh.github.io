@@ -6,10 +6,10 @@ image: /assets/og/home-buying.jpg
 description: "One system for buying a home in Melbourne: property comparison, inspection checklist, suburb research, money and documents in one place."
 ---
 
-<header class="page-head">
+<header class="page-head project-head">
   <span class="eyebrow">Building · May 2026</span>
   <h1>Home buying command center</h1>
-  {% include horizon.html sec="ai" %}
+  {% include project-hill.html %}
 </header>
 
 <div class="experiment-artifact">

@@ -340,7 +340,7 @@ main.page-text { max-width: calc(var(--text-width) + 2 * var(--gutter)); }
 }
 @media print {
   .page-head, .post-head { padding: 0; }
-  .page-head::before, .post-head::before, .horizon { display: none; }
+  .page-head::before, .post-head::before, .horizon, .project-art { display: none; }
 }
 
 /* ---------- Theme toggle ---------- */
@@ -756,6 +756,22 @@ html:not(.js) .filters { display: none; }
 .path-body > :last-child { margin-bottom: 0; }
 @media (max-width: 760px) { .path-body { padding-left: 0; } }
 
+/* ---------- Project pages: the project's own illustration stands on the far hill of the page head ----------
+   (_includes/project-hill.html). No frame, as on the land pages: its hills are the far hill's colours and fade
+   into it. The sizes follow --horizon, so it stands on the high point of the hill on every screen. */
+.project-head { --hill-ink: color-mix(in srgb, var(--text) 85%, var(--sky)); }
+.project-art {
+  position: absolute; z-index: -1; width: calc(2.3 * var(--horizon)); bottom: calc(.44 * var(--horizon));
+  right: calc(50% - 50vw + .47 * var(--horizon));
+}
+body:has(.project-head) :is(.card-art, .art-defs) {
+  --art-paper: var(--sky); --art-ink: var(--hill-ink); --topo-line: color-mix(in srgb, var(--sky) 45%, transparent);
+  --pig-mist: color-mix(in srgb, var(--land-1) 55%, var(--sky)); --pig-lilac: var(--pig-mist); --pig-sage: var(--land-1);
+  --pig-slate: color-mix(in srgb, var(--land-2) 55%, var(--land-1)); --pig-plum: var(--pig-slate); --pig-ochre: var(--sun);
+}
+@media (max-width: 1400px) { .project-head { padding-bottom: calc(1.4 * var(--horizon)); } }   /* the illustration goes under the words */
+@media (max-width: 820px) { .project-head { --horizon: 120px; } }
+
 /* ---------- The land pages: Things I'm building, About and Personal tell home's layer in full ----------
    The near hill of the page head is the layer itself (--lay), and it runs down to the ground. A .plot is
    one row: an illustration standing on the land, what it stands for, and the smaller things beside it. */
@@ -784,9 +800,9 @@ html:not(.js) .filters { display: none; }
 .land-page { --hue-mist: var(--pig-mist); --hue-sage: var(--pig-sage); --hue-moss: var(--pig-moss); --art-paper: var(--lay); --art-ink: var(--mark); --topo-line: color-mix(in srgb, var(--lay) 70%, transparent); }
 .land-page :is(.card-art, .art-defs) { --pig-mist: color-mix(in srgb, var(--hue-mist) 16%, var(--lay)); --pig-lilac: var(--pig-mist); --pig-sage: color-mix(in srgb, var(--hue-sage) 28%, var(--lay)); --pig-slate: color-mix(in srgb, var(--hue-sage) 38%, var(--lay)); --pig-plum: var(--pig-slate); --pig-moss: color-mix(in srgb, var(--hue-moss) 45%, var(--lay)); --pig-ochre: var(--sun); }
 .gold-page :is(.card-art, .art-defs) { --pig-mist: color-mix(in srgb, var(--on-gold) 9%, var(--lay)); --pig-sage: color-mix(in srgb, var(--on-gold) 17%, var(--lay)); --pig-slate: color-mix(in srgb, var(--on-gold) 26%, var(--lay)); --pig-ochre: var(--sun-on-gold); }
-.field .card-art { height: auto; aspect-ratio: 300 / 118; margin: 0; background: none; }
-.field .card-art svg > :is(.m-far, .m-near, [d^="M0 "], [d^="M150 100 Q200"], rect[x="0"][width="300"]) { mask: url(#land-fade); }
-.field .card-art svg > rect[height="118"] { display: none; }   /* the wall behind the sofa */
+:is(.field, .project-art) .card-art { height: auto; aspect-ratio: 300 / 118; margin: 0; background: none; }
+:is(.field, .project-art) .card-art svg > :is(.m-far, .m-near, [d^="M0 "], [d^="M150 100 Q200"], rect[x="0"][width="300"]) { mask: url(#land-fade); }
+:is(.field, .project-art) .card-art svg > rect[height="118"] { display: none; }   /* the wall behind the sofa */
 .plot-art { margin-left: -1.5rem; }   /* the faded edge runs into the margin, so the subject lines up with the words */
 .object-name { display: block; font-size: var(--fs-small); font-weight: 600; }
 .plot-lead :is(h2, h3) { margin-top: .25rem; font-size: var(--fs-h2); line-height: 1.16; }

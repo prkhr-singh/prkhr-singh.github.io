@@ -6,10 +6,10 @@ image: /assets/og/after-ai.jpg
 description: "A 100-slide deck that reads two earlier technological revolutions to work out which jobs AI will start."
 ---
 
-<header class="page-head">
+<header class="page-head project-head">
   <span class="eyebrow">Building · November 2026 · <a href="{{ '/ai/after-ai/' | relative_url }}">After AI</a>, part 1 of 2</span>
   <h1>The Next Jobs: work after AI</h1>
-  {% include horizon.html sec="ai" %}
+  {% include project-hill.html %}
 </header>
 
 <div class="experiment-artifact">

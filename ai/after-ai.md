@@ -6,10 +6,10 @@ image: /assets/og/after-ai.jpg
 description: "Two slide decks that take rules from past revolutions, test them on AI and predict what comes next for jobs and democracy."
 ---
 
-<header class="page-head">
+<header class="page-head project-head">
   <span class="eyebrow">Building · November 2026 · Series of two</span>
   <h1>After AI: reasoning from history</h1>
-  {% include horizon.html sec="ai" %}
+  {% include project-hill.html %}
 </header>
 
 Predictions about AI tend to start from the technology and work forwards. I wanted to try the opposite: give AI a large question about the future and ask it to reason from first principles and from what earlier technological revolutions actually did, then project forward only once the pattern was clear.

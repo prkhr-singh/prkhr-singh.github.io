@@ -6,10 +6,10 @@ image: /assets/og/wheel-or-wire.jpg
 description: "An editable five-year cost model for buying a car in Australia: new or used, petrol or EV, with the home loan in the picture."
 ---
 
-<header class="page-head">
+<header class="page-head project-head">
   <span class="eyebrow">Building · August 2026</span>
   <h1>Wheel or Wire: total cost of ownership</h1>
-  {% include horizon.html sec="ai" %}
+  {% include project-hill.html %}
 </header>
 
 <div class="experiment-artifact">
