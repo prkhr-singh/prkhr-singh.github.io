@@ -3,4 +3,8 @@
   A result in words puts one on each line. A no-break space keeps two together.
 {%- endcomment -%}
 {%- assign r = include.story.stat -%}
+{%- if include.story.arc -%}
+{% include arc.html story=include.story class="story-sun" %}
+{%- else -%}
 <p class="story-sun"><strong{% if r contains ' ' %}{% unless r contains ' pts' %} class="fig-words"{% endunless %}{% endif %}>{{ r }}</strong> <span>{{ include.story.stat_label }}</span></p>
+{%- endif -%}

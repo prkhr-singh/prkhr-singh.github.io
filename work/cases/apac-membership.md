@@ -8,7 +8,7 @@ image: /assets/og/case-apac-membership.jpg
 eyebrow: "Work · Uber One, Taiwan and Japan · 2026"
 lede: "We set the rules first, planned for who might leave, then moved everyone safely."
 stat: "First ever"
-stat_label: "Uber One price rises, with no incidents"
+stat_label: "Uber One price rises, and the playbook for the rest of the world"
 next_story: battery-swapping
 skills: "Pricing strategy, Membership economics, Customer perspective, Operational excellence"
 learned: "Measure customers at the point they actually renew, and treat a price change as a launch with named owners, live evidence and a rollback plan. Announcement-week numbers aren't a retention result."

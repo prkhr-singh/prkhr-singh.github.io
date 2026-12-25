@@ -7,8 +7,8 @@ description: "An electric rickshaw takes hours to charge. A parked rickshaw earn
 image: /assets/og/case-battery-swapping.jpg
 eyebrow: "Work · NRI Consulting, India · 2018–23"
 lede: "We pointed a Fortune Global 100 client to the use where time is money."
-stat: "20 ideas, 1 launch"
-stat_label: "a battery-swapping business in India"
+stat: "A new business"
+stat_label: "launched in India for a Fortune Global 100 client"
 next_story: regional-australia
 skills: "Corporate strategy, Customer insight, Partnerships, Pilot delivery"
 learned: "Pilots are as much about careful observation and fixing problems as about how the technology performs. Clear owners and a shared record make later scaling decisions credible."

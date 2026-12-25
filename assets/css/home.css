@@ -53,6 +53,11 @@
 .fig { display: block; }
 .fig strong { display: block; font-family: var(--serif); font-size: var(--fs-figure); font-weight: 600; line-height: .92; letter-spacing: -0.04em; white-space: nowrap; font-variant-numeric: lining-nums; }
 .fig .fig-words { width: auto; white-space: normal; }        /* two words, one on each line where they don't fit */
+/* three moves over time, in place of one figure */
+.fig.arc { display: grid; gap: 1rem; }
+.fig.arc > span { max-width: none; margin: 0; }
+.fig.arc small { color: inherit; font-size: var(--fs-small); }
+.fig.arc strong { font-size: var(--fs-h1); line-height: 1.1; letter-spacing: -0.02em; white-space: normal; }
 .fig strong small { color: inherit; font-size: var(--fs-h1); letter-spacing: -0.01em; }
 .fig > span { display: block; max-width: 27em; margin-top: 1.5rem; text-wrap: balance; }
 .hill h3 { font-size: var(--fs-h2); line-height: 1.16; }
@@ -126,6 +131,7 @@
   .sun { width: 12.5rem; margin: 0 0 calc(-.86 * var(--ridge-room)) auto; padding: .5rem; }
   .hill summary { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
   .fig > span { margin-top: .5rem; }
+  .fig.arc { margin-bottom: .5rem; }
   .hill-more { margin-top: .75rem; }
   .hill-open { padding-top: 2rem; }
   .how { grid-template-columns: minmax(0, 1fr); gap: 1rem; margin-bottom: 1.5rem; }

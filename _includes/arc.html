@@ -1,0 +1,9 @@
+{%- comment -%}
+  A Work story whose result is three moves over time (`arc` in _data/work_featured.yml), in place of one figure.
+  Shown in the sun and on the story's hill on home. Needs `story` and `class`.
+{%- endcomment -%}
+<span class="arc {{ include.class }}">
+  {%- for a in include.story.arc %}
+  <span><small>{{ a.when }}</small> <strong>{{ a.what }}</strong></span>
+  {%- endfor %}
+</span>

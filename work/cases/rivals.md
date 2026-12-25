@@ -7,8 +7,8 @@ description: "A global fast-food giant sells on Uber Eats. Then it launched 99 c
 image: /assets/og/case-rivals.jpg
 eyebrow: "Work · Uber Eats, Australia · 2026"
 lede: "I protected the customers at risk, and kept the big fee cut in reserve."
-stat: "Still partners"
-stat_label: "with no price war"
+stat: "No price war"
+stat_label: "with a key partner"
 next_story: analytics-with-ai
 skills: "Partner economics, Customer segmentation, Commercial judgement, Cross-functional influence"
 learned: "A credible response doesn't have to be immediate or broad. Uptake of the trial came in far below the full-uptake assumption in my cost model, so I now model opt-in explicitly."
