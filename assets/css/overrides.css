@@ -293,6 +293,7 @@ html:not(.js) .gallery-item[hidden] { display: list-item; }
 .path summary:has(.org-logo) { grid-template-columns: 3rem minmax(0, 1fr) auto auto; }
 .path .org-logo { width: 3rem; height: 1.5rem; }
 .path .org-iitb::before { height: 2rem; }
+.path .org-goldman svg { width: 100%; }
 .path .org-nri svg { height: 1.25rem; }
 .path .org-uber svg { height: 1rem; }
 

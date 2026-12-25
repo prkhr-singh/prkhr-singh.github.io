@@ -171,7 +171,7 @@ The eyebrow is the section name (`About`, `Work`, `Personal`, `Building`). Story
 | Hill | `details.hill` in `index.html` | Home only, one per Work story (see Landscape) |
 | Ground | `_includes/ground.html` | The foot of every page: the contact line, Email me, my links, the small print. A page can set its own line with `talk:`. No other contact band |
 | Section icon | `.tile.tile-<section>` | A plain line icon in muted ink next to section headings. No tinted box. Never inside a card that already has a band |
-| Logo | `{% include org-logo.html name="uber" %}` | Only places I have studied or worked: IIT Bombay, NRI, Uber. In the career strip on Work and on the matching milestones on About, never on home. One ink colour (`--text`), beside words that say what I did there, so it never reads as an endorsement |
+| Logo | `{% include org-logo.html name="uber" %}` | Only places I have studied or worked: IIT Bombay, Goldman Sachs, NRI, Uber. On the matching milestones on About, and all but Goldman Sachs (an internship) in the career strip on Work, never on home. One ink colour (`--text`), beside words that say what I did there, so it never reads as an endorsement |
 
 Card body is always: eyebrow (`--fs-label`, muted), title (`--fs-lead`), one line (`--fs-small`, muted, 15 words or fewer), link text.
 
