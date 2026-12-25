@@ -226,7 +226,7 @@ Added 16 Dec 2026. The site is calm, so motion is rare and slow.
 Added 25 Dec 2026, when Prakhar asked for a short painted film for each Work story.
 
 - **One film per Work story, on its story page only.** It sits under the four steps, in the same ground, at the full width of the page. "Watch the film ↓" under the question leads to it. Home and the Work card stay still.
-- **It rests on a still** with one round play button in the sun's gold, and one line under it that gives the length. No words over the picture.
+- **It rests on a still** with one round play button in the sun's gold, and one line under it that gives the length. No words over the picture. Pick a moment where the button covers no face or painted word, on a phone too.
 - **Nothing plays or loads by itself.** No autoplay, no loop, no muted preview. The film is on YouTube (Prakhar's choice, 25 Dec 2026), and YouTube's player loads only after someone presses play, from its privacy-enhanced address (`youtube-nocookie.com`). Then YouTube's own controls take over.
 - **The film tells the whole arc**, from the client's or company's problem to the result, in 60 to 90 seconds. It opens and closes on the site's own page, and the closing line is the story's result.
 - **Its captions follow the same rules as the page**: only what the story says, no client or partner named. The film may show people, as simple painted figures and never a likeness. The rest of the landscape still has none.
