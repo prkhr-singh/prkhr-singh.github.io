@@ -7,14 +7,12 @@ summary: "Notes from Mercor’s rubrics bootcamp: where labeling fits in the AI 
 image: /assets/og/mercor.jpg
 ---
 
-<header class="page-head">
+<header class="page-head project-head">
   <span class="eyebrow">Building · September 2025</span>
   <h1>I tried a data‑labeling bootcamp. Here’s what I learned.</h1>
   <p class="lede">Field notes from Mercor’s Rubrics Bootcamp, the onboarding before real projects.</p>
-  {% include horizon.html sec="ai" %}
+  {% include project-hill.html %}
 </header>
-
-<div class="story-art">{% include card-art.html name="poster-rubric" hue="ai" %}</div>
 
 ## In short
 

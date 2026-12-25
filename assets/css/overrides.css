@@ -273,10 +273,6 @@ html:not(.js) .gallery-item[hidden] { display: list-item; }
 .hikes-trails li { break-inside: avoid; }
 @media (max-width: 700px) { .hikes-trails { columns: 1; } .hikes-map { aspect-ratio: 4 / 5; } }
 
-/* Sublease template uses Tailwind + Inter; keep site heading/link styles out of it */
-#sublease-root :is(h1, h2, h3, h4) { font-family: inherit; letter-spacing: inherit; margin: 0; }
-#sublease-root :is(h1, h2, h3, h4) a { background-image: none; }
-
 /* Work portfolio (/work/): career path, stories, then the other questions */
 .pf-path { list-style: none; padding: 0; margin: 0 0 clamp(1.5rem, 4vw, 2rem); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; counter-reset: pf; }
 .pf-path li { position: relative; margin: 0; display: flex; align-items: center; gap: .75rem; padding: .75rem 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }

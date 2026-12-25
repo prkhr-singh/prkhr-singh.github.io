@@ -1,7 +1,7 @@
 # Side projects: everything on /ai/ (the gold field), the five on home, and llms.txt. Newest first.
 # name: the small label. does: what the project does, in plain words (8 words, starts with an -ing verb).
 #   Both show the same on home and on /ai/.
-# poster: its illustration in _includes/card-art.html, shown on /ai/. One poster, one project.
+# poster: its illustration in _includes/card-art.html, shown on /ai/ and at the head of its page. One poster, one project.
 # object: leads only, the solid shape on home's gold field, in _includes/land-object.html.
 # line: one line, 15 words at most. The project that leads its kind has one, and each kind has one lead.
 # group: one of the keys in ai_groups.yml, the row it stands in on /ai/.
@@ -90,13 +90,13 @@
   summary: "I had to compare property types, suburbs, contracts, valuations, inspections, personal taste and finances, often all at once. I built one working system to hold the research and still help me make a decision."
 
 - title: "Abbotsford sublease landing page"
-  url: /abbotsford-sublease.html
+  url: /ai/abbotsford-sublease/
   name: "Abbotsford sublease"
   poster: poster-apartment
   does: "Building a rental listing in an evening"
   group: build
   date: October 2025
-  summary: "A rapid Airbnb-style listing generated with AI prompts, then tuned with real photos, pricing, and context to market our Abbotsford apartment sublease."
+  summary: "A one-page rental listing for a three-month sublease of our apartment, laid out like Airbnb. AI wrote the page in an evening, and I supplied the photos, the price and what the place is like to live in."
 
 - title: "How this site was built"
   url: /ai/how-this-site-was-built/

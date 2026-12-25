@@ -6,10 +6,10 @@ image: /assets/og/site-build.jpg
 description: "How I run this site like a product: a style guide, a lint on every change, illustrations drawn in code, and AI agents doing the production while I review."
 ---
 
-<header class="page-head">
+<header class="page-head project-head">
   <span class="eyebrow">Building · updated December 2026</span>
   <h1>How this site was built</h1>
-  {% include horizon.html sec="ai" %}
+  {% include project-hill.html %}
 </header>
 
 <div class="experiment-artifact">
@@ -20,8 +20,6 @@ description: "How I run this site like a product: a style guide, a lint on every
   </div>
   <p>Everything here, from the illustrations to the CV, lives in one public repo.</p>
 </div>
-
-<div class="story-art">{% include card-art.html name="poster-browser" hue="ai" %}</div>
 
 I run this site like a small product. I set the direction and review every change. AI agents do most of the production.
 

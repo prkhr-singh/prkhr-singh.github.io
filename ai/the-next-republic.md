@@ -6,10 +6,10 @@ image: /assets/og/after-ai.jpg
 description: "A 100-slide deck on how people should organise after AI: power follows leverage, and AI moves the leverage."
 ---
 
-<header class="page-head">
+<header class="page-head project-head">
   <span class="eyebrow">Building · November 2026 · <a href="{{ '/ai/after-ai/' | relative_url }}">After AI</a>, part 2 of 2</span>
   <h1>The Next Republic: how people should organise after AI</h1>
-  {% include horizon.html sec="ai" %}
+  {% include project-hill.html %}
 </header>
 
 <div class="experiment-artifact">

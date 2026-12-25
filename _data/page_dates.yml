@@ -1,22 +1,23 @@
 # When each page last changed. Written by _tools/page_dates.py, don't edit by hand.
 "/": { date: 2026-12-25, hash: "b020230dc5eb" }
 "/about/": { date: 2026-12-25, hash: "b3d450161add" }
-"/ai/": { date: 2026-12-25, hash: "6dbc90a02613" }
-"/ai/after-ai/": { date: 2026-12-22, hash: "ded13c5cb872" }
-"/ai/home-buying-command-center/": { date: 2026-12-22, hash: "88843ef7d933" }
+"/ai/": { date: 2026-12-25, hash: "31d815bb73f4" }
+"/ai/abbotsford-sublease/": { date: 2026-12-25, hash: "a4f66ca0ce3d" }
+"/ai/after-ai/": { date: 2026-12-25, hash: "a91ef1cbc37b" }
+"/ai/home-buying-command-center/": { date: 2026-12-25, hash: "8d96493eb860" }
 "/ai/how-i-ai/": { date: 2026-12-25, hash: "b7e759aa254e" }
-"/ai/how-this-site-was-built/": { date: 2026-12-25, hash: "2d52e7f42890" }
-"/ai/mercor-rubrics/": { date: 2026-12-22, hash: "a5c1064e9bd6" }
-"/ai/sukoon/": { date: 2026-12-22, hash: "104911ba40aa" }
-"/ai/the-digital-self/": { date: 2026-12-22, hash: "dbbcf9e5438e" }
-"/ai/the-feed/": { date: 2026-12-22, hash: "707b618fb651" }
-"/ai/the-next-jobs/": { date: 2026-12-22, hash: "12fdca9d8f2f" }
-"/ai/the-next-republic/": { date: 2026-12-22, hash: "2de2c7939328" }
-"/ai/waurnvale-interiors/": { date: 2026-12-22, hash: "a903be0b0940" }
-"/ai/wheel-or-wire-tco/": { date: 2026-12-22, hash: "3626ef5293a1" }
+"/ai/how-this-site-was-built/": { date: 2026-12-25, hash: "059fecb0cbfb" }
+"/ai/mercor-rubrics/": { date: 2026-12-25, hash: "d19c30b67dee" }
+"/ai/sukoon/": { date: 2026-12-25, hash: "1de93ba23b6e" }
+"/ai/the-digital-self/": { date: 2026-12-25, hash: "ccf33fb1b30e" }
+"/ai/the-feed/": { date: 2026-12-25, hash: "64a4cac46a67" }
+"/ai/the-next-jobs/": { date: 2026-12-25, hash: "1e9361e48f3b" }
+"/ai/the-next-republic/": { date: 2026-12-25, hash: "d5126bd1760f" }
+"/ai/waurnvale-interiors/": { date: 2026-12-25, hash: "6633a21a49e5" }
+"/ai/wheel-or-wire-tco/": { date: 2026-12-25, hash: "404f59d7afc3" }
 "/assets/cv/Prakhar Singh - Redacted CV for Website - Nov 2026.pdf": { date: 2026-12-25, hash: "78dda8c31c2d" }
 "/cv/": { date: 2026-12-25, hash: "22474866b140" }
-"/llms.txt": { date: 2026-12-25, hash: "1837f0d12920" }
+"/llms.txt": { date: 2026-12-25, hash: "7e4e2319026f" }
 "/personal/": { date: 2026-12-25, hash: "801224db07b6" }
 "/personal/consumption/": { date: 2026-12-22, hash: "ce642fa20290" }
 "/personal/fitness/": { date: 2026-12-22, hash: "9ed0d7531616" }

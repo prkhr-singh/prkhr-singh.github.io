@@ -1,0 +1,11 @@
+{%- comment -%}
+  The end of a project page's head: the hills, with the project's own illustration standing on the far one.
+  It finds the illustration by the page's address, in _data/ai_experiments.yml, so a page can't show another's.
+{%- endcomment -%}
+{%- assign poster = '' -%}
+{%- for x in site.data.ai_experiments -%}
+  {%- if x.url == page.url -%}{%- assign poster = x.poster -%}{%- endif -%}
+  {%- for p in x.parts -%}{%- if p.url == page.url -%}{%- assign poster = p.poster -%}{%- endif -%}{%- endfor -%}
+{%- endfor -%}
+{% include horizon.html sec="ai" %}
+<div class="project-art">{% include card-art.html name=poster hue="ai" %}</div>
