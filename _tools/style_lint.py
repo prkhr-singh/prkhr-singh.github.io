@@ -56,6 +56,11 @@ LIMITS = {
     "example": 25,   # the example
 }
 
+# A Work label: company and years. The names are in STYLE_GUIDE.md, "Names".
+META = r"(Uber|NRI Consulting) · \d{4}(–\d{2})?"
+JOB_TITLE = "APAC Consumer Strategy and Operations"   # the one place APAC is used
+NAME_GLOBS = COPY_GLOBS + ["work/cases/*.md"]
+
 problems = []
 
 
@@ -251,6 +256,19 @@ def walk(obj, path=""):
         yield path, obj
 
 
+def check_names():
+    """ANZ is never on a page, and APAC only in the current job title."""
+    for path in sorted({p for g in NAME_GLOBS for p in glob.glob(os.path.join(ROOT, g))}):
+        rel = os.path.relpath(path, ROOT)
+        if rel in COPY_SKIP:
+            continue
+        for n, line in enumerate(open(path, encoding="utf-8"), 1):
+            for m in re.finditer(r"\b(ANZ|APAC)\b", line.replace(JOB_TITLE, "")):
+                say = "“Australia”, or “Australia and New Zealand”" if m.group(1) == "ANZ" else "“five markets”"
+                where = " (edit work/cards.json, then rerun bin/build-portfolio.py)" if rel.startswith("work/cases/") else ""
+                report(rel, n, f"{m.group(1)} on a page: say {say}{where}")
+
+
 def check_card_lengths():
     try:
         import yaml  # PyYAML ships with most Pythons on CI; skip quietly if missing
@@ -288,8 +306,8 @@ def check_card_lengths():
         for st in steps:
             if not str(st.get("ask", "")).endswith("?"):
                 report("_data/work_featured.yml", 0, f"{s.get('title')!r}: `ask` is a question, so it ends with '?': {st.get('ask')!r}")
-        if not re.fullmatch(r"[^·]+, [^·]+ · \d{4}(–\d{2})?", str(s.get("meta", ""))):
-            report("_data/work_featured.yml", 0, f"{s.get('title')!r}: `meta` is \"Company, place · years\", not {s.get('meta')!r}")
+        if not re.fullmatch(META, str(s.get("meta", ""))):
+            report("_data/work_featured.yml", 0, f"{s.get('title')!r}: `meta` is \"Uber · years\" or \"NRI Consulting · years\", not {s.get('meta')!r}")
         if f'when "{s.get("slug")}"' not in scenes:
             report("_data/work_featured.yml", 0, f"{s.get('title')!r}: no picture (draw it in _tools/illustrations/story_scenes.py)")
         if len(s.get("proof") or []) != 3:
@@ -316,8 +334,8 @@ def check_card_lengths():
                 report("_data/work_more.yml", 0, f"{x.get('question')!r}: question has no `{k}`")
         if not str(x.get("question", "")).endswith("?"):
             report("_data/work_more.yml", 0, f"{x.get('question')!r}: a question ends with '?'")
-        if not re.fullmatch(r"[^·]+, [^·]+ · \d{4}(–\d{2})?", str(x.get("meta", ""))):
-            report("_data/work_more.yml", 0, f"{x.get('question')!r}: `meta` is \"Company, place · years\", not {x.get('meta')!r}")
+        if not re.fullmatch(META, str(x.get("meta", ""))):
+            report("_data/work_more.yml", 0, f"{x.get('question')!r}: `meta` is \"Uber · years\" or \"NRI Consulting · years\", not {x.get('meta')!r}")
         if len(x.get("work") or []) not in (3, 4):
             report("_data/work_more.yml", 0, f"{x.get('question')!r}: a question has three or four examples")
     # The gold field: every project says plainly what it does and has its own object. Each kind has one lead
@@ -407,6 +425,7 @@ def main():
     check_motion()
     check_landscape()
     check_copy()
+    check_names()
     check_card_lengths()
     check_dates()
     if problems:

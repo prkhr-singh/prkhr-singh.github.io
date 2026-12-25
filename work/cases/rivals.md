@@ -5,7 +5,7 @@ title: "Partner and rival: answering 99 cent delivery"
 permalink: /work/cases/rivals/
 description: "A global fast-food giant sells on Uber Eats. Then it launched 99 cent delivery in its own app. I protected customers at risk, held the line on price, and argued for common ground."
 image: /assets/og/case-rivals.jpg
-eyebrow: "Work · Uber Eats, Australia · 2026"
+eyebrow: "Work · Uber · 2026"
 lede: "I protected customers at risk, held the line on price, and argued for common ground."
 stat: "Common ground"
 stat_label: "with a rival and partner, without a price war"
