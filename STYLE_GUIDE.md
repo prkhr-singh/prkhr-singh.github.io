@@ -238,7 +238,7 @@ A poster's subject is one literal object a stranger would name in two seconds (a
 
 Added 16 Dec 2026. The site is calm, so motion is rare and slow.
 
-- Only posters and the windpump on home move. Story scenes stay still. The windpump slows to a stop once, when the page opens. Pages and cards still just fade in with `.reveal`. Every poster gets its hooks from `motion()` in `_tools/illustrations/poster.py`: the shared moves are found automatically, and each poster's own move is listed in `MOVES`. A new poster needs a `MOVES` entry too.
+- On a page, only posters and the windpump on home move. Story scenes stay still while you read. The windpump slows to a stop once, when the page opens. Cards still just fade in with `.reveal`. What moves between pages, and when a hill opens, is in Moving between pages. Every poster gets its hooks from `motion()` in `_tools/illustrations/poster.py`: the shared moves are found automatically, and each poster's own move is listed in `MOVES`. A new poster needs a `MOVES` entry too.
 - A poster plays once, in about 3.5 seconds with a slow ease-out, when it scrolls into view, and again when its card is hovered or focused. Then it rests on the still poster. Nothing loops.
 - Every poster shares the backdrop: the sun rises, the hills settle, the contour lines slide a little like a tide, and small extras drift (birds, steam, bubbles, waves, dotted paths).
 - Then the subject does one small thing that tells the card's story: a train or car rolls in, a boat rocks to rest, a hiker climbs, map pins drop, chart bars grow, windows light up, tools rise from the box. One move per poster, from the list of moves in site.css.
@@ -247,6 +247,19 @@ Added 16 Dec 2026. The site is calm, so motion is rare and slow.
 - With reduced motion, or without JavaScript, the poster is simply the still image.
 - A story film moves only after someone presses play (see Story films).
 - CSS: keyframes are named `pm-*` and live in the Motion part of `site.css`. Script: `site.js`.
+
+### Moving between pages
+
+Added 25 Dec 2026, when Prakhar asked whether any transitions would be meaningful and picked three. Each one shows a visitor where they went. If a movement doesn't do that, leave it out.
+
+- **A story opens out of its Work card, and Back closes it onto the same card.** The card shows the end of the story's scene, so its picture widens to the whole scene and the landmark goes to its own step. The headline and the result fade, because words that travel cross the sun.
+- **Between Work, Building, About and Personal the land stays.** The old landmark sinks behind the hill and the next one rises. On phones the landmark is off the side of the screen, so only the words and the land change.
+- **A hill on home opens smoothly** and pushes the ones below it down. A second tap turns it around from where it is.
+- **Every other link is instant.** That includes home to a story, one story to the next, and Back from further down a story, where the picture is already off the screen.
+- One speed: `--move` (0.7 seconds) and `--move-ease`. The hill takes a little less. Nothing bounces, and nothing waits for the movement to finish.
+- With reduced motion, or in an older browser, pages change and hills open at once.
+- CSS: keyframes are named `vt-*` and live in the Moving between pages part of `site.css`. `@view-transition` sits inside `prefers-reduced-motion: no-preference`. Script: `move.js` names the parts that carry across, and `site.js` opens the hills. A story's landmark is the shape drawn with `mark=True` in `_tools/illustrations/story_scenes.py`.
+- Check a change here in Chrome, Safari and Firefox. They draw it differently.
 
 ### Story films
 
@@ -310,7 +323,7 @@ Added 25 Dec 2026, when Prakhar asked for the names of employers, products and r
 - The gold field: a project with no name, title or illustration of its own, a kind without exactly one lead, a lead without an object for home, or home showing different projects from the leads.
 - Work stories: a missing field, no picture, fewer than four full steps, a step whose `ask` isn't a question, or a `meta` that isn't "Uber · years" or "NRI Consulting · years".
 - Names: ANZ on a page people read, or APAC outside the current job title.
-- Motion: keyframes that aren't poster motion (`pm-*`), an animation that loops, or a missing reduced-motion block.
+- Motion: keyframes that aren't poster motion (`pm-*`) or a move between pages (`vt-*`), an animation that loops, a missing reduced-motion block, or page changes that don't switch off with reduced motion.
 - Copy: em dashes, semicolons, avoided words, titles and headings not in sentence case, ledes over 15 words, and card titles and lines over their limits in `_data/home.yml`, `_data/work_featured.yml` and `_data/ai_experiments.yml`.
 
 For a deliberate one-off in CSS, end the line with `/* style-ok: <reason> */`. If the same exception is needed twice, change this guide instead.

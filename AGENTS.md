@@ -53,7 +53,8 @@ Local preview (optional):
 - `assets/`
   - `css/site.css`: Design tokens (light + dark colours, fonts), base typography, layout, header/footer, shared components (`.card`, `.button`, `.eyebrow`, `.grid`, `.entry-list`, `.chip`, `.folds`/`.fold` expandable rows, `.story-art` poster band, the land pages `.land-page`/`.field`/`.plot`, About's milestones `.path`). The type scale (`--fs-*`) and radii live in `:root`.
   - `css/overrides.css`: Page-specific components (AI experiment pages, Work, travel atlas, hikes). Uses the tokens from site.css; don't hard-code colours, or dark mode breaks.
-  - `js/site.js`: Theme toggle, the header that hides and returns, `.reveal` fade-ins.
+  - `js/site.js`: Theme toggle, the header that hides and returns, `.reveal` fade-ins, home's hills opening and closing.
+  - `js/move.js`: The movement between pages (a Work card opening into its story, Back closing it, and the land staying between the four sections). It names what carries across, and the browser's view transitions draw it, styled in the "Moving between pages" part of `site.css`. It loads in `<head>` without `defer` on purpose. Rules in STYLE_GUIDE.md, Moving between pages.
   - `og/*.jpg`: Link preview images (1200×630), one per section and story page, set with `image:` in each page's front matter (default `og/home.jpg` in `_config.yml`). Drawn from the live posters by `_tools/og/og.js` (build, serve `_site`, then `node _tools/og/og.js http://localhost:4000 assets/og`); add a `CARDS` entry for a new page (Work stories are picked up from `work/cases/` automatically; rerun `bin/build-portfolio.py` after so the pages point at them). `og.png` is a copy of `og/home.jpg` for old links.
   - `cv/Prakhar Singh - Redacted CV for Website - Nov 2026.pdf`: CV file linked from Work page.
 - Pages

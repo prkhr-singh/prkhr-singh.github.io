@@ -405,18 +405,21 @@ def check_landscape():
 
 # ---- Motion ----------------------------------------------------------------------------------
 def check_motion():
-    """Motion is poster motion only (STYLE_GUIDE.md, Motion): pm-* keyframes, played once, and
-    site.css keeps the reduced-motion switch."""
+    """Motion is posters (pm-*) and moves between pages (vt-*) only (STYLE_GUIDE.md, Motion), played
+    once, and site.css keeps the reduced-motion switch for both."""
     for path in CSS_FILES:
         text = open(os.path.join(ROOT, path)).read()
         for m in re.finditer(r"@keyframes\s+([\w-]+)", text):
-            if not m.group(1).startswith("pm-"):
-                report(path, text.count("\n", 0, m.start()) + 1, f"@keyframes {m.group(1)}: the only animation is poster motion (pm-*)")
+            if not m.group(1).startswith(("pm-", "vt-")):
+                report(path, text.count("\n", 0, m.start()) + 1, f"@keyframes {m.group(1)}: the only animations are poster motion (pm-*) and moves between pages (vt-*)")
         for m in re.finditer(r"animation[\w-]*\s*:[^;]*\binfinite\b", text):
-            report(path, text.count("\n", 0, m.start()) + 1, "animation set to loop: poster motion plays once, then rests")
+            report(path, text.count("\n", 0, m.start()) + 1, "animation set to loop: motion plays once, then rests")
     site = open(os.path.join(ROOT, "assets/css/site.css")).read()
     if "prefers-reduced-motion: reduce" not in site:
         report("assets/css/site.css", 0, "the prefers-reduced-motion block is missing")
+    safe = re.sub(r"@media \(prefers-reduced-motion: no-preference\)\s*\{\s*@view-transition\s*\{[^}]*\}\s*\}", "", site)
+    if "@view-transition" in safe:
+        report("assets/css/site.css", 0, "@view-transition belongs inside prefers-reduced-motion: no-preference")
 
 
 # ---- Page dates ------------------------------------------------------------------------------

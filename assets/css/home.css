@@ -62,7 +62,7 @@
 .hill-more i { position: relative; flex: none; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: currentColor; }
 .hill-more i::before, .hill-more i::after { content: ""; position: absolute; inset: 0; width: 1rem; height: 2px; margin: auto; background: var(--lay); }
 .hill-more i::after { transform: rotate(90deg); transition: transform .25s var(--ease); }
-.hill[open] .hill-more i::after { transform: none; }
+.hill[open]:not(.is-closing) .hill-more i::after { transform: none; }
 .hill summary:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
 
 .hill-open { padding-top: 3rem; }
