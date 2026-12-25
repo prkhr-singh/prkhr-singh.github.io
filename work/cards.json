@@ -11,7 +11,7 @@
   "at_a_glance": [
    "Name: Prakhar Singh",
    "Current role: Senior Manager, APAC Consumer Strategy and Operations at Uber (Melbourne, Australia), since Jun 2026",
-   "Experience: 8 years in strategy and operations: management consulting at NRI (2018–2023), then Uber Eats ANZ Strategy & Planning (2023–2026) and Uber APAC (2026–present)",
+   "Experience: 8 years in strategy and operations: management consulting at NRI (2018–2023), then Uber: Strategy and Planning for Uber Eats in Australia and New Zealand (ANZ, 2023–2026), and Consumer Strategy and Operations across five APAC markets (2026–present)",
    "Education: IIT Bombay, B.Tech (2011–2015)",
    "Works AI-first: builds his own dashboards, simulators and executive documents with Claude Code, Cursor and Codex, and ships side projects with AI (listed below)",
    "Roles this experience fits: strategy and operations, BizOps, consumer and marketplace strategy, pricing and subscriptions, chief of staff",
@@ -21,7 +21,7 @@
    "Contact: prkhr.singh+website@gmail.com"
   ],
   "headline": "Strategy and operations leader across consumer tech and management consulting: marketplace growth, subscription and pricing economics, and competitive strategy, working AI-first.",
-  "thread": "I moved from advising on strategy (NRI Consulting, 2018–2023), to the operator's seat in a fast-moving marketplace (Uber Eats ANZ Strategy & Planning, 2023–2026), to regional consumer strategy across five APAC markets (2026–present). Throughout, I've turned messy questions that span many teams into decisions people can act on, and been strict about what the evidence actually shows.",
+  "thread": "I moved from advising on strategy (NRI Consulting, 2018–2023), to the operator's seat in a fast-moving marketplace (Strategy and Planning for Uber Eats in Australia and New Zealand, 2023–2026), to consumer strategy across five APAC markets (2026–present). Throughout, I've turned messy questions that span many teams into decisions people can act on, and been strict about what the evidence actually shows.",
   "strengths": [
    {
     "strength": "Geo and growth strategy for marketplaces: deciding where to invest and running the cross-functional program behind it",
@@ -87,7 +87,7 @@
   ],
   "timeline": [
    "Uber, Australia: Senior Manager, APAC Consumer Strategy and Operations (Jun 2026 to present). Focused first on Uber One membership strategy across five APAC markets, then leading Consumer Strategy from Sep 2026.",
-   "Uber Eats ANZ: Senior Strategy and Planning Associate (Sep 2024 to May 2026); Strategy and Planning Associate (Aug 2023 to Sep 2024).",
+   "Uber, Australia: Senior Strategy and Planning Associate (Sep 2024 to May 2026); Strategy and Planning Associate (Aug 2023 to Sep 2024). Both for Uber Eats in Australia and New Zealand (ANZ).",
    "NRI Consulting India: Senior Consultant (Apr 2022 to Jul 2023); Deputy Senior Consultant, Consultant and Senior Associate Consultant (Jun 2018 to Mar 2022). Fast-track promotions.",
    "Indus Insights, India: Associate Consultant (May to Nov 2015). Data analytics and financial modelling."
   ],
@@ -101,7 +101,7 @@
    "id": "C20",
    "title": "Growing Uber Eats in underserved regional areas of Australia and New Zealand",
    "period": "2024-03 to 2026-05",
-   "role": "Uber Eats · ANZ Strategy & Planning",
+   "role": "Uber · Strategy and Planning",
    "company": "Uber",
    "markets": [
     "Australia",
@@ -172,7 +172,7 @@
    "id": "C23",
    "title": "Preparing for and responding to Menulog's exit from Australia",
    "period": "2024-08 to 2026-05",
-   "role": "Uber Eats · ANZ Strategy & Planning",
+   "role": "Uber · Strategy and Planning",
    "company": "Uber",
    "markets": [
     "Australia"
@@ -240,7 +240,7 @@
    "id": "C33",
    "title": "Rolling out Uber One price and benefit changes in Japan and Taiwan",
    "period": "2026-06 to 2026-09",
-   "role": "Uber · APAC Consumer Strategy",
+   "role": "Uber · Consumer Strategy and Operations",
    "company": "Uber",
    "markets": [
     "Japan",
@@ -272,12 +272,12 @@
     "Strategy & Ops"
    ],
    "headline": "Co-wrote the global playbook for raising Uber One's price and applied it in Taiwan and Japan, the first rises since the membership launched. Members in both markets moved to the new price with no operational incident.",
-   "trigger": "Uber One prices and benefits changed in Taiwan and then Japan in 2026 (public changes). The membership was a global success and its price had never gone up, so the region needed a careful, repeatable way to run these changes and to judge whether they worked.",
+   "trigger": "Uber One prices and benefits changed in Taiwan and then Japan in 2026 (public changes). The membership was a global success and its price had never gone up, so we needed a careful, repeatable way to run these changes and to judge whether they worked.",
    "problem": "Announcement reactions, new sign-ups and renewals by existing members all happen at different times, so early numbers can look healthy before renewals come due. Each change also involved several product, legal, localisation and web teams, with different customer groups switching on different dates.",
    "what_i_did": [
     {
      "summary": "Write the rules first",
-     "detail": "Before the first launch, set out when, where and how to raise the price, so that rises stay rare and protect long-term loyalty. Co-wrote the global playbook with two regional colleagues, covering communications timing, ownership, annual-plan treatment, test users and go/no-go checks. Updated it after launch with more operating detail."
+     "detail": "Before the first launch, set out when, where and how to raise the price, so that rises stay rare and protect long-term loyalty. Co-wrote the global playbook with two colleagues, covering communications timing, ownership, annual-plan treatment, test users and go/no-go checks. Updated it after launch with more operating detail."
     },
     {
      "summary": "Plan for who might leave",
@@ -289,10 +289,10 @@
     },
     {
      "summary": "Measure at the renewal point",
-     "detail": "Set measurement rules that kept notices, opt-outs, new sign-ups, active and passive cancellations and renewal-based retention separate, and labelled cohorts whose renewals hadn't happened yet as 'not yet due', not as lost. Wrote the regional impact memo (13 findings across acquisition, opt-outs, churn, engagement and economics) and briefed regional leadership."
+     "detail": "Set measurement rules that kept notices, opt-outs, new sign-ups, active and passive cancellations and renewal-based retention separate, and labelled cohorts whose renewals hadn't happened yet as 'not yet due', not as lost. Wrote the impact memo (13 findings across acquisition, opt-outs, churn, engagement and economics) and briefed leadership."
     }
    ],
-   "artifacts": "Global price-change playbook, regional impact memo, measurement definitions, public-page review map and launch checklists.",
+   "artifacts": "Global price-change playbook, impact memo, measurement definitions, public-page review map and launch checklists.",
    "outcome": "Members in Taiwan and Japan moved to the new price with no operational incident, and Japan's pre-launch tests, built from the playbook, caught a plan defect before customers saw it. Detailed retention and economics results: <redacted>.",
    "outcome_status": "launched",
    "learning": "Measure customers at the point they actually renew, and treat a price change as a launch with named owners, live evidence and a rollback plan. Announcement-week numbers aren't a retention result.",
@@ -310,7 +310,7 @@
    "id": "C06",
    "title": "Diagnosing growth by city, category and brand",
    "period": "2023-09 to 2026-05",
-   "role": "Uber Eats · ANZ Strategy & Planning",
+   "role": "Uber · Strategy and Planning",
    "company": "Uber",
    "markets": [
     "Australia",
@@ -378,9 +378,9 @@
   },
   {
    "id": "C80",
-   "title": "Building the APAC consumer dashboard end to end with AI",
+   "title": "Building one consumer dashboard for five markets, end to end with AI",
    "period": "2026-09 to present",
-   "role": "Uber · APAC Consumer Strategy",
+   "role": "Uber · Consumer Strategy and Operations",
    "company": "Uber",
    "markets": [
     "Australia",
@@ -417,8 +417,8 @@
     "Strategy & Ops",
     "Product Ops"
    ],
-   "headline": "Built a single consumer dashboard for five APAC markets end to end with AI-assisted coding: about 108 governed metrics, daily refresh and AI-drafted weekly commentary, live within about four weeks of plan.",
-   "trigger": "Global and market reports didn't give one comparable regional view of consumers, so performance discussions started from different numbers. Data teams had global priorities, operations needed a regional view, and nobody owned the gap between them, so I took it on.",
+   "headline": "Built a single consumer dashboard for five markets end to end with AI-assisted coding: about 108 governed metrics, daily refresh and AI-drafted weekly commentary, live within about four weeks of plan.",
+   "trigger": "Global and market reports didn't give one comparable view of consumers across the five markets, so performance discussions started from different numbers. Data teams had global priorities, operations needed one view of all five, and nobody owned the gap between them, so I took it on.",
    "problem": "The dashboard had to be trusted. Every metric had to tie back to finance and business-review definitions, refresh reliably, and be maintainable by one person.",
    "what_i_did": [
     {
@@ -435,11 +435,11 @@
     },
     {
      "summary": "Automate the commentary",
-     "detail": "Added an AI-drafted weekly commentary section at the regional operations head's request, with a human check before it's shared."
+     "detail": "Added an AI-drafted weekly commentary section at the operations head's request, with a human check before it's shared."
     }
    ],
    "artifacts": "Live dashboard, governed query library, validation checks, metric definitions and weekly commentary.",
-   "outcome": "Launched to 21 regional leaders and market leads, with 20 users in the first five weeks and 70% coming back. Its cohort data fed the regional capital-allocation review, and it gave later pricing and promotion analysis one baseline (C81). It aims to be the business-review reference, but no forum is confirmed to run on it yet.",
+   "outcome": "Launched to 21 leaders and market leads, with 20 users in the first five weeks and 70% coming back. Its cohort data fed the capital-allocation review for the five markets, and it gave later pricing and promotion analysis one baseline (C81). It aims to be the business-review reference, but no forum is confirmed to run on it yet.",
    "outcome_status": "launched",
    "learning": "With AI as a pair, one person can build and maintain production-grade analytics, but only if every number is reconciled to a second source before anyone sees it.",
    "related": [
@@ -454,7 +454,7 @@
    "id": "C02",
    "title": "Rebuilding the ANZ market-intelligence report and tracking",
    "period": "2023-08 to 2026-05",
-   "role": "Uber Eats · ANZ Strategy & Planning",
+   "role": "Uber · Strategy and Planning",
    "company": "Uber",
    "markets": [
     "Australia",
@@ -529,7 +529,7 @@
    "id": "C47",
    "title": "Setting up the APAC Consumer Strategy role",
    "period": "2026-09 to present",
-   "role": "Uber · APAC Consumer Strategy",
+   "role": "Uber · Consumer Strategy and Operations",
    "company": "Uber",
    "markets": [
     "Multi-market"
@@ -588,7 +588,7 @@
    "id": "C45",
    "title": "Responding proportionately to a global fast-food chain's $0.99 delivery promotion",
    "period": "2026-03 to 2026-05",
-   "role": "Uber Eats · ANZ Strategy & Planning",
+   "role": "Uber · Strategy and Planning",
    "company": "Uber",
    "markets": [
     "Australia"
@@ -659,7 +659,7 @@
    "id": "C28",
    "title": "Consolidating regional membership priorities for annual planning",
    "period": "2026-06 to 2026-09",
-   "role": "Uber · APAC Consumer Strategy",
+   "role": "Uber · Consumer Strategy and Operations",
    "company": "Uber",
    "markets": [
     "Multi-market"
@@ -722,7 +722,7 @@
    "id": "C30",
    "title": "Modelling the economics of a tiered membership and member benefits",
    "period": "2026-06 to 2026-10",
-   "role": "Uber · APAC Consumer Strategy",
+   "role": "Uber · Consumer Strategy and Operations",
    "company": "Uber",
    "markets": [
     "Multi-market"
@@ -863,9 +863,9 @@
   },
   {
    "id": "C25",
-   "title": "Adopting hexagon-based area clusters as ANZ's planning layer",
+   "title": "Making hexagon-based area clusters the planning layer",
    "period": "2024-10 to 2026-05",
-   "role": "Uber Eats · ANZ Strategy & Planning",
+   "role": "Uber · Strategy and Planning",
    "company": "Uber",
    "markets": [
     "Australia",
@@ -896,13 +896,13 @@
     "Strategy & Ops",
     "Product Ops"
    ],
-   "headline": "Led ANZ's adoption of the global team's hexagon-based area clusters, the first international market to do so, and built the rules-based layer that tagged every area for targeting and planning.",
+   "headline": "Led adoption of the global team's hexagon-based area clusters in Australia and New Zealand, the first international rollout, and built the rules-based layer that tagged every area for targeting and planning.",
    "trigger": "City-level planning was too coarse, and the global team had built an algorithm that grouped small hexagons into delivery areas.",
-   "problem": "The algorithm was global. ANZ needed it adopted quickly, made understandable to local teams, and linked to how they define and compare areas.",
+   "problem": "The algorithm was global. It had to be adopted quickly, made understandable to local teams, and linked to how they define and compare areas.",
    "what_i_did": [
     {
      "summary": "Be the first adopter",
-     "detail": "Ran ANZ's feedback round and rollout with the global strategy team, regional operations and local operations. It went live in July 2025."
+     "detail": "Ran the feedback round and rollout with the global strategy team and the operations teams. It went live in July 2025."
     },
     {
      "summary": "Add a tactical layer",
@@ -918,7 +918,7 @@
     }
    ],
    "artifacts": "Method document, tactical grouping tables, explainer deck, progress updates.",
-   "outcome": "The clusters became ANZ's base geographic layer, used to select priority areas, set sales territories, target delivery-fee offers and run the regional growth tracker, across Acquisition, Marketplace, Consumer and performance marketing. The global team built the clustering algorithm, not me.",
+   "outcome": "The clusters became the base geographic layer for Australia and New Zealand, used to select priority areas, set sales territories, target delivery-fee offers and run the regional growth tracker, across Acquisition, Marketplace, Consumer and performance marketing. The global team built the clustering algorithm, not me.",
    "outcome_status": "adopted",
    "learning": "Adopting a global method fast needs a local translation layer and plain explanations, not just the algorithm.",
    "related": [
@@ -930,9 +930,9 @@
   },
   {
    "id": "C09",
-   "title": "Building ANZ's city strategy dashboards and tracker",
+   "title": "Building the city strategy dashboards and tracker",
    "period": "2023-09 to 2026-05",
-   "role": "Uber Eats · ANZ Strategy & Planning",
+   "role": "Uber · Strategy and Planning",
    "company": "Uber",
    "markets": [
     "Australia",
@@ -964,7 +964,7 @@
     "Strategy & Ops",
     "Product Ops"
    ],
-   "headline": "Designed and maintained ANZ's city and area performance dashboards, which became the single source of truth for a seven-function growth working group and the monthly business review.",
+   "headline": "Designed and maintained the city and area performance dashboards for Australia and New Zealand, which became the single source of truth for a seven-function growth working group and the monthly business review.",
    "trigger": "Broad market strategy didn't give teams the local evidence they needed for city-level choices, or a shared base to revisit them.",
    "problem": "Teams needed one trusted city and area view, with definitions everyone accepted and numbers that matched reference data.",
    "what_i_did": [
@@ -1001,7 +1001,7 @@
    "id": "C22",
    "title": "Bringing AI into market-intelligence reporting",
    "period": "2024-10 to 2026-05",
-   "role": "Uber Eats · ANZ Strategy & Planning",
+   "role": "Uber · Strategy and Planning",
    "company": "Uber",
    "markets": [
     "Australia",
@@ -1069,9 +1069,9 @@
   },
   {
    "id": "C81",
-   "title": "Diagnosing consumer pricing and promotion effectiveness across APAC",
+   "title": "Diagnosing consumer pricing and promotion effectiveness across five markets",
    "period": "2026-10 to present",
-   "role": "Uber · APAC Consumer Strategy",
+   "role": "Uber · Consumer Strategy and Operations",
    "company": "Uber",
    "markets": [
     "Multi-market"
@@ -1103,8 +1103,8 @@
     "Strategy & Ops",
     "BizOps"
    ],
-   "headline": "Led a set of hands-on pricing and promotion diagnostics across five APAC markets, built on one consumer dashboard. The work changed who gets promotions, which ones run and their limits, and freed up millions of dollars in promotions.",
-   "trigger": "Regional leadership asked what was holding back active eaters and trips per user, and whether fees and promotions were working as intended.",
+   "headline": "Led a set of hands-on pricing and promotion diagnostics across five markets, built on one consumer dashboard. The work changed who gets promotions, which ones run and their limits, and freed up millions of dollars in promotions.",
+   "trigger": "Leadership asked what was holding back active eaters and trips per user, and whether fees and promotions were working as intended.",
    "problem": "Fee and promo decisions are owned by pricing and market teams, so the work had to inform them without duplicating their analyses. Pricing effects are also confounded by the wider economy and overlapping changes.",
    "what_i_did": [
     {
@@ -1117,7 +1117,7 @@
     },
     {
      "summary": "Follow the promo money",
-     "detail": "Compared where fee and promotion spend actually goes by customer cohort against the global strategy's intent, and built a start-of-month promotion spend workbook for regional leadership."
+     "detail": "Compared where fee and promotion spend actually goes by customer cohort against the global strategy's intent, and built a start-of-month promotion spend workbook for leadership."
     },
     {
      "summary": "Propose a cohort plan",
@@ -1125,7 +1125,7 @@
     }
    ],
    "artifacts": "Executive briefs, a pricing-impact review, a lever simulator, a cohort plan explorer and a promotion spend workbook.",
-   "outcome": "The analyses changed who gets promotions, which promotions run and the limits on each, across APAC. That freed up millions of dollars in promotions to use elsewhere. Market teams own those decisions. The work also feeds their monthly pricing and promotion reviews and next year's plans.",
+   "outcome": "The analyses changed who gets promotions, which promotions run and the limits on each, across five markets. That freed up millions of dollars in promotions to use elsewhere. Market teams own those decisions. The work also feeds their monthly pricing and promotion reviews and next year's plans.",
    "outcome_status": "adopted",
    "learning": "In a coordination role, the fastest path to impact is pre-wiring the decision owners and filling their gaps, not publishing a parallel answer.",
    "related": [
@@ -1140,7 +1140,7 @@
    "id": "C83",
    "title": "An executive-ready analysis playbook and AI deck-quality guide",
    "period": "2026-10 to 2026-11",
-   "role": "Uber · APAC Consumer Strategy",
+   "role": "Uber · Consumer Strategy and Operations",
    "company": "Uber",
    "markets": [
     "Multi-market"
@@ -1202,7 +1202,7 @@
    "id": "C24",
    "title": "Writing the business-trends story for the ANZ leadership planning offsite",
    "period": "2024-09 to 2026-05",
-   "role": "Uber Eats · ANZ Strategy & Planning",
+   "role": "Uber · Strategy and Planning",
    "company": "Uber",
    "markets": [
     "Australia",
@@ -1269,7 +1269,7 @@
    "id": "C01",
    "title": "Running the consumer satisfaction program and rationalising research vendors",
    "period": "2023-08 to 2025-05",
-   "role": "Uber Eats · ANZ Strategy & Planning",
+   "role": "Uber · Strategy and Planning",
    "company": "Uber",
    "markets": [
     "Australia",
@@ -1524,9 +1524,9 @@
   },
   {
    "id": "C14",
-   "title": "Feeding geo strategy into ANZ annual and half-year planning",
+   "title": "Feeding geo strategy into annual and half-year planning",
    "period": "2023-12 to 2026-05",
-   "role": "Uber Eats · ANZ Strategy & Planning",
+   "role": "Uber · Strategy and Planning",
    "company": "Uber",
    "markets": [
     "Australia",
@@ -1555,13 +1555,13 @@
     "Strategy & Ops",
     "BizOps"
    ],
-   "headline": "Owned the ANZ geo plan and fed city-selection logic into annual and half-year planning. The regional growth program went into the 2026 plan as a named priority with its own goals.",
+   "headline": "Owned the geo plan for Australia and New Zealand and fed city-selection logic into annual and half-year planning. The regional growth program went into the 2026 plan as a named priority with its own goals.",
    "trigger": "Planning cycles needed city and area choices that were evidence-based and linked to who would deliver them.",
    "problem": "Plans came in at different levels of detail, and geo choices had to fit other teams' goals, headcount and budgets that I didn't own.",
    "what_i_did": [
     {
      "summary": "Own the geo slice",
-     "detail": "Owned the geo plan and set the city-selection logic and city lists. Another teammate owned the overall ANZ plan document."
+     "detail": "Owned the geo plan and set the city-selection logic and city lists. Another teammate owned the overall plan document."
     },
     {
      "summary": "Feed the owners' plans",
@@ -1577,7 +1577,7 @@
     }
    ],
    "artifacts": "Geo plan, city lists, planning inputs, review data.",
-   "outcome": "The regional growth program went into the ANZ 2026 plan as a named priority with its own goals, and was one of five growth levers in an Australia growth-insights deck shared with the global team, with me as the named contact. I did not set budgets.",
+   "outcome": "The regional growth program went into the 2026 plan as a named priority with its own goals, and was one of five growth levers in an Australia growth-insights deck shared with the global team, with me as the named contact. I did not set budgets.",
    "outcome_status": "adopted",
    "learning": "Planning input lands best when it's tied to a named owner's goals. Saying 'not this many' is as valuable as adding priorities.",
    "related": [
@@ -1592,7 +1592,7 @@
    "id": "C39",
    "title": "Coordinating which APAC markets join global membership features and tests",
    "period": "2026-06 to 2026-10",
-   "role": "Uber · APAC Consumer Strategy",
+   "role": "Uber · Consumer Strategy and Operations",
    "company": "Uber",
    "markets": [
     "Multi-market"
@@ -1664,7 +1664,7 @@
    "id": "C36",
    "title": "Bringing a global member-retention test to APAC markets",
    "period": "2026-06 to 2026-09",
-   "role": "Uber · APAC Consumer Strategy",
+   "role": "Uber · Consumer Strategy and Operations",
    "company": "Uber",
    "markets": [
     "Japan",
@@ -1725,7 +1725,7 @@
    "id": "C34",
    "title": "Reviewing membership sign-up offers: trial length and annual plans",
    "period": "2026-06 to 2026-09",
-   "role": "Uber · APAC Consumer Strategy",
+   "role": "Uber · Consumer Strategy and Operations",
    "company": "Uber",
    "markets": [
     "Multi-market"
@@ -1783,9 +1783,9 @@
   },
   {
    "id": "C82",
-   "title": "Consumer inputs to regional planning, capital allocation and geo strategy",
+   "title": "Consumer inputs to planning, capital allocation and geo strategy",
    "period": "2026-10 to present",
-   "role": "Uber · APAC Consumer Strategy",
+   "role": "Uber · Consumer Strategy and Operations",
    "company": "Uber",
    "markets": [
     "Multi-market"
@@ -1815,8 +1815,8 @@
     "BizOps",
     "Consulting"
    ],
-   "headline": "Supplied the consumer analysis for three regional planning processes: a stress test of a market's annual plan, customer lifetime-value inputs for capital allocation, and consumer-lever principles for next year's geo strategy.",
-   "trigger": "Regional planning, capital allocation and the geo strategy each needed a consumer view, and the owners asked for analyst input.",
+   "headline": "Supplied the consumer analysis for three planning processes: a stress test of a market's annual plan, customer lifetime-value inputs for capital allocation, and consumer-lever principles for next year's geo strategy.",
+   "trigger": "Planning, capital allocation and the geo strategy each needed a consumer view, and the owners asked for analyst input.",
    "problem": "I didn't own any of these plans, so the inputs had to be easy to use and clearly separated from the owners' decisions. Gross cohort data also overstates the value of promotion-driven customers unless cannibalisation is accounted for.",
    "what_i_did": [
     {
@@ -1825,11 +1825,11 @@
     },
     {
      "summary": "Value new and returning eaters",
-     "detail": "Produced lifetime-value inputs for first-time and returning eaters for the regional capital-allocation review, with an explicit cannibalisation adjustment against a break-even threshold."
+     "detail": "Produced lifetime-value inputs for first-time and returning eaters for the capital-allocation review, with an explicit cannibalisation adjustment against a break-even threshold."
     },
     {
      "summary": "Set lever principles",
-     "detail": "Wrote a one-page consumer point of view for the regional geo strategy: weight a promotion by area only when its return depends on the place, not the eater, and separate productised levers from manual ones."
+     "detail": "Wrote a one-page consumer point of view for the geo strategy: weight a promotion by area only when its return depends on the place, not the eater, and separate productised levers from manual ones."
     }
    ],
    "artifacts": "Plan cross-check page, lifetime-value inputs, consumer-lever principles and a lever sheet.",
@@ -1847,7 +1847,7 @@
    "id": "C21",
    "title": "Prioritising work for an offshore analytics team",
    "period": "2024-08 to 2026-05",
-   "role": "Uber Eats · ANZ Strategy & Planning",
+   "role": "Uber · Strategy and Planning",
    "company": "Uber",
    "markets": [
     "Australia",
@@ -1914,7 +1914,7 @@
    "id": "C26",
    "title": "Case study of a competitor's market entry",
    "period": "2025-05 to 2026-05",
-   "role": "Uber Eats · ANZ Strategy & Planning",
+   "role": "Uber · Strategy and Planning",
    "company": "Uber",
    "markets": [
     "Australia",
@@ -2092,7 +2092,7 @@
    "id": "C11",
    "title": "Benchmarking against public company results",
    "period": "2023-10 to 2026-05",
-   "role": "Uber Eats · ANZ Strategy & Planning",
+   "role": "Uber · Strategy and Planning",
    "company": "Uber",
    "markets": [
     "Australia",
@@ -2262,7 +2262,7 @@
    "id": "C49",
    "title": "Comparing competitor research across APAC markets",
    "period": "2026-07 to 2026-09",
-   "role": "Uber · APAC Consumer Strategy",
+   "role": "Uber · Consumer Strategy and Operations",
    "company": "Uber",
    "markets": [
     "Multi-market"
@@ -2322,7 +2322,7 @@
    "id": "C12",
    "title": "Measuring consumer affordability",
    "period": "2023-11 to 2026-04",
-   "role": "Uber Eats · ANZ Strategy & Planning",
+   "role": "Uber · Strategy and Planning",
    "company": "Uber",
    "markets": [
     "Australia",
@@ -2381,7 +2381,7 @@
    "id": "C44",
    "title": "Reading fuel-cost signals for consumer behaviour",
    "period": "2026-03 to 2026-05",
-   "role": "Uber Eats · ANZ Strategy & Planning",
+   "role": "Uber · Strategy and Planning",
    "company": "Uber",
    "markets": [
     "Australia",
@@ -2439,7 +2439,7 @@
    "id": "C17",
    "title": "Assessing buy now, pay later for food delivery",
    "period": "2024-04 to 2026-05",
-   "role": "Uber Eats · ANZ Strategy & Planning",
+   "role": "Uber · Strategy and Planning",
    "company": "Uber",
    "markets": [
     "Australia",
@@ -2497,7 +2497,7 @@
    "id": "C07",
    "title": "Analysing membership coverage across ANZ",
    "period": "2023-09 to 2026-05",
-   "role": "Uber Eats · ANZ Strategy & Planning",
+   "role": "Uber · Strategy and Planning",
    "company": "Uber",
    "markets": [
     "Australia",
@@ -3012,7 +3012,7 @@
    "id": "C10",
    "title": "Making business-review reporting repeatable",
    "period": "2023-09 to 2026-05",
-   "role": "Uber Eats · ANZ Strategy & Planning",
+   "role": "Uber · Strategy and Planning",
    "company": "Uber",
    "markets": [
     "Australia",
@@ -3074,7 +3074,7 @@
    "id": "C19",
    "title": "Running the restaurants and retail strategy meeting",
    "period": "2024-07 to 2026-05",
-   "role": "Uber Eats · ANZ Strategy & Planning",
+   "role": "Uber · Strategy and Planning",
    "company": "Uber",
    "markets": [
     "Australia",
@@ -3133,7 +3133,7 @@
    "id": "C16",
    "title": "Editing the quarterly consumer newsletter for APAC",
    "period": "2026-06 to 2026-10",
-   "role": "Uber · APAC Consumer Strategy",
+   "role": "Uber · Consumer Strategy and Operations",
    "company": "Uber",
    "markets": [
     "Multi-market"
@@ -3190,7 +3190,7 @@
    "id": "C43",
    "title": "Handing over my ANZ strategy and planning role",
    "period": "2026-02 to 2026-05",
-   "role": "Uber Eats · ANZ Strategy & Planning",
+   "role": "Uber · Strategy and Planning",
    "company": "Uber",
    "markets": [
     "Australia",
@@ -3768,7 +3768,7 @@
    "id": "C03",
    "title": "Reviewing the scope of my strategy role",
    "period": "2023-09 to 2024-03",
-   "role": "Uber Eats · ANZ Strategy & Planning",
+   "role": "Uber · Strategy and Planning",
    "company": "Uber",
    "markets": [
     "Australia",
@@ -3829,7 +3829,7 @@
    "id": "C13",
    "title": "Comparing menu and in-store prices",
    "period": "2023-12 to 2025-03",
-   "role": "Uber Eats · ANZ Strategy & Planning",
+   "role": "Uber · Strategy and Planning",
    "company": "Uber",
    "markets": [
     "Australia",
@@ -3886,7 +3886,7 @@
    "id": "C18",
    "title": "Tracking restaurant selection and coverage",
    "period": "2024-05 to 2026-04",
-   "role": "Uber Eats · ANZ Strategy & Planning",
+   "role": "Uber · Strategy and Planning",
    "company": "Uber",
    "markets": [
     "Australia",

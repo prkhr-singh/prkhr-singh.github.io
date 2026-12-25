@@ -23,7 +23,7 @@
 #   related (optional): { title, url } of a side project shown on the story page.
 #   hook (20 words): the real tension, or a problem people already know. It is the headline everywhere.
 #   question (15 words): what I had to answer.
-#   meta: where and when, always "Company, place · years".
+#   meta: company and years, always "Uber · years" or "NRI Consulting · years" (STYLE_GUIDE.md, "Names").
 #   steps: four of { ask, label, text, strength }. `ask` is a question, and each step ends with the strength it shows.
 #   record: public links that back the story, shown under "On the record". HTML links are fine.
 #   Its picture is drawn by _tools/illustrations/story_scenes.py, under the same slug.
@@ -33,7 +33,7 @@
   title: Winning regional Australia without losing the cities
   hook: DoorDash won the suburbs, then America. Uber Eats didn’t want a repeat in Australia.
   question: How do you win regional Australia without losing the big cities?
-  meta: Uber Eats, ANZ · 2024–26
+  meta: Uber · 2024–26
   line: I gave each kind of place its own plan, and seven functions one track.
   stat: +24 pts
   stat_label: of regional market share, won town by town in a year
@@ -75,7 +75,7 @@
   title: "Partner and rival: answering 99 cent delivery"
   hook: A global fast-food giant sells on Uber Eats. Then it launched 99 cent delivery in its own app.
   question: How do you answer a rival who is also a key partner?
-  meta: Uber Eats, Australia · 2026
+  meta: Uber · 2026
   line: I protected customers at risk, held the line on price, and argued for common ground.
   stat: Common ground
   stat_label: with a rival and partner, without a price war
@@ -114,8 +114,8 @@
   title: "Settling the numbers: one view, built with AI"
   hook: When every team brings its own number, the meeting is about the number.
   question: How do you get leaders from debating the data to acting on it?
-  meta: Uber, APAC · 2026
-  line: I settled the definitions and built one view with AI. Then we changed the promotions.
+  meta: Uber · 2026
+  line: I built one view of five markets with AI. Then we changed the promotions.
   stat: Millions freed
   stat_label: in promotion dollars, once the numbers agreed
   film:
@@ -130,7 +130,7 @@
   steps:
     - ask: Whose job is it?
       label: Own the gap
-      text: Data teams had global priorities. Operations needed a regional view. Nobody owned the gap, so I did.
+      text: Data teams had global priorities. Operations needed one view of five markets. Nobody owned the gap, so I did.
       strength: Ownership
     - ask: Which number is right?
       label: Settle each definition
@@ -146,16 +146,16 @@
       strength: Commercial judgement
   record: "The problem is a known one. In 2021, Uber’s engineers <a href=\"https://www.uber.com/us/en/blog/umetric/\">wrote about the same metric</a> showing different numbers in different tools."
   results:
-    - The dashboard gave the region one baseline. The analysis built on it changed the promotions, which freed up millions of dollars across APAC.
+    - The dashboard gave five markets one baseline. The analysis built on it changed the promotions, which freed up millions of dollars.
     - 20 people used it in the first five weeks, and 70% came back.
-    - Its cohort data fed the regional capital-allocation review.
+    - Its cohort data fed the review of where to invest across the five markets.
   related: { title: "How I AI: my monthly self-audit of working with AI", url: /ai/how-i-ai/ }
 - slug: apac-membership
   cases: [C33]
   title: Raising the price of a success
   hook: Uber One passed 50 million members. Its price had never gone up.
   question: How do you raise the price of a success without breaking it?
-  meta: Uber One, Taiwan and Japan · 2026
+  meta: Uber · 2026
   line: We set the rules first, planned for who might leave, then moved everyone safely.
   stat: World first
   stat_label: Uber One price rise, now the global playbook
@@ -163,7 +163,7 @@
     youtube: _jvlSNrOBq4
     line: The story as a painted film, 77 seconds.
     alt: "A painted goose sleeps on golden eggs with a price tag round its neck, beside a sign that says do not touch."
-  part: With two colleagues, I co-wrote the global playbook for price changes, and we updated it after launch. I owned Japan’s public page, set how we measured the change, and wrote the regional read-out.
+  part: With two colleagues, I co-wrote the global playbook for price changes, and we updated it after launch. I owned Japan’s public page, set how we measured the change, and wrote the read-out for leadership.
   proof:
     - { figure: "2 markets", text: "moved to a new price with no incidents, Taiwan first and then Japan" }
     - { figure: "Caught early", text: "a plan defect, before any customer saw it" }
@@ -194,7 +194,7 @@
   title: Battery swapping in India, from strategy to launch
   hook: An electric rickshaw takes hours to charge. A parked rickshaw earns nothing.
   question: Of about 20 uses for a battery in India, why bet on this one?
-  meta: NRI Consulting, India · 2018–23
+  meta: NRI Consulting · 2018–23
   line: We pointed a Fortune Global 100 client to the use where time is money.
   stat: "A new business"
   stat_label: launched in India for a Fortune Global 100 client

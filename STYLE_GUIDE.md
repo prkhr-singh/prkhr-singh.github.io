@@ -189,7 +189,7 @@ Added 25 Dec 2026, when Prakhar asked for home, Work and the stories to be consi
 - **One picture.** Each story has one landmark (`MARK` in `story_scenes.py`). It stands on the story's hill on home, on its Work card and in its scene. No other drawing or chart stands for a story.
 - **One set of words.** Result, headline, question, where and when, My part and the three results come from the same fields everywhere. What shows on home is always on the page too. The next-story card uses the headline, so the click lands on the words it promised. The short `title` is only for browser tabs, search and link previews.
 - **One order.** The result and the tension, how it went (four steps), what changed (three results), my part. The page then adds On the record, What I learned, The projects behind it and Next story, in the same rows on every story.
-- **One format for where and when** (`meta`): company, place · years. "Uber Eats, ANZ · 2024–26".
+- **One format for where and when** (`meta`): company · years. "Uber · 2024–26". See Names, under Voice and copy.
 - **One name for each thing.** The five are **stories**, the six under them are **questions**, the 67 are **projects**. "Case" is only in web addresses. The Work page is "Selected work".
 
 ### The other questions
@@ -271,6 +271,19 @@ Short, plain, first person, specific. It should read like Prakhar explaining his
 - Writing stays hidden from home and the Personal hub until there are at least two posts (`site.posts.size >= 2`).
 - Editing pass for any page: read it aloud, cut every sentence that would not be missed, then cut the adjectives.
 
+### Names
+
+Added 25 Dec 2026, when Prakhar asked for the names of employers, products and regions to be simplified. A reader wants to know where he worked, when, and what happened. They don't need to know how Uber is organised.
+
+- **Two employers in labels:** "Uber" and "NRI Consulting". A label is company · years, with no product and no place. The story's own words say where.
+- **Uber Eats and Uber One** are for sentences where the product is the point: food delivery, or the membership and its price. Never in a label or a job title.
+- **ANZ** is never on a page. In Australia it is a bank first. Say "Australia", or "Australia and New Zealand" when both matter.
+- **APAC** is only in the current job title, "Senior Manager, APAC Consumer Strategy and Operations". Everywhere else say "five markets".
+- **"Regional"** means regional Australia. For work across countries say "five markets", or leave it out.
+- **Job titles** are the same words on the CV page, the PDF, the structured data and LinkedIn. The employer is on the line above, so a title never repeats it.
+- **Nomura Research Institute** is spelled out once on the CV and on the About logo. Never "Nomura" alone, which reads as the bank.
+- **Files for AI tools** (`work/cards.json`, `llms.txt`) keep ANZ and APAC as tags, and in projects that no page shows, so a search for either still finds him.
+
 ## The style check
 
 `python3 _tools/style_lint.py` (needs PyYAML for the card-length checks) runs on every pull request and push to main through `.github/workflows/style-check.yml`. It fails on:
@@ -279,7 +292,8 @@ Short, plain, first person, specific. It should read like Prakhar explaining his
 - Illustrations: any `card-art.html` entry that isn't a `poster-*`, or a reference to a drawing that doesn't exist.
 - Landscape: a page head without its hills, a home section without its linked heading, more than five stories, or a drawn include that no longer matches `landscape.py` or `story_scenes.py`.
 - The gold field: a project with no name, title or object of its own, a kind without exactly one lead, or home showing different projects from the leads.
-- Work stories: a missing field, no picture, fewer than four full steps, a step whose `ask` isn't a question, or a `meta` that isn't "Company, place · years".
+- Work stories: a missing field, no picture, fewer than four full steps, a step whose `ask` isn't a question, or a `meta` that isn't "Uber · years" or "NRI Consulting · years".
+- Names: ANZ on a page people read, or APAC outside the current job title.
 - Motion: keyframes that aren't poster motion (`pm-*`), an animation that loops, or a missing reduced-motion block.
 - Copy: em dashes, semicolons, avoided words, titles and headings not in sentence case, ledes over 15 words, and card titles and lines over their limits in `_data/home.yml`, `_data/work_featured.yml` and `_data/ai_experiments.yml`.
 

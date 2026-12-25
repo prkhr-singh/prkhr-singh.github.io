@@ -5,7 +5,7 @@ title: "Raising the price of a success"
 permalink: /work/cases/apac-membership/
 description: "Uber One passed 50 million members. Its price had never gone up. We set the rules first, planned for who might leave, then moved everyone safely."
 image: /assets/og/case-apac-membership.jpg
-eyebrow: "Work · Uber One, Taiwan and Japan · 2026"
+eyebrow: "Work · Uber · 2026"
 lede: "We set the rules first, planned for who might leave, then moved everyone safely."
 stat: "World first"
 stat_label: "Uber One price rise, now the global playbook"
@@ -24,14 +24,14 @@ story: apac-membership
 
 *Jun 2026 to Sep 2026*
 
-Uber One prices and benefits changed in Taiwan and then Japan in 2026 (public changes). The membership was a global success and its price had never gone up, so the region needed a careful, repeatable way to run these changes and to judge whether they worked.
+Uber One prices and benefits changed in Taiwan and then Japan in 2026 (public changes). The membership was a global success and its price had never gone up, so we needed a careful, repeatable way to run these changes and to judge whether they worked.
 
 **The job:** Announcement reactions, new sign-ups and renewals by existing members all happen at different times, so early numbers can look healthy before renewals come due. Each change also involved several product, legal, localisation and web teams, with different customer groups switching on different dates.
 
-- **Write the rules first.** Before the first launch, set out when, where and how to raise the price, so that rises stay rare and protect long-term loyalty. Co-wrote the global playbook with two regional colleagues, covering communications timing, ownership, annual-plan treatment, test users and go/no-go checks. Updated it after launch with more operating detail.
+- **Write the rules first.** Before the first launch, set out when, where and how to raise the price, so that rises stay rare and protect long-term loyalty. Co-wrote the global playbook with two colleagues, covering communications timing, ownership, annual-plan treatment, test users and go/no-go checks. Updated it after launch with more operating detail.
 - **Plan for who might leave.** Modelled the new price against the members we could lose, and planned how to keep them and how to explain the change before it was announced.
 - **Run it like a launch.** Owned the Japan public Uber One page update: mapped the review chain (product, legal, localisation, web operations), the cutover timing and the pre-publish checks. Carried the lessons from Taiwan into Japan's readiness checks, and kept 'configured' separate from 'seen working in production'.
-- **Measure at the renewal point.** Set measurement rules that kept notices, opt-outs, new sign-ups, active and passive cancellations and renewal-based retention separate, and labelled cohorts whose renewals hadn't happened yet as 'not yet due', not as lost. Wrote the regional impact memo (13 findings across acquisition, opt-outs, churn, engagement and economics) and briefed regional leadership.
+- **Measure at the renewal point.** Set measurement rules that kept notices, opt-outs, new sign-ups, active and passive cancellations and renewal-based retention separate, and labelled cohorts whose renewals hadn't happened yet as 'not yet due', not as lost. Wrote the impact memo (13 findings across acquisition, opt-outs, churn, engagement and economics) and briefed leadership.
 
 **The result:** Members in Taiwan and Japan moved to the new price with no operational incident, and Japan's pre-launch tests, built from the playbook, caught a plan defect before customers saw it. Detailed retention and economics results: a withheld figure.
 
