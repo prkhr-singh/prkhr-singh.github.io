@@ -7,8 +7,8 @@ description: "A global fast-food giant sells on Uber Eats. Then it launched 99 c
 image: /assets/og/case-rivals.jpg
 eyebrow: "Work · Uber · 2026"
 lede: "I protected customers at risk, held the line on price, and argued for common ground."
-stat: "Common ground"
-stat_label: "with a rival and partner, without a price war"
+stat: "$0"
+stat_label: "spent on a price war. A wider partnership followed."
 next_story: analytics-with-ai
 skills: "Partner economics, Customer segmentation, Commercial judgement, Cross-functional influence"
 learned: "A credible response doesn't have to be immediate or broad. Uptake of the trial came in far below the full-uptake assumption in my cost model, so I now model opt-in explicitly."
