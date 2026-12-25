@@ -21,9 +21,11 @@ description: "Strategy and operations work at Uber and NRI: regional growth, ans
 </header>
 
 <ol class="pf-path" aria-label="Where I have studied and worked">
-  <li>{% include org-logo.html name="iitb" %}<span><strong>IIT Bombay</strong><small>B.Tech · 2011–15</small></span></li>
-  <li>{% include org-logo.html name="nri" %}<span><strong>Management consulting</strong><small>Senior Consultant · NRI · 2018–23</small></span></li>
-  <li>{% include org-logo.html name="uber" %}<span><strong>Strategy, Planning and Operations</strong><small>Uber · 2023–</small></span></li>
+  <li><span class="pf-tick" aria-hidden="true">2011</span><span class="pf-bar"></span>{% include org-logo.html name="iitb" %}<span class="pf-text"><strong>IIT Bombay</strong><small>2011–15</small></span></li>
+  <li><span class="pf-tick" aria-hidden="true">2014</span><span class="pf-bar pf-during"></span>{% include org-logo.html name="goldman" label="Goldman Sachs" %}<span class="pf-text"><strong>Internship</strong><small>2014</small></span></li>
+  <li><span class="pf-tick" aria-hidden="true">2015</span><span class="pf-bar"></span><span class="org-logo pf-icon" aria-hidden="true">{% include icon.html name="rocket" %}</span><span class="pf-text"><strong>Startup experiments</strong><small>2015–18</small></span></li>
+  <li><span class="pf-tick" aria-hidden="true">2018</span><span class="pf-bar"></span>{% include org-logo.html name="nri" label="NRI" %}<span class="pf-text"><strong>Management consulting</strong><small>2018–23</small></span></li>
+  <li><span class="pf-tick" aria-hidden="true">2023</span><span class="pf-tick pf-now" aria-hidden="true">Now</span><span class="pf-bar"></span>{% include org-logo.html name="uber" label="Uber" %}<span class="pf-text"><strong>Strategy and operations</strong><small>2023–</small></span></li>
 </ol>
 
 <section class="stories stagger" aria-label="Selected work">
