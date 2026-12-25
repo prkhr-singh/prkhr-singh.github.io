@@ -46,7 +46,7 @@
   /* Land, from the sky down. --thing-N are the silhouettes standing on --land-N. */
   --sky: #e6eff2;
   --land-1: #cadde1; --land-2: #a9c9c8; --land-3: #83b0a8; --land-4: #3f776f; --land-5: #285c58;
-  --gold: #e9b44c; --land-6: #1d4a49; --land-7: #0f2e30;
+  --gold: #e9b44c; --sun-on-gold: #f6e3b4; --land-6: #1d4a49; --land-7: #0f2e30;
   --thing-1: #7fa5ac; --thing-2: #5f918f; --thing-3: #467f77; --thing-4: #245450; --thing-5: #143f3d;
   --on-deep: #f1f7f5; --on-deep-muted: #cfe0dc;   /* text on land-4 and deeper */
   --on-gold: #21302a;
@@ -119,7 +119,7 @@
   --map-bg: #dbe7e5;
   --sky: #101f2e;
   --land-1: #2f4c5c; --land-2: #284552; --land-3: #213c47; --land-4: #1b333c; --land-5: #162a32;
-  --gold: #735019; --land-6: #11222a; --land-7: #0a161c;
+  --gold: #735019; --sun-on-gold: #f1cf85; --land-6: #11222a; --land-7: #0a161c;
   --thing-1: #25414f; --thing-2: #172e3a; --thing-3: #132731; --thing-4: #0f2028; --thing-5: #0b181e;
   --on-gold: #fff3d6; --on-deep-muted: #b9cbc9; --sun: #f1cf85;
   --hue-about: #9cc3da;    --hue-about-bg: #182c38;
@@ -150,7 +150,7 @@
     --map-bg: #dbe7e5;
     --sky: #101f2e;
     --land-1: #2f4c5c; --land-2: #284552; --land-3: #213c47; --land-4: #1b333c; --land-5: #162a32;
-    --gold: #735019; --land-6: #11222a; --land-7: #0a161c;
+    --gold: #735019; --sun-on-gold: #f1cf85; --land-6: #11222a; --land-7: #0a161c;
     --thing-1: #25414f; --thing-2: #172e3a; --thing-3: #132731; --thing-4: #0f2028; --thing-5: #0b181e;
     --on-gold: #fff3d6; --on-deep-muted: #b9cbc9; --sun: #f1cf85;
     --hue-about: #9cc3da;    --hue-about-bg: #182c38;
@@ -829,7 +829,16 @@ html:not(.js) .filters { display: none; }
 .plot { display: grid; grid-template-columns: 24rem minmax(0, 1.15fr) minmax(0, 1fr); gap: 1rem 3rem; align-items: start; padding: 2rem 0; border-bottom: 1px solid var(--rule); }
 .plot:last-of-type { border-bottom: 0; }
 .plot-kind { grid-column: 1 / -1; font-family: var(--sans); font-size: var(--fs-body); letter-spacing: 0; line-height: 1.2; }
-.field .card-art { height: auto; aspect-ratio: 300 / 118; margin: 0; border-radius: var(--radius-sm); }
+/* The illustrations have no frame here: the scene is drawn in the layer's own colours, its hills fade
+   into the page (#land-fade in art-defs.html) and the subject stands on the land. --hue-* keep a little
+   of each pigment, so the greens and the apricot sun still show on the dark land. */
+.land-page { --hue-mist: var(--pig-mist); --hue-sage: var(--pig-sage); --hue-moss: var(--pig-moss); --art-paper: var(--lay); --art-ink: var(--mark); --topo-line: color-mix(in srgb, var(--lay) 70%, transparent); }
+.land-page :is(.card-art, .art-defs) { --pig-mist: color-mix(in srgb, var(--hue-mist) 16%, var(--lay)); --pig-lilac: var(--pig-mist); --pig-sage: color-mix(in srgb, var(--hue-sage) 28%, var(--lay)); --pig-slate: color-mix(in srgb, var(--hue-sage) 38%, var(--lay)); --pig-plum: var(--pig-slate); --pig-moss: color-mix(in srgb, var(--hue-moss) 45%, var(--lay)); --pig-ochre: var(--sun); }
+.gold-page :is(.card-art, .art-defs) { --pig-mist: color-mix(in srgb, var(--on-gold) 9%, var(--lay)); --pig-sage: color-mix(in srgb, var(--on-gold) 17%, var(--lay)); --pig-slate: color-mix(in srgb, var(--on-gold) 26%, var(--lay)); --pig-ochre: var(--sun-on-gold); }
+.field .card-art { height: auto; aspect-ratio: 300 / 118; margin: 0; background: none; }
+.field .card-art svg > :is(.m-far, .m-near, [d^="M0 "], [d^="M150 100 Q200"], rect[x="0"][width="300"]) { mask: url(#land-fade); }
+.field .card-art svg > rect[height="118"] { display: none; }   /* the wall behind the sofa */
+.plot-art { margin-left: -1.5rem; }   /* the faded edge runs into the margin, so the subject lines up with the words */
 .land-object { display: block; width: 100%; max-width: 11rem; fill: var(--mark, var(--on-gold)); }   /* home too */
 .land-object .cut { fill: var(--lay, var(--gold)); }
 .object-name { display: block; font-size: var(--fs-small); font-weight: 600; }
@@ -872,7 +881,7 @@ html:not(.js) .filters { display: none; }
   .path-page .plot-lead, .path-page .path { margin-left: 3rem; }
   .path-page .path summary { column-gap: .5rem; }
   .path-page .path .org-logo { width: 2.5rem; }
-  .plot-trail { left: 0; }
-  .path-page .plot-art { position: relative; }
+  .plot-trail { --art-h: calc((100vw - 2 * var(--gutter) + 2rem) * 118 / 300 + 1.5rem); left: 0; top: var(--art-h); height: calc(100% - var(--art-h)); }   /* starts under the picture */
+  .plot-art { margin: 0 -1rem; }
 }
 @media (max-width: 380px) { .path-page .path .org-logo { display: none; } .path-page .path summary:has(.org-logo) { grid-template-columns: 3rem minmax(0, 1fr) auto; } }
