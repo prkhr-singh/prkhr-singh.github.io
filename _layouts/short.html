@@ -1,19 +1,37 @@
 <!DOCTYPE html>
 {%- comment -%}
-  The short version (/short/): the whole site as text, on one page. No menu, no pictures, no stylesheet
-  of the site: everything it needs is in this file (_includes/short.css), so it opens at once anywhere.
+  The short version (short.html, /short/): the whole site as one page of text, opened from the menu.
+  No menu, no pictures, and none of the site's stylesheets: its few styles are in the page (_includes/short.css).
+  Search engines are asked to skip it, so a search for my name still leads to the full site.
 {%- endcomment %}
 <html lang="{{ site.lang | default: "en-US" }}">
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <script>(function(){try{var t=localStorage.getItem('theme');}catch(e){}if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);})();</script>
+    {%- comment -%} The theme picked on the full site carries over. Without one, the page follows the system. {%- endcomment %}
+    <script>try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
 {% seo %}
+    <meta name="robots" content="noindex, follow">
+    {% include head-custom.html %}
     <style>
 {% include short.css %}
     </style>
   </head>
-  <body class="short">
+  <body>
 {{ content }}
+    {%- comment -%} "Full version" goes back to the page the visitor came from, at the place they left it. Otherwise it opens home. {%- endcomment %}
+    <script>
+      (function () {
+        var from = document.referrer, full = document.querySelector('.full');
+        if (from.indexOf(location.origin + '/') !== 0 || from.indexOf(location.origin + '/short/') === 0) return;
+        full.href = from;
+        full.addEventListener('click', function (e) {
+          if (history.length < 2 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+          e.preventDefault();
+          history.back();
+        });
+      })();
+    </script>
+    <script src="{{ "/assets/js/visits.js?v=" | append: site.github.build_revision | relative_url }}" defer></script>
   </body>
 </html>

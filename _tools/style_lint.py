@@ -14,7 +14,7 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CSS_FILES = ["assets/css/site.css", "assets/css/overrides.css", "assets/css/home.css"]
+CSS_FILES = ["assets/css/site.css", "assets/css/overrides.css", "assets/css/home.css", "_includes/short.css"]
 
 # ---- The guide, as data ---------------------------------------------------------------
 FONT_SIZES = {"inherit", "1em", "100%"}                       # plus var(--fs-*)
@@ -424,6 +424,29 @@ def check_motion():
         report("_includes/site-head.html", 0, "@view-transition is missing, or isn't inside prefers-reduced-motion: no-preference")
 
 
+# ---- Short version ---------------------------------------------------------------------------
+def check_short():
+    """The short version loads none of the site's stylesheets, so it repeats a few tokens. They have to match
+    site.css. It is text only, and the menu on every page leads to it."""
+    def tokens(path):
+        out = {}
+        for sel, body, _, _ in css_rules(open(os.path.join(ROOT, path)).read()):
+            for block in TOKEN_BLOCKS:
+                if sel.endswith(block):
+                    out.setdefault(block, {}).update(re.findall(r"(--[\w-]+):\s*([^;]+?)\s*;", body))
+        return out
+    site = tokens("assets/css/site.css")
+    for block, pairs in tokens("_includes/short.css").items():
+        for name, value in pairs.items():
+            if site.get(block, {}).get(name) != value:
+                report("_includes/short.css", 0, f"{name} in {block} is {value}, but {site.get(block, {}).get(name)} in site.css")
+    page = open(os.path.join(ROOT, "short.html")).read()
+    if re.search(r"<(img|svg|video|picture)\b|card-art|story-scene", page):
+        report("short.html", 0, "the short version is text only")
+    if "'/short/'" not in open(os.path.join(ROOT, "_includes/site-header.html")).read():
+        report("_includes/site-header.html", 0, "the menu has no way to the short version")
+
+
 # ---- Page dates ------------------------------------------------------------------------------
 def check_dates():
     """The sitemap's dates (_data/page_dates.yml) move when a page's words do."""
@@ -442,6 +465,7 @@ def main():
     check_copy()
     check_names()
     check_card_lengths()
+    check_short()
     check_dates()
     if problems:
         print(f"Style check: {len(problems)} problem(s). See STYLE_GUIDE.md.\n")

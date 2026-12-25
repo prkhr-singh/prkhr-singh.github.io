@@ -21,7 +21,7 @@ Added 22 Dec 2026. **Every page opens in the sky and ends in the ground.** The l
 - **A hill shows one figure, a title and a line.** The rest opens in place: how it went, three results, my part, and a link to the story. The first hill is open on wide screens. On phones all are closed.
 - **Home previews, pages tell the whole.** Scrolling home shows a taste of each section. The menu and each section's heading open the full page, and a longer section ends with a link to it too. The hero has one quiet text cue, “See how”, that moves down to the work. It is never a button.
 - **One mark, one meaning:** → opens a page, ↓ moves down this page, + opens in place. A link that stands on its own line always carries its arrow, and isn't underlined until hover.
-- **Other pages** use the same land in small: the page head sits in the sky and ends in hills, and the ground carries the contact line and links. The page itself stays plain between them. Things I'm building, About and Personal are the exceptions: each is its layer of home, told in full (see The land pages).
+- **Other pages** use the same land in small: the page head sits in the sky and ends in hills, and the ground carries the contact line and links. The page itself stays plain between them. Things I'm building, About and Personal are the exceptions: each is its layer of home, told in full (see The land pages). The short version has no land at all (see The short version).
 - **Silhouettes** stand on the ridge and say something about the layer. A story's hill carries that story's own landmark (see Work stories): a windpump for regional Australia, an umbrella over a few homes for the customers worth protecting, a crane for building one view, a goose and its egg for a success nobody wants to break, a three-wheeler for battery swapping. Page heads have a signpost (Work), dish (Building), windpump (About) or tent (Personal). A project page has its own illustration there instead (see Page templates). One idea per ridge, no people, in `--thing-N`.
 - **Contour lines** follow the ridge and stay faint. They live only in hills and posters, never behind body text on other pages.
 - **Gold is for one thing per screen**: the gold field, the portrait's ring, the sun and path of one story, or the email button on the ground.
@@ -124,7 +124,7 @@ Padding, margin and gap in rem come from one scale: **0, .25, .5, .75, 1, 1.5, 2
 
 ## Page templates
 
-Every page is one of four templates.
+Every page is one of five templates.
 
 | Template | Pages | Width | Shape |
 | --- | --- | --- | --- |
@@ -132,6 +132,7 @@ Every page is one of four templates.
 | Hub | About, Work, Personal, Things I'm building | home | Page head, then one list. Work has its career line and the ranked story cards below. The other three are land pages: rows on their layer of home, no cards |
 | Story | Each experiment page, each Work story, Fitness, posts | text, Work stories `home` | Page head, one hero visual, then three short sections. A Work story has its own set of rows, the same on all five (see Work stories) |
 | Atlas | Travel, Hikes, Reading and listening | wide or text | Page head, one stat row, one map or list, filters above it |
+| Short version | `/short/` | text | My name, a way back, then the whole site as text. No menu, land or pictures (see The short version) |
 
 **Page head**, the same on every page:
 
@@ -165,7 +166,7 @@ The eyebrow is the section name (`About`, `Work`, `Personal`, `Building`). Story
 | Story film | `_includes/story-film.html` | Work stories only, one per page, under the four steps. A still with one play button. See Story films |
 | Story rows | `.case-row` in `_layouts/case.html` | Work stories only. Heading in the first of the four columns, content in the other three. On phones the heading sits on top |
 | Three results | `_includes/proof.html` | A story's `proof`. The same on its hill on home and under What changed on its page |
-| Header | `_includes/site-header.html`, sections in `_data/nav.yml` | The site's only menu, the same on every page: name, Work, Building, About, Personal, theme toggle, My CV. A section always opens its page, from home too, so a word in the menu means one thing. It slides away on the way down and returns on the way up. Phones show the four sections on a second line, with no menu button. Two text styles only: my name (serif 600, `--fs-lead`, so its small letters match the links in height) and everything else (Inter 400, `--fs-body`, My CV included). The current section is marked by its underline, never by weight. My CV is a soft `--land-1` pill that turns teal on hover, as tall as the toggle, so the page keeps its one solid button |
+| Header | `_includes/site-header.html`, sections in `_data/nav.yml` | The site's only menu, the same on every page: name, Work, Building, About, Personal, short version, theme toggle, My CV. A section always opens its page, from home too, so a word in the menu means one thing. It slides away on the way down and returns on the way up. Phones show the four sections on a second line, with no menu button. Two text styles only: my name (serif 600, `--fs-lead`, so its small letters match the links in height) and everything else (Inter 400, `--fs-body`, My CV included). The current section is marked by its underline, never by weight. My CV is a soft `--land-1` pill that turns teal on hover, as tall as the toggle, so the page keeps its one solid button. The short version and the theme toggle are two round icon buttons with a hairline, side by side, because both change how the site is shown. No third one |
 | Row on the land | `.plot`: `.plot-art` with a `card-art.html` poster, `.plot-lead`, then `.plot-more`, `.path` or `.life-list` | The land pages only: Things I'm building, About and Personal (see The land pages) |
 | Section heading | `{% include section-way.html key="work" id="…" %}` | Home only, at the start of each of the four sections. The section's menu name and an arrow, then the heading if there is one, all one link to its page |
 | Hill | `details.hill` in `index.html` | Home only, one per Work story (see Landscape) |
@@ -175,6 +176,17 @@ The eyebrow is the section name (`About`, `Work`, `Personal`, `Building`). Story
 | Logo | `{% include org-logo.html name="uber" %}` | Only places I have studied or worked: IIT Bombay, Goldman Sachs, NRI, Uber. On the career line on Work and on the matching milestones on About, never on home. One ink colour (`--text`), beside words that say what I did there, so it never reads as an endorsement. Where the words don't name the company, pass `label` |
 
 Card body is always: eyebrow (`--fs-label`, muted), title (`--fs-lead`), one line (`--fs-small`, muted, 15 words or fewer), link text.
+
+## The short version
+
+Added 25 Dec 2026, when Prakhar asked for a “very basic and simple and plain stripped down version” of the site, and chose the menu as the way in. It is for someone with one minute: the whole site as one page of text at `/short/`.
+
+- **Text only.** One column, one text size (`--fs-body`), Inter 400 and 600, black and grey text on the page background. No menu, land, pictures, cards, icons (but the arrow) or animation.
+- **It opens at once.** Its few styles are in the page, and it loads one font and none of the site's stylesheets. The tokens it repeats have to match `site.css`, which the style check compares.
+- **About 250 words**, or three screens on a phone. To add a line, take one out.
+- **The same facts as the full site**, from the same data files: the five stories with their result, under the employer and my job title, then the five side projects home shows, one line on Personal, and contact. Every item links to its full page.
+- **Called “Short version”**, never “light”, which people read as the day theme. The way back is “Full version”, and it returns to the page the visitor came from.
+- It follows the theme picked on the full site. Search engines are asked to skip it, so a search for my name still finds the full site.
 
 ## Work stories
 
@@ -324,6 +336,7 @@ Added 25 Dec 2026, when Prakhar asked for the names of employers, products and r
 - Work stories: a missing field, no picture, fewer than four full steps, a step whose `ask` isn't a question, or a `meta` that isn't "Uber · years" or "NRI Consulting · years".
 - Names: ANZ on a page people read, or APAC outside the current job title.
 - Motion: keyframes that aren't poster motion (`pm-*`) or a move between pages (`vt-*`), an animation that loops, a missing reduced-motion block, or page changes that don't switch off with reduced motion.
+- Short version: a token that differs from `site.css`, a picture, or no way to it from the menu.
 - Copy: em dashes, semicolons, avoided words, titles and headings not in sentence case, ledes over 15 words, and card titles and lines over their limits in `_data/home.yml`, `_data/work_featured.yml` and `_data/ai_experiments.yml`.
 
 For a deliberate one-off in CSS, end the line with `/* style-ok: <reason> */`. If the same exception is needed twice, change this guide instead.
