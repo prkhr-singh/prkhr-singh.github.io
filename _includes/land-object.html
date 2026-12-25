@@ -1,5 +1,5 @@
 {%- comment -%}
-  The five objects on the gold field (home, Building). One solid object a stranger would name in
+  The objects on the gold field: five on home, all of them on Building. One solid object a stranger would name in
   two seconds, in the field's ink, with cut-outs in the field's colour. Usage: include land-object.html name="house"
 {%- endcomment -%}
 <svg class="land-object" viewBox="0 0 160 132" aria-hidden="true">
@@ -9,5 +9,13 @@
 {%- when "scope" -%}<path d="M84 62 58 130H66L88 74 110 130H118L92 62Z"/><path d="M84 66H92V130H84Z"/><g transform="rotate(-24 88 54)"><path d="M36 42H118V68H36Z"/><path d="M116 36H136V74H116Z"/><path d="M24 48H38V62H24Z"/></g>
 {%- when "steps" -%}<path d="M10 104H56V130H10Z" opacity=".62"/><path d="M50 78H98V130H50Z" opacity=".8"/><path d="M92 50H150V130H92Z"/><circle cx="112" cy="10" r="7"/><path d="M106 20H118V36L122 50H115L112 40 109 50H102L106 36Z"/><path d="M134 50V8H137V50Z"/><path d="M137 8 154 14 137 20Z"/>
 {%- when "car" -%}<path d="M6 112V88Q8 80 24 76L48 50H104L130 76Q148 80 150 92V112Z"/><path d="M56 58H74V76H40ZM82 58H100L117 76H82Z" class="cut"/><circle cx="38" cy="114" r="16"/><circle cx="118" cy="114" r="16"/><circle cx="38" cy="114" r="6" class="cut"/><circle cx="118" cy="114" r="6" class="cut"/>
+{%- when "flats" -%}<path d="M38 14H122V130H38Z"/><path d="M50 26H64V40H50ZM73 26H87V40H73ZM96 26H110V40H96ZM50 50H64V64H50ZM73 50H87V64H73ZM96 50H110V64H96ZM50 74H64V88H50ZM73 74H87V88H73ZM96 74H110V88H96ZM50 98H64V112H50ZM96 98H110V112H96ZM71 102H89V130H71Z" class="cut"/>
+{%- when "site" -%}<path d="M12 18Q12 12 18 12H142Q148 12 148 18V100Q148 106 142 106H90V122H112V130H48V122H70V106H18Q12 106 12 100Z"/><path d="M20 20H140V98H20Z" class="cut"/><path d="M30 30H78V38H30ZM30 44H64V49H30Z"/><circle cx="112" cy="44" r="12"/><path d="M20 78Q50 58 80 70T140 62V98H20Z"/>
+{%- when "head" -%}<path d="M110 100V82Q100 80 100 70 96 64 102 62L100 54Q98 26 128 24 156 24 156 52 156 70 144 78V100Z" transform="translate(-68 -5) scale(1.35)"/><path d="M0 8H56V48H44L54 64 28 48H0Z"/><path d="M9 18H47V24H9ZM9 31H37V37H9Z" class="cut"/>
+{%- when "clipboard" -%}<path d="M30 20H130V130H30Z"/><path d="M56 6H104V30H56Z"/><path d="M42 44H60V62H42ZM70 49H118V57H70ZM42 72H60V90H42ZM70 77H118V85H70ZM42 100H60V118H42ZM70 105H102V113H70Z" class="cut"/>
+{%- when "sofa" -%}<path d="M18 72V62Q18 50 30 50H100Q112 50 112 62V72Q126 72 126 86V122H118V130H110V122H20V130H12V122H4V86Q4 72 18 72Z"/><path d="M20 92H110V96H20ZM63 58H67V92H63Z" class="cut"/><path d="M140 34H144V124H152V130H132V124H140Z"/><path d="M132 8H152L160 36H124Z"/>
+{%- when "search" -%}<path fill-rule="evenodd" d="M64 8A52 52 0 1 1 64 112 52 52 0 1 1 64 8ZM64 20A40 40 0 1 0 64 100 40 40 0 1 0 64 20Z"/><path d="M96 100 106 90 142 122 134 130H128Z"/><path d="M40 58 64 38 88 58V82H40Z"/><path d="M58 66H70V82H58Z" class="cut"/>
+{%- when "briefcase" -%}<path fill-rule="evenodd" d="M54 40V26Q54 18 62 18H98Q106 18 106 26V40H138Q146 40 146 48V122Q146 130 138 130H22Q14 130 14 122V48Q14 40 22 40ZM64 40H96V28H64Z"/><path d="M14 80H70V84H14ZM90 80H146V84H90ZM74 74H86V92H74Z" class="cut"/>
+{%- when "hall" -%}<path d="M80 10 148 46V54H12V46Z"/><path d="M20 60H36V112H20ZM50 60H66V112H50ZM94 60H110V112H94ZM124 60H140V112H124ZM12 118H148V130H12Z"/><path d="M18 56H142V60H18ZM18 112H142V118H18Z"/><circle cx="80" cy="36" r="7" class="cut"/>
 {%- endcase -%}
 </svg>

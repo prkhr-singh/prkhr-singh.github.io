@@ -133,12 +133,17 @@ SECTIONS = {
 }
 
 
-def horizon_svg(things, height=160):
+def horizon_svg(things, height=160, field=False):
     far = "".join(f'<path d="{FAR.path(20 + k * 17, 1 - k * .14)}"/>' for k in range(3))
+    # Building's near hill is the gold field, so it carries contour lines on down the page, as on home
+    near = ""
+    if field:
+        near = '<g class="ridge-lines">' + "".join(
+            f'<path d="{NEAR.path(26 + k * k * 3.2 + k * 22, max(.15, 1 - k * .12))}"/>' for k in range(1, 7)) + "</g>"
     return (f'<svg class="horizon" viewBox="0 0 {W} {height}" preserveAspectRatio="xMidYMax slice" aria-hidden="true">'
             f'<g class="land-things">{"".join(stand(FAR, x, s, shape) for x, s, shape in things)}</g>'
             f'<path class="horizon-far" d="{FAR.path()}V{height}H0Z"/><g class="ridge-lines">{far}</g>'
-            f'<path class="horizon-near" d="{NEAR.path()}V{height}H0Z"/></svg>')
+            f'<path class="horizon-near" d="{NEAR.path()}V{height + 6}H0Z"/>{near}</svg>')   # 6 more: no hairline under the head
 
 
 # ---- Foot of every other page: three hills down to the ground ----
@@ -159,7 +164,7 @@ NOTE = "{%- comment -%} Drawn by _tools/illustrations/landscape.py. Edit that an
 def drawings():
     """Each include and its text. The style check compares these with what is in the repo."""
     ridges = "\n".join(f'{{%- when "{n}" -%}}\n{ridge_svg(n)}' for n in HOME)
-    heads = "\n".join(("{%- else -%}" if n == "plain" else f'{{%- when "{n}" -%}}') + "\n" + horizon_svg(t)
+    heads = "\n".join(("{%- else -%}" if n == "plain" else f'{{%- when "{n}" -%}}') + "\n" + horizon_svg(t, field=n == "ai")
                       for n, t in SECTIONS.items())
     return {name: NOTE + text + "\n" for name, text in {
         "ridge.html": "{%- case include.name -%}\n" + ridges + "\n{%- endcase -%}",

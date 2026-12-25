@@ -6,14 +6,14 @@
   title: Building products
   icon: rocket
   intro: Working products, taken from an idea to something people can use.
-- key: forecast
-  title: Crystal ball gazing
-  icon: lightbulb
-  intro: Reasoning from past revolutions to predict what AI changes next.
 - key: story
   title: Storytelling
   icon: pen
   intro: 16 years of my own tweets, turned into stories.
+- key: forecast
+  title: Crystal ball gazing
+  icon: lightbulb
+  intro: Reasoning from past revolutions to predict what AI changes next.
 - key: work
   title: Rethinking my own work
   icon: target

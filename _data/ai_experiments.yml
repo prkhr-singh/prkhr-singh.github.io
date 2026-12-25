@@ -9,6 +9,10 @@
 
 - title: "The Feed: my life as a graphic novel"
   url: /ai/the-feed/
+  name: "The Feed"
+  object: comic
+  does: "Redrawing 15 years of tweets as a comic"
+  line: "Seven chapters, 107 panels, and every tweet in it is real."
   group: story
   feature: true
   poster: poster-door
@@ -20,6 +24,10 @@
 
 - title: "Sukoon: a memory for every home"
   url: /ai/sukoon/
+  name: "Sukoon"
+  object: house
+  does: "Turning inspection reports into home-upkeep plans"
+  line: "A phone app that prices every job and plans the year."
   group: build
   feature: true
   poster: poster-house-pins
@@ -31,6 +39,10 @@
 
 - title: "How I AI: a self-audit"
   url: /ai/how-i-ai/
+  name: "How I AI"
+  object: steps
+  does: "Redesigning my own job around AI"
+  line: "Eight leadership jobs, before and after AI, scored again every month."
   group: work
   feature: true
   poster: poster-steps
@@ -42,6 +54,13 @@
 
 - title: "After AI: reasoning from history"
   url: /ai/after-ai/
+  name: "After AI"
+  object: scope
+  parts:
+    - { name: The Next Jobs, url: /ai/the-next-jobs/, object: briefcase, does: Working out which jobs AI will start }
+    - { name: The Next Republic, url: /ai/the-next-republic/, object: hall, does: Asking how people should organise after AI }
+  does: "Reasoning about jobs and democracy after AI"
+  line: "Two 100-slide decks. History first, predictions last."
   group: forecast
   feature: true
   poster: poster-telescope
@@ -53,6 +72,10 @@
 
 - title: "Wheel or Wire: total cost of ownership"
   url: /ai/wheel-or-wire-tco/
+  name: "Wheel or Wire"
+  object: car
+  does: "Finding the true cost of a car"
+  line: "New or used, petrol or EV, with the home loan counted in."
   group: analysis
   poster: poster-car
   tagline: "The true cost of a car, new or used, petrol or EV."
@@ -62,6 +85,9 @@
 
 - title: "Waurnvale interiors"
   url: /ai/waurnvale-interiors/
+  name: "Waurnvale interiors"
+  object: sofa
+  does: "Testing whole rooms before buying a thing"
   group: analysis
   poster: poster-room
   tagline: "Testing whole rooms before buying a thing."
@@ -71,6 +97,9 @@
 
 - title: "Home buying command center"
   url: /ai/home-buying-command-center/
+  name: "Home buying"
+  object: search
+  does: "Running a house hunt from one place"
   group: analysis
   poster: poster-houses
   tagline: "One system for buying a home."
@@ -80,6 +109,9 @@
 
 - title: "Abbotsford sublease landing page"
   url: /abbotsford-sublease.html
+  name: "Abbotsford sublease"
+  object: flats
+  does: "Building a rental listing in an evening"
   group: build
   poster: poster-apartment
   tagline: "A listing page for our sublease, built in an evening."
@@ -89,6 +121,9 @@
 
 - title: "How this site was built"
   url: /ai/how-this-site-was-built/
+  name: "This site"
+  object: site
+  does: "Running a website like a product"
   group: build
   poster: poster-browser
   tagline: "I run this site like a product. AI agents do the production."
@@ -98,6 +133,9 @@
 
 - title: "The Digital Self: an AI autobiography"
   url: /ai/the-digital-self/
+  name: "The Digital Self"
+  object: head
+  does: "Turning 5,384 tweets into an autobiography"
   group: story
   poster: poster-self
   tagline: "An autobiography written from 5,384 tweets."
@@ -107,6 +145,9 @@
 
 - title: "Mercor rubrics bootcamp: notes"
   url: /ai/mercor-rubrics/
+  name: "Mercor rubrics"
+  object: clipboard
+  does: "Learning how AI gets graded"
   group: work
   poster: poster-rubric
   tagline: "Notes on how AI gets graded."
