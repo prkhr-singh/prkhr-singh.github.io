@@ -48,7 +48,7 @@ Local preview (optional):
   - `person-ld.html`: schema.org ProfilePage/Person JSON-LD (home, About, Work). Keep its facts in step with `work/cards.json` `profile.at_a_glance`.
   - `head-custom.html`: llms.txt links, favicon tags, verification + analytics snippets.
   - `icon.html`: Inline SVG icons (Bootstrap Icons, MIT). Names are listed in the file's `when` clauses (social, arrows, section and format icons). Usage `{% include icon.html name="arrow" %}`.
-  - `org-logo.html`: IIT Bombay, NRI and Uber logos in one ink colour, for the career strip on Work and the matching milestones on About. IIT Bombay is a mask image in `assets/img/logos/`. Rules in STYLE_GUIDE.md, Components.
+  - `org-logo.html`: IIT Bombay, Goldman Sachs, NRI and Uber logos in one ink colour, for the career line on Work and (all but Goldman Sachs) the matching milestones on About. IIT Bombay and Goldman Sachs are mask images in `assets/img/logos/`. Rules in STYLE_GUIDE.md, Components.
   - `digital_self_bio.md`: Long include used by `ai/the-digital-self.md`.
 - `assets/`
   - `css/site.css`: Design tokens (light + dark colours, fonts), base typography, layout, header/footer, shared components (`.card`, `.button`, `.eyebrow`, `.grid`, `.entry-list`, `.chip`, `.folds`/`.fold` expandable rows, `.story-art` poster band, the land pages `.land-page`/`.field`/`.plot`, About's milestones `.path`). The type scale (`--fs-*`) and radii live in `:root`.
@@ -59,7 +59,7 @@ Local preview (optional):
 - Pages
   - `index.html`: Home, `layout: home` (one landscape, see Home below). It is HTML, not Markdown, so indented markup is safe.
   - `about.md`: About page, home's path in full: four rows on dark green land with a gold trail (poster, years, first-person title and line from `_data/home.yml` `about_chapters`), each with one-line milestones that open (`<details>`) to the full story.
-  - `work.md`: Work page: career strip, five story cards in rank order (from `_data/work_featured.yml`), then six other questions (from `_data/work_more.yml`) as rows that open.
+  - `work.md`: Work page: career line (`.pf-path`, drawn to scale), five story cards in rank order (from `_data/work_featured.yml`), then six other questions (from `_data/work_more.yml`) as rows that open.
   - `personal.md`: Personal pursuits hub, home's photo and ground in full: Milford Sound, then a row each for Hikes, Travel, Reading and Fitness, with figures and latest entries from the data files. Writing is hidden until there are at least two posts:
     - Writing → `/writing/`
     - Travel & photography → `/personal/travel-photography/` (dotted world map in `_includes/travel-dotmap.html`: land dots from `_includes/travel-dotmap-land.svg`, generated once by `_tools/travel_dotmap.py`; visited countries and place dots come from the data files in Liquid, so nothing to regenerate. The place list sits behind "View all destinations". Map + list built from `_data/travel_places.json`, one place per line; countries in `_data/travel_countries.yml`. To refresh, run `_tools/places-diff.js` on photos.google.com/places: it returns only labels added or removed since the live list. Add each as one JSON line; counts, filter, lists and the text download update automatically)

@@ -273,21 +273,37 @@ html:not(.js) .gallery-item[hidden] { display: list-item; }
 .hikes-trails li { break-inside: avoid; }
 @media (max-width: 700px) { .hikes-trails { columns: 1; } .hikes-map { aspect-ratio: 4 / 5; } }
 
-/* Work portfolio (/work/): career path, stories, then the other questions */
-.pf-path { list-style: none; padding: 0; margin: 0 0 clamp(1.5rem, 4vw, 2rem); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; counter-reset: pf; }
-.pf-path li { position: relative; margin: 0; display: flex; align-items: center; gap: .75rem; padding: .75rem 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
-.pf-path li:not(:last-child)::after { content: ""; position: absolute; right: -.6rem; top: 50%; width: .45rem; height: .45rem; border-top: 2px solid var(--line-strong); border-right: 2px solid var(--line-strong); transform: translateY(-50%) rotate(45deg); z-index: 1; }
-.pf-path li:last-child { border-color: var(--line-strong); }
+/* Work portfolio (/work/): career line, stories, then the other questions.
+   The career line is one unbroken line from 2011 to now, a deeper teal for each stop. */
+.pf-path { list-style: none; padding: 0; margin: 0 0 clamp(1.5rem, 4vw, 2rem); display: grid; grid-template-columns: minmax(0, 2.5fr) minmax(0, 1.3fr) minmax(0, 3.1fr) minmax(0, 5.2fr) minmax(0, 3.4fr); }   /* years, so the line is to scale */
+.pf-path li { --deep: 22%; position: relative; margin: 0; display: flex; flex-direction: column; align-items: flex-start; gap: .5rem; }
+.pf-path li:nth-child(3) { --deep: 42%; }
+.pf-path li:nth-child(4) { --deep: 66%; }
+.pf-path li:nth-child(5) { --deep: 100%; }
+.pf-tick { font-size: var(--fs-label); font-weight: 600; line-height: 1; color: var(--muted); }
+.pf-now { position: absolute; right: 0; top: 0; }
+.pf-bar { position: relative; align-self: stretch; height: .75rem; margin-bottom: .5rem; }
+.pf-bar, .pf-during::before { background: color-mix(in srgb, var(--accent) var(--deep), var(--bg)); }
+.pf-during::before { --deep: 52%; content: ""; position: absolute; inset: 0 30% 0 0; }   /* the internship, inside the degree */
+.pf-path li:nth-child(n+2):not(:last-child) .pf-bar { margin-right: 2px; }
+.pf-path li:first-child .pf-bar { border-radius: 99px 0 0 99px; }
+.pf-path li:last-child .pf-bar { border-radius: 0 99px 99px 0; }
 .pf-path strong { display: block; font-size: var(--fs-small); font-weight: 600; line-height: 1.25; }
-.pf-path small { display: block; font-size: var(--fs-label); }
+.pf-path small { font-size: var(--fs-label); }
+@media (min-width: 820px) { .pf-path small { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }   /* the ticks show the years, screen readers get them here */
 
 /* Logos of where I have studied and worked (org-logo.html): one ink colour, similar optical size.
-   In the career strip on Work and on the matching milestones on About. */
+   On the career line on Work and on the matching milestones on About. */
 .org-logo { flex: none; display: inline-flex; align-items: center; justify-content: center; color: var(--text); }
 .org-logo svg { display: block; width: auto; }
-.org-iitb::before { content: ""; aspect-ratio: 192 / 187; background: currentColor; -webkit-mask: url("../img/logos/iit-bombay.webp") center / contain no-repeat; mask: url("../img/logos/iit-bombay.webp") center / contain no-repeat; }
-.pf-path .org-logo { width: 4rem; height: 3rem; }
+.org-iitb::before, .org-goldman::before { content: ""; background: currentColor; -webkit-mask: var(--logo) center / contain no-repeat; mask: var(--logo) center / contain no-repeat; }
+.org-iitb::before { --logo: url("../img/logos/iit-bombay.webp"); aspect-ratio: 192 / 187; }
+.org-goldman::before { --logo: url("../img/logos/goldman-sachs.webp"); aspect-ratio: 1022 / 429; }
+.pf-path .org-logo { height: 3rem; }
 .pf-path .org-iitb::before { height: 3rem; }
+.pf-path .org-goldman::before { width: 4.5rem; }
+.pf-path .pf-icon { color: var(--muted); }
+.pf-path .pf-icon svg { width: 1.75rem; height: 1.75rem; }
 .pf-path .org-nri svg { height: 1.75rem; }
 .pf-path .org-uber svg { height: 1.25rem; }
 .path summary:has(.org-logo) { grid-template-columns: 3rem minmax(0, 1fr) auto auto; }
@@ -356,11 +372,21 @@ html:not(.js) .gallery-item[hidden] { display: list-item; }
 .pf-before p { margin: 0; color: var(--muted); }
 .pf-before strong { color: var(--text); }
 
-@media (max-width: 700px) {
-  .pf-path { grid-template-columns: 1fr; gap: .5rem; }
-  .pf-path li { padding: .5rem .75rem; }
-  .pf-path li:not(:last-child)::after { right: auto; left: 1.75rem; top: auto; bottom: -.45rem; transform: rotate(135deg); }
-
+@media (max-width: 1099px) { .pf-path { grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.7fr) minmax(0, 2.6fr) minmax(0, 2.9fr) minmax(0, 2.8fr); } }   /* tablets: the scale gives a little, so every label fits */
+@media (max-width: 819px) {   /* phones: the line stands up, with the years beside each stop */
+  .pf-path { grid-template-columns: minmax(0, 1fr); }
+  .pf-path li { flex-direction: row; gap: .75rem; padding-left: 1.5rem; min-height: 3.5rem; }
+  .pf-path li:nth-child(3) { min-height: 5rem; }
+  .pf-path li:nth-child(4) { min-height: 8rem; }
+  .pf-path li:nth-child(5) { min-height: 5.5rem; }
+  .pf-tick { display: none; }
+  .pf-bar { position: absolute; left: 0; top: 0; bottom: 0; width: .75rem; height: auto; margin: 0; }
+  .pf-during::before { inset: .4rem 0 .85rem; }
+  .pf-path li:nth-child(n+2):not(:last-child) .pf-bar { margin: 0; bottom: 2px; }
+  .pf-path li:first-child .pf-bar { border-radius: 99px 99px 0 0; }
+  .pf-path li:last-child .pf-bar { border-radius: 0 0 99px 99px; }
+  .pf-path .org-logo { width: 4.5rem; }
+  .pf-path .pf-text { align-self: flex-start; display: flex; flex-direction: column; justify-content: center; min-height: 3rem; }
 }
 /* Phone screenshots on AI experiment pages */
 .phone-shots {
