@@ -21,20 +21,32 @@ Added 22 Dec 2026. **Every page opens in the sky and ends in the ground.** The l
 - **A hill shows one figure, a title and a line.** The rest opens in place: how it went, three results, my part, and a link to the story. The first hill is open on wide screens. On phones all are closed.
 - **Home previews, pages tell the whole.** Scrolling home shows a taste of each section. The menu and each section's heading open the full page, and a longer section ends with a link to it too. The hero has one quiet text cue, “See how”, that moves down to the work. It is never a button.
 - **One mark, one meaning:** → opens a page, ↓ moves down this page, + opens in place. A link that stands on its own line always carries its arrow, and isn't underlined until hover.
-- **Other pages** use the same land in small: the page head sits in the sky and ends in hills, and the ground carries the contact line and links. The page itself stays plain between them. Things I'm building is the exception: it is the gold field itself (see The gold field).
+- **Other pages** use the same land in small: the page head sits in the sky and ends in hills, and the ground carries the contact line and links. The page itself stays plain between them. Things I'm building, About and Personal are the exceptions: each is its layer of home, told in full (see The land pages).
 - **Silhouettes** stand on the ridge and say something about the layer. A story's hill carries that story's own landmark (see Work stories): a windpump for regional Australia, an umbrella over a few homes for the customers worth protecting, a crane for building one view, a goose and its egg for a success nobody wants to break, a three-wheeler for battery swapping. Page heads have a signpost (Work), dish (Building), windpump (About) or tent (Personal). One idea per ridge, no people, in `--thing-N`.
 - **Contour lines** follow the ridge and stay faint. They live only in hills and posters, never behind body text on other pages.
 - **Gold is for one thing per screen**: the gold field, the portrait's ring, the sun and path of one story, or the email button on the ground.
 
-### The gold field
+### The land pages
 
-Added 25 Dec 2026, when Prakhar asked whether Things I'm building matched home, and picked the gold page over white cards. A side project is met twice, on home and on its own page, and it has to be recognisable.
+Added 25 Dec 2026. Prakhar asked whether the other pages matched home, chose the illustrations over flat icons, and wanted them “effortlessly blended” into the background. Things I'm building, About and Personal each take one layer of home and tell it in full, so a visitor who clicks through is still in the same place.
 
-- **The page is home's gold field, told in full.** The near hill of the page head is the field, and it runs down to the foothills. No cards, no posters, no icons beside headings.
-- **One row for each kind of work** (`_data/ai_groups.yml`), five at most. A row is a line with the lead project's object standing on it, and the smaller projects of that kind beside it. The kind is a small label in Inter 600, like a section's name on home.
-- **Home shows the five leads**, in the same order.
+| Page | Layer | Body class | What only this page has |
+| --- | --- | --- | --- |
+| Things I'm building | The gold field (`--gold`) | `land-page gold-page` | One row for each kind of work |
+| About | The path (`--land-6`) | `land-page path-page` | The gold dotted trail, running down past four chapters |
+| Personal | The photo and the ground (`--land-7`) | `land-page life-page` | Home's Milford Sound photo, between the page head and the rows |
+
+- **The layer runs from the page head to the ground.** The near hill of the page head is the layer itself. No cards and no icons beside headings.
+- **One row for each thing** (`.plot`), five at most: its illustration, then what it is, then the smaller things beside it (projects, milestones, latest trips, books). On phones they stack in that order.
+- **Illustrations have no frame here.** The scene is drawn in the layer's own colours: hills a little lighter or darker than the land and fading into it at the sides, the subject solid in the layer's text colour, light on dark land. Only the sun keeps its own colour: pale (`--sun-on-gold`) on the gold field, gold on About, apricot on Personal. Never put a poster in a box on coloured land.
+- **Home's words come along.** Figures and titles are the same on home and on the page, from the same data.
+
+**Side projects** are met twice, on home and on Things I'm building, and have to be recognisable.
+
+- **One row for each kind of work** (`_data/ai_groups.yml`). The project that leads it is large, the smaller ones of that kind stand beside it. The kind is a small label in Inter 600, like a section's name on home.
+- **Home shows the five leads**, in the same order, each as a solid object standing on a line (`_includes/land-object.html`): a shape a stranger would name in two seconds, in `--on-gold`, with cut-outs in the field's colour. Five illustrations side by side would be too small to read.
 - **One set of words.** Name and title come from `_data/ai_experiments.yml` on both. The title says plainly what the project does and starts with an -ing verb ("Turning inspection reports into home-upkeep plans", 8 words). The name is the small label above it. Only a lead adds a line, 15 words.
-- **One object, one project.** Drawn in `_includes/land-object.html`: a solid shape a stranger would name in two seconds, in `--on-gold`, with cut-outs in the field's colour. It has to read at 56px wide.
+- **One illustration, one project.**
 
 ## Type
 
@@ -65,9 +77,9 @@ Mostly neutrals, one accent, the land, muted section hues and an illustration pi
 | Role | Token | Where it may appear |
 | --- | --- | --- |
 | Background | `--bg` (morning mist #f3f8f8) | Page only |
-| Sky and land | `--sky`, `--land-1` to `--land-7`, `--gold`, `--thing-1` to `--thing-5` | Home layers, page heads, the ground, and My CV in the header (`--land-1`) |
+| Sky and land | `--sky`, `--land-1` to `--land-7`, `--gold`, `--thing-1` to `--thing-5` | Home layers, the land pages, page heads, the ground, and My CV in the header (`--land-1`) |
 | Text on land | `--text` down to `--land-3`, `--on-deep` and `--on-deep-muted` below it, `--on-gold` | Same |
-| Sun | `--sun`, `--on-sun` | Portrait ring, a story's result and path, years and trail on the path, email button on the ground |
+| Sun | `--sun`, `--on-sun`, `--sun-on-gold` (only in illustrations on the gold field) | Portrait ring, a story's result and path, years and trail on the path, email button on the ground |
 | Surface | `--surface`, `--surface-2` | Cards, inputs |
 | Text | `--text`, `--muted`, `--faint` | Headings and body, then meta and captions |
 | Lines | `--line`, `--line-strong` | Hairlines and card borders |
@@ -117,7 +129,7 @@ Every page is one of four templates.
 | Template | Pages | Width | Shape |
 | --- | --- | --- | --- |
 | Home | `/` | home | One landscape: sky, five hills, gold field, path, photo, ground (see Landscape). Five stories, five objects, four chapters. A new one replaces one, it does not add a layer |
-| Hub | About, Work, Personal, Things I'm building | home | Page head, then a grid of cards. Nothing else above the fold. Work also has its career strip, and its cards are the ranked stories below. Things I'm building has the gold field instead of cards |
+| Hub | About, Work, Personal, Things I'm building | home | Page head, then one list. Work has its career strip and the ranked story cards below. The other three are land pages: rows on their layer of home, no cards |
 | Story | Each experiment page, each Work story, Fitness, posts | text, Work stories `home` | Page head, one hero visual, then three short sections. A Work story has its own set of rows, the same on all five (see Work stories) |
 | Atlas | Travel, Hikes, Reading and listening | wide or text | Page head, one stat row, one map or list, filters above it |
 
@@ -132,7 +144,7 @@ Every page is one of four templates.
 </header>
 ```
 
-The eyebrow is the section name (`About`, `Work`, `Personal`, `Building`). Story pages may add a date or count after a middle dot (`Building · May 2026`). No breadcrumbs. The lede is optional, one line, 15 words or fewer. The hills come last: `sec` is `work`, `ai`, `about` or `personal`, and `field` on Things I'm building only.
+The eyebrow is the section name (`About`, `Work`, `Personal`, `Building`). Story pages may add a date or count after a middle dot (`Building · May 2026`). No breadcrumbs. The lede is optional, one line, 15 words or fewer. The hills come last: `sec` is `work`, `ai`, `about` or `personal`, `field` on Things I'm building and `path` on About.
 
 ## Components
 
@@ -151,7 +163,7 @@ The eyebrow is the section name (`About`, `Work`, `Personal`, `Building`). Story
 | Story rows | `.case-row` in `_layouts/case.html` | Work stories only. Heading in the first of the four columns, content in the other three. On phones the heading sits on top |
 | Three results | `_includes/proof.html` | A story's `proof`. The same on its hill on home and under What changed on its page |
 | Header | `_includes/site-header.html`, sections in `_data/nav.yml` | The site's only menu, the same on every page: name, Work, Building, About, Personal, theme toggle, My CV. A section always opens its page, from home too, so a word in the menu means one thing. It slides away on the way down and returns on the way up. Phones show the four sections on a second line, with no menu button. Two text styles only: my name (serif 600, `--fs-lead`, so its small letters match the links in height) and everything else (Inter 400, `--fs-body`, My CV included). The current section is marked by its underline, never by weight. My CV is a soft `--land-1` pill that turns teal on hover, as tall as the toggle, so the page keeps its one solid button |
-| Row of the gold field | `.plot` in `ai/index.md`, objects from `land-object.html` | Things I'm building only, one per kind of work (see The gold field) |
+| Row on the land | `.plot`: `.plot-art` with a `card-art.html` poster, `.plot-lead`, then `.plot-more`, `.path` or `.life-list` | The land pages only: Things I'm building, About and Personal (see The land pages) |
 | Section heading | `{% include section-way.html key="work" id="…" %}` | Home only, at the start of each of the four sections. The section's menu name and an arrow, then the heading if there is one, all one link to its page |
 | Hill | `details.hill` in `index.html` | Home only, one per Work story (see Landscape) |
 | Ground | `_includes/ground.html` | The foot of every page: the contact line, Email me, my links, the small print. A page can set its own line with `talk:`. No other contact band |
@@ -207,7 +219,7 @@ Added 25 Dec 2026, when Prakhar said 67 projects are too many for a person to re
 
 One style, everywhere a card has no photo, screenshot or figure. Every entry in `_includes/card-art.html` is a `poster-*`. The drawing spec is in AGENTS.md under "Illustrations" and the generator is `_tools/illustrations/poster.py`.
 
-**Contour relief** (16 Dec 2026). The posters are still drawn in one colour at set opacities. `site.css` turns each layer into a muted pigment: the sun takes gold or apricot, far hills mist or lilac, near hills sage, the ground slate, ochre or moss, by section. Since 22 Dec 2026 the pigments are the landscape's own colours. The hills carry faint contour lines (patterns in `_includes/art-defs.html`) like the ridges in the landscape. The subject is solid `--art-ink`, and cut-outs show `--art-paper`. The art stays a light print in dark mode. Keep the layer opacities from the drawing spec, or a layer won't pick up its pigment.
+**Contour relief** (16 Dec 2026). The posters are still drawn in one colour at set opacities. `site.css` turns each layer into a muted pigment: the sun takes gold or apricot, far hills mist or lilac, near hills sage, the ground slate, ochre or moss, by section. Since 22 Dec 2026 the pigments are the landscape's own colours. The hills carry faint contour lines (patterns in `_includes/art-defs.html`) like the ridges in the landscape. The subject is solid `--art-ink`, and cut-outs show `--art-paper`. On cards the art stays a light print in dark mode. On the land pages it has no paper and takes the land's colours instead (see The land pages). Keep the layer opacities from the drawing spec, or a layer won't pick up its pigment.
 
 Picking the band for a card, in this order:
 
@@ -291,7 +303,7 @@ Added 25 Dec 2026, when Prakhar asked for the names of employers, products and r
 - CSS: a font size that isn't a `--fs-*` token, a weight, letter-spacing, radius, shadow or rem spacing value off the lists above, a shadow on a card, a dashed or dotted border, a hover that lifts, tilts or zooms, a raw colour outside the token blocks, or any gradient besides link underlines.
 - Illustrations: any `card-art.html` entry that isn't a `poster-*`, or a reference to a drawing that doesn't exist.
 - Landscape: a page head without its hills, a home section without its linked heading, more than five stories, or a drawn include that no longer matches `landscape.py` or `story_scenes.py`.
-- The gold field: a project with no name, title or object of its own, a kind without exactly one lead, or home showing different projects from the leads.
+- The gold field: a project with no name, title or illustration of its own, a kind without exactly one lead, a lead without an object for home, or home showing different projects from the leads.
 - Work stories: a missing field, no picture, fewer than four full steps, a step whose `ask` isn't a question, or a `meta` that isn't "Uber · years" or "NRI Consulting · years".
 - Names: ANZ on a page people read, or APAC outside the current job title.
 - Motion: keyframes that aren't poster motion (`pm-*`), an animation that loops, or a missing reduced-motion block.

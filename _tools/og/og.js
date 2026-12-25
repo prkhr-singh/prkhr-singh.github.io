@@ -1,7 +1,7 @@
 // Link preview images (Open Graph, 1200x630) in the site's own look.
 // Build the site, serve it (e.g. `python3 -m http.server 4000` in _site), then run:
 //   node _tools/og/og.js http://localhost:4000 assets/og [case-]   (the last part draws only names that start with it)
-// Each card borrows a poster, an object from the gold field or a photo from a built page, so the art always matches the live site.
+// Each card borrows a poster or a photo from a built page. A poster from a land page (Building, About, Personal) keeps that page's land behind it, so the art always matches the live site.
 const { chromium } = require('playwright');
 const path = require('path');
 const fs = require('fs');
@@ -11,21 +11,21 @@ const CARDS = [
   { out: 'about', from: '/about/', poster: 'railway', hue: 'about', eyebrow: 'About', title: 'The path so far', line: 'A railway childhood, IIT Bombay, a detour for impact, then consulting and Melbourne.' },
   { out: 'work', from: '/work/', poster: 'briefcase', hue: 'work', eyebrow: 'Work', title: 'Selected work', line: 'Ambiguous problems turned into decisions, then run across teams.' },
   { out: 'cv', from: '/work/', poster: 'cv', hue: 'about', eyebrow: 'Work', title: 'CV', line: 'Strategy and operations at Uber and NRI Consulting. IIT Bombay.' },
-  { out: 'building', from: '/ai/', object: 'house', eyebrow: 'Building', title: 'Things I’m building', line: 'I turn my own problems into things that work, built with AI.' },
+  { out: 'building', from: '/ai/', poster: 'house-pins', hue: 'ai', eyebrow: 'Building', title: 'Things I’m building', line: 'I turn my own problems into things that work, built with AI.' },
   { out: 'personal', from: '/personal/', poster: 'hike', hue: 'personal', eyebrow: 'Personal', title: 'Personal pursuits', line: 'Travel, hikes, fitness and reading.' },
   { out: 'travel', from: '/personal/travel-photography/', photo: 'img[src*="/travel/"]', eyebrow: 'Personal', title: 'Travel and photography', line: 'Every place I’ve been, on one map, with photos.' },
   { out: 'hikes', from: '/personal/', poster: 'hike', hue: 'personal', eyebrow: 'Personal', title: 'Hikes', line: 'Every trail I’ve walked, from Melbourne river loops to New Zealand.' },
   { out: 'fitness', from: '/personal/', poster: 'run', fit: 'xMidYMid slice', hue: 'personal', eyebrow: 'Personal', title: 'Fitness', line: 'Functional fitness for a long healthspan, not for looks.' },
   { out: 'reading', from: '/personal/', poster: 'read', hue: 'personal', eyebrow: 'Personal', title: 'Reading and listening', line: 'Books, podcasts and columns, mostly as audio and always long-form.' },
-  { out: 'sukoon', from: '/ai/', object: 'house', eyebrow: 'Building', title: 'Sukoon: a memory for every home', line: 'Every home inspection report, turned into a plan for the house.' },
-  { out: 'how-i-ai', from: '/ai/', object: 'steps', eyebrow: 'Building', title: 'How I AI: a self-audit', line: 'Eight leadership jobs, redesigned around AI. Re-issued monthly.' },
-  { out: 'after-ai', from: '/ai/', object: 'scope', eyebrow: 'Building', title: 'After AI: reasoning from history', line: 'What comes after AI, reasoned from past revolutions.' },
-  { out: 'wheel-or-wire', from: '/ai/', object: 'car', eyebrow: 'Building', title: 'Wheel or Wire', line: 'The true cost of a car, new or used, petrol or EV.' },
-  { out: 'waurnvale', from: '/ai/', object: 'sofa', eyebrow: 'Building', title: 'Waurnvale interiors', line: 'Testing whole rooms before buying a thing.' },
-  { out: 'home-buying', from: '/ai/', object: 'search', eyebrow: 'Building', title: 'Home buying command center', line: 'One system for buying a home.' },
-  { out: 'site-build', from: '/ai/', object: 'site', eyebrow: 'Building', title: 'How this site was built', line: 'I run this site like a product. AI agents do the production.' },
-  { out: 'digital-self', from: '/ai/', object: 'head', eyebrow: 'Building', title: 'The Digital Self', line: 'An AI autobiography written from 5,384 tweets.' },
-  { out: 'mercor', from: '/ai/', object: 'clipboard', eyebrow: 'Building', title: 'Mercor rubrics bootcamp', line: 'Notes on how AI gets graded.' },
+  { out: 'sukoon', from: '/ai/', poster: 'house-pins', hue: 'ai', eyebrow: 'Building', title: 'Sukoon: a memory for every home', line: 'Every home inspection report, turned into a plan for the house.' },
+  { out: 'how-i-ai', from: '/ai/', poster: 'steps', hue: 'ai', eyebrow: 'Building', title: 'How I AI: a self-audit', line: 'Eight leadership jobs, redesigned around AI. Re-issued monthly.' },
+  { out: 'after-ai', from: '/ai/', poster: 'telescope', hue: 'ai', eyebrow: 'Building', title: 'After AI: reasoning from history', line: 'What comes after AI, reasoned from past revolutions.' },
+  { out: 'wheel-or-wire', from: '/ai/', poster: 'car', hue: 'ai', eyebrow: 'Building', title: 'Wheel or Wire', line: 'The true cost of a car, new or used, petrol or EV.' },
+  { out: 'waurnvale', from: '/ai/', poster: 'room', hue: 'ai', eyebrow: 'Building', title: 'Waurnvale interiors', line: 'Testing whole rooms before buying a thing.' },
+  { out: 'home-buying', from: '/ai/', poster: 'houses', hue: 'ai', eyebrow: 'Building', title: 'Home buying command center', line: 'One system for buying a home.' },
+  { out: 'site-build', from: '/ai/', poster: 'browser', hue: 'ai', eyebrow: 'Building', title: 'How this site was built', line: 'I run this site like a product. AI agents do the production.' },
+  { out: 'digital-self', from: '/ai/', poster: 'self', hue: 'ai', eyebrow: 'Building', title: 'The Digital Self', line: 'An AI autobiography written from 5,384 tweets.' },
+  { out: 'mercor', from: '/ai/', poster: 'rubric', hue: 'ai', eyebrow: 'Building', title: 'Mercor rubrics bootcamp', line: 'Notes on how AI gets graded.' },
 ];
 
 // One card per Work story, with its picture (work/cases/*.md front matter). Forwarding pages have no result.
@@ -59,8 +59,8 @@ const CSS = `
   .og.is-home h1 { font-size: 59px; line-height: 1.09; margin: 18px 0 0; }
   .og.is-home .og-art { width: 400px; height: 400px; margin-top: 70px; box-sizing: border-box; padding: 15px; border: 0; border-radius: 50%; background: var(--sun); }
   .og.is-home .og-art img { border-radius: 50%; }
-  .og.is-gold .og-art { display: grid; place-items: end center; height: 300px; box-sizing: border-box; border: 0; border-bottom: 6px solid var(--on-gold); border-radius: 0; background: var(--gold); }
-  .og.is-gold .og-art svg { width: 300px; max-width: none; }
+  .og.is-land .og-art { height: 300px; padding: 0; border: 0; background: var(--lay); }
+  .og.is-land .og-art .card-art { inset: auto 0 34px; height: auto !important; }
   .og.is-story { display: block; padding: 40px 48px; overflow: hidden; }
   .og.is-story .og-who { font-size: 26px; }
   .og.is-story .og-who img { width: 44px; height: 44px; }
@@ -88,7 +88,6 @@ const CSS = `
       if (c.portrait) art = `<img src="/assets/portrait.jpg" alt="">`;
       else if (c.story) art = '';
       else if (c.photo) { const im = document.querySelector(c.photo); art = `<img src="${im.currentSrc || im.src}" alt="">`; }
-      else if (c.object) art = document.querySelector(`.field svg[data-object="${c.object}"]`).outerHTML;
       else {
         const svg = document.querySelector(`svg[data-motion="${c.poster}"]`);
         const clone = svg.closest('.card-art').cloneNode(true);
@@ -98,9 +97,9 @@ const CSS = `
       }
       const el = document.createElement('div');
       const story = c.story && document.querySelector('.story-head');
-      el.className = 'og' + (c.portrait ? ' is-home' : c.object ? ' is-gold' : '');
+      el.className = 'og' + (c.portrait ? ' is-home' : c.poster && document.body.classList.contains('land-page') ? ' is-land' : '');
       el.innerHTML = `<div><div class="og-who"><img src="/assets/portrait.jpg" alt="">Prakhar Singh</div>
-        <span class="og-eyebrow"></span><h1></h1><p></p></div><div class="og-art">${art}</div>`;
+        <span class="og-eyebrow"></span><h1></h1><p></p></div><div class="og-art field">${art}</div>`;
       el.querySelector('.og-eyebrow').textContent = c.eyebrow;
       el.querySelector('h1').textContent = c.title;
       el.querySelector('p').textContent = c.line;

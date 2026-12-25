@@ -80,6 +80,8 @@
 .objects { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2rem 1.5rem; margin: 2rem 0 0; padding: 0; list-style: none; }
 .objects li { margin: 0; }
 .objects a { display: block; text-decoration: none; }
+.land-object { display: block; width: 100%; max-width: 11rem; fill: var(--on-gold); }
+.land-object .cut { fill: var(--gold); }
 .object-name { padding-top: 1rem; border-top: 3px solid var(--on-gold); }
 .objects h3 { margin-top: .25rem; font-size: var(--fs-h3); line-height: 1.2; }
 .objects a:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }

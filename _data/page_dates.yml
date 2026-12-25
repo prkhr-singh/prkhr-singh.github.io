@@ -1,7 +1,7 @@
 # When each page last changed. Written by _tools/page_dates.py, don't edit by hand.
-"/": { date: 2026-12-25, hash: "30aa294b3b26" }
+"/": { date: 2026-12-25, hash: "b020230dc5eb" }
 "/about/": { date: 2026-12-25, hash: "b3d450161add" }
-"/ai/": { date: 2026-12-25, hash: "948065924308" }
+"/ai/": { date: 2026-12-25, hash: "6dbc90a02613" }
 "/ai/after-ai/": { date: 2026-12-22, hash: "ded13c5cb872" }
 "/ai/home-buying-command-center/": { date: 2026-12-22, hash: "88843ef7d933" }
 "/ai/how-i-ai/": { date: 2026-12-25, hash: "b7e759aa254e" }
@@ -17,7 +17,7 @@
 "/assets/cv/Prakhar Singh - Redacted CV for Website - Nov 2026.pdf": { date: 2026-12-25, hash: "78dda8c31c2d" }
 "/cv/": { date: 2026-12-25, hash: "22474866b140" }
 "/llms.txt": { date: 2026-12-25, hash: "1837f0d12920" }
-"/personal/": { date: 2026-12-25, hash: "cca158a4dd50" }
+"/personal/": { date: 2026-12-25, hash: "801224db07b6" }
 "/personal/consumption/": { date: 2026-12-22, hash: "ce642fa20290" }
 "/personal/fitness/": { date: 2026-12-22, hash: "9ed0d7531616" }
 "/personal/hikes/": { date: 2026-12-22, hash: "e5e0552e6726" }

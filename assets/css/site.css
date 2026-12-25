@@ -557,9 +557,6 @@ html:not(.js) .filters { display: none; }
 
 .note { font-size: var(--fs-small); color: var(--muted); }
 
-/* ---------- Personal ---------- */
-.pursuits .card { min-height: 11rem; }
-
 /* ---------- Expandable rows (STYLE_GUIDE.md: long text lives here, not on the page) ----------
    <details class="fold"><summary><span class="fold-title">…</span><span class="fold-toggle"></span></summary>
    <div class="fold-body" markdown="1">…</div></details>, grouped in <div class="folds">. */
@@ -657,9 +654,6 @@ html:not(.js) .filters { display: none; }
   body { background: #fff; color: #000; }
 }
 
-@media (max-width: 600px) {
-  .pursuits .card { min-height: 0; }
-}
 
 /* ---------- Phones ---------- */
 @media (max-width: 600px) {
@@ -738,50 +732,8 @@ html:not(.js) .filters { display: none; }
   .card { --pad: 1.5rem; }
   .card-art { height: 6rem; }
 }
-@media (max-width: 600px) { .pursuits .card-art { height: 4.25rem; } }
 
-/* visual-first (Dec 2026): art-led tiles with a title only, short heads, collapsible About path */
-.vf-tiles .card { padding-bottom: 1rem; }
-.vf-tiles .card-art { height: 10.5rem; margin-bottom: 1rem; }
-.vf-tiles .card-title { margin: 0; font-size: var(--fs-lead); }
-.vf-tiles .card-title .card-arrow { margin: 0 0 0 auto; padding: 0; font-size: var(--fs-body); color: var(--faint); transition: color .3s var(--ease); }
-.vf-tiles .card:has(a.card-link:hover) .card-title .card-arrow { color: var(--accent); }
-
-/* Personal: bento with a photo-led travel card */
-.pursuits.vf-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.pursuits .vf-feature { grid-column: span 2; grid-row: span 2; }
-/* With three small cards, the last one fills the row so the bento has no gap. */
-.pursuits .vf-feature ~ .card:nth-child(4):last-child { grid-column: span 2; }
-.pursuits.vf-tiles .card-art { height: 8rem; }
-.pursuits.vf-tiles .vf-feature ~ .card:nth-child(4):last-child .card-art { height: 13rem; }
-.vf-mosaic {
-  flex: 1 1 0; min-height: 16rem; margin: 0 calc(-1 * var(--pad)) 1rem;
-  display: grid; grid-template-columns: 1.4fr 1fr; grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 3px;
-  background: var(--line); overflow: hidden;
-}
-.vf-mosaic img { width: 100%; height: 100%; min-height: 0; object-fit: cover; display: block; }
-.vf-mosaic img:first-child { grid-row: span 2; }
-@media (max-width: 900px) {
-  .pursuits.vf-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .pursuits .vf-feature { grid-row: auto; }
-  .vf-mosaic { flex: none; height: 18rem; }
-}
-@media (max-width: 600px) {
-  .vf-tiles .card-art { height: 6.5rem; }
-  .vf-tiles .card-title { font-size: var(--fs-body); }
-  .pursuits.vf-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
-  .vf-tiles .card { --pad: .9rem; padding-bottom: 1rem; }
-  .vf-tiles .card .eyebrow { font-size: var(--fs-label); }
-  .vf-tiles .card-title .tile { display: none; }
-  .pursuits.vf-tiles .card-art { height: 5rem; }
-  .pursuits.vf-tiles .vf-feature ~ .card:nth-child(4):last-child .card-art { height: 8rem; }
-  .vf-mosaic { height: 13rem; min-height: 0; }
-}
-
-/* About: four chapters (poster, first-person title, milestones). Each milestone opens to the full story. */
-.chapters { display: grid; gap: 1.5rem; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
-.chapter h2 { margin: .5rem 0 1rem; font-size: var(--fs-h2); }
-.chapter .card-art { height: auto; aspect-ratio: 300 / 118; }
+/* About: milestones, one line each. Each opens to the full story. */
 .path { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
 .path > li { margin: 0; border-bottom: 1px solid var(--line); }
 .path > li:last-child { border-bottom: 0; }
@@ -802,14 +754,11 @@ html:not(.js) .filters { display: none; }
 .path-body > * + *, .path-body p + p, .path-body li + li { margin-top: .75rem; }
 .path-body > :first-child { margin-top: 0; }
 .path-body > :last-child { margin-bottom: 0; }
-@media (max-width: 760px) {
-  .chapters { grid-template-columns: 1fr; }
-  .path-body { padding-left: 0; }
-}
+@media (max-width: 760px) { .path-body { padding-left: 0; } }
 
 /* ---------- The land pages: Things I'm building, About and Personal tell home's layer in full ----------
    The near hill of the page head is the layer itself (--lay), and it runs down to the ground. A .plot is
-   one row: an object standing on the line, what it stands for, and the smaller things beside it. */
+   one row: an illustration standing on the land, what it stands for, and the smaller things beside it. */
 .gold-page { --lay: var(--gold); --ink: var(--on-gold); --ink-2: var(--on-gold); --mark: var(--on-gold); --rule: color-mix(in srgb, var(--on-gold) 35%, var(--lay)); }
 .path-page { --lay: var(--land-6); --ink: var(--on-deep); --ink-2: var(--on-deep-muted); --mark: var(--on-deep-muted); --rule: color-mix(in srgb, var(--on-deep) 22%, var(--lay)); }
 .life-page { --lay: var(--land-7); --ink: var(--on-deep); --ink-2: var(--on-deep-muted); --mark: var(--on-deep-muted); --rule: color-mix(in srgb, var(--on-deep) 22%, var(--lay)); }
@@ -826,7 +775,7 @@ html:not(.js) .filters { display: none; }
 .field :is(h2, h3, p) { margin: 0; color: inherit; }
 .field a { color: inherit; text-decoration: none; }
 .field a:hover h3, .field :is(h2, h3) a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
-.plot { display: grid; grid-template-columns: 24rem minmax(0, 1.15fr) minmax(0, 1fr); gap: 1rem 3rem; align-items: start; padding: 2rem 0; border-bottom: 1px solid var(--rule); }
+.plot { display: grid; grid-template-columns: 23rem minmax(0, 1.1fr) minmax(0, 1fr); gap: 1rem 3rem; align-items: start; padding: 2rem 0; border-bottom: 1px solid var(--rule); }
 .plot:last-of-type { border-bottom: 0; }
 .plot-kind { grid-column: 1 / -1; font-family: var(--sans); font-size: var(--fs-body); letter-spacing: 0; line-height: 1.2; }
 /* The illustrations have no frame here: the scene is drawn in the layer's own colours, its hills fade
@@ -839,8 +788,6 @@ html:not(.js) .filters { display: none; }
 .field .card-art svg > :is(.m-far, .m-near, [d^="M0 "], [d^="M150 100 Q200"], rect[x="0"][width="300"]) { mask: url(#land-fade); }
 .field .card-art svg > rect[height="118"] { display: none; }   /* the wall behind the sofa */
 .plot-art { margin-left: -1.5rem; }   /* the faded edge runs into the margin, so the subject lines up with the words */
-.land-object { display: block; width: 100%; max-width: 11rem; fill: var(--mark, var(--on-gold)); }   /* home too */
-.land-object .cut { fill: var(--lay, var(--gold)); }
 .object-name { display: block; font-size: var(--fs-small); font-weight: 600; }
 .plot-lead :is(h2, h3) { margin-top: .25rem; font-size: var(--fs-h2); line-height: 1.16; }
 .plot-lead p { margin-top: .75rem; color: var(--ink-2); }
@@ -856,7 +803,7 @@ html:not(.js) .filters { display: none; }
 /* About: a gold trail runs down past the landmarks, as it runs along the path on home */
 .path-page .plot { position: relative; padding: 2rem 0 3rem; border: 0; }
 .plot-years { display: block; color: var(--sun); font-weight: 600; }
-.plot-trail { position: absolute; left: 24rem; top: 0; width: 3rem; height: 100%; overflow: visible; }
+.plot-trail { position: absolute; left: 23rem; top: 0; width: 3rem; height: 100%; overflow: visible; }
 .plot-trail path { fill: none; stroke: var(--sun); stroke-width: 4; stroke-dasharray: .1 13; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .path-page .path { --text: var(--on-deep); --muted: var(--on-deep-muted); --accent: var(--sun); --line: color-mix(in srgb, var(--on-deep) 14%, var(--lay)); --line-strong: var(--on-deep-muted); --faint: var(--on-deep-muted); border-top: 0; }
 
@@ -885,3 +832,4 @@ html:not(.js) .filters { display: none; }
   .plot-art { margin: 0 -1rem; }
 }
 @media (max-width: 380px) { .path-page .path .org-logo { display: none; } .path-page .path summary:has(.org-logo) { grid-template-columns: 3rem minmax(0, 1fr) auto; } }
+@media print { .land-page { --lay: #fff; --on-gold: #000; --on-deep: #000; --on-deep-muted: #000; } }

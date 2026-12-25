@@ -78,4 +78,19 @@ description: "Travel, hikes, fitness and reading: what Prakhar Singh does outsid
     <li><b>Yoga</b><span>2 sessions</span></li>
   </ul>
 </section>
+{%- comment -%} Writing returns here once there are at least two posts (STYLE_GUIDE.md: cut by default). {%- endcomment -%}
+{%- if site.posts.size >= 2 %}
+<section class="plot">
+  <a class="plot-art" href="{{ '/writing/' | relative_url }}" tabindex="-1" aria-hidden="true">{% include card-art.html name="poster-write" hue="personal" %}</a>
+  <div class="plot-lead">
+    <span class="object-name">Writing</span>
+    <h2><a href="{{ '/writing/' | relative_url }}">Essays and notes</a></h2>
+  </div>
+  <ul class="life-list">
+    {%- for p in site.posts limit: 3 %}
+    <li><b>{{ p.title }}</b><span>{{ p.date | date: "%B %Y" }}</span></li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endif %}
 </div>
