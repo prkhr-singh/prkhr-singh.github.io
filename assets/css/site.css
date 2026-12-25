@@ -312,7 +312,8 @@ main.page-text { max-width: calc(var(--text-width) + 2 * var(--gutter)); }
 .site-nav a:hover, .site-nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .4em; text-decoration-color: currentColor; }
 .site-nav a[aria-current] { text-decoration-thickness: 2px; }
 .site-tools { display: flex; align-items: center; gap: .75rem; }
-.site-tools .site-cv { min-height: 2.5rem; padding: 0 1rem; font-weight: 400; }   /* as tall as the theme toggle */
+/* My CV: an outline as tall as the theme toggle, so it reads as the action without outweighing the row. .button:hover fills it. */
+.site-tools .site-cv { min-height: 2.5rem; padding: 0 1rem; background: transparent; color: var(--accent); font-weight: 400; }
 @media (max-width: 640px) {
   .site-top-in { flex-wrap: wrap; column-gap: .75rem; padding: .75rem var(--gutter) .25rem; }
   .site-nav { order: 3; width: 100%; justify-content: space-between; gap: 1rem; }
