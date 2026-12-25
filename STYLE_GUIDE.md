@@ -55,7 +55,7 @@ Mostly neutrals, one accent, the land, muted section hues and an illustration pi
 | Role | Token | Where it may appear |
 | --- | --- | --- |
 | Background | `--bg` (morning mist #f3f8f8) | Page only |
-| Sky and land | `--sky`, `--land-1` to `--land-7`, `--gold`, `--thing-1` to `--thing-5` | Home layers, page heads, the ground |
+| Sky and land | `--sky`, `--land-1` to `--land-7`, `--gold`, `--thing-1` to `--thing-5` | Home layers, page heads, the ground, and My CV in the header (`--land-1`) |
 | Text on land | `--text` down to `--land-3`, `--on-deep` and `--on-deep-muted` below it, `--on-gold` | Same |
 | Sun | `--sun`, `--on-sun` | Portrait ring, a story's result and path, years and trail on the path, email button on the ground |
 | Surface | `--surface`, `--surface-2` | Cards, inputs |
@@ -140,7 +140,7 @@ The eyebrow is the section name (`About`, `Work`, `Personal`, `Building`). Story
 | Story film | `_includes/story-film.html` | Work stories only, one per page, under the four steps. A still with one play button. See Story films |
 | Story rows | `.case-row` in `_layouts/case.html` | Work stories only. Heading in the first of the four columns, content in the other three. On phones the heading sits on top |
 | Three results | `_includes/proof.html` | A story's `proof`. The same on its hill on home and under What changed on its page |
-| Header | `_includes/site-header.html`, sections in `_data/nav.yml` | The site's only menu, the same on every page: name, Work, Building, About, Personal, theme toggle, My CV. A section always opens its page, from home too, so a word in the menu means one thing. It slides away on the way down and returns on the way up. Phones show the four sections on a second line, with no menu button. Two text styles only: my name (serif 600, `--fs-lead`, so its small letters match the links in height) and everything else (Inter 400, `--fs-body`, My CV included). The current section is marked by its underline, never by weight. My CV is a teal outline that fills on hover, as tall as the toggle, so the page keeps its one solid button |
+| Header | `_includes/site-header.html`, sections in `_data/nav.yml` | The site's only menu, the same on every page: name, Work, Building, About, Personal, theme toggle, My CV. A section always opens its page, from home too, so a word in the menu means one thing. It slides away on the way down and returns on the way up. Phones show the four sections on a second line, with no menu button. Two text styles only: my name (serif 600, `--fs-lead`, so its small letters match the links in height) and everything else (Inter 400, `--fs-body`, My CV included). The current section is marked by its underline, never by weight. My CV is a soft `--land-1` pill that turns teal on hover, as tall as the toggle, so the page keeps its one solid button |
 | Section heading | `{% include section-way.html key="work" id="…" %}` | Home only, at the start of each of the four sections. The section's menu name and an arrow, then the heading if there is one, all one link to its page |
 | Hill | `details.hill` in `index.html` | Home only, one per Work story (see Landscape) |
 | Ground | `_includes/ground.html` | The foot of every page: the contact line, Email me, my links, the small print. A page can set its own line with `talk:`. No other contact band |
