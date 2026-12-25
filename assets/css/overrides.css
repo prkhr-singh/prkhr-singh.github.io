@@ -453,10 +453,9 @@ path.scene-path { fill: none; stroke: var(--sun); stroke-width: 4.5; stroke-line
 .story-watch:hover span { text-decoration: underline; }
 .story-film { padding-bottom: 3rem; scroll-margin-top: 1rem; }
 .story-film figure { margin-top: 0; margin-bottom: 0; }
-.film-frame { position: relative; overflow: hidden; border-radius: var(--radius); }
-.film-frame video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
-.film-play { position: absolute; inset: 0; display: grid; place-items: center; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
-.film-play[hidden] { display: none; }
+.film-frame { position: relative; overflow: hidden; aspect-ratio: 16 / 9; border-radius: var(--radius); }
+.film-frame :is(img, iframe) { display: block; width: 100%; height: 100%; border: 0; }
+.film-play { position: absolute; inset: 0; display: grid; place-items: center; }
 .film-play .icon { box-sizing: content-box; width: 2.5rem; height: 2.5rem; padding: 1.5rem; border-radius: 50%; background: var(--sun); color: var(--on-sun); }
 .film-play:hover .icon { background: var(--on-deep); }
 .film-play:focus-visible { outline-offset: -6px; border-radius: var(--radius); }

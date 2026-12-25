@@ -12,7 +12,7 @@
         <span class="eyebrow">Work · {{ s.meta }}</span>
         <h1>{{ s.hook }}</h1>
         <p class="story-ask">{{ s.question }}</p>
-        {%- if s.film %}
+        {%- if s.film.youtube %}
         <a class="story-watch" href="#film"><span>Watch the film</span>{% include icon.html name="arrow-down" %}</a>
         {%- endif %}
       </div>

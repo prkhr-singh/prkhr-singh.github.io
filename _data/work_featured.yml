@@ -183,8 +183,9 @@
   stat: "A new business"
   stat_label: launched in India for a Fortune Global 100 client
   film:
+    youtube:              # the id in the address of the film on YouTube. The film shows once this is filled in
     line: The story as a painted film, 75 seconds.
-    alt: "A painted film of the story: a battery sails from Japan to India, its owners look for who could use it, and it finds its place in electric rickshaws."
+    alt: "A painting of two people wheeling a battery through an Indian town, with kites for the 20 things it could power."
   part: I led a two-tier consulting team on the strategy, then a five-person project office on the pilot.
   proof:
     - { figure: "One bet", text: "out of about 20 uses, chosen by what the client did best" }

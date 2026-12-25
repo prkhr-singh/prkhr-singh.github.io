@@ -12,7 +12,7 @@ talk: "Got a problem like this one? Let’s talk."
 {%- assign next = site.data.work_featured | where: "slug", page.next_story | first -%}
 <article class="case">
   {% include story-head.html slug=page.story %}
-  {%- if s.film %}
+  {%- if s.film.youtube %}
   {% include story-film.html story=s %}
   {%- endif %}
 

@@ -227,11 +227,11 @@ Added 25 Dec 2026, when Prakhar asked for a short painted film for each Work sto
 
 - **One film per Work story, on its story page only.** It sits under the four steps, in the same ground, at the full width of the page. "Watch the film ↓" under the question leads to it. Home and the Work card stay still.
 - **It rests on a still** with one round play button in the sun's gold, and one line under it that gives the length. No words over the picture.
-- **Nothing plays or downloads by itself.** No autoplay, no loop, no muted preview. After play, the browser's own controls take over.
+- **Nothing plays or loads by itself.** No autoplay, no loop, no muted preview. The film is on YouTube (Prakhar's choice, 25 Dec 2026), and YouTube's player loads only after someone presses play, from its privacy-enhanced address (`youtube-nocookie.com`). Then YouTube's own controls take over.
 - **The film tells the whole arc**, from the client's or company's problem to the result, in 60 to 90 seconds. It opens and closes on the site's own page, and the closing line is the story's result.
 - **Its captions follow the same rules as the page**: only what the story says, no client or partner named. The film may show people, as simple painted figures and never a likeness. The rest of the landscape still has none.
 - **The page has to work without it.** Everything the film says is also in the four steps and the rows.
-- **Files** live in `assets/film/`, named after the story: `<slug>-av1.mp4` (1600 wide), `<slug>.mp4` (H.264, 1280 wide) and `<slug>.webp` (the still, under 200 KB). Each film file stays under 30 MB. The words are in the story's `film` (`line` and `alt`).
+- **What goes where.** The film file is never in this repo. The story's `film` in `_data/work_featured.yml` has its YouTube id (`youtube`), the line under it (`line`) and what the still shows (`alt`). The still is `assets/film/<slug>.webp`, 1280 wide and under 200 KB. While `youtube` is empty, the page shows no film.
 
 ## Voice and copy
 
