@@ -110,8 +110,10 @@ class Scene:
     def y(self, x):
         return self.near.y(x / W)
 
-    def put(self, step, x, scale, shape, sink=4):
-        self.steps[step - 1] += f'<g transform="translate({x} {self.y(x) + sink:.1f}) scale({scale})">{shape}</g>'
+    def put(self, step, x, scale, shape, sink=4, mark=False):
+        """`mark` tags the story's one landmark (MARK), which move.js carries from the Work card to the page."""
+        tag = '<g class="mark"' if mark else "<g"
+        self.steps[step - 1] += f'{tag} transform="translate({x} {self.y(x) + sink:.1f}) scale({scale})">{shape}</g>'
 
     def add(self, step, drawing):
         self.steps[step - 1] += drawing
@@ -168,7 +170,7 @@ def rivals():
     s.put(1, 86, 1, phone(CUT))
     s.put(1, 266, 1, phone(GOLD))
     s.add(1, ink(f"M104 {s.y(104) - 34:.0f}H126M226 {s.y(226) - 34:.0f}H248", 3, "2 7"))
-    s.put(2, 448, 1.12, UMBRELLA)
+    s.put(2, 448, 1.12, UMBRELLA, mark=True)
     s.put(2, 416, 1.05, SMALL_HOUSE)
     s.put(2, 482, 1.05, SMALL_HOUSE)
     s.put(3, 690, 1.12, GATE)
@@ -185,7 +187,7 @@ def membership():
               hill([(0, 386), (.2, 366), (.42, 388), (.62, 370), (.84, 298), (1, 316)], (380, 356, 392), (354, 334, 368)),
               hill([(0, 444), (.24, 440), (.42, 444), (.58, 452), (.74, 442), (1, 434)], (438, 446, 442), (440, 446, 438)), FUJI)
     s.put(1, 168, 1.02, GOOSE + f'<circle cx="40" cy="-89" r="2.4" fill="{CUT}"/>'
-          f'<path fill="none" stroke="{CUT}" stroke-width="3" stroke-linecap="round" d="M-34-42C-22-28-2-26 14-36"/>')
+          f'<path fill="none" stroke="{CUT}" stroke-width="3" stroke-linecap="round" d="M-34-42C-22-28-2-26 14-36"/>', mark=True)
     s.put(2, 450, .98, SCALES)
     s.put(3, 672, 1, HOUSE)
     s.put(3, 740, 1.14, HOUSE)
@@ -210,7 +212,7 @@ def analytics():
         s.put(2, 372 + k * 34, 1, f'<path d="M-11 0V-{low}H11V0Z"/>' + ink(f"M-10-{low}V-{high}H10V-{low}", 2, "3 5"))
     top = s.y(440) + 4 - level
     s.add(2, gold(f"M352 {top - 3:.1f}H528V{top + 3:.1f}H352Z"))
-    s.put(3, 684, 1.08, CRANE + LOAD.replace("<path", f'<path fill="{GOLD}"'))
+    s.put(3, 684, 1.08, CRANE + LOAD.replace("<path", f'<path fill="{GOLD}"'), mark=True)
     s.put(3, 776, .95, FRAME)
     s.put(4, 980, .76, SIGNPOST)
     s.put(4, 1056, .9, TREE)
@@ -223,7 +225,7 @@ def regional():
               hill([(0, 390), (.2, 368), (.42, 384), (.62, 364), (.84, 298), (1, 318)], (382, 358, 394), (356, 334, 368)),
               hill([(0, 446), (.24, 440), (.46, 446), (.64, 442), (.82, 436), (1, 434)], (440, 448, 442), (440, 446, 438)))
     s.put(1, 92, 1, LIGHTHOUSE)
-    s.put(1, 152, .82, WINDPUMP)
+    s.put(1, 152, .82, WINDPUMP, mark=True)
     s.put(1, 184, .95, SILO)
     for x, scale in ((246, .95), (280, 1.1), (314, .95)):
         s.put(1, x, scale, SMALL_HOUSE)
@@ -254,7 +256,7 @@ def battery():
     s.add(3, ink("".join(f"M{652 + nodes[a][0]} {378 + nodes[a][1]}L{652 + nodes[b][0]} {378 + nodes[b][1]}" for a, b in links)))
     s.add(3, "".join(f'<circle cx="{652 + x}" cy="{378 + y}" r="11" fill="{GOLD}" stroke="{INK}" stroke-width="4"/>' for x, y in nodes))
     s.put(4, 964, 1.2, SWAP + gold("M3-68H16V-52H3ZM-16-46H-3V-30H-16Z"), sink=0)
-    s.put(4, 1066, 1.18, RICKSHAW, sink=0)
+    s.put(4, 1066, 1.18, RICKSHAW, sink=0, mark=True)
     return s
 
 

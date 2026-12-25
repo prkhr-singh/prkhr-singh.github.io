@@ -131,6 +131,37 @@
     });
   }
 
+  /* A hill on home opens at a steady pace, so you can see the hills below move down and not lose your place.
+     Without this, or with reduced motion, it opens at once. Links that open a story (/#rivals) do too. */
+  if (!reduce && document.body.animate) {
+    document.querySelectorAll('.hill').forEach(function (hill) {
+      var body = hill.querySelector('.hill-open'), run = null, closing = false;
+      hill.querySelector('summary').addEventListener('click', function (e) {
+        e.preventDefault();
+        if (run) {                               // clicked again on the way: turn around
+          closing = !closing;
+          hill.classList.toggle('is-closing', closing);
+          run.reverse();
+          return;
+        }
+        closing = hill.open;
+        hill.open = true;
+        hill.classList.toggle('is-closing', closing);
+        body.style.overflow = 'clip';
+        run = body.animate([
+          { height: 0, paddingTop: 0, opacity: 0 },
+          { height: body.offsetHeight + 'px', paddingTop: getComputedStyle(body).paddingTop, opacity: 1 }
+        ], { duration: 550, easing: 'cubic-bezier(.3, .1, .15, 1)', direction: closing ? 'reverse' : 'normal' });
+        run.onfinish = function () {
+          run = null;
+          body.style.overflow = '';
+          if (closing) hill.open = false;
+          hill.classList.remove('is-closing');
+        };
+      });
+    });
+  }
+
   /* A link to a row or story that opens (#c20 on a Work story, /#rivals on home) opens it. */
   var openTarget = function () {
     var el = location.hash.length > 1 && document.getElementById(location.hash.slice(1));

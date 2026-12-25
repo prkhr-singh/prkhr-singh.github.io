@@ -8,6 +8,8 @@
     <meta name="theme-color" content="#101f2e" media="(prefers-color-scheme: dark)">
     <link rel="preload" href="{{ '/assets/fonts/inter-latin-var.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="{{ '/assets/fonts/source-serif-4-latin-var.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+    {%- comment -%} Names what carries across a page change. In the head and not deferred, because it has to run before the page is first drawn. {%- endcomment %}
+    <script src="{{ "/assets/js/move.js?v=" | append: site.github.build_revision | relative_url }}"></script>
     <link rel="stylesheet" href="{{ "/assets/css/site.css?v=" | append: site.github.build_revision | relative_url }}">
     <link rel="stylesheet" href="{{ "/assets/css/overrides.css?v=" | append: site.github.build_revision | relative_url }}">
     {% include head-custom.html %}
