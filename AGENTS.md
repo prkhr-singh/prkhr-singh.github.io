@@ -40,7 +40,7 @@ Local preview (optional):
   - `section-way.html`: A home section's heading: the menu name with an arrow (from `_data/nav.yml`) and an optional title, all one link to the section's page.
   - `ground.html`: The foot of every page: contact line, Email me, social links, small print. `talk:` in a page's or layout's front matter changes the line. Home passes its Personal links in as `outside`.
   - `ridge.html`, `horizon.html`, `foothills.html`: The land, drawn by `_tools/illustrations/landscape.py` (run it after an edit, the style check compares). `ridge.html name="land-1"` is the top edge of a home layer with its silhouettes, `horizon.html sec="work"` ends every page head, `foothills.html` sits above the ground.
-  - `land-object.html`: The five objects on the gold field (house, comic, scope, steps, car).
+  - `land-object.html`: The objects on the gold field, one for each side project: five on home, all of them on `/ai/`.
   - `story-head.html` and `story-scene.html`: The top of a Work story told through its tension: headline, question, result in the sun (`story-sun.html`), four steps. The words come from `_data/work_featured.yml`, the picture from `_tools/illustrations/story_scenes.py` (run it after an edit, the style check compares). `story-scene.html` with `part="card"` is the crop on the Work card, and `part="1"` to `"4"` are the steps on phones.
   - `story-film.html`: A Work story's painted film, under the four steps on its page. It shows once the story's `film` in `_data/work_featured.yml` has a YouTube id (`youtube`, with `line` and `alt`). The still is `assets/film/<slug>.webp`. Rules in STYLE_GUIDE.md, "Story films".
   - `proof.html`: a story's three results, on its hill on home and under What changed on its page.
@@ -53,7 +53,7 @@ Local preview (optional):
 - `assets/`
   - `css/site.css`: Design tokens (light + dark colours, fonts), base typography, layout, header/footer, shared components (`.card`, `.button`, `.eyebrow`, `.grid`, `.entry-list`, `.chip`, `.folds`/`.fold` expandable rows, `.story-art` poster band, About `.chapters`/`.path`). The type scale (`--fs-*`) and radii live in `:root`.
   - `css/overrides.css`: Page-specific components (AI experiment pages, Work, travel atlas, hikes). Uses the tokens from site.css; don't hard-code colours, or dark mode breaks.
-  - `js/site.js`: Theme toggle, the header that hides and returns, `.reveal` fade-ins, AI page filter chips.
+  - `js/site.js`: Theme toggle, the header that hides and returns, `.reveal` fade-ins.
   - `og/*.jpg`: Link preview images (1200×630), one per section and story page, set with `image:` in each page's front matter (default `og/home.jpg` in `_config.yml`). Drawn from the live posters by `_tools/og/og.js` (build, serve `_site`, then `node _tools/og/og.js http://localhost:4000 assets/og`); add a `CARDS` entry for a new page (Work stories are picked up from `work/cases/` automatically; rerun `bin/build-portfolio.py` after so the pages point at them). `og.png` is a copy of `og/home.jpg` for old links.
   - `cv/Prakhar Singh - Redacted CV for Website - Nov 2026.pdf`: CV file linked from Work page.
 - Pages
@@ -68,7 +68,7 @@ Local preview (optional):
     - Hikes → `/personal/hikes/` (Leaflet map; data in `_data/hikes.json`, script `assets/js/hikes-map.js`; shows season + year only, never exact dates)
     - Reading and listening → `/personal/consumption/` (Books grid, then Podcasts, Columnists, Newsletters, Watching and Habits as expandable rows)
   - `writing.md`: All posts list (not in top nav, still useful as an archive).
-  - `ai/index.md`: Things I'm building landing (menu label `Building`, URL stays `/ai/`). Cards + filter chips are generated from `_data/ai_experiments.yml` (newest first; `format` must match a key in `_data/ai_formats.yml`). The home page shows the five in `_data/home.yml` `building` as objects on the gold field.
+  - `ai/index.md`: Things I'm building landing (menu label `Building`, URL stays `/ai/`). The gold field from home in full: one row per kind of work (`_data/ai_groups.yml`), led by the project home shows, with the smaller ones beside it. Words and objects come from `_data/ai_experiments.yml`, for home too. Rules in STYLE_GUIDE.md, "The gold field".
   - `ai/how-this-site-was-built.md`: Details on the site build workflow.
   - `ai/the-digital-self.md`: The AI autobiography project.
   - `404.md`: Friendly not‑found page.
@@ -80,8 +80,8 @@ Local preview (optional):
 - Colour theme: follows the visitor's system setting; the header toggle saves a choice in localStorage. The initial theme is set by an inline script in `<head>` to avoid a flash.
 - Palette (Dec 22 2026, Landscape): pale sky (`--sky`), seven land colours from light to deep (`--land-1` to `--land-7`), one gold field (`--gold`), misty page background (`--bg #f3f8f8`), white cards, deep teal accent (`#1d5552`), section hues, and illustration pigments (`--art-*`, `--pig-*`) in the same family. Tokens at the top of site.css. The CV PDF keeps its own navy.
 - Section icons: `<span class="tile tile-ai">{% include icon.html name="stars" %}</span>` renders a plain muted line icon (no tinted box). The `tile-<section>` class also sets `--ink`/`--tint` and picks the poster pigment set: `tile-about`, `tile-work`, `tile-personal` (olive), `tile-ai`; add `tile-sm` for the small size.
-- AI page: the first entry in `_data/ai_experiments.yml` becomes the featured card; the rest are art-led cards. Each entry needs a `tagline` (one line, 15 words or fewer, shown on /ai/) and a `poster` (a `poster-*` name from card-art.html). Experiment pages start with a page head whose eyebrow is `Building · <date>`.
-- Visual-first rule (Dec 2026): landing pages (home, About, Personal, AI) lead with visuals and keep copy minimal: cards are art + title (+ a short eyebrow), no paragraphs. About is four poster chapters of one-line milestones; each opens (`<details>`) to the full story. Each format has an icon in `_data/ai_formats.yml`.
+- Side projects: to add one, put it in `_data/ai_experiments.yml` with its `group`, `name`, `does` (plain title) and `object`, and draw the object in `_includes/land-object.html`. The project that leads its kind also has a `line`, and `_data/home.yml` `building` lists those leads. Then run `python3 bin/build-portfolio.py` for llms.txt. Experiment pages start with a page head whose eyebrow is `Building · <date>`.
+- Visual-first rule (Dec 2026): landing pages (home, About, Personal, Building) lead with visuals and keep copy minimal: cards are art + title (+ a short eyebrow), no paragraphs. About is four poster chapters of one-line milestones; each opens (`<details>`) to the full story.
 - Typography: serif (Source Serif 4) for headings, Inter for text. Use `<span class="eyebrow">` for small uppercase labels and `<p class="lede">` for intro paragraphs.
 - Motion: add `class="reveal"` to fade an element in on scroll; a parent with `stagger` staggers its children. Everything respects `prefers-reduced-motion`. Poster motion (Dec 2026): every poster carries class hooks and its own far-hill contour pattern from `_tools/illustrations/poster.py` (`motion()`, per-poster moves in `MOVES`, list a poster's parts with `python3 -I poster.py --list <name>`); site.css plays them once on scroll-in and again on hover, site.js starts them and staggers a row. Rules in STYLE_GUIDE.md, Motion.
 - Menu (`_includes/site-header.html` + `_data/nav.yml`): Work, Building, About, Personal, My CV (home via the name). The current section is marked with `aria-current`. There is no left pane.

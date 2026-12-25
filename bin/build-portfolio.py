@@ -162,10 +162,10 @@ def render_side_projects():
         if not entries:
             continue
         out.append(f"### {title}")
-        for e in sorted(entries, key=lambda e: not e.get("feature")):
+        for e in sorted(entries, key=lambda e: not e.get("line")):
             url = e["url"] if e["url"].startswith("http") else "https://prakharsingh.com" + e["url"]
             detail = f" ({e['detail']})" if e.get("detail") else ""
-            out.append(f"- {e['title']}, {e.get('date', '')}{detail}: {e.get('summary') or e.get('tagline', '')} {url}")
+            out.append(f"- {e['title']}, {e.get('date', '')}{detail}: {e['summary']} {url}")
     out.append("")
     return out
 

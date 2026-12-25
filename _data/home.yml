@@ -6,16 +6,15 @@
 # Hero: role in a few words, no employer (the hero never names one).
 hero_role: Strategy and operations in consumer tech, Melbourne
 
-# The gold field: five side projects. `url` must match an entry in ai_experiments.yml.
-# `object` is a drawing in _includes/land-object.html. The name is the small label and the
-# title says plainly what the project does (8 words).
+# The gold field: five side projects, by their url in ai_experiments.yml. Name, title and object come
+# from there, so home and /ai/ always say the same. They are the leads of the five kinds, in the same order.
 building_title: I do the same on my own problems
 building:
-  - { url: /ai/sukoon/, name: Sukoon, object: house, title: Turning inspection reports into home-upkeep plans }
-  - { url: /ai/the-feed/, name: The Feed, object: comic, title: Redrawing 15 years of tweets as a comic }
-  - { url: /ai/after-ai/, name: After AI, object: scope, title: Reasoning about jobs and democracy after AI }
-  - { url: /ai/how-i-ai/, name: How I AI, object: steps, title: Redesigning my own job around AI }
-  - { url: /ai/wheel-or-wire-tco/, name: Wheel or Wire, object: car, title: Finding the true cost of a car }
+  - /ai/sukoon/
+  - /ai/the-feed/
+  - /ai/after-ai/
+  - /ai/how-i-ai/
+  - /ai/wheel-or-wire-tco/
 
 # The path: about.md in four chapters. Titles, years and posters are shared with the About page.
 # line (15 words): what the chapter was, on the home page only.

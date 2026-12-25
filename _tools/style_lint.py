@@ -258,14 +258,13 @@ def check_card_lengths():
         print("note: PyYAML not installed, card length checks skipped")
         return
     rules = {
-        "_data/home.yml": [(r"\.hero_role$", "title"), (r"\.(building|about)_title$", "title"), (r"\.building\[\d+\]\.title$", "title"),
+        "_data/home.yml": [(r"\.hero_role$", "title"), (r"\.(building|about)_title$", "title"),
                            (r"\.about_chapters\[\d+\]\.(title|line)$", "line")],
         "_data/work_more.yml": [(r"\.question$", "ask"), (r"\.answer$", "answer"), (r"\.stat$", "figure"), (r"\.stat_label$", "ask"),
                                 (r"\.strength$", "strength"), (r"\.label$", "label"), (r"\.work\[\d+\]\.text$", "example")],
         "_data/work_featured.yml": [(r"^\[\d+\]\.title$", "title"), (r"^\[\d+\]\.(line|also)$", "line"), (r"^\[\d+\]\.proof\[\d+\]\.text$", "line"), (r"^\[\d+\]\.proof\[\d+\]\.figure$", "figure"),
                                      (r"^\[\d+\]\.hook$", "hook"), (r"^\[\d+\]\.question$", "question"), (r"\.strength$", "strength")],
-        "_data/ai_experiments.yml": [(r"\.tagline$", "line")],
-        "_data/ai_groups.yml": [(r"\.intro$", "line")],
+        "_data/ai_experiments.yml": [(r"\.does$", "title"), (r"\.line$", "line")],
     }
     for rel, checks in rules.items():
         data = yaml.safe_load(open(os.path.join(ROOT, rel)))
@@ -321,17 +320,39 @@ def check_card_lengths():
             report("_data/work_more.yml", 0, f"{x.get('question')!r}: `meta` is \"Company, place · years\", not {x.get('meta')!r}")
         if len(x.get("work") or []) not in (3, 4):
             report("_data/work_more.yml", 0, f"{x.get('question')!r}: a question has three or four examples")
-    # Things I'm building is grouped by kind: every experiment names a section in ai_groups.yml.
-    groups = {g["key"] for g in yaml.safe_load(open(os.path.join(ROOT, "_data/ai_groups.yml")))}
-    for x in yaml.safe_load(open(os.path.join(ROOT, "_data/ai_experiments.yml"))):
+    # The gold field: every project says plainly what it does and has its own object. Each kind has one lead
+    # (the project with a `line`), and home shows those leads in the same order.
+    rel = "_data/ai_experiments.yml"
+    groups = [g["key"] for g in yaml.safe_load(open(os.path.join(ROOT, "_data/ai_groups.yml")))]
+    objects = re.findall(r'when "([^"]+)"', open(os.path.join(ROOT, "_includes/land-object.html")).read())
+    leads, seen = {}, set()
+    projects = yaml.safe_load(open(os.path.join(ROOT, rel)))
+    for x in projects:
         if x.get("group") not in groups:
-            report("_data/ai_experiments.yml", 0, f"{x.get('title')!r}: group {x.get('group')!r} is not a key in _data/ai_groups.yml")
+            report(rel, 0, f"{x.get('title')!r}: group {x.get('group')!r} is not a key in _data/ai_groups.yml")
+        if x.get("line"):
+            leads.setdefault(x.get("group"), []).append(x["url"])
+        for y in [x] + (x.get("parts") or []):
+            for k in ("name", "url", "object", "does"):
+                if not y.get(k):
+                    report(rel, 0, f"{y.get('name') or x.get('title')!r}: project has no `{k}`")
+            if y.get("object") not in objects:
+                report(rel, 0, f"{y.get('name')!r}: unknown object {y.get('object')!r} (draw it in _includes/land-object.html)")
+            elif y["object"] in seen:
+                report(rel, 0, f"{y.get('name')!r}: the object {y['object']!r} already stands for another project")
+            seen.add(y.get("object"))
+    for g in groups:
+        if len(leads.get(g, [])) != 1:
+            report(rel, 0, f"group {g!r} has {len(leads.get(g, []))} leads: give one project a `line`")
+    home = yaml.safe_load(open(os.path.join(ROOT, "_data/home.yml")))["building"]
+    if home != [u for g in groups for u in leads.get(g, [])]:
+        report("_data/home.yml", 0, "`building` is not the lead of each kind in _data/ai_groups.yml, in the same order")
 
 
 # ---- Landscape -------------------------------------------------------------------------------
 def check_landscape():
     """Every page opens in the sky: a page head ends in hills. Each menu section on home starts with
-    a link to its page, the five objects exist, and the drawn includes match the tool that draws them."""
+    a link to its page, and the drawn includes match the tool that draws them."""
     pages = [f for g in ("*.md", "ai/*.md", "personal/*.md", "work/*.md", "_layouts/*.html") for f in glob.glob(os.path.join(ROOT, g))]
     for f in pages:
         rel = os.path.relpath(f, ROOT)
@@ -341,10 +362,6 @@ def check_landscape():
         for m in re.finditer(r'<header class="(?:page|post)-head">.*?</header>', text, re.S):
             if "include horizon.html" not in m.group(0):
                 report(rel, text.count("\n", 0, m.start()) + 1, "page head without hills: end it with {% include horizon.html sec=\"...\" %}")
-    objects = set(re.findall(r'when "([^"]+)"', open(os.path.join(ROOT, "_includes/land-object.html")).read()))
-    for n in re.findall(r"object: ([\w-]+)", open(os.path.join(ROOT, "_data/home.yml")).read()):
-        if n not in objects:
-            report("_data/home.yml", 0, f"unknown object '{n}' (draw it in _includes/land-object.html)")
     home = open(os.path.join(ROOT, "index.html")).read()
     for key in re.findall(r"key: (\w+)", open(os.path.join(ROOT, "_data/nav.yml")).read()):
         if f'section-way.html key="{key}"' not in home:
