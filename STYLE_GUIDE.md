@@ -155,7 +155,8 @@ Added 22 Dec 2026. Work is told as a few stories in `_data/work_featured.yml`, o
 - **Rank by the impact ladder**, highest rung first: 5 moved the market (share, growth, customers), 4 moved money (funding won, spend avoided or cut), 3 changed how others work (adopted beyond my team), 2 shipped (launched, used), 1 made (a document, model or tool with no result yet). Ties go to how much I owned, then how solid the proof is.
 - **One result, one story.** Projects that share a result sit in the same story, so no number is told twice. A project belongs to one story only.
 - **One story, one thread.** A card belongs in a story only if its result needed it. Test it by taking the card away: if the ending would still have happened, the card belongs to one of the other questions.
-- **The sun takes the highest-rung public figure.** Figures about process (on time, sources traced, return visits) go under What changed. When the best result has no public figure, one or two plain words can take its place: Launched, Never needed, No incidents. Money is never an exact sum. "Millions" is as close as it gets.
+- **The sun takes the highest-rung public figure.** Figures about process (on time, sources traced, return visits) go under What changed. When the best result has no public figure, a few plain words can take its place: Still partners, Millions freed, First ever. Money is never an exact sum. "Millions" is as close as it gets.
+- **The sun has to stand alone.** It says what happened, never what didn't ("Never needed", "No incidents"), it makes sense to someone who hasn't read the story, and it answers the headline beside it. Use the word people outside the company use: market share, not category position.
 - **Say what I owned.** Every story has a "My part", shown on its card and its page, because most results are shared. When someone else made the final call, it says so.
 
 ### Telling a story through its tension

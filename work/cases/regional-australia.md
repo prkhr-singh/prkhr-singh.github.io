@@ -8,7 +8,7 @@ image: /assets/og/case-regional-australia.jpg
 eyebrow: "Work · Uber Eats, ANZ · 2024–26"
 lede: "I gave each kind of place its own plan, and seven functions one track."
 stat: "+24 pts"
-stat_label: "regional category position in a year"
+stat_label: "market share gain in regional Australia"
 next_story: rivals
 skills: "Marketplace strategy, Strategic trade-offs, Cross-functional leadership, Scenario planning"
 learned: "Explicit entry criteria and staged decisions keep multi-team investment debates grounded when evidence is incomplete. A plan also needs a trigger for re-planning, not just a start date."
@@ -33,7 +33,7 @@ Growth was uneven, and regional areas lagged metro on restaurant choice and comp
 - **Give each tier its levers.** Matched each city tier to specific levers (sales coverage, consumer offers, delivery reliability and speed standards), so each team knew what it owned.
 - **Bring seven functions onto one plan.** Each team had its own targets, so I put them on one plan and one tracker. Wrote the fortnightly working-group pack for Acquisition, Consumer, Marketplace, Marketing and Merchant Ops, and built the city-level tracker the group worked from.
 
-**The result:** The country GM approved the plan in November 2025 and it became a named growth priority in the 2026 annual plan. Regional Australia category position rose about 24 percentage points year on year, regional trips grew about 50%, active stores in priority areas grew about 35%, and restaurant selection against the nearest competitor went from parity to about 1.35x (program results, shared with Acquisition, Consumer and Marketplace, and includes the lift from Menulog's exit). After handover, priority cities kept outgrowing other regional cities on bookings and share (figure withheld).
+**The result:** The country GM approved the plan in November 2025 and it became a named growth priority in the 2026 annual plan. Market share in regional Australia rose about 24 percentage points year on year, regional trips grew about 50%, active stores in priority areas grew about 35%, and restaurant selection against the nearest competitor went from parity to about 1.35x (program results, shared with Acquisition, Consumer and Marketplace, and includes the lift from Menulog's exit). After handover, priority cities kept outgrowing other regional cities on bookings and share (figure withheld).
 
 **What I learned:** Explicit entry criteria and staged decisions keep multi-team investment debates grounded when evidence is incomplete. A plan also needs a trigger for re-planning, not just a start date.
 
@@ -56,7 +56,7 @@ A major competitor's exit was possible, and a slow or uncoordinated response wou
 - **Run one dated tracker.** Kept a dated tracker separating our actions from market changes, with written assumptions, so teams worked from one picture instead of competing stories.
 - **Review what really worked.** Ran a look-back review across the response to separate what drove the gains from what just happened at the same time.
 
-**The result:** Uber Eats captured the large majority of the share Menulog left. Regional Australia category position rose about 11 percentage points in five weeks, and weekly first-time restaurants, customers and couriers rose 30–50% (shared results across six functions). Uber's corporate development team led the public deal that sent Menulog's customers to Uber Eats, drawing on what we knew about Menulog on the ground.
+**The result:** Uber Eats captured the large majority of the share Menulog left. Market share in regional Australia rose about 11 percentage points in five weeks, and weekly first-time restaurants, customers and couriers rose 30–50% (shared results across six functions). Uber's corporate development team led the public deal that sent Menulog's customers to Uber Eats, drawing on what we knew about Menulog on the ground.
 
 **What I learned:** The response was fast because the decisions were made before the event. A disciplined tracker and an honest look-back turn one-off firefighting into a reusable playbook.
 

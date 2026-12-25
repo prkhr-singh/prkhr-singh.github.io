@@ -13,8 +13,9 @@
 #   title (8 words): its name in links, search results and previews.
 #   line (15 words): what happened, in one sentence.
 #   stat / stat_label: the result, in the sun. The highest-rung figure cards.json already publishes, as a percentage,
-#     a change in points, a time or a count. Never an exact sum of money, Uber counts or share levels. One or two
-#     words are fine when the best result has no public figure.
+#     a change in points, a time or a count. Never an exact sum of money, Uber counts or share levels. A few plain
+#     words are fine when the best result has no public figure. It says what happened, never what didn't, and makes
+#     sense without the story. A no-break space keeps words on one line.
 #   part: what I owned. Results are often shared, so this keeps the claim fair.
 #   proof: three public results as { figure, text }, shown under "What changed" on the page and in the open hill on
 #     home. A figure can be a word. Results only, never effort.
@@ -35,7 +36,7 @@
   meta: Uber Eats, ANZ · 2024–26
   line: I gave each kind of place its own plan, and seven functions one track.
   stat: +24 pts
-  stat_label: regional category position in a year
+  stat_label: market share gain in regional Australia
   part: I led the strategy in a seven-function program, wrote the Menulog response and ran governance across six functions. Results are shared, and include the lift from Menulog’s exit.
   proof:
     - { figure: "About 50%", text: "more regional trips" }
@@ -60,8 +61,8 @@
       strength: Scenario planning
   record: In 2019, DoorDash’s CEO <a href="https://uk.finance.yahoo.com/news/doordash-won-food-delivery-seizing-130007072.html">credited the suburbs</a> for its lead in America. In 2026, Uber’s CEO told investors that delivery was <a href="https://s23.q4cdn.com/407969754/files/doc_events/2026/Feb/04/Uber-Q4-25-Earnings-Call-Transcript.pdf">growing faster in less dense areas</a>, and pointed to <a href="https://s23.q4cdn.com/407969754/files/doc_events/2026/May/06/Uber-Q1-26-Earnings-Call-Transcript.pdf">the size of Australia’s</a>. When Menulog closed, <a href="https://www.uber.com/en-AU/newsroom/menulog-redirect-users-and-merchants">it sent its customers to Uber Eats</a>. Uber’s corporate development team led that deal, using what we knew about Menulog on the ground.
   results:
-    - Regional Australia category position rose about 24 points in a year. That includes the lift from Menulog’s exit.
-    - Uber Eats won most of the share Menulog left. Regional category position rose about 11 points in five weeks.
+    - Market share in regional Australia rose about 24 points in a year. That includes the lift from Menulog’s exit.
+    - Uber Eats won most of the share Menulog left. Regional market share rose about 11 points in five weeks.
     - Regional trips grew about 50%, and active stores in priority areas about 35%.
     - Weekly first-time customers, restaurants and couriers rose 30–50%.
     - Restaurant choice against the nearest rival went from parity to about 1.35x.
@@ -72,13 +73,13 @@
   question: How do you answer a rival who is also a key partner?
   meta: Uber Eats, Australia · 2026
   line: I protected the customers at risk, and kept the big fee cut in reserve.
-  stat: Never needed
-  stat_label: the fee cut for everyone
+  stat: Still partners
+  stat_label: with no price war
   part: I found the customers at risk, and co-wrote the response with the partner’s account team for the country GM. A global team negotiated the partnership.
   proof:
     - { figure: "Live", text: "a six-month Uber One trial for the customers at risk" }
     - { figure: "In reserve", text: "the $0 fee, behind a trigger that never came" }
-    - { figure: "No price war", text: "with a chain that is also a key partner" }
+    - { figure: "Wider deal", text: "with the chain, announced in November 2026 and led by a global team" }
   steps:
     - ask: Can they keep it up?
       label: See it from their side
@@ -107,8 +108,8 @@
   question: How do you get leaders from debating the data to acting on it?
   meta: Uber, APAC · 2026
   line: I settled the definitions and built one view with AI. Then we changed the promotions.
-  stat: Millions
-  stat_label: of dollars in promotions freed up across APAC
+  stat: Millions freed
+  stat_label: in promotion dollars across APAC
   part: I took this on myself and built it end to end, from the data queries to the app and its daily checks. Market teams own the promotion decisions.
   proof:
     - { figure: "About 4 weeks", text: "from mock-up to live data" }
@@ -144,8 +145,8 @@
   question: How do you raise the price of a success without breaking it?
   meta: Uber One, Taiwan and Japan · 2026
   line: We set the rules first, planned for who might leave, then moved everyone safely.
-  stat: No incidents
-  stat_label: moving members in Taiwan and Japan to a new price
+  stat: First ever
+  stat_label: Uber One price rises, with no incidents
   part: With two colleagues, I co-wrote the global playbook for price changes, and we updated it after launch. I owned Japan’s public page, set how we measured the change, and wrote the regional read-out.
   proof:
     - { figure: "2 markets", text: "moved to a new price, Taiwan first and then Japan" }
@@ -179,8 +180,8 @@
   question: Of about 20 uses for a battery in India, why bet on this one?
   meta: NRI Consulting, India · 2018–23
   line: We pointed a Fortune Global 100 client to the use where time is money.
-  stat: Launched
-  stat_label: the client’s battery-swapping business in India
+  stat: "20 ideas, 1 launch"
+  stat_label: a battery-swapping business in India
   part: I led a two-tier consulting team on the strategy, then a five-person project office on the pilot.
   proof:
     - { figure: "One bet", text: "out of about 20 uses, chosen by what the client did best" }

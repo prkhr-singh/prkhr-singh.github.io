@@ -439,7 +439,7 @@ path.scene-path { fill: none; stroke: var(--sun); stroke-width: 4.5; stroke-line
 .scene-path circle { fill: var(--sun); stroke: var(--land-6); stroke-width: 4; }
 .story-sun { position: absolute; left: 73.9%; top: 7.8%; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 25.7%; height: 61.5%; margin: 0; padding: 0 2.5% 1.5%; color: var(--on-sun); font-size: var(--fs-small); line-height: 1.35; text-align: center; text-wrap: balance; }
 .story-sun strong { margin-bottom: .5rem; font-family: var(--serif); font-size: var(--fs-h1); line-height: 1; letter-spacing: -0.02em; }
-.fig-words { width: min-content; }        /* two words, one on each line */
+.fig-words { width: min-content; }        /* words, one on each line */
 .story-ground { background: var(--land-6); color: var(--on-deep); }
 .story-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 4.35%; padding-top: 1.5rem; padding-bottom: 2rem; list-style: none; }
 .story-steps li { display: grid; grid-row: span 4; grid-template-rows: subgrid; align-content: start; margin: 0; }
