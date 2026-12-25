@@ -1,0 +1,31 @@
+# When each page last changed. Written by _tools/page_dates.py, don't edit by hand.
+"/": { date: 2026-12-25, hash: "74d343b85504" }
+"/about/": { date: 2026-12-25, hash: "911bbc72ecd1" }
+"/ai/": { date: 2026-12-25, hash: "72d5ff89d88b" }
+"/ai/after-ai/": { date: 2026-12-22, hash: "ded13c5cb872" }
+"/ai/home-buying-command-center/": { date: 2026-12-22, hash: "88843ef7d933" }
+"/ai/how-i-ai/": { date: 2026-12-25, hash: "b7e759aa254e" }
+"/ai/how-this-site-was-built/": { date: 2026-12-25, hash: "2d52e7f42890" }
+"/ai/mercor-rubrics/": { date: 2026-12-22, hash: "a5c1064e9bd6" }
+"/ai/sukoon/": { date: 2026-12-22, hash: "104911ba40aa" }
+"/ai/the-digital-self/": { date: 2026-12-22, hash: "dbbcf9e5438e" }
+"/ai/the-feed/": { date: 2026-12-22, hash: "707b618fb651" }
+"/ai/the-next-jobs/": { date: 2026-12-22, hash: "12fdca9d8f2f" }
+"/ai/the-next-republic/": { date: 2026-12-22, hash: "2de2c7939328" }
+"/ai/waurnvale-interiors/": { date: 2026-12-22, hash: "a903be0b0940" }
+"/ai/wheel-or-wire-tco/": { date: 2026-12-22, hash: "3626ef5293a1" }
+"/assets/cv/Prakhar Singh - Redacted CV for Website - Nov 2026.pdf": { date: 2026-12-25, hash: "e682f41eaa2b" }
+"/cv/": { date: 2026-12-25, hash: "1674b13a257f" }
+"/llms.txt": { date: 2026-12-25, hash: "0fcb4b84aa09" }
+"/personal/": { date: 2026-12-22, hash: "0f01b5bfa703" }
+"/personal/consumption/": { date: 2026-12-22, hash: "ce642fa20290" }
+"/personal/fitness/": { date: 2026-12-22, hash: "9ed0d7531616" }
+"/personal/hikes/": { date: 2026-12-22, hash: "e5e0552e6726" }
+"/personal/travel-photography/": { date: 2026-12-22, hash: "526bf26aff96" }
+"/work/": { date: 2026-12-25, hash: "8d1e4f18c12e" }
+"/work/cards.json": { date: 2026-12-25, hash: "82b14cfa9f08" }
+"/work/cases/analytics-with-ai/": { date: 2026-12-25, hash: "3096533fac2a" }
+"/work/cases/apac-membership/": { date: 2026-12-25, hash: "eb647de0da65" }
+"/work/cases/battery-swapping/": { date: 2026-12-25, hash: "19d10b98c679" }
+"/work/cases/regional-australia/": { date: 2026-12-25, hash: "d1db9beae769" }
+"/work/cases/rivals/": { date: 2026-12-25, hash: "b9a60bdb8acd" }

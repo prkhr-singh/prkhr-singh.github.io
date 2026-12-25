@@ -10,6 +10,7 @@
   "url": "{{ page.url | absolute_url }}",
   "image": "{{ page.image | absolute_url }}",
   "keywords": {{ page.skills | jsonify }},
+  "dateModified": "{{ site.data.page_dates[page.url].date | date: "%Y-%m-%d" }}",
   "author": { "@type": "Person", "@id": "{{ '/' | absolute_url }}#person", "name": "Prakhar Singh", "url": "{{ '/' | absolute_url }}" }
 }
 </script>
