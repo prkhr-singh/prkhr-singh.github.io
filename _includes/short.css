@@ -1,0 +1,37 @@
+/* The short version. One column, one text size, no pictures. Colours are the site's own (site.css). */
+@font-face { font-family: "Inter"; src: url("/assets/fonts/inter-latin-var.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+:root { --bg: #f3f8f8; --text: #10292c; --muted: #45605f; --line-strong: #adc3c2; --accent: #1d5552; color-scheme: light; }
+:root[data-theme="dark"] { --bg: #0f1b22; --text: #edf3f2; --muted: #b3c4c6; --line-strong: #3c545d; --accent: #8fd0c4; color-scheme: dark; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) { --bg: #0f1b22; --text: #edf3f2; --muted: #b3c4c6; --line-strong: #3c545d; --accent: #8fd0c4; color-scheme: dark; }
+}
+.short { margin: 0; background: var(--bg); color: var(--text); font: 400 1.0625rem/1.6 "Inter", system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
+.short-in { max-width: 48rem; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
+.short :is(h1, h2, h3, p, ul, li) { margin: 0; padding: 0; font: inherit; letter-spacing: 0; color: inherit; list-style: none; }
+.short a { color: var(--text); text-decoration: underline; text-decoration-color: var(--line-strong); text-decoration-thickness: 1px; text-underline-offset: .25em; background: none; }
+.short a:hover { color: var(--accent); text-decoration-color: currentColor; }
+.short a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+.short-top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 3rem; }
+.short-top a { display: flex; align-items: center; gap: .5rem; padding: .5rem 0; }
+.short-top h1, .short h2, .short b { font-weight: 600; }
+.short-top svg { flex: none; }
+.short-lead { max-width: 34rem; }
+.short-lead p + p { margin-top: .75rem; color: var(--muted); }
+.short section { margin-top: 3rem; }
+.short h2 span { margin-left: .25rem; color: var(--muted); font-weight: 400; }
+.short h2 + p, .short .short-tight { color: var(--muted); }
+.short ul { margin-top: 1rem; }
+.short li + li { margin-top: 1rem; }
+.short :is(li, p) { text-wrap: pretty; }
+.short .short-tight li + li { margin-top: .5rem; }
+.short li p { color: var(--muted); }
+.short li p b { color: var(--text); }
+@media (min-width: 720px) {
+  .short-in { padding-top: 3rem; }
+  .short section, .short-lead { display: grid; grid-template-columns: 12rem minmax(0, 1fr); max-width: none; }
+  .short-lead > * { grid-column: 2; }
+  .short section > * { grid-column: 2; }
+  .short section > h2 { grid-column: 1; grid-row: 1; }
+  .short h2 span { display: block; margin: 0; }
+  .short section > h2 + * { grid-row: 1; margin-top: 0; }
+}

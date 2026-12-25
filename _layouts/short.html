@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+{%- comment -%}
+  The short version (/short/): the whole site as text, on one page. No menu, no pictures, no stylesheet
+  of the site: everything it needs is in this file (_includes/short.css), so it opens at once anywhere.
+{%- endcomment %}
+<html lang="{{ site.lang | default: "en-US" }}">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>(function(){try{var t=localStorage.getItem('theme');}catch(e){}if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);})();</script>
+{% seo %}
+    <style>
+{% include short.css %}
+    </style>
+  </head>
+  <body class="short">
+{{ content }}
+  </body>
+</html>

@@ -1,0 +1,73 @@
+---
+layout: short
+title: The short version
+permalink: /short/
+description: "Prakhar Singh in one page of text: strategy and operations at Uber and NRI Consulting, side projects built with AI, and how to get in touch."
+---
+{%- comment -%}
+  The site on one page, as text. Every fact comes from the data files home and Work use, so it can't
+  drift from them. Only the job titles and the "Before that" line are written here.
+{%- endcomment -%}
+{%- assign home = site.data.home -%}
+{%- assign experiments = site.data.ai_experiments -%}
+{%- assign hike_count = 0 -%}{%- for trip in site.data.hikes -%}{%- assign hike_count = hike_count | plus: trip.trails.size -%}{%- endfor -%}
+{%- assign latest_book = site.data.consumption.books | first -%}
+{%- assign uber = "" | split: "" -%}{%- assign nri = "" | split: "" -%}
+{%- for s in site.data.work_featured -%}
+  {%- if s.meta contains "Uber" -%}{%- assign uber = uber | push: s -%}{%- else -%}{%- assign nri = nri | push: s -%}{%- endif -%}
+{%- endfor -%}
+<main class="short-in">
+  <header class="short-top">
+    <h1>Prakhar Singh</h1>
+    <a href="{{ '/' | relative_url }}">Full version {% include icon.html name="arrow" %}</a>
+  </header>
+  <div class="short-lead">
+    <p>I turn ambiguous problems into clear strategy, backed by data and real conversations.</p>
+    <p>{{ home.hero_role }}</p>
+  </div>
+
+  <section>
+    <h2>Uber <span>2023 to now</span></h2>
+    <p>Senior Manager, APAC Consumer Strategy and Operations</p>
+    <ul>
+      {%- for s in uber %}
+      <li><a href="{{ '/work/cases/' | append: s.slug | append: '/' | relative_url }}">{{ s.title }}</a><p><b>{{ s.stat }}</b> {{ s.stat_label }}</p></li>
+      {%- endfor %}
+    </ul>
+  </section>
+
+  <section>
+    <h2>NRI Consulting <span>2018–23</span></h2>
+    <p>Senior Consultant</p>
+    <ul>
+      {%- for s in nri %}
+      <li><a href="{{ '/work/cases/' | append: s.slug | append: '/' | relative_url }}">{{ s.title }}</a><p><b>{{ s.stat }}</b> {{ s.stat_label }}</p></li>
+      {%- endfor %}
+    </ul>
+  </section>
+
+  <section>
+    <h2>Before that</h2>
+    <p>Chemical engineering at IIT Bombay, data at Indus Insights, a startup with friends, then a shot at the civil services exam. <a href="{{ '/about/' | relative_url }}">The whole path</a>.</p>
+  </section>
+
+  <section>
+    <h2>Building</h2>
+    <ul class="short-tight">
+      {%- for u in home.building %}
+      {%- assign x = experiments | where: "url", u | first %}
+      <li><a href="{{ x.url | relative_url }}">{{ x.name }}</a> {{ x.does }}</li>
+      {%- endfor %}
+    </ul>
+  </section>
+
+  <section>
+    <h2>Personal</h2>
+    <p><a href="{{ '/personal/hikes/' | relative_url }}">{{ hike_count }} trails</a> walked and <a href="{{ '/personal/travel-photography/' | relative_url }}">{{ site.data.travel_countries.size }} countries</a> visited. Latest book: <a href="{{ '/personal/consumption/' | relative_url }}">{{ latest_book.title }}</a>.</p>
+  </section>
+
+  <section>
+    <h2>Contact</h2>
+    <p>Got an ambiguous problem? Let’s talk. <a href="mailto:{{ site.author.email }}">Email me</a>, find me on <a href="{{ site.author.links[0].url }}" rel="me">{{ site.author.links[0].label }}</a>, or read <a href="{{ '/cv/' | relative_url }}">my CV</a>.</p>
+  </section>
+</main>

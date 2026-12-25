@@ -22,7 +22,10 @@ description: "Prakhar Singh leads strategy and operations in consumer tech from 
     <div>
       <p class="sky-role">{{ home.hero_role }}</p>
       <h1 id="hero-heading">Hi, I’m Prakhar. I turn ambiguous problems into clear strategy, backed by data and real conversations.</h1>
-      <a class="sky-how" href="#work"><span>See how<span class="sr-only"> in my work, on this page</span></span>{% include icon.html name="arrow-down" %}</a>
+      <p class="sky-ways">
+        <a class="sky-how" href="#work"><span>See how<span class="sr-only"> in my work, on this page</span></span>{% include icon.html name="arrow-down" %}</a>
+        <a class="sky-short" href="{{ '/short/' | relative_url }}">Short version {% include icon.html name="arrow" %}</a>
+      </p>
     </div>
     <div class="sun"><img src="{{ '/assets/portrait.jpg' | relative_url }}" alt="Portrait of Prakhar Singh" width="400" height="400" fetchpriority="high"></div>
   </div>
