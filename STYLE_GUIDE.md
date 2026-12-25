@@ -21,10 +21,20 @@ Added 22 Dec 2026. **Every page opens in the sky and ends in the ground.** The l
 - **A hill shows one figure, a title and a line.** The rest opens in place: how it went, three results, my part, and a link to the story. The first hill is open on wide screens. On phones all are closed.
 - **Home previews, pages tell the whole.** Scrolling home shows a taste of each section. The menu and each section's heading open the full page, and a longer section ends with a link to it too. The hero has one quiet text cue, “See how”, that moves down to the work. It is never a button.
 - **One mark, one meaning:** → opens a page, ↓ moves down this page, + opens in place. A link that stands on its own line always carries its arrow, and isn't underlined until hover.
-- **Other pages** use the same land in small: the page head sits in the sky and ends in hills, and the ground carries the contact line and links. The page itself stays plain between them.
+- **Other pages** use the same land in small: the page head sits in the sky and ends in hills, and the ground carries the contact line and links. The page itself stays plain between them. Things I'm building is the exception: it is the gold field itself (see The gold field).
 - **Silhouettes** stand on the ridge and say something about the layer. A story's hill carries that story's own landmark (see Work stories): a windpump for regional Australia, an umbrella over a few homes for the customers worth protecting, a crane for building one view, a goose and its egg for a success nobody wants to break, a three-wheeler for battery swapping. Page heads have a signpost (Work), dish (Building), windpump (About) or tent (Personal). One idea per ridge, no people, in `--thing-N`.
 - **Contour lines** follow the ridge and stay faint. They live only in hills and posters, never behind body text on other pages.
 - **Gold is for one thing per screen**: the gold field, the portrait's ring, the sun and path of one story, or the email button on the ground.
+
+### The gold field
+
+Added 25 Dec 2026, when Prakhar asked whether Things I'm building matched home, and picked the gold page over white cards. A side project is met twice, on home and on its own page, and it has to be recognisable.
+
+- **The page is home's gold field, told in full.** The near hill of the page head is the field, and it runs down to the foothills. No cards, no posters, no icons beside headings.
+- **One row for each kind of work** (`_data/ai_groups.yml`), five at most. A row is a line with the lead project's object standing on it, and the smaller projects of that kind beside it. The kind is a small label in Inter 600, like a section's name on home.
+- **Home shows the five leads**, in the same order.
+- **One set of words.** Name and title come from `_data/ai_experiments.yml` on both. The title says plainly what the project does and starts with an -ing verb ("Turning inspection reports into home-upkeep plans", 8 words). The name is the small label above it. Only a lead adds a line, 15 words.
+- **One object, one project.** Drawn in `_includes/land-object.html`: a solid shape a stranger would name in two seconds, in `--on-gold`, with cut-outs in the field's colour. It has to read at 56px wide.
 
 ## Type
 
@@ -69,7 +79,7 @@ Mostly neutrals, one accent, the land, muted section hues and an illustration pi
 | Illustration | `--art-paper`, `--art-ink`, `--pig-*` (ochre, rose, mist, lilac, sage, slate, plum, moss) | Card illustrations only |
 | Fixed | `--on-photo`, `--on-photo-muted`, `--scrim` | Text over photos, lightbox |
 
-- On pages other than home, a screen is about 85% neutrals. The land takes the top and the foot.
+- On pages other than home and Things I'm building, a screen is about 85% neutrals. The land takes the top and the foot.
 - UI chrome stays neutral: eyebrows, tabs, icons, headings and labels use `--text`, `--muted` or `--faint`. Section colour appears in art and data.
 - One hue per section. A card takes its section's hue and never mixes two.
 - No gradients: no gradient text, fills or washes. Layers of land are flat colours. Link underlines use a flat `currentColor` gradient.
@@ -107,7 +117,7 @@ Every page is one of four templates.
 | Template | Pages | Width | Shape |
 | --- | --- | --- | --- |
 | Home | `/` | home | One landscape: sky, five hills, gold field, path, photo, ground (see Landscape). Five stories, five objects, four chapters. A new one replaces one, it does not add a layer |
-| Hub | About, Work, Personal, Things I'm building | home | Page head, then a grid of cards. Nothing else above the fold. Work also has its career strip, and its cards are the ranked stories below |
+| Hub | About, Work, Personal, Things I'm building | home | Page head, then a grid of cards. Nothing else above the fold. Work also has its career strip, and its cards are the ranked stories below. Things I'm building has the gold field instead of cards |
 | Story | Each experiment page, each Work story, Fitness, posts | text, Work stories `home` | Page head, one hero visual, then three short sections. A Work story has its own set of rows, the same on all five (see Work stories) |
 | Atlas | Travel, Hikes, Reading and listening | wide or text | Page head, one stat row, one map or list, filters above it |
 
@@ -122,7 +132,7 @@ Every page is one of four templates.
 </header>
 ```
 
-The eyebrow is the section name (`About`, `Work`, `Personal`, `Building`). Story pages may add a date or count after a middle dot (`Building · May 2026`). No breadcrumbs. The lede is optional, one line, 15 words or fewer. The hills come last: `sec` is `work`, `ai`, `about` or `personal`.
+The eyebrow is the section name (`About`, `Work`, `Personal`, `Building`). Story pages may add a date or count after a middle dot (`Building · May 2026`). No breadcrumbs. The lede is optional, one line, 15 words or fewer. The hills come last: `sec` is `work`, `ai`, `about` or `personal`, and `field` on Things I'm building only.
 
 ## Components
 
@@ -141,6 +151,7 @@ The eyebrow is the section name (`About`, `Work`, `Personal`, `Building`). Story
 | Story rows | `.case-row` in `_layouts/case.html` | Work stories only. Heading in the first of the four columns, content in the other three. On phones the heading sits on top |
 | Three results | `_includes/proof.html` | A story's `proof`. The same on its hill on home and under What changed on its page |
 | Header | `_includes/site-header.html`, sections in `_data/nav.yml` | The site's only menu, the same on every page: name, Work, Building, About, Personal, theme toggle, My CV. A section always opens its page, from home too, so a word in the menu means one thing. It slides away on the way down and returns on the way up. Phones show the four sections on a second line, with no menu button |
+| Row of the gold field | `.plot` in `ai/index.md`, objects from `land-object.html` | Things I'm building only, one per kind of work (see The gold field) |
 | Section heading | `{% include section-way.html key="work" id="…" %}` | Home only, at the start of each of the four sections. The section's menu name and an arrow, then the heading if there is one, all one link to its page |
 | Hill | `details.hill` in `index.html` | Home only, one per Work story (see Landscape) |
 | Ground | `_includes/ground.html` | The foot of every page: the contact line, Email me, my links, the small print. A page can set its own line with `talk:`. No other contact band |
@@ -256,7 +267,7 @@ Short, plain, first person, specific. It should read like Prakhar explaining his
 - Same thing, same word, on every page:
   - The AI section is **Things I'm building**. Page title `Things I’m building`, menu label and eyebrow `Building`, URL `/ai/`.
   - The reading page is **Reading and listening** (`/personal/consumption/`).
-  - Links: "Read the story" (Work), "Open" (building), "See the gallery" (travel).
+  - Links: "Read the story" (Work), "See the gallery" (travel).
 - Writing stays hidden from home and the Personal hub until there are at least two posts (`site.posts.size >= 2`).
 - Editing pass for any page: read it aloud, cut every sentence that would not be missed, then cut the adjectives.
 
@@ -266,7 +277,8 @@ Short, plain, first person, specific. It should read like Prakhar explaining his
 
 - CSS: a font size that isn't a `--fs-*` token, a weight, letter-spacing, radius, shadow or rem spacing value off the lists above, a shadow on a card, a dashed or dotted border, a hover that lifts, tilts or zooms, a raw colour outside the token blocks, or any gradient besides link underlines.
 - Illustrations: any `card-art.html` entry that isn't a `poster-*`, or a reference to a drawing that doesn't exist.
-- Landscape: a page head without its hills, a home section without its linked heading, an object that isn't drawn, more than five stories, or a drawn include that no longer matches `landscape.py` or `story_scenes.py`.
+- Landscape: a page head without its hills, a home section without its linked heading, more than five stories, or a drawn include that no longer matches `landscape.py` or `story_scenes.py`.
+- The gold field: a project with no name, title or object of its own, a kind without exactly one lead, or home showing different projects from the leads.
 - Work stories: a missing field, no picture, fewer than four full steps, a step whose `ask` isn't a question, or a `meta` that isn't "Company, place · years".
 - Motion: keyframes that aren't poster motion (`pm-*`), an animation that loops, or a missing reduced-motion block.
 - Copy: em dashes, semicolons, avoided words, titles and headings not in sentence case, ledes over 15 words, and card titles and lines over their limits in `_data/home.yml`, `_data/work_featured.yml` and `_data/ai_experiments.yml`.

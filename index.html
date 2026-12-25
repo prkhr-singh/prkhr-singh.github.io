@@ -68,14 +68,15 @@ description: "Prakhar Singh turns ambiguous problems into clear strategy, backed
   {%- endfor %}
 </section>
 
-{%- comment -%} ===== Building: the gold field, home.yml `building` ===== {%- endcomment %}
+{%- comment -%} ===== Building: the gold field, home.yml `building`, words from ai_experiments.yml ===== {%- endcomment %}
 <section class="lay lay-gold" id="build" aria-labelledby="build-heading">
   {% include ridge.html name="gold" %}
   <div class="wrap">
     {% include section-way.html key="ai" id="build-heading" title=home.building_title %}
     <ul class="objects">
-      {%- for c in home.building %}
-      <li><a href="{{ c.url | relative_url }}">{% include land-object.html name=c.object %}<span class="object-name">{{ c.name }}</span><h3>{{ c.title }}</h3></a></li>
+      {%- for u in home.building %}
+      {%- assign x = experiments | where: "url", u | first %}
+      <li><a href="{{ x.url | relative_url }}">{% include land-object.html name=x.object %}<span class="object-name">{{ x.name }}</span><h3>{{ x.does }}</h3></a></li>
       {%- endfor %}
     </ul>
     <a class="go" href="{{ '/ai/' | relative_url }}">See all {{ experiments.size }} experiments {% include icon.html name="arrow" %}</a>

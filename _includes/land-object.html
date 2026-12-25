@@ -2,7 +2,7 @@
   The objects on the gold field: five on home, all of them on Building. One solid object a stranger would name in
   two seconds, in the field's ink, with cut-outs in the field's colour. Usage: include land-object.html name="house"
 {%- endcomment -%}
-<svg class="land-object" viewBox="0 0 160 132" aria-hidden="true">
+<svg class="land-object" data-object="{{ include.name }}" viewBox="0 0 160 132" aria-hidden="true">
 {%- case include.name -%}
 {%- when "house" -%}<path d="M22 66 80 16 138 66V130H22Z"/><path d="M108 20h14v30h-14z"/><path d="M68 92h24v38H68z" class="cut"/><path d="M36 78h20v16H36zM104 78h20v16h-20zM70 48h20v18H70z" class="cut"/>
 {%- when "comic" -%}<path d="M20 12H140V130H20Z"/><path d="M28 20H84V68H28ZM92 20H132V50H92ZM92 58H132V122H92ZM28 76H84V122H28Z" class="cut"/><path d="M38 28h32v16H54l-8 9v-9h-8z"/><circle cx="112" cy="84" r="11"/><path d="M96 122q0-24 16-24t16 24z"/><path d="M34 122l18-26 12 14 8-9 8 21z"/><circle cx="112" cy="35" r="7"/>

@@ -1,11 +1,12 @@
-# AI experiments shown on /ai/ (newest first) and the home page (first three).
-# format: one of the keys in ai_formats.yml (the card's eyebrow, e.g. Slide deck).
-# group: one of the keys in ai_groups.yml, the section it sits in on /ai/.
-# feature: true for the substantial builds and explorations: a wide card at the top of its section.
-# summary: Markdown is allowed (inline links work).
-# poster: the poster-* illustration for this experiment's card (on /ai/ and the home page).
-# title: sentence case (names keep their capitals). tagline: one line, 15 words at most,
-# shown on every card. The style check (_tools/style_lint.py) enforces both.
+# Side projects: everything on /ai/ (the gold field), the five on home, and llms.txt. Newest first.
+# name: the small label. does: what the project does, in plain words (8 words, starts with an -ing verb).
+#   Both show the same on home and on /ai/.
+# object: its drawing in _includes/land-object.html. One object, one project.
+# line: one line, 15 words at most. The project that leads its kind has one, and each kind has one lead.
+# group: one of the keys in ai_groups.yml, the row it stands in on /ai/.
+# parts: the pages of a series, shown beside its lead.
+# title, date, detail, summary: for llms.txt. title is the project's full name (sentence case).
+# The style check (_tools/style_lint.py) enforces the limits.
 
 - title: "The Feed: my life as a graphic novel"
   url: /ai/the-feed/
@@ -14,11 +15,7 @@
   does: "Redrawing 15 years of tweets as a comic"
   line: "Seven chapters, 107 panels, and every tweet in it is real."
   group: story
-  feature: true
-  poster: poster-door
-  tagline: "15 years of my tweets, redrawn as a seven-chapter comic."
   date: December 2026
-  format: writing
   detail: 7 chapters · 107 panels
   summary: "I gave Claude 4,992 of my tweets from 2009 to 2025 and asked for a story, not a summary. We found one: every big door in my life was chosen for me, until I drew my own. The tweets are real, the doors are not."
 
@@ -29,11 +26,7 @@
   does: "Turning inspection reports into home-upkeep plans"
   line: "A phone app that prices every job and plans the year."
   group: build
-  feature: true
-  poster: poster-house-pins
-  tagline: "Every home inspection report, turned into a plan for the house."
   date: December 2026
-  format: tool
   detail: Phone app · pitch deck
   summary: "Every Australian home comes with a long inspection report and no plan. I built a phone app that turns the report into priced jobs, a 3D house and a yearly care plan, and a pitch deck for the business behind it."
 
@@ -44,11 +37,7 @@
   does: "Redesigning my own job around AI"
   line: "Eight leadership jobs, before and after AI, scored again every month."
   group: work
-  feature: true
-  poster: poster-steps
-  tagline: "Eight leadership jobs, redesigned around AI. Re-issued monthly."
   date: December 2026
-  format: deck
   detail: 24 slides · updated monthly
   summary: "When AI carries the production, a strategy lead's job changes. This deck shows how I redesigned eight leadership responsibilities around that, from sensing and diagnosis to making the case to leadership. It compares how each was done before AI with how it's done now, scores where the approach is working and where it falls short, and sets out what I'm changing next. I re-issue it monthly as my use of AI changes, and every earlier edition stays one click away."
 
@@ -62,11 +51,7 @@
   does: "Reasoning about jobs and democracy after AI"
   line: "Two 100-slide decks. History first, predictions last."
   group: forecast
-  feature: true
-  poster: poster-telescope
-  tagline: "What comes after AI, reasoned from history."
   date: November 2026
-  format: deck
   detail: Series of two
   summary: "I asked AI to reason from first principles and from earlier technological revolutions before projecting what comes next. Two 100-slide perspectives so far: [The Next Jobs](/ai/the-next-jobs/), on which work AI will create, and [The Next Republic](/ai/the-next-republic/), on how people should organise and govern themselves after AI."
 
@@ -77,10 +62,7 @@
   does: "Finding the true cost of a car"
   line: "New or used, petrol or EV, with the home loan counted in."
   group: analysis
-  poster: poster-car
-  tagline: "The true cost of a car, new or used, petrol or EV."
   date: August 2026
-  format: tool
   summary: "A car's price is obvious. Its cost is not. I built an interactive model for comparing used versus new, petrol versus EV, finance offers, running costs, resale and the opportunity cost of taking money out of a home-loan offset account."
 
 - title: "Waurnvale interiors"
@@ -89,10 +71,7 @@
   object: sofa
   does: "Testing whole rooms before buying a thing"
   group: analysis
-  poster: poster-room
-  tagline: "Testing whole rooms before buying a thing."
   date: July 2026
-  format: tool
   summary: "I knew when I liked a sofa or a rug in a shop. I had almost no idea whether they would like each other, or my house. This became a way to test colours, proportions and complete rooms before buying anything."
 
 - title: "Home buying command center"
@@ -101,10 +80,7 @@
   object: search
   does: "Running a house hunt from one place"
   group: analysis
-  poster: poster-houses
-  tagline: "One system for buying a home."
   date: May 2026
-  format: tool
   summary: "I had to compare property types, suburbs, contracts, valuations, inspections, personal taste and finances, often all at once. I built one working system to hold the research and still help me make a decision."
 
 - title: "Abbotsford sublease landing page"
@@ -113,10 +89,7 @@
   object: flats
   does: "Building a rental listing in an evening"
   group: build
-  poster: poster-apartment
-  tagline: "A listing page for our sublease, built in an evening."
   date: October 2025
-  format: web
   summary: "A rapid Airbnb-style listing generated with AI prompts, then tuned with real photos, pricing, and context to market our Abbotsford apartment sublease."
 
 - title: "How this site was built"
@@ -125,10 +98,7 @@
   object: site
   does: "Running a website like a product"
   group: build
-  poster: poster-browser
-  tagline: "I run this site like a product. AI agents do the production."
   date: December 2026
-  format: notes
   summary: "How I run this site like a small product: a written style guide, a lint on every change, illustrations drawn in code, an llms.txt for AI tools, and AI agents making each change as a reviewed pull request."
 
 - title: "The Digital Self: an AI autobiography"
@@ -137,10 +107,7 @@
   object: head
   does: "Turning 5,384 tweets into an autobiography"
   group: story
-  poster: poster-self
-  tagline: "An autobiography written from 5,384 tweets."
   date: September 2025
-  format: writing
   summary: "An AI‑generated autobiography from my tweet export (5,384 tweets, 2011–2025). A creative reconstruction exploring how narrative and “voice” emerge from a long public feed."
 
 - title: "Mercor rubrics bootcamp: notes"
@@ -149,8 +116,5 @@
   object: clipboard
   does: "Learning how AI gets graded"
   group: work
-  poster: poster-rubric
-  tagline: "Notes on how AI gets graded."
   date: September 2025
-  format: notes
   summary: "Field notes from a data‑labeling “rubrics bootcamp”: where labeling fits in the AI value chain, limits of binary rubrics, and small evaluation experiments to try."

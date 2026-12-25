@@ -4,7 +4,8 @@
 Run from anywhere:  python3 _tools/illustrations/landscape.py
 Writes three includes. Edit this file and rerun, don't edit them:
   _includes/ridge.html    the top edge of one land layer on the home page, by name
-  _includes/horizon.html  the hills under a page head, by section (work, ai, about, personal, plain)
+  _includes/horizon.html  the hills under a page head, by section (work, ai, about, personal, plain),
+                          and field for the gold page
   _includes/foothills.html  the hills above the ground at the foot of every page but home
 
 A ridge is a smooth line through a few points (x as a share of the width, y in units). Silhouettes
@@ -127,6 +128,7 @@ NEAR = Ridge([(0, 128), (.24, 112), (.5, 146), (.76, 118), (1, 140)])
 SECTIONS = {
     "work": [(.80, .95, SIGN), (.755, .8, TREE), (.735, .6, TREE)],
     "ai": [(.80, .95, DOME), (.755, .8, TREE)],
+    "field": [(.80, .95, DOME), (.755, .8, TREE)],      # Things I'm building: the near hill is the gold field
     "about": [(.80, .8, WINDPUMP), (.765, .62, HOUSE), (.745, .7, TREE)],
     "personal": [(.80, .9, TENT), (.757, .8, TREE), (.738, .6, TREE)],
     "plain": [(.80, .8, TREE), (.825, .6, TREE)],
@@ -135,7 +137,7 @@ SECTIONS = {
 
 def horizon_svg(things, height=160, field=False):
     far = "".join(f'<path d="{FAR.path(20 + k * 17, 1 - k * .14)}"/>' for k in range(3))
-    # Building's near hill is the gold field, so it carries contour lines on down the page, as on home
+    # The gold field carries contour lines on down the page, as on home
     near = ""
     if field:
         near = '<g class="ridge-lines">' + "".join(
@@ -164,7 +166,7 @@ NOTE = "{%- comment -%} Drawn by _tools/illustrations/landscape.py. Edit that an
 def drawings():
     """Each include and its text. The style check compares these with what is in the repo."""
     ridges = "\n".join(f'{{%- when "{n}" -%}}\n{ridge_svg(n)}' for n in HOME)
-    heads = "\n".join(("{%- else -%}" if n == "plain" else f'{{%- when "{n}" -%}}') + "\n" + horizon_svg(t, field=n == "ai")
+    heads = "\n".join(("{%- else -%}" if n == "plain" else f'{{%- when "{n}" -%}}') + "\n" + horizon_svg(t, field=n == "field")
                       for n, t in SECTIONS.items())
     return {name: NOTE + text + "\n" for name, text in {
         "ridge.html": "{%- case include.name -%}\n" + ridges + "\n{%- endcase -%}",

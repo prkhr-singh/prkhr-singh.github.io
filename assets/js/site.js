@@ -1,4 +1,4 @@
-/* Site-wide behaviour: theme toggle, header, gentle reveals, AI filters. */
+/* Site-wide behaviour: theme toggle, header, gentle reveals. */
 (function () {
   var root = document.documentElement;
 

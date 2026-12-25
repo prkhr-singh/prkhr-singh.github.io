@@ -8,16 +8,16 @@ image: /assets/og/building.jpg
 description: "Side projects built with AI, from idea to working version: Sukoon, After AI, How I AI and more experiments."
 ---
 {%- comment -%}
-  The gold field from home, told in full. One row for each kind of work in _data/ai_groups.yml.
-  Each row leads with the object home shows (the first project of the kind with a `line`), in
-  home's words, and the smaller projects of that kind stand beside it. Projects: _data/ai_experiments.yml.
+  The gold field from home, told in full (STYLE_GUIDE.md, "The gold field"). One row for each kind of
+  work in _data/ai_groups.yml. Its lead is the project with a `line`: the same object and words as on
+  home. The smaller projects of that kind stand beside it. Words and objects: _data/ai_experiments.yml.
 {%- endcomment %}
 
 <header class="page-head">
   <span class="eyebrow">Building · {{ site.data.ai_experiments | size }} experiments</span>
   <h1>Things I’m <span class="soft">building</span></h1>
   <p class="lede">I turn my own problems into things that work, built with AI.</p>
-  {% include horizon.html sec="ai" %}
+  {% include horizon.html sec="field" %}
 </header>
 
 <div class="field">
