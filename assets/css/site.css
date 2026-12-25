@@ -783,8 +783,8 @@ html:not(.js) .filters { display: none; }
 .chapter h2 { margin: .5rem 0 1rem; font-size: var(--fs-h2); }
 .chapter .card-art { height: auto; aspect-ratio: 300 / 118; }
 .path { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
-.path li { margin: 0; border-bottom: 1px solid var(--line); }
-.path li:last-child { border-bottom: 0; }
+.path > li { margin: 0; border-bottom: 1px solid var(--line); }
+.path > li:last-child { border-bottom: 0; }
 .path summary {
   list-style: none; cursor: pointer;
   display: grid; grid-template-columns: 3rem minmax(0, 1fr) auto; align-items: center; gap: .75rem;
@@ -799,6 +799,7 @@ html:not(.js) .filters { display: none; }
 .path-toggle::after { transform: translate(-50%, -50%) rotate(90deg); }
 .path details[open] .path-toggle::after { transform: translate(-50%, -50%) rotate(0deg); }
 .path-body { padding: 0 0 1rem calc(3rem + .75rem); color: var(--muted); font-size: var(--fs-small); }
+.path-body > * + *, .path-body p + p, .path-body li + li { margin-top: .75rem; }
 .path-body > :first-child { margin-top: 0; }
 .path-body > :last-child { margin-bottom: 0; }
 @media (max-width: 760px) {
@@ -810,8 +811,8 @@ html:not(.js) .filters { display: none; }
    The near hill of the page head is the layer itself (--lay), and it runs down to the ground. A .plot is
    one row: an object standing on the line, what it stands for, and the smaller things beside it. */
 .gold-page { --lay: var(--gold); --ink: var(--on-gold); --ink-2: var(--on-gold); --mark: var(--on-gold); --rule: var(--on-gold); }
-.path-page { --lay: var(--land-6); --ink: var(--on-deep); --ink-2: var(--on-deep-muted); --mark: var(--on-deep-muted); --rule: var(--land-4); }
-.life-page { --lay: var(--land-7); --ink: var(--on-deep); --ink-2: var(--on-deep-muted); --mark: var(--on-deep-muted); --rule: var(--land-4); }
+.path-page { --lay: var(--land-6); --ink: var(--on-deep); --ink-2: var(--on-deep-muted); --mark: var(--on-deep-muted); --rule: color-mix(in srgb, var(--on-deep) 22%, var(--lay)); }
+.life-page { --lay: var(--land-7); --ink: var(--on-deep); --ink-2: var(--on-deep-muted); --mark: var(--on-deep-muted); --rule: color-mix(in srgb, var(--on-deep) 22%, var(--lay)); }
 .land-page { --bg: var(--lay); }
 .land-page .page-head { margin-bottom: 0; }
 .land-page .horizon-near + .ridge-lines { color: var(--ink); }
@@ -850,7 +851,7 @@ html:not(.js) .filters { display: none; }
 .plot-years { display: block; color: var(--sun); font-weight: 600; }
 .plot-trail { position: absolute; left: 11rem; top: 0; width: 3rem; height: 100%; overflow: visible; }
 .plot-trail path { fill: none; stroke: var(--sun); stroke-width: 4; stroke-dasharray: .1 13; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-.path-page .path { --text: var(--on-deep); --muted: var(--on-deep-muted); --accent: var(--sun); --line: var(--land-5); --line-strong: var(--on-deep-muted); --faint: var(--on-deep-muted); align-self: start; border-top: 0; margin-bottom: 3rem; }
+.path-page .path { --text: var(--on-deep); --muted: var(--on-deep-muted); --accent: var(--sun); --line: color-mix(in srgb, var(--on-deep) 14%, var(--lay)); --line-strong: var(--on-deep-muted); --faint: var(--on-deep-muted); align-self: start; border-top: 0; margin-bottom: 3rem; }
 
 /* Personal: home's photo, then the ground */
 .life-page .horizon-near { fill: var(--land-1); }
@@ -881,4 +882,4 @@ html:not(.js) .filters { display: none; }
   .plot-trail { left: 0; top: 7rem; width: 5.5rem; height: calc(100% - 7rem); }
   .life-list, .life-photos { grid-column: 1 / -1; }
 }
-@media (max-width: 380px) { .path-page .path .org-logo { display: none; } }
+@media (max-width: 380px) { .path-page .path .org-logo { display: none; } .path-page .path summary:has(.org-logo) { grid-template-columns: 3rem minmax(0, 1fr) auto; } }
