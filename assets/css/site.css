@@ -647,10 +647,8 @@ html:not(.js) .filters { display: none; }
 
 /* Moving between pages (Dec 2026, STYLE_GUIDE.md "Moving between pages"). assets/js/move.js names the parts that carry
    across and says which trip it is: "open" (a Work card into its story), "close" (Back) or "place" (between sections).
-   Every other link is instant. --move is the time everything travels in. */
-@media (prefers-reduced-motion: no-preference) {
-  @view-transition { navigation: auto; }
-}
+   Every other link is instant. --move is the time everything travels in. The switch that turns it on, and off with reduced
+   motion, is in _includes/site-head.html. */
 .lifted { position: absolute; z-index: 5; overflow: visible; pointer-events: none; }   /* a copy of a landmark, only during the change */
 ::view-transition { background: var(--bg); }   /* a clean sheet behind the moving parts, or Safari's engine leaves trails */
 ::view-transition-group(*) { animation-duration: var(--move); animation-timing-function: var(--move-ease); }
