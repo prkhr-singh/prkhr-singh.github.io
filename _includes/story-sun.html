@@ -1,0 +1,6 @@
+{%- comment -%}
+  A Work story's result, in the sun of its picture (the Work card and the story page). Needs `story`.
+  A result of two words puts one on each line.
+{%- endcomment -%}
+{%- assign r = include.story.stat -%}
+<p class="story-sun"><strong{% if r contains ' ' %}{% unless r contains ' pts' %} class="fig-words"{% endunless %}{% endif %}>{{ r }}</strong> <span>{{ include.story.stat_label }}</span></p>

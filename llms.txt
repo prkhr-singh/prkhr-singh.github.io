@@ -61,26 +61,26 @@
 ## Selected work, in order of impact
 > Each story leads to one result. The cards behind it are in full below.
 ### Winning regional Australia without losing the cities
-- Uber Eats ANZ · 2024–26 · Skills: Marketplace strategy, Strategic trade-offs, Cross-functional leadership, Scenario planning · Cards: C20, C23, C14, C09, C25
+- Uber Eats, ANZ · 2024–26 · Skills: Marketplace strategy, Strategic trade-offs, Cross-functional leadership, Scenario planning · Cards: C20, C23, C14, C09, C25
 - The problem: DoorDash won the suburbs, then America. Uber Eats didn’t want a repeat in Australia. How do you win regional Australia without losing the big cities?
 - What I did: I sorted places by what it takes to bring in restaurants, customers and couriers. Each type got its own plan. Big cities had to hold while the regions grew. We put money where it counted, and cut one long list to 12. Each team had its own targets. I brought seven functions onto one plan and one tracker, and it became a named 2026 priority. Months before Menulog quit, I wrote the response and ran two drills. When it did, six teams were live in 48 hours.
 - On the record: In 2019, DoorDash’s CEO credited the suburbs for its lead in America. In 2026, Uber’s CEO told investors that delivery was growing faster in less dense areas, and pointed to the size of Australia’s. When Menulog closed, it sent its customers to Uber Eats. Uber’s corporate development team led that deal, using what we knew about Menulog on the ground.
 - My part: I led the strategy in a seven-function program, wrote the Menulog response and ran governance across six functions. Results are shared, and include the lift from Menulog’s exit.
-- Results: Regional Australia category position rose about 24 points in a year. That includes the lift from Menulog’s exit. Uber Eats won most of the share Menulog left. Regional category position rose about 11 points in five weeks. Regional trips grew about 50%, and active stores in priority areas about 35%. Weekly first-time customers, restaurants and couriers rose 30–50%. Restaurant choice against the nearest competitor went from parity to about 1.35x.
+- Results: Regional Australia category position rose about 24 points in a year. That includes the lift from Menulog’s exit. Uber Eats won most of the share Menulog left. Regional category position rose about 11 points in five weeks. Regional trips grew about 50%, and active stores in priority areas about 35%. Weekly first-time customers, restaurants and couriers rose 30–50%. Restaurant choice against the nearest rival went from parity to about 1.35x.
 - Page: https://prakharsingh.com/work/cases/regional-australia/
 ### Partner and rival: answering 99 cent delivery
-- Uber Eats Australia · 2026 · Skills: Partner economics, Customer segmentation, Commercial judgement, Cross-functional influence · Cards: C45
+- Uber Eats, Australia · 2026 · Skills: Partner economics, Customer segmentation, Commercial judgement, Cross-functional influence · Cards: C45
 - The problem: A global fast-food giant sells on Uber Eats. Then it launched 99 cent delivery in its own app. How do you answer a rival who is also a key partner?
 - What I did: We modelled what the offer cost the chain. It could keep going for a long time, so we ruled out a price war. I found the frequent customers we could lose, and recommended six months of Uber One for them. A $0 fee for everyone stayed ready behind a clear trigger. The trigger never came. We made the case to the global team in talks with the chain: deliver for its own app too, and nobody needs a price war.
-- What we fed into: In November 2026, the chain and Uber announced a wider partnership. Uber will deliver most orders from the chain’s own app, in markets including Australia.
+- On the record: In November 2026, the chain and Uber announced a wider partnership. Uber will deliver most orders from the chain’s own app, in markets including Australia.
 - My part: I found the customers at risk, and co-wrote the response with the partner’s account team for the country GM. A global team negotiated the partnership.
 - Results: The targeted trial went live, and the broad fee cut was never needed. In November 2026, the chain and Uber announced a wider partnership. A global team negotiated it, and we had made our case to them.
 - Page: https://prakharsingh.com/work/cases/rivals/
 ### Settling the numbers: one view, built with AI
-- Uber APAC · 2026 · Skills: Ownership, Data strategy, Building with AI, Commercial judgement · Cards: C80, C81, C82
+- Uber, APAC · 2026 · Skills: Ownership, Data strategy, Building with AI, Commercial judgement · Cards: C80, C81, C82
 - The problem: When every team brings its own number, the meeting is about the number. How do you get leaders from debating the data to acting on it?
 - What I did: Data teams had global priorities. Operations needed a regional view. Nobody owned the gap, so I did. Numbers stopped matching once we cut them by market or customer. I set standard cuts, and matched them to finance. With Claude Code, I got it live in about four weeks. AI now drafts the weekly notes, and a person checks them. One baseline let us compare promotions. We changed who gets them, which ones we run, and the limits.
-- Did it stick: 20 people used it in the first five weeks, 70% of them came back, and its data fed the region’s review of where to invest. The problem is a known one: Uber’s engineers wrote in 2021 about the same metric showing different numbers in different tools.
+- On the record: The problem is a known one. In 2021, Uber’s engineers wrote about the same metric showing different numbers in different tools.
 - My part: I took this on myself and built it end to end, from the data queries to the app and its daily checks. Market teams own the promotion decisions.
 - Results: The dashboard gave the region one baseline. The analysis built on it changed the promotions, which freed up millions of dollars across APAC. 20 people used it in the first five weeks, and 70% came back. Its cohort data fed the regional capital-allocation review.
 - Page: https://prakharsingh.com/work/cases/analytics-with-ai/

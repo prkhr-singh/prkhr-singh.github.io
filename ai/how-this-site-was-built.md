@@ -27,7 +27,7 @@ I run this site like a small product. I set the direction and review every chang
 
 ## What I made
 
-- **A portfolio for people.** A landscape and 31 illustrations drawn in code, real result figures on every work case, and a CV in web and PDF form.
+- **A portfolio for people.** A landscape and 31 illustrations drawn in code, real results on every work story, and a CV in web and PDF form.
 - **A portfolio for machines.** An [llms.txt]({{ '/llms.txt' | relative_url }}), a structured file of 67 work cases and profile data, so an AI tool reading the site gets the facts right.
 - **A design system.** A written [style guide](https://github.com/prkhr-singh/prkhr-singh.github.io/blob/main/STYLE_GUIDE.md) for type, colour, spacing, copy and motion, enforced by a lint that runs on every change.
 

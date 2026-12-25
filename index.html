@@ -41,31 +41,28 @@ description: "Prakhar Singh turns ambiguous problems into clear strategy, backed
       <summary>
         <span class="fig">{% if s.stat contains ' pts' %}<strong>{{ s.stat | remove: ' pts' }} <small>pts</small></strong>{% else %}<strong{% if s.stat contains ' ' %} class="fig-words"{% endif %}>{{ s.stat }}</strong>{% endif %}<span>{{ s.stat_label }}</span></span>
         <span class="hill-say">
+          <span class="eyebrow">{{ s.meta }}</span>
           <h3>{{ s.hook }}</h3>
-          <span class="hill-line">{{ s.question }}</span>
-          <span class="hill-more"><i aria-hidden="true"></i>{{ s.meta }}</span>
+          <span class="story-ask">{{ s.question }}</span>
+          <span class="hill-more"><i aria-hidden="true"></i>How it went</span>
         </span>
       </summary>
       <div class="hill-open">
-        <dl class="proof">
-          {%- for p in s.proof %}
-          <div><dt>{{ p.figure }}</dt><dd>{{ p.text }}</dd></div>
-          {%- endfor %}
-        </dl>
         <ol class="how">
           {%- for step in s.steps %}
           <li><b>{{ step.label }}</b>{{ step.text }}</li>
           {%- endfor %}
         </ol>
+        {% include proof.html items=s.proof %}
         <p class="hill-part"><b>My part</b> {{ s.part }}</p>
-        <a class="go" href="{{ '/work/cases/' | append: s.slug | append: '/' | relative_url }}">Read the story<span class="sr-only">: {{ s.title }}</span></a>
+        <a class="go" href="{{ '/work/cases/' | append: s.slug | append: '/' | relative_url }}">Read the story<span class="sr-only">: {{ s.title }}</span> {% include icon.html name="arrow" %}</a>
       </div>
     </details>
     {%- if forloop.first %}
     <script>if (matchMedia('(min-width: 821px)').matches) document.getElementById('{{ s.slug }}').open = true;</script>
     {%- endif %}
     {%- if forloop.last %}
-    <p class="wrap all-work"><a class="go" href="{{ '/work/' | relative_url }}">See all my work</a><a class="go" href="{{ '/work/portfolio/' | relative_url }}">Browse all 67 projects</a></p>
+    <p class="wrap all-work"><a class="go" href="{{ '/work/' | relative_url }}">See selected work {% include icon.html name="arrow" %}</a><a class="go" href="{{ '/work/portfolio/' | relative_url }}">See all 67 projects {% include icon.html name="arrow" %}</a></p>
     {%- endif %}
   </div>
   {%- endfor %}
@@ -81,7 +78,7 @@ description: "Prakhar Singh turns ambiguous problems into clear strategy, backed
       <li><a href="{{ c.url | relative_url }}">{% include land-object.html name=c.object %}<span class="object-name">{{ c.name }}</span><h3>{{ c.title }}</h3></a></li>
       {%- endfor %}
     </ul>
-    <a class="go" href="{{ '/ai/' | relative_url }}">See all {{ experiments.size }} experiments</a>
+    <a class="go" href="{{ '/ai/' | relative_url }}">See all {{ experiments.size }} experiments {% include icon.html name="arrow" %}</a>
   </div>
 </section>
 
@@ -101,7 +98,7 @@ description: "Prakhar Singh turns ambiguous problems into clear strategy, backed
       </li>
       {%- endfor %}
     </ol>
-    <a class="go" href="{{ '/about/' | relative_url }}">Read the whole path</a>
+    <a class="go" href="{{ '/about/' | relative_url }}">Read the whole path {% include icon.html name="arrow" %}</a>
   </div>
 </section>
 

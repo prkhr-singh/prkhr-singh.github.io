@@ -274,14 +274,17 @@ def check_card_lengths():
     scenes = open(os.path.join(ROOT, "_includes/story-scene.html")).read()
     for s in yaml.safe_load(open(os.path.join(ROOT, "_data/work_featured.yml"))):
         steps = s.get("steps") or []
-        for k in ("slug", "cases", "title", "meta", "line", "stat", "stat_label", "chart", "markets", "part", "steps", "results", "proof",
+        for k in ("slug", "cases", "title", "meta", "line", "stat", "stat_label", "part", "steps", "results", "proof",
                   "hook", "question", "record"):
             if not s.get(k):
                 report("_data/work_featured.yml", 0, f"{s.get('title')!r}: story has no `{k}`")
         if len(steps) != 4 or not all(st.get(k) for st in steps for k in ("ask", "label", "text", "strength")):
             report("_data/work_featured.yml", 0, f"{s.get('title')!r}: a story has 4 steps, each with ask, label, text and strength")
-        if not all((s.get("record") or {}).get(k) for k in ("label", "text")):
-            report("_data/work_featured.yml", 0, f"{s.get('title')!r}: `record` needs a label and text")
+        for st in steps:
+            if not str(st.get("ask", "")).endswith("?"):
+                report("_data/work_featured.yml", 0, f"{s.get('title')!r}: `ask` is a question, so it ends with '?': {st.get('ask')!r}")
+        if not re.fullmatch(r"[^·]+, [^·]+ · \d{4}(–\d{2})?", str(s.get("meta", ""))):
+            report("_data/work_featured.yml", 0, f"{s.get('title')!r}: `meta` is \"Company, place · years\", not {s.get('meta')!r}")
         if f'when "{s.get("slug")}"' not in scenes:
             report("_data/work_featured.yml", 0, f"{s.get('title')!r}: no picture (draw it in _tools/illustrations/story_scenes.py)")
         if len(s.get("proof") or []) != 3:

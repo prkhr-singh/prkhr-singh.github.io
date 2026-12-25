@@ -30,7 +30,7 @@
 .way a, .way a:hover { display: inline-block; background: none; color: inherit; text-decoration: none; }
 .way-name { display: flex; align-items: center; gap: .5rem; min-height: 2.75rem; font-family: var(--sans); font-size: var(--fs-body); font-weight: 600; letter-spacing: 0; line-height: 1.2; }
 .way-title { display: block; }
-.way .icon, .sky-how .icon { transition: transform .25s var(--ease); }
+.way .icon, .go .icon, .sky-how .icon { transition: transform .25s var(--ease); }
 .way a:hover .icon { transform: translateX(4px); }
 .way a:hover span { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
 
@@ -52,11 +52,12 @@
 .hill summary::-webkit-details-marker { display: none; }
 .fig { display: block; }
 .fig strong { display: block; font-family: var(--serif); font-size: var(--fs-figure); font-weight: 600; line-height: .92; letter-spacing: -0.04em; white-space: nowrap; font-variant-numeric: lining-nums; }
-.fig .fig-words { white-space: normal; }        /* two words, one on each line */
+.fig .fig-words { width: auto; white-space: normal; }        /* two words, one on each line where they don't fit */
 .fig strong small { color: inherit; font-size: var(--fs-h1); letter-spacing: -0.01em; }
 .fig > span { display: block; max-width: 27em; margin-top: 1rem; text-wrap: balance; }
 .hill h3 { font-size: var(--fs-h2); line-height: 1.16; }
-.hill-line { display: block; max-width: 32em; margin-top: .5rem; text-wrap: pretty; }
+.hill .eyebrow { margin-bottom: .5rem; color: inherit; }
+.hill .story-ask { display: block; margin-top: .5rem; color: inherit; font-size: var(--fs-lead); }
 .hill-more { display: flex; align-items: center; gap: .75rem; margin-top: 1rem; font-weight: 600; }
 .hill-more i { position: relative; flex: none; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: currentColor; }
 .hill-more i::before, .hill-more i::after { content: ""; position: absolute; inset: 0; width: 1rem; height: 2px; margin: auto; background: var(--lay); }
@@ -65,14 +66,13 @@
 .hill summary:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
 
 .hill-open { padding-top: 3rem; }
-.proof { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem 2rem; margin: 0; }
-.proof dt { font-family: var(--serif); font-size: var(--fs-h1); font-weight: 600; line-height: 1.05; letter-spacing: -0.02em; }
-.proof dd { max-width: 20em; margin: .5rem 0 0; color: inherit; }
-.how { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 1.5rem 2rem; margin: 2rem 0 0; padding: 0; list-style: none; }
+.how { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 1.5rem 2rem; margin: 0 0 2rem; padding: 0; list-style: none; }
 .how li { margin: 0; line-height: 1.5; }
-.how b { display: block; margin-bottom: .25rem; }
+.how b { display: block; margin-bottom: .25rem; font-family: var(--serif); font-size: var(--fs-lead); }
 .hill-part { max-width: 46em; margin: 2rem 0 0; }
-.lay .go { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; text-underline-offset: .3em; }
+.lay .go { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; font-weight: 600; text-decoration: none; }
+.lay .go:hover { text-decoration: underline; text-underline-offset: .3em; }
+.lay .go:hover .icon { transform: translateX(4px); }
 .hill-open .go { margin-top: .5rem; }
 .all-work { display: flex; flex-wrap: wrap; gap: 0 2rem; margin-top: 3rem; }
 
@@ -128,11 +128,7 @@
   .fig > span { margin-top: .5rem; }
   .hill-more { margin-top: .75rem; }
   .hill-open { padding-top: 2rem; }
-  .proof { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
-  .proof div { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 1rem; align-items: baseline; }
-  .proof dt { font-size: var(--fs-h2); }
-  .proof dd { margin: 0; }
-  .how { grid-template-columns: minmax(0, 1fr); gap: 1rem; margin-top: 1.5rem; }
+  .how { grid-template-columns: minmax(0, 1fr); gap: 1rem; margin-bottom: 1.5rem; }
   .hill-part { margin-top: 1.5rem; }
   .all-work { margin-top: 1.5rem; }
 
