@@ -44,26 +44,28 @@ description: "Strategy and operations work at Uber and NRI: regional growth, ans
 {%- endfor %}
 </section>
 
+<section class="asks" id="more" aria-labelledby="more-heading">
+  <h2 id="more-heading">Other questions I’ve worked on</h2>
+  <div class="folds">
+{%- for q in site.data.work_more %}
+    <details class="fold ask-row" id="{{ q.key }}">
+      <summary>
+        <span class="ask-q"><span class="eyebrow">{{ q.meta }}</span><span class="fold-title">{{ q.question }}</span><span class="ask-a">{{ q.answer }}</span></span>
+        <span class="ask-r"><strong>{{ q.stat }}</strong> <small>{{ q.stat_label }}</small></span>
+        <span class="fold-toggle" aria-hidden="true"></span>
+      </summary>
+      <div class="fold-body">
+        <dl>{% for w in q.work %}<div><dt>{{ w.label }}</dt><dd>{{ w.text }}</dd></div>{% endfor %}</dl>
+        <p class="ask-k">{{ q.strength }}</p>
+      </div>
+    </details>
+{%- endfor %}
+  </div>
+</section>
+
 <div class="pf-before pf-ai reveal">
   <span class="tile tile-sm tile-ai">{% include icon.html name="stars" %}</span>
   <p><strong>Outside work, I build with AI too.</strong> <a href="{{ '/ai/how-this-site-was-built/' | relative_url }}">This site</a>, a <a href="{{ '/ai/how-i-ai/' | relative_url }}">monthly self-audit of how I use AI</a> and <a href="{{ '/ai/sukoon/' | relative_url }}">an app for home inspection reports</a>. <a href="{{ '/ai/' | relative_url }}">See everything I’m building</a>.</p>
 </div>
-
-<section class="grid grid-fit pf-more" aria-label="All projects and CV">
-  <article class="card has-art reveal">
-    {% include card-art.html name="poster-briefcase" hue="work" %}
-    <span class="eyebrow">The full list</span>
-    <h2 class="card-title"><a class="card-link" href="{{ '/work/portfolio/' | relative_url }}">All projects</a></h2>
-    <p>All 67 projects, 30 of them from NRI. Filter by company, market and theme.</p>
-    <span class="card-arrow">See all projects {% include icon.html name="arrow" %}</span>
-  </article>
-  <article class="card has-art reveal" id="cv">
-    {% include card-art.html name="poster-cv" hue="about" %}
-    <span class="eyebrow">Redacted · Nov 2026</span>
-    <h2 class="card-title"><a class="card-link" href="{{ '/cv/' | relative_url }}">CV</a></h2>
-    <p>My roles and results, with exact figures left out.</p>
-    <span class="card-arrow">Read it here {% include icon.html name="arrow" %}</span>
-  </article>
-</section>
 
 <p class="note pf-note">For AI agents: <a href="{{ '/llms.txt' | relative_url }}">llms.txt</a> · <a href="{{ '/work/cards.json' | relative_url }}">cards.json</a></p>

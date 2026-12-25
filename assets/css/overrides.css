@@ -1,24 +1,5 @@
 /* Page-specific components. Base styles, layout and tokens live in site.css. */
 
-/* NRI project portfolio */
-.nri-page { color: var(--text); }
-
-.nri-page > h1 { font-size: var(--fs-h1); margin: 0 0 .75rem; }
-
-.nri-index span, .nri-id { color: var(--accent); font-size: var(--fs-label); font-weight: 600; letter-spacing: .1em; }
-.nri-cards { display: grid; gap: 1rem; }
-.nri-card { scroll-margin-top: 1rem; padding: 1.5rem 1.5rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
-.nri-card h2 { font-size: var(--fs-lead); margin: .25rem 0 .5rem; }
-.nri-card .nri-id { margin: 0; text-transform: uppercase; }
-.nri-tags { display: flex; gap: .5rem; flex-wrap: wrap; margin: 1rem 0; }
-.nri-tags span { background: var(--accent-soft); color: var(--accent); border-radius: 99px; padding: .25rem .5rem; font-size: var(--fs-label); }
-.nri-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem 1.5rem; }
-.nri-fields > div:nth-child(-n+3) { grid-column: 1 / -1; }
-.nri-fields h3 { color: var(--muted); font-size: var(--fs-label); letter-spacing: .1em; text-transform: uppercase; margin: 0 0 .25rem; }
-.nri-fields p { margin: 0; }
-
-@media (max-width: 760px) { .nri-index, .nri-fields { grid-template-columns: 1fr; } .nri-fields > div:nth-child(-n+3) { grid-column: auto; } .nri-card { padding: 1rem; } }
-
 /* AI experiment case studies */
 
 .experiment-artifact {
@@ -160,33 +141,6 @@
   }
 }
 
-/* Work portfolio explorer (reuses NRI card styles) */
-.px-controls { padding: .5rem 0 .5rem; margin-bottom: 1rem; border-bottom: 1px solid var(--line); }
-#px-q { width: 100%; box-sizing: border-box; padding: .5rem .75rem; font-size: var(--fs-body); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); margin-bottom: .5rem; }
-.px-axis { border: 0; padding: 0; margin: 0 0 .5rem; display: flex; flex-wrap: wrap; gap: .25rem; align-items: center; }
-.px-axis legend { float: left; width: 6.5rem; color: var(--muted); font-size: var(--fs-label); font-weight: 600; letter-spacing: .1em; text-transform: uppercase; padding: 0; }
-.px-chip { font: inherit; font-size: var(--fs-small); padding: .25rem .75rem; border: 1px solid var(--line-strong); border-radius: 99px; background: var(--surface-2); color: var(--accent); cursor: pointer; }
-.px-chip span { color: var(--muted); font-size: var(--fs-label); margin-left: .25rem; }
-.px-chip:hover:not(:disabled) { background: var(--accent-soft); }
-.px-chip.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
-.px-chip.on span { color: var(--accent-soft); }
-.px-chip:disabled { opacity: .4; cursor: default; }
-.px-chip:focus-visible, #px-q:focus-visible, #px-clear:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.px-bar { display: flex; justify-content: space-between; align-items: center; font-size: var(--fs-small); color: var(--muted); }
-#px-clear { font: inherit; font-size: var(--fs-small); background: none; border: 0; color: var(--accent); text-decoration: underline; cursor: pointer; }
-.px-card summary { cursor: pointer; list-style: none; }
-.px-card summary::-webkit-details-marker { display: none; }
-.px-card summary h2::after { content: " +"; color: var(--muted); font-weight: 400; }
-.px-card[open] summary h2::after { content: " –"; }
-.px-card .nri-tags { margin-bottom: 0; }
-.px-card[open] .nri-tags { margin-bottom: 1rem; }
-.px-skills { font-size: var(--fs-small); color: var(--muted); margin: 1rem 0 0; }
-@media (max-width: 760px) { .px-axis legend { float: none; width: 100%; } }
-
-.nri-page { overflow-wrap: anywhere; }
-.px-sort { margin-left: auto; margin-right: 1rem; font-size: var(--fs-small); color: var(--muted); }
-.px-sort select { font: inherit; font-size: var(--fs-small); padding: 0 .25rem; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--surface); color: var(--accent); }
-
 /* Travel and photography atlas */
 .travel-page { color: var(--text); }
 /* Stat row (STYLE_GUIDE.md): figures with short labels, no boxes. */
@@ -319,23 +273,11 @@ html:not(.js) .gallery-item[hidden] { display: list-item; }
 .hikes-trails li { break-inside: avoid; }
 @media (max-width: 700px) { .hikes-trails { columns: 1; } .hikes-map { aspect-ratio: 4 / 5; } }
 
-/* Portfolio explorer v2: headline, bullets, outcome status, redaction marker */
-.px-headline { margin: 0; color: var(--muted); font-size: var(--fs-small); line-height: 1.45; max-width: 80ch; }
-.px-card .nri-fields > div { grid-column: auto; }
-.px-card .nri-fields > div.px-full { grid-column: 1 / -1; }
-.px-did { margin: 0 0 0; padding-left: 1rem; }
-.px-did li { margin: 0 0 .25rem; }
-.px-did strong { color: var(--accent); }
-.px-status { display: inline-block; margin-left: .5rem; padding: 0 .5rem; border-radius: 99px; background: var(--accent-soft); color: var(--accent); font-size: var(--fs-label); letter-spacing: 0; vertical-align: 1px; }
-.px-redacted { font-family: var(--sans); font-size: var(--fs-label); font-weight: 600; background: var(--surface-2); color: var(--muted); border-radius: var(--radius-sm); padding: 0 .25rem; white-space: nowrap; }
-.px-card .px-skills + .px-skills { margin-top: .25rem; }
-@media (max-width: 760px) { .px-card .nri-fields > div.px-full { grid-column: auto; } }
-
 /* Sublease template uses Tailwind + Inter; keep site heading/link styles out of it */
 #sublease-root :is(h1, h2, h3, h4) { font-family: inherit; letter-spacing: inherit; margin: 0; }
 #sublease-root :is(h1, h2, h3, h4) a { background-image: none; }
 
-/* Work portfolio (/work/): career path, stories, then all projects and CV */
+/* Work portfolio (/work/): career path, stories, then the other questions */
 .pf-path { list-style: none; padding: 0; margin: 0 0 clamp(1.5rem, 4vw, 2rem); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; counter-reset: pf; }
 .pf-path li { position: relative; margin: 0; display: flex; align-items: center; gap: .75rem; padding: .75rem 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
 .pf-path li:not(:last-child)::after { content: ""; position: absolute; right: -.6rem; top: 50%; width: .45rem; height: .45rem; border-top: 2px solid var(--line-strong); border-right: 2px solid var(--line-strong); transform: translateY(-50%) rotate(45deg); z-index: 1; }
@@ -358,11 +300,6 @@ html:not(.js) .gallery-item[hidden] { display: list-item; }
 .path .org-nri svg { height: 1.25rem; }
 .path .org-uber svg { height: 1rem; }
 
-.pf-more { margin-top: 0; }
-.pf-more .card { padding-top: 0; }
-.pf-more .card-art { height: 12rem; }
-.pf-more .card .tile { margin-bottom: 1rem; }
-.pf-more .card h2 { font-size: var(--fs-lead); }
 .pf-note { margin-top: 2rem; text-align: center; font-size: var(--fs-small); }
 
 /* Group heading over a grid of cards (Things I'm building) */
@@ -400,6 +337,31 @@ html:not(.js) .gallery-item[hidden] { display: list-item; }
   .story-body { padding: 1.5rem; }
 }
 
+/* Other questions (Dec 2026): what the five stories don't cover, as rows that open. Question and answer on the
+   left, the one result on the right, a few examples inside. */
+.asks { margin: 0 0 clamp(2rem, 5vw, 3rem); scroll-margin-top: 5rem; }
+.asks h2 { margin: 0 0 1rem; font-size: var(--fs-h2); }
+.asks .folds { margin: 0; }
+.ask-row { scroll-margin-top: 5rem; }
+.ask-row summary { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 3fr) auto; gap: 0 clamp(1.5rem, 4vw, 3rem); padding: 1.5rem 0; }
+.ask-row .fold-title { display: block; margin: .25rem 0 .5rem; font-size: var(--fs-h3); line-height: 1.25; }
+.ask-a { display: block; max-width: 40rem; color: var(--muted); line-height: 1.5; }
+.ask-r :is(strong, small) { display: block; }
+.ask-r strong { color: var(--accent); font-family: var(--serif); font-size: var(--fs-h3); line-height: 1.2; }
+.ask-r small { margin-top: .25rem; color: var(--muted); font-size: var(--fs-small); line-height: 1.4; }
+.ask-row dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem clamp(1.5rem, 4vw, 3rem); margin: 0; font-size: var(--fs-small); line-height: 1.5; }
+.ask-row dt { color: var(--text); font-weight: 600; }
+.ask-row dd { margin: 0; }
+.ask-k { margin: 1rem 0 0; color: var(--faint); font-size: var(--fs-small); }
+@media (max-width: 760px) {
+  .ask-row summary { grid-template-columns: minmax(0, 1fr) auto; gap: .25rem 1rem; padding: 1rem 0; }
+  .ask-a { margin-bottom: .5rem; font-size: var(--fs-small); }
+  .ask-row:not([open]) .ask-a { display: none; }   /* question and result are enough until it opens */
+  .ask-r { grid-row: 2; }
+  .ask-row .fold-toggle { grid-area: 1 / 2; align-self: start; margin-top: 1rem; }
+  .ask-row dl { grid-template-columns: minmax(0, 1fr); }
+}
+
 .pf-before { display: flex; gap: 1rem; align-items: flex-start; padding: 1rem 1rem; margin: 0 0 clamp(2rem, 5vw, 3rem); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
 .pf-before .tile { margin: 0; flex: none; }
 .pf-before p { margin: 0; color: var(--muted); }
@@ -410,14 +372,7 @@ html:not(.js) .gallery-item[hidden] { display: list-item; }
   .pf-path li { padding: .5rem .75rem; }
   .pf-path li:not(:last-child)::after { right: auto; left: 1.75rem; top: auto; bottom: -.45rem; transform: rotate(135deg); }
 
-  .pf-more { grid-template-columns: 1fr 1fr; gap: .75rem; }
-  .pf-more .card { padding: 0 1rem 1rem; }
-  .pf-more .card .tile { width: 2.2rem; height: 2.2rem; font-size: var(--fs-body); margin-bottom: .5rem; }
-  .pf-more .card h2 { font-size: var(--fs-body); margin-bottom: .25rem; }
-  .pf-more .card p { display: none; }
-  .pf-more .card .card-arrow { font-size: var(--fs-small); }
 }
-.px-card { scroll-margin-top: 5rem; }
 /* Phone screenshots on AI experiment pages */
 .phone-shots {
   display: grid;

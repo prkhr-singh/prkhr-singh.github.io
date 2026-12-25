@@ -6,7 +6,7 @@ sitemap: false
 <!doctype html>
 <meta charset="utf-8">
 <title>Moved: NRI projects</title>
-<link rel="canonical" href="{{ site.url }}/work/portfolio/">
+<link rel="canonical" href="{{ site.url }}/work/">
 <meta name="robots" content="noindex">
-<meta http-equiv="refresh" content="0; url={{ '/work/portfolio/#company=NRI' | relative_url }}">
-<p>NRI projects now live in the <a href="{{ '/work/portfolio/#company=NRI' | relative_url }}">work portfolio explorer</a>.</p>
+<meta http-equiv="refresh" content="0; url={{ '/work/#customers' | relative_url }}">
+<p>My NRI work is now on the <a href="{{ '/work/#customers' | relative_url }}">Work page</a>.</p>
