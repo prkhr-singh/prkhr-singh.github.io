@@ -3,49 +3,79 @@ layout: default
 title: Personal pursuits
 permalink: /personal/
 width: home
+body_class: land-page life-page
 image: /assets/og/personal.jpg
 description: "Travel, hikes, fitness and reading: what Prakhar Singh does outside work."
 ---
-{%- assign hike_count = 0 -%}{%- for trip in site.data.hikes -%}{%- assign hike_count = hike_count | plus: trip.trails.size -%}{%- endfor -%}
+{%- assign hike_count = 0 -%}{%- assign hike_km = 0 -%}
+{%- for trip in site.data.hikes -%}{%- assign hike_count = hike_count | plus: trip.trails.size -%}{%- for t in trip.trails -%}{%- assign hike_km = hike_km | plus: t.km -%}{%- endfor -%}{%- endfor -%}
+{%- assign trips = site.data.hikes | reverse -%}
+{%- assign photos = "mountains/fuji-through-a-torii-mount-fuji,activities/balloons-lighting-up-cappadocia,architecture/golden-temple-at-night-amritsar" | split: "," -%}
 
 <header class="page-head">
   <span class="eyebrow">Personal</span>
   <h1>Personal <span class="soft">pursuits</span></h1>
+  <p class="lede">What I do outside work: trails, travel, books and training.</p>
   {% include horizon.html sec="personal" %}
 </header>
 
-{%- assign mosaic = "mountains/fuji-through-a-torii-mount-fuji,activities/balloons-lighting-up-cappadocia,architecture/golden-temple-at-night-amritsar" | split: "," %}
-<div class="grid pursuits vf-tiles stagger">
-  <article class="card has-art vf-feature reveal">
-    <div class="vf-mosaic" aria-hidden="true">
-      {%- for m in mosaic %}
-      <img src="{{ '/assets/img/travel/' | append: m | append: '-600.webp' | relative_url }}" alt="" loading="lazy" decoding="async">
-      {%- endfor %}
-    </div>
-    <span class="eyebrow">{{ site.data.travel_places | size }} places · {{ site.data.travel_photos.photos | size }} photos</span>
-    <h2 class="card-title"><a class="card-link" href="{{ '/personal/travel-photography/' | relative_url }}">Travel &amp; photography</a><span class="card-arrow" aria-hidden="true">{% include icon.html name="arrow" %}</span></h2>
-  </article>
-  <article class="card has-art reveal">
-    {% include card-art.html name="poster-hike" hue="personal" %}
-    <span class="eyebrow">{{ hike_count }} trails · {{ site.data.hikes | size }} trips</span>
-    <h2 class="card-title"><a class="card-link" href="{{ '/personal/hikes/' | relative_url }}">Hikes</a><span class="card-arrow" aria-hidden="true">{% include icon.html name="arrow" %}</span></h2>
-  </article>
-  <article class="card has-art reveal">
-    {% include card-art.html name="poster-run" hue="personal" %}
-    <span class="eyebrow">Routines</span>
-    <h2 class="card-title"><a class="card-link" href="{{ '/personal/fitness/' | relative_url }}">Fitness</a><span class="card-arrow" aria-hidden="true">{% include icon.html name="arrow" %}</span></h2>
-  </article>
-  <article class="card has-art reveal">
-    {% include card-art.html name="poster-read" hue="personal" %}
-    <span class="eyebrow">Books · podcasts · columns</span>
-    <h2 class="card-title"><a class="card-link" href="{{ '/personal/consumption/' | relative_url }}">Reading and listening</a><span class="card-arrow" aria-hidden="true">{% include icon.html name="arrow" %}</span></h2>
-  </article>
-  {%- comment -%} Writing returns here once there are at least two posts (STYLE_GUIDE.md: cut by default). {%- endcomment -%}
-  {%- if site.posts.size >= 2 %}
-  <article class="card has-art reveal">
-    {% include card-art.html name="poster-write" hue="personal" %}
-    <span class="eyebrow">Essays &amp; notes</span>
-    <h2 class="card-title"><a class="card-link" href="{{ '/writing/' | relative_url }}">Writing</a><span class="card-arrow" aria-hidden="true">{% include icon.html name="arrow" %}</span></h2>
-  </article>
-  {%- endif %}
+<div class="vista-in">
+  <img src="{{ '/assets/img/travel/water/milford-sound-fiordland-1600.webp' | relative_url }}" srcset="{{ '/assets/img/travel/water/milford-sound-fiordland-1000.webp' | relative_url }} 1000w, {{ '/assets/img/travel/water/milford-sound-fiordland-1600.webp' | relative_url }} 1600w" sizes="100vw" alt="Milford Sound in Fiordland, New Zealand, from the water">
+  <svg class="vista-top" viewBox="0 0 1440 60" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d="M0 24.0C115 18.7 230 5.1 346 8.0C470 11.1 595 41.0 720 42.0C845 43.0 970 15.0 1094 14.0C1210 13.0 1325 28.7 1440 36.0V0H0Z"/></svg>
+  <svg class="vista-foot" viewBox="0 0 1440 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 56.0C86 43.3 173 17.4 259 18.0C365 18.7 470 61.3 576 60.0C682 58.7 787 12.2 893 10.0C979 8.2 1066 46.4 1152 48.0C1248 49.8 1344 29.3 1440 20.0V120H0Z"/></svg>
+</div>
+
+<div class="field">
+<section class="plot">
+  <a class="plot-art" href="{{ '/personal/hikes/' | relative_url }}" tabindex="-1" aria-hidden="true">{% include land-object.html name="peak" %}</a>
+  <div class="plot-lead">
+    <span class="object-name">Hikes</span>
+    <h2><a href="{{ '/personal/hikes/' | relative_url }}">{{ hike_count }} trails</a></h2>
+    <p>{{ hike_km | round }} km on foot, from Melbourne river loops to New Zealand.</p>
+  </div>
+  <ul class="life-list">
+    {%- for t in trips limit: 3 %}
+    <li><b>{{ t.title }}</b><span>{{ t.when }}</span></li>
+    {%- endfor %}
+  </ul>
+</section>
+<section class="plot">
+  <a class="plot-art" href="{{ '/personal/travel-photography/' | relative_url }}" tabindex="-1" aria-hidden="true">{% include land-object.html name="globe" %}</a>
+  <div class="plot-lead">
+    <span class="object-name">Travel and photography</span>
+    <h2><a href="{{ '/personal/travel-photography/' | relative_url }}">{{ site.data.travel_countries.size }} countries</a></h2>
+    <p>{{ site.data.travel_places.size }} places on one map, and {{ site.data.travel_photos.photos.size }} favourite photos.</p>
+  </div>
+  <div class="life-photos" aria-hidden="true">
+    {%- for m in photos %}
+    <img src="{{ '/assets/img/travel/' | append: m | append: '-600.webp' | relative_url }}" alt="" loading="lazy" decoding="async">
+    {%- endfor %}
+  </div>
+</section>
+<section class="plot">
+  <a class="plot-art" href="{{ '/personal/consumption/' | relative_url }}" tabindex="-1" aria-hidden="true">{% include land-object.html name="book" %}</a>
+  <div class="plot-lead">
+    <span class="object-name">Reading and listening</span>
+    <h2><a href="{{ '/personal/consumption/' | relative_url }}">{{ site.data.consumption.books.size }} books I recommend</a></h2>
+    <p>Mostly as audio and always long-form, with the podcasts and columns I follow.</p>
+  </div>
+  <ul class="life-list">
+    {%- for b in site.data.consumption.books limit: 3 %}
+    <li><b>{{ b.title }}</b><span>{{ b.author }}</span></li>
+    {%- endfor %}
+  </ul>
+</section>
+<section class="plot">
+  <a class="plot-art" href="{{ '/personal/fitness/' | relative_url }}" tabindex="-1" aria-hidden="true">{% include land-object.html name="kettlebell" %}</a>
+  <div class="plot-lead">
+    <span class="object-name">Fitness</span>
+    <h2><a href="{{ '/personal/fitness/' | relative_url }}">Training for a long healthspan</a></h2>
+    <p>Zone-2 cardio, strength and yoga each week.</p>
+  </div>
+  <ul class="life-list">
+    <li><b>Zone-2 cardio</b><span>120 min a week</span></li>
+    <li><b>Strength</b><span>2 sessions</span></li>
+    <li><b>Yoga</b><span>2 sessions</span></li>
+  </ul>
+</section>
 </div>

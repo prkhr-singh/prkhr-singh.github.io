@@ -3,7 +3,7 @@ layout: default
 title: Things I’m building
 permalink: /ai/
 width: home
-body_class: gold-page
+body_class: land-page gold-page
 image: /assets/og/building.jpg
 description: "Side projects built with AI, from idea to working version: Sukoon, After AI, How I AI and more experiments."
 ---
@@ -25,7 +25,7 @@ description: "Side projects built with AI, from idea to working version: Sukoon,
 {%- assign items = site.data.ai_experiments | where: "group", g.key %}
 {%- assign lead = items | where_exp: "x", "x.line" | first %}
 <section class="plot" id="{{ g.key }}" aria-labelledby="g-{{ g.key }}">
-  <h2 id="g-{{ g.key }}">{{ g.title }}</h2>
+  <h2 class="plot-kind" id="g-{{ g.key }}">{{ g.title }}</h2>
   <a class="plot-art" href="{{ lead.url | relative_url }}" tabindex="-1" aria-hidden="true">{% include land-object.html name=lead.object %}</a>
   <div class="plot-lead">
     <span class="object-name">{{ lead.name }}</span>

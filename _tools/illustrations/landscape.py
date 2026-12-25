@@ -128,6 +128,7 @@ NEAR = Ridge([(0, 128), (.24, 112), (.5, 146), (.76, 118), (1, 140)])
 SECTIONS = {
     "work": [(.80, .95, SIGN), (.755, .8, TREE), (.735, .6, TREE)],
     "ai": [(.80, .95, DOME), (.755, .8, TREE)],
+    "path": [(.80, .8, WINDPUMP), (.765, .62, HOUSE), (.745, .7, TREE)],     # About: the near hill is the path's dark land
     "field": [(.80, .95, DOME), (.755, .8, TREE)],      # Things I'm building: the near hill is the gold field
     "about": [(.80, .8, WINDPUMP), (.765, .62, HOUSE), (.745, .7, TREE)],
     "personal": [(.80, .9, TENT), (.757, .8, TREE), (.738, .6, TREE)],
@@ -166,7 +167,7 @@ NOTE = "{%- comment -%} Drawn by _tools/illustrations/landscape.py. Edit that an
 def drawings():
     """Each include and its text. The style check compares these with what is in the repo."""
     ridges = "\n".join(f'{{%- when "{n}" -%}}\n{ridge_svg(n)}' for n in HOME)
-    heads = "\n".join(("{%- else -%}" if n == "plain" else f'{{%- when "{n}" -%}}') + "\n" + horizon_svg(t, field=n == "field")
+    heads = "\n".join(("{%- else -%}" if n == "plain" else f'{{%- when "{n}" -%}}') + "\n" + horizon_svg(t, field=n in ("field", "path"))
                       for n, t in SECTIONS.items())
     return {name: NOTE + text + "\n" for name, text in {
         "ridge.html": "{%- case include.name -%}\n" + ridges + "\n{%- endcase -%}",
