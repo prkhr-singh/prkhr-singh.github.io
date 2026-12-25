@@ -182,6 +182,10 @@
   line: We pointed a Fortune Global 100 client to the use where time is money.
   stat: "A new business"
   stat_label: launched in India for a Fortune Global 100 client
+  film:
+    youtube: D0zbYkNsoqA
+    line: The story as a painted film, 75 seconds.
+    alt: "A painting of two people wheeling a battery through an Indian town, with kites for the 20 things it could power."
   part: I led a two-tier consulting team on the strategy, then a five-person project office on the pilot.
   proof:
     - { figure: "One bet", text: "out of about 20 uses, chosen by what the client did best" }

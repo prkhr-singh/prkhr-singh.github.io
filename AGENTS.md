@@ -41,6 +41,7 @@ Local preview (optional):
   - `ridge.html`, `horizon.html`, `foothills.html`: The land, drawn by `_tools/illustrations/landscape.py` (run it after an edit, the style check compares). `ridge.html name="land-1"` is the top edge of a home layer with its silhouettes, `horizon.html sec="work"` ends every page head, `foothills.html` sits above the ground.
   - `land-object.html`: The five objects on the gold field (house, comic, scope, steps, car).
   - `story-head.html` and `story-scene.html`: The top of a Work story told through its tension: headline, question, result in the sun (`story-sun.html`), four steps. The words come from `_data/work_featured.yml`, the picture from `_tools/illustrations/story_scenes.py` (run it after an edit, the style check compares). `story-scene.html` with `part="card"` is the crop on the Work card, and `part="1"` to `"4"` are the steps on phones.
+  - `story-film.html`: A Work story's painted film, under the four steps on its page. It shows once the story's `film` in `_data/work_featured.yml` has a YouTube id (`youtube`, with `line` and `alt`). The still is `assets/film/<slug>.webp`. Rules in STYLE_GUIDE.md, "Story films".
   - `proof.html`: a story's three results, on its hill on home and under What changed on its page.
   - `card-art.html`: The layered poster illustrations (`poster-*` only). `art-defs.html`: the contour patterns the posters use (included once by both layouts).
   - `person-ld.html`: schema.org ProfilePage/Person JSON-LD (home, About, Work). Keep its facts in step with `work/cards.json` `profile.at_a_glance`.

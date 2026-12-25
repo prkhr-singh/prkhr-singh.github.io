@@ -1,0 +1,17 @@
+{%- comment -%}
+  A Work story told as a painted film (Dec 2026), on the story page under the four steps. It shows once the story's
+  `film` in _data/work_featured.yml has its YouTube video id. The still it rests on is assets/film/<slug>.webp.
+  Nothing loads from YouTube until someone presses play (site.js). Without JavaScript the button opens the film on
+  YouTube. Rules in STYLE_GUIDE.md, "Story films".
+  Usage (_layouts/case.html): {% raw %}{% include story-film.html story=s %}{% endraw %}
+{%- endcomment -%}
+{%- assign film = include.story.film -%}
+<section class="story-ground story-film" id="film" aria-label="The film">
+  <figure class="container">
+    <div class="film-frame">
+      <img src="{{ include.story.slug | prepend: '/assets/film/' | append: '.webp' | relative_url }}" width="1280" height="720" alt="{{ film.alt }}" loading="lazy" decoding="async">
+      <a class="film-play" href="https://www.youtube.com/watch?v={{ film.youtube }}" data-youtube="{{ film.youtube }}" data-title="{{ include.story.title }}" aria-label="Play the film, from YouTube">{% include icon.html name="play" %}</a>
+    </div>
+    <figcaption>{{ film.line }}</figcaption>
+  </figure>
+</section>

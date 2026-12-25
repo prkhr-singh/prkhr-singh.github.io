@@ -295,6 +295,16 @@ def check_card_lengths():
             report("_data/work_featured.yml", 0, f"{s.get('title')!r}: no picture (draw it in _tools/illustrations/story_scenes.py)")
         if len(s.get("proof") or []) != 3:
             report("_data/work_featured.yml", 0, f"{s.get('title')!r}: a story has 3 `proof` results")
+        if s.get("film"):
+            film, still = s["film"], os.path.join(ROOT, "assets/film", f"{s['slug']}.webp")
+            if not film.get("line") or not film.get("alt"):
+                report("_data/work_featured.yml", 0, f"{s.get('title')!r}: a `film` needs a `line` and an `alt`")
+            if film.get("youtube") and not re.fullmatch(r"[\w-]{11}", str(film["youtube"])):
+                report("_data/work_featured.yml", 0, f"{s.get('title')!r}: `youtube` is the 11-character video id, not {film['youtube']!r}")
+            if not os.path.exists(still) or os.path.getsize(still) > 200e3:
+                report(f"assets/film/{s['slug']}.webp", 0, "the film's still is missing, or over 200 KB")
+    for path in glob.glob(os.path.join(ROOT, "assets/**/*.mp4"), recursive=True):
+        report(os.path.relpath(path, ROOT), 0, "films live on YouTube, not in this repo")
     if len(yaml.safe_load(open(os.path.join(ROOT, "_data/work_featured.yml")))) > 5:
         report("_data/work_featured.yml", 0, "more than five stories: the home page has five hills")
     # The other questions on Work: a few, each with one result and three or four examples.

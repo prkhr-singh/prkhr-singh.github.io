@@ -44,6 +44,27 @@
     if (!ticking) { ticking = true; requestAnimationFrame(placeHeader); }
   }, { passive: true });
 
+  /* A story's film: a still and a play button. YouTube's player loads only once someone presses play, or follows
+     "Watch the film". Without this script both links still work, and the button opens the film on YouTube. */
+  var filmPlay = document.querySelector('.film-play');
+  if (filmPlay) {
+    var startFilm = function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      if (e.currentTarget === filmPlay) e.preventDefault();
+      if (!filmPlay.isConnected) return;
+      var player = document.createElement('iframe');
+      player.src = 'https://www.youtube-nocookie.com/embed/' + filmPlay.dataset.youtube + '?autoplay=1&rel=0&playsinline=1';
+      player.title = filmPlay.dataset.title;
+      player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      player.allowFullscreen = true;
+      player.referrerPolicy = 'strict-origin-when-cross-origin';   /* YouTube shows error 153 without a referrer */
+      filmPlay.parentNode.replaceChildren(player);
+      player.focus({ preventScroll: true });
+    };
+    filmPlay.addEventListener('click', startFilm);
+    document.querySelector('.story-watch').addEventListener('click', startFilm);
+  }
+
   /* Reveal on scroll. Elements with .reveal fade up once; siblings stagger slightly. */
   var items = document.querySelectorAll('.reveal');
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
