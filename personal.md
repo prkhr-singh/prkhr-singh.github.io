@@ -27,7 +27,7 @@ description: "Travel, hikes, fitness and reading: what Prakhar Singh does outsid
 
 <div class="field">
 <section class="plot">
-  <a class="plot-art" href="{{ '/personal/hikes/' | relative_url }}" tabindex="-1" aria-hidden="true">{% include land-object.html name="peak" %}</a>
+  <a class="plot-art" href="{{ '/personal/hikes/' | relative_url }}" tabindex="-1" aria-hidden="true">{% include card-art.html name="poster-hike" hue="personal" %}</a>
   <div class="plot-lead">
     <span class="object-name">Hikes</span>
     <h2><a href="{{ '/personal/hikes/' | relative_url }}">{{ hike_count }} trails</a></h2>
@@ -40,7 +40,7 @@ description: "Travel, hikes, fitness and reading: what Prakhar Singh does outsid
   </ul>
 </section>
 <section class="plot">
-  <a class="plot-art" href="{{ '/personal/travel-photography/' | relative_url }}" tabindex="-1" aria-hidden="true">{% include land-object.html name="globe" %}</a>
+  <a class="plot-art" href="{{ '/personal/travel-photography/' | relative_url }}" tabindex="-1" aria-hidden="true">{% include card-art.html name="poster-globe" hue="personal" %}</a>
   <div class="plot-lead">
     <span class="object-name">Travel and photography</span>
     <h2><a href="{{ '/personal/travel-photography/' | relative_url }}">{{ site.data.travel_countries.size }} countries</a></h2>
@@ -53,7 +53,7 @@ description: "Travel, hikes, fitness and reading: what Prakhar Singh does outsid
   </div>
 </section>
 <section class="plot">
-  <a class="plot-art" href="{{ '/personal/consumption/' | relative_url }}" tabindex="-1" aria-hidden="true">{% include land-object.html name="book" %}</a>
+  <a class="plot-art" href="{{ '/personal/consumption/' | relative_url }}" tabindex="-1" aria-hidden="true">{% include card-art.html name="poster-read" hue="personal" %}</a>
   <div class="plot-lead">
     <span class="object-name">Reading and listening</span>
     <h2><a href="{{ '/personal/consumption/' | relative_url }}">{{ site.data.consumption.books.size }} books I recommend</a></h2>
@@ -66,7 +66,7 @@ description: "Travel, hikes, fitness and reading: what Prakhar Singh does outsid
   </ul>
 </section>
 <section class="plot">
-  <a class="plot-art" href="{{ '/personal/fitness/' | relative_url }}" tabindex="-1" aria-hidden="true">{% include land-object.html name="kettlebell" %}</a>
+  <a class="plot-art" href="{{ '/personal/fitness/' | relative_url }}" tabindex="-1" aria-hidden="true">{% include card-art.html name="poster-run" hue="personal" %}</a>
   <div class="plot-lead">
     <span class="object-name">Fitness</span>
     <h2><a href="{{ '/personal/fitness/' | relative_url }}">Training for a long healthspan</a></h2>

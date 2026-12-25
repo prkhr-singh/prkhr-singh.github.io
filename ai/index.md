@@ -26,7 +26,7 @@ description: "Side projects built with AI, from idea to working version: Sukoon,
 {%- assign lead = items | where_exp: "x", "x.line" | first %}
 <section class="plot" id="{{ g.key }}" aria-labelledby="g-{{ g.key }}">
   <h2 class="plot-kind" id="g-{{ g.key }}">{{ g.title }}</h2>
-  <a class="plot-art" href="{{ lead.url | relative_url }}" tabindex="-1" aria-hidden="true">{% include land-object.html name=lead.object %}</a>
+  <a class="plot-art" href="{{ lead.url | relative_url }}" tabindex="-1" aria-hidden="true">{% include card-art.html name=lead.poster hue="ai" %}</a>
   <div class="plot-lead">
     <span class="object-name">{{ lead.name }}</span>
     <h3><a href="{{ lead.url | relative_url }}">{{ lead.does }}</a></h3>
@@ -34,10 +34,10 @@ description: "Side projects built with AI, from idea to working version: Sukoon,
   </div>
   <ul class="plot-more">
     {%- for p in lead.parts %}
-    <li><a href="{{ p.url | relative_url }}">{% include land-object.html name=p.object %}<span class="object-name">{{ p.name }}</span><h3>{{ p.does }}</h3></a></li>
+    <li><a href="{{ p.url | relative_url }}">{% include card-art.html name=p.poster hue="ai" %}<span class="object-name">{{ p.name }}</span><h3>{{ p.does }}</h3></a></li>
     {%- endfor %}
     {%- for x in items %}{% if x.url != lead.url %}
-    <li><a href="{{ x.url | relative_url }}">{% include land-object.html name=x.object %}<span class="object-name">{{ x.name }}</span><h3>{{ x.does }}</h3></a></li>
+    <li><a href="{{ x.url | relative_url }}">{% include card-art.html name=x.poster hue="ai" %}<span class="object-name">{{ x.name }}</span><h3>{{ x.does }}</h3></a></li>
     {%- endif %}{% endfor %}
   </ul>
 </section>

@@ -24,7 +24,7 @@ description: "A railway childhood, IIT Bombay, a detour for impact, then consult
 {%- assign c = chapters[0] %}
 <section class="plot" aria-labelledby="chapter-1">
   <svg class="plot-trail" viewBox="0 0 40 100" preserveAspectRatio="none" aria-hidden="true"><path d="M20 0C32 22 32 34 20 50S8 78 20 100"/></svg>
-  <div class="plot-art">{% include land-object.html name="train" %}</div>
+  <div class="plot-art">{% include card-art.html name=c.art hue="about" %}</div>
   <div class="plot-lead">
     <span class="plot-years">{{ c.years }}</span>
     <h2 id="chapter-1">{{ c.title }}</h2>
@@ -65,7 +65,7 @@ One of the pivotal decisions for me was to enrol myself in IIT-JEE coaching in K
 {%- assign c = chapters[1] %}
 <section class="plot" aria-labelledby="chapter-2">
   <svg class="plot-trail" viewBox="0 0 40 100" preserveAspectRatio="none" aria-hidden="true"><path d="M20 0C32 22 32 34 20 50S8 78 20 100"/></svg>
-  <div class="plot-art">{% include land-object.html name="campus" %}</div>
+  <div class="plot-art">{% include card-art.html name=c.art hue="about" %}</div>
   <div class="plot-lead">
     <span class="plot-years">{{ c.years }}</span>
     <h2 id="chapter-2">{{ c.title }}</h2>
@@ -98,7 +98,7 @@ Started as a Data Analyst at Indus Insights. This one was not too bad. Loved the
 {%- assign c = chapters[2] %}
 <section class="plot" aria-labelledby="chapter-3">
   <svg class="plot-trail" viewBox="0 0 40 100" preserveAspectRatio="none" aria-hidden="true"><path d="M20 0C32 22 32 34 20 50S8 78 20 100"/></svg>
-  <div class="plot-art">{% include land-object.html name="signpost" %}</div>
+  <div class="plot-art">{% include card-art.html name=c.art hue="about" %}</div>
   <div class="plot-lead">
     <span class="plot-years">{{ c.years }}</span>
     <h2 id="chapter-3">{{ c.title }}</h2>
@@ -124,7 +124,7 @@ I became fixated on impact. I appeared for the UPSC Civil Services Examination w
 {%- assign c = chapters[3] %}
 <section class="plot" aria-labelledby="chapter-4">
   <svg class="plot-trail" viewBox="0 0 40 100" preserveAspectRatio="none" aria-hidden="true"><path d="M20 0C32 22 32 34 20 50S8 78 20 100"/></svg>
-  <div class="plot-art">{% include land-object.html name="city" %}</div>
+  <div class="plot-art">{% include card-art.html name=c.art hue="about" %}</div>
   <div class="plot-lead">
     <span class="plot-years">{{ c.years }}</span>
     <h2 id="chapter-4">{{ c.title }}</h2>
