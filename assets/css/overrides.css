@@ -315,7 +315,7 @@ html:not(.js) .gallery-item[hidden] { display: list-item; }
 .story { padding: 0; overflow: hidden; }
 .story-pic { display: grid; align-items: end; overflow: hidden; background: var(--sky); }
 .story-land { position: relative; width: 100%; max-width: 36rem; margin-left: auto; aspect-ratio: 580 / 432; }
-.story-pic .story-sun { left: 46.2%; top: 2.8%; width: 49%; height: 65.7%; padding: 0 4% 3%; color: var(--on-sun); font-size: var(--fs-small); }
+.story-pic .story-sun { left: 46.2%; top: 2.8%; width: 49%; height: 65.7%; padding: 0 4% 1%; color: var(--on-sun); font-size: var(--fs-small); }
 .story-pic .story-sun strong { font-size: var(--fs-h2); }
 @media (min-width: 600px) and (max-width: 940px), (min-width: 1280px) { .story-pic .story-sun strong { font-size: var(--fs-h1); } }   /* where the sun is big enough */
 .story-body { display: flex; flex-direction: column; flex: 1; padding: 1rem; }
