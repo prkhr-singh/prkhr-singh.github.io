@@ -1,5 +1,5 @@
 {%- comment -%}
-  The site's one menu, the same on every page: name, four sections, theme toggle, My CV.
+  The site's one menu, the same on every page: name, four sections, short version, theme toggle, My CV.
   A section always opens its page, from home too, and the current one is marked.
   It slides away while you scroll down and comes back when you scroll up (site.js).
   Needs `is_home` (true on /) and `u` (page.url).
@@ -19,6 +19,7 @@
           {%- endfor %}
         </nav>
         <div class="site-tools">
+          <a class="short-way" href="{{ '/short/' | relative_url }}" aria-label="Short version" title="Short version, text only">{% include icon.html name="file" %}</a>
           <button class="theme-toggle" type="button" aria-label="Switch colour theme" title="Switch colour theme">
             <span class="theme-icon theme-icon-sun">{% include icon.html name="sun" %}</span>
             <span class="theme-icon theme-icon-moon">{% include icon.html name="moon" %}</span>

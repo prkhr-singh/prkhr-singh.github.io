@@ -315,9 +315,15 @@ main.page-text { max-width: calc(var(--text-width) + 2 * var(--gutter)); }
 .site-tools { display: flex; align-items: center; gap: .75rem; }
 /* My CV: a soft fill as tall as the theme toggle, so it reads as the action without outweighing the row. .button:hover turns it teal. */
 .site-tools .site-cv { min-height: 2.5rem; padding: 0 1rem; background: var(--land-1); border-color: var(--land-1); color: var(--text); font-weight: 400; }
-@media (max-width: 640px) {
-  .site-top-in { flex-wrap: wrap; column-gap: .75rem; padding: .75rem var(--gutter) .25rem; }
+@media (max-width: 740px) {   /* below this the sections don't fit beside the name and the buttons */
+  .site-top-in { flex-wrap: wrap; column-gap: .5rem; padding: .75rem var(--gutter) .25rem; }
+  .site-tools { gap: .5rem; }
   .site-nav { order: 3; width: 100%; justify-content: space-between; gap: 1rem; }
+}
+@media (max-width: 350px) {   /* the smallest phones: keep the name and the buttons on one line */
+  .site-tools { gap: .25rem; }
+  .site-tools :is(.short-way, .theme-toggle) { width: 2.25rem; height: 2.25rem; }
+  .site-tools .site-cv { min-height: 2.25rem; padding: 0 .5rem; }
 }
 @media print { .site-top { display: none !important; } }
 
@@ -344,15 +350,15 @@ main.page-text { max-width: calc(var(--text-width) + 2 * var(--gutter)); }
   .page-head::before, .post-head::before, .horizon, .project-art { display: none; }
 }
 
-/* ---------- Theme toggle ---------- */
-.theme-toggle {
+/* ---------- The two round buttons in the header: short version and theme toggle ---------- */
+.short-way, .theme-toggle {
   display: inline-grid; place-items: center;
   width: 2.5rem; height: 2.5rem;
   border: 1px solid var(--line); border-radius: 50%;
   background: transparent; color: var(--muted); cursor: pointer;
   transition: color .2s var(--ease), border-color .2s var(--ease), transform .5s var(--ease);
 }
-.theme-toggle:hover { color: var(--text); border-color: var(--line-strong); }
+:is(.short-way, .theme-toggle):hover { color: var(--text); border-color: var(--line-strong); }
 .theme-icon { grid-area: 1 / 1; display: inline-flex; transition: opacity .3s var(--ease), transform .45s var(--ease); }
 :root[data-theme="dark"] .theme-icon-sun,
 :root:not([data-theme="dark"]) .theme-icon-moon { opacity: 0; transform: rotate(-90deg) scale(.5); }

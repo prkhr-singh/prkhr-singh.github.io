@@ -1,0 +1,45 @@
+/* The short version (/short/): one column, one text size, no pictures. _layouts/short.html puts this in the page,
+   so nothing else has to load but the font. The tokens repeat site.css, and the style check compares them. */
+@font-face { font-family: "Inter"; src: url("/assets/fonts/inter-latin-var.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+:root {
+  --bg: #f3f8f8; --text: #10292c; --muted: #45605f; --line-strong: #adc3c2; --accent: #1d5552;
+  --fs-body: 1.0625rem; --text-width: 44rem; --gutter: clamp(1.15rem, 4vw, 2.5rem);
+  color-scheme: light;
+}
+:root[data-theme="dark"] { --bg: #0f1b22; --text: #edf3f2; --muted: #b3c4c6; --line-strong: #3c545d; --accent: #8fd0c4; color-scheme: dark; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) { --bg: #0f1b22; --text: #edf3f2; --muted: #b3c4c6; --line-strong: #3c545d; --accent: #8fd0c4; color-scheme: dark; }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 var(--fs-body)/1.6 "Inter", system-ui, sans-serif; }
+main { max-width: calc(var(--text-width) + 2 * var(--gutter)); margin: 0 auto; padding: .75rem var(--gutter) 4rem; }
+h1, h2, p, ul { margin: 0; padding: 0; font: inherit; list-style: none; }
+h1, h2, b { font-weight: 600; }
+p, li { text-wrap: pretty; }
+a { color: var(--text); text-decoration-color: var(--line-strong); text-decoration-thickness: 1px; text-underline-offset: .25em; }
+a:hover { color: var(--accent); text-decoration-color: currentColor; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 2rem; }
+header a { display: flex; align-items: center; gap: .5rem; min-height: 2.75rem; }
+.lead p + p { margin-top: .5rem; color: var(--muted); }
+section { margin-top: 3rem; }
+section > p, li { color: var(--muted); }
+h2 span { margin-left: .25rem; color: var(--muted); font-weight: 400; }
+li b { color: var(--text); }
+li a { display: block; width: fit-content; }
+ul { display: grid; gap: 1rem; margin-top: 1rem; }
+.one-line { gap: .5rem; }
+.one-line a { display: inline; }
+
+/* Wide screens: the headings stand in their own column */
+@media (min-width: 720px) {
+  main { padding-top: 3rem; }
+  .lead, section { display: grid; grid-template-columns: 11rem minmax(0, 1fr); }
+  .lead > *, section > * { grid-column: 2; }
+  section > h2 { grid-column: 1; grid-row: 1; }
+  section > h2 + * { grid-row: 1; margin-top: 0; }
+  h2 span { display: block; margin: 0; }
+}
