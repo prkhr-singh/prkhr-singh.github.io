@@ -3,12 +3,12 @@ layout: case
 width: home
 title: "Partner and rival: answering 99 cent delivery"
 permalink: /work/cases/rivals/
-description: "A global fast-food giant sells on Uber Eats. Then it launched 99 cent delivery in its own app. I protected the customers at risk, and kept the big fee cut in reserve."
+description: "A global fast-food giant sells on Uber Eats. Then it launched 99 cent delivery in its own app. I protected customers at risk, held the line on price, and argued for common ground."
 image: /assets/og/case-rivals.jpg
 eyebrow: "Work · Uber Eats, Australia · 2026"
-lede: "I protected the customers at risk, and kept the big fee cut in reserve."
-stat: "Never needed"
-stat_label: "the fee cut for everyone"
+lede: "I protected customers at risk, held the line on price, and argued for common ground."
+stat: "Common ground"
+stat_label: "with a rival and partner, without a price war"
 next_story: analytics-with-ai
 skills: "Partner economics, Customer segmentation, Commercial judgement, Cross-functional influence"
 learned: "A credible response doesn't have to be immediate or broad. Uptake of the trial came in far below the full-uptake assumption in my cost model, so I now model opt-in explicitly."
