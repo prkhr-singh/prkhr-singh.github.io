@@ -285,7 +285,9 @@ html:not(.js) .gallery-item[hidden] { display: list-item; }
    In the career strip on Work and on the matching milestones on About. */
 .org-logo { flex: none; display: inline-flex; align-items: center; justify-content: center; color: var(--text); }
 .org-logo svg { display: block; width: auto; }
-.org-iitb::before { content: ""; aspect-ratio: 192 / 187; background: currentColor; -webkit-mask: url("../img/logos/iit-bombay.webp") center / contain no-repeat; mask: url("../img/logos/iit-bombay.webp") center / contain no-repeat; }
+.org-iitb::before, .org-goldman::before { content: ""; background: currentColor; -webkit-mask: var(--logo) center / contain no-repeat; mask: var(--logo) center / contain no-repeat; }
+.org-iitb::before { --logo: url("../img/logos/iit-bombay.webp"); aspect-ratio: 192 / 187; }
+.org-goldman::before { --logo: url("../img/logos/goldman-sachs.webp"); aspect-ratio: 1022 / 429; }
 .pf-path .org-logo { width: 4rem; height: 3rem; }
 .pf-path .org-iitb::before { height: 3rem; }
 .pf-path .org-nri svg { height: 1.75rem; }
@@ -293,7 +295,7 @@ html:not(.js) .gallery-item[hidden] { display: list-item; }
 .path summary:has(.org-logo) { grid-template-columns: 3rem minmax(0, 1fr) auto auto; }
 .path .org-logo { width: 3rem; height: 1.5rem; }
 .path .org-iitb::before { height: 2rem; }
-.path .org-goldman svg { width: 100%; }
+.path .org-goldman::before { width: 100%; }
 .path .org-nri svg { height: 1.25rem; }
 .path .org-uber svg { height: 1rem; }
 
