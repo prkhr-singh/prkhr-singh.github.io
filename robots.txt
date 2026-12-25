@@ -1,5 +1,6 @@
 User-agent: *
-Disallow:
+# Cloudflare's own paths, such as the rewritten Email me link, are not pages
+Disallow: /cdn-cgi/
 
 Sitemap: https://prakharsingh.com/sitemap.xml
 
