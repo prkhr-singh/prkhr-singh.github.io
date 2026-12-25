@@ -37,6 +37,10 @@
   line: I gave each kind of place its own plan, and seven functions one track.
   stat: +24 pts
   stat_label: of regional market share, won town by town in a year
+  film:
+    youtube: LkJpGkK6Ocw
+    line: The story as a painted film, 76 seconds.
+    alt: "A painted train with seven wagons crosses the Australian outback past a windpump, one team riding in each wagon."
   part: I led the strategy in a seven-function program, wrote the Menulog response and ran governance across six functions. Results are shared, and include the lift from Menulog’s exit.
   proof:
     - { figure: "About 50%", text: "more regional trips" }
@@ -75,6 +79,10 @@
   line: I protected customers at risk, held the line on price, and argued for common ground.
   stat: Common ground
   stat_label: with a rival and partner, without a price war
+  film:
+    youtube:
+    line: The story as a painted film, 73 seconds.
+    alt: "A painted gate marked price war stays shut under a red light, with zero dollar tags waiting behind it."
   part: I found the customers at risk, and co-wrote the response with the partner’s account team for the country GM. A global team negotiated the partnership.
   proof:
     - { figure: "Live", text: "a six-month Uber One trial for the customers at risk" }
@@ -110,6 +118,10 @@
   line: I settled the definitions and built one view with AI. Then we changed the promotions.
   stat: Millions freed
   stat_label: in promotion dollars, once the numbers agreed
+  film:
+    youtube:
+    line: The story as a painted film, 74 seconds.
+    alt: "A painted crane finishes a window with five market panels, with three small robots helping and a board that says week 4."
   part: I took this on myself and built it end to end, from the data queries to the app and its daily checks. Market teams own the promotion decisions.
   proof:
     - { figure: "About 4 weeks", text: "from mock-up to live data" }
@@ -147,6 +159,10 @@
   line: We set the rules first, planned for who might leave, then moved everyone safely.
   stat: World first
   stat_label: Uber One price rise, now the global playbook
+  film:
+    youtube:
+    line: The story as a painted film, 77 seconds.
+    alt: "A painted goose sits on golden eggs with a price tag round its neck, beside a sign that says do not touch, while three people look on."
   part: With two colleagues, I co-wrote the global playbook for price changes, and we updated it after launch. I owned Japan’s public page, set how we measured the change, and wrote the regional read-out.
   proof:
     - { figure: "2 markets", text: "moved to a new price with no incidents, Taiwan first and then Japan" }
