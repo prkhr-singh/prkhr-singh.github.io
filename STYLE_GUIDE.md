@@ -258,7 +258,7 @@ Added 25 Dec 2026, when Prakhar asked whether any transitions would be meaningfu
 - **Every other link is instant.** That includes home to a story, one story to the next, and Back from further down a story, where the picture is already off the screen.
 - One speed: `--move` (0.7 seconds) and `--move-ease`. The hill takes a little less. Nothing bounces, and nothing waits for the movement to finish.
 - With reduced motion, or in an older browser, pages change and hills open at once.
-- CSS: keyframes are named `vt-*` and live in the Moving between pages part of `site.css`. `@view-transition` sits inside `prefers-reduced-motion: no-preference`. Script: `move.js` names the parts that carry across, and `site.js` opens the hills. A story's landmark is the shape drawn with `mark=True` in `_tools/illustrations/story_scenes.py`.
+- CSS: keyframes are named `vt-*` and live in the Moving between pages part of `site.css`. The switch, `@view-transition`, is written in `_includes/site-head.html` inside `prefers-reduced-motion: no-preference`, because Chrome can miss it in a stylesheet that arrives late. Script: `move.js` names the parts that carry across, and `site.js` opens the hills. A story's landmark is the shape drawn with `mark=True` in `_tools/illustrations/story_scenes.py`.
 - Check a change here in Chrome, Safari and Firefox. They draw it differently.
 
 ### Story films

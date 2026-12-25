@@ -417,9 +417,11 @@ def check_motion():
     site = open(os.path.join(ROOT, "assets/css/site.css")).read()
     if "prefers-reduced-motion: reduce" not in site:
         report("assets/css/site.css", 0, "the prefers-reduced-motion block is missing")
-    safe = re.sub(r"@media \(prefers-reduced-motion: no-preference\)\s*\{\s*@view-transition\s*\{[^}]*\}\s*\}", "", site)
-    if "@view-transition" in safe:
-        report("assets/css/site.css", 0, "@view-transition belongs inside prefers-reduced-motion: no-preference")
+    if "@view-transition" in site:
+        report("assets/css/site.css", 0, "@view-transition belongs in _includes/site-head.html: Chrome can miss it here")
+    head = open(os.path.join(ROOT, "_includes/site-head.html")).read()
+    if not re.search(r"<style>@media \(prefers-reduced-motion: no-preference\) \{ @view-transition \{[^}]*\} \}</style>", head):
+        report("_includes/site-head.html", 0, "@view-transition is missing, or isn't inside prefers-reduced-motion: no-preference")
 
 
 # ---- Page dates ------------------------------------------------------------------------------
