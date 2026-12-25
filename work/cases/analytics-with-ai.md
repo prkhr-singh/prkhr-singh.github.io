@@ -3,10 +3,10 @@ layout: case
 width: home
 title: "Settling the numbers: one view, built with AI"
 permalink: /work/cases/analytics-with-ai/
-description: "When every team brings its own number, the meeting is about the number. I settled the definitions and built one view with AI. Then we changed the promotions."
+description: "When every team brings its own number, the meeting is about the number. I built one view of five markets with AI. Then we changed the promotions."
 image: /assets/og/case-analytics-with-ai.jpg
-eyebrow: "Work · Uber, APAC · 2026"
-lede: "I settled the definitions and built one view with AI. Then we changed the promotions."
+eyebrow: "Work · Uber · 2026"
+lede: "I built one view of five markets with AI. Then we changed the promotions."
 stat: "Millions freed"
 stat_label: "in promotion dollars, once the numbers agreed"
 next_story: apac-membership
@@ -19,21 +19,21 @@ story: analytics-with-ai
 
 <div class="folds case-folds">
 <details class="fold" id="c80">
-<summary><span class="fold-title">Building the APAC consumer dashboard end to end with AI</span><span class="fold-toggle" aria-hidden="true"></span></summary>
+<summary><span class="fold-title">Building one consumer dashboard for five markets, end to end with AI</span><span class="fold-toggle" aria-hidden="true"></span></summary>
 <div class="fold-body" markdown="1">
 
 *Sep 2026 to now*
 
-Global and market reports didn't give one comparable regional view of consumers, so performance discussions started from different numbers. Data teams had global priorities, operations needed a regional view, and nobody owned the gap between them, so I took it on.
+Global and market reports didn't give one comparable view of consumers across the five markets, so performance discussions started from different numbers. Data teams had global priorities, operations needed one view of all five, and nobody owned the gap between them, so I took it on.
 
 **The job:** The dashboard had to be trusted. Every metric had to tie back to finance and business-review definitions, refresh reliably, and be maintainable by one person.
 
 - **Write the source of truth.** Wrote about 19 governed SQL queries (Presto/Hive, window functions, grouping sets, chunked backfills) covering active eaters, trips per user, lifecycle, membership, promotions and finance, all reviewed through pull requests.
 - **Ship it, then iterate.** Built the app, daily job and validation checks with Claude Code as a pair. It went from mock-up to live on real data in about four weeks, followed by about 120 pull requests of improvements.
 - **Reconcile before you publish.** Set standard cuts by market and customer group, so numbers still matched when split. Checked numbers against finance tables, the business-review sheets and a peer team's metric catalogue, fixed our own queries, and flagged upstream issues to their owners until settled months tied to finance reporting.
-- **Automate the commentary.** Added an AI-drafted weekly commentary section at the regional operations head's request, with a human check before it's shared.
+- **Automate the commentary.** Added an AI-drafted weekly commentary section at the operations head's request, with a human check before it's shared.
 
-**The result:** Launched to 21 regional leaders and market leads, with 20 users in the first five weeks and 70% coming back. Its cohort data fed the regional capital-allocation review, and it gave later pricing and promotion analysis one baseline (C81). It aims to be the business-review reference, but no forum is confirmed to run on it yet.
+**The result:** Launched to 21 leaders and market leads, with 20 users in the first five weeks and 70% coming back. Its cohort data fed the capital-allocation review for the five markets, and it gave later pricing and promotion analysis one baseline (C81). It aims to be the business-review reference, but no forum is confirmed to run on it yet.
 
 **What I learned:** With AI as a pair, one person can build and maintain production-grade analytics, but only if every number is reconciled to a second source before anyone sees it.
 
@@ -42,21 +42,21 @@ Global and market reports didn't give one comparable regional view of consumers,
 </div>
 </details>
 <details class="fold" id="c81">
-<summary><span class="fold-title">Diagnosing consumer pricing and promotion effectiveness across APAC</span><span class="fold-toggle" aria-hidden="true"></span></summary>
+<summary><span class="fold-title">Diagnosing consumer pricing and promotion effectiveness across five markets</span><span class="fold-toggle" aria-hidden="true"></span></summary>
 <div class="fold-body" markdown="1">
 
 *Oct 2026 to now*
 
-Regional leadership asked what was holding back active eaters and trips per user, and whether fees and promotions were working as intended.
+Leadership asked what was holding back active eaters and trips per user, and whether fees and promotions were working as intended.
 
 **The job:** Fee and promo decisions are owned by pricing and market teams, so the work had to inform them without duplicating their analyses. Pricing effects are also confounded by the wider economy and overlapping changes.
 
 - **Find the growth drivers.** Analysed 24 months of monthly active eaters and trips per user across five markets, broken down by customer cohort and membership, and turned it into a 37-slide executive brief.
 - **Test whether pricing hurts.** Reviewed the effect of fee changes and member fee benefits in two markets using same-customer panels, reconciled to the consumer dashboard (22-slide review).
-- **Follow the promo money.** Compared where fee and promotion spend actually goes by customer cohort against the global strategy's intent, and built a start-of-month promotion spend workbook for regional leadership.
+- **Follow the promo money.** Compared where fee and promotion spend actually goes by customer cohort against the global strategy's intent, and built a start-of-month promotion spend workbook for leadership.
 - **Propose a cohort plan.** Built a margin-neutral lever simulator for one market and a cohort-level fee and promotion plan (10 cohorts, 15 months, interactive explorer) for market teams to react to.
 
-**The result:** The analyses changed who gets promotions, which promotions run and the limits on each, across APAC. That freed up millions of dollars in promotions to use elsewhere. Market teams own those decisions. The work also feeds their monthly pricing and promotion reviews and next year's plans.
+**The result:** The analyses changed who gets promotions, which promotions run and the limits on each, across five markets. That freed up millions of dollars in promotions to use elsewhere. Market teams own those decisions. The work also feeds their monthly pricing and promotion reviews and next year's plans.
 
 **What I learned:** In a coordination role, the fastest path to impact is pre-wiring the decision owners and filling their gaps, not publishing a parallel answer.
 
@@ -65,18 +65,18 @@ Regional leadership asked what was holding back active eaters and trips per user
 </div>
 </details>
 <details class="fold" id="c82">
-<summary><span class="fold-title">Consumer inputs to regional planning, capital allocation and geo strategy</span><span class="fold-toggle" aria-hidden="true"></span></summary>
+<summary><span class="fold-title">Consumer inputs to planning, capital allocation and geo strategy</span><span class="fold-toggle" aria-hidden="true"></span></summary>
 <div class="fold-body" markdown="1">
 
 *Oct 2026 to now*
 
-Regional planning, capital allocation and the geo strategy each needed a consumer view, and the owners asked for analyst input.
+Planning, capital allocation and the geo strategy each needed a consumer view, and the owners asked for analyst input.
 
 **The job:** I didn't own any of these plans, so the inputs had to be easy to use and clearly separated from the owners' decisions. Gross cohort data also overstates the value of promotion-driven customers unless cannibalisation is accounted for.
 
 - **Stress-test the plan.** Cross-checked a market's annual plan against dashboard data before plan lock, flagging the growth, promotion-efficiency and funding assumptions worth pressure-testing.
-- **Value new and returning eaters.** Produced lifetime-value inputs for first-time and returning eaters for the regional capital-allocation review, with an explicit cannibalisation adjustment against a break-even threshold.
-- **Set lever principles.** Wrote a one-page consumer point of view for the regional geo strategy: weight a promotion by area only when its return depends on the place, not the eater, and separate productised levers from manual ones.
+- **Value new and returning eaters.** Produced lifetime-value inputs for first-time and returning eaters for the capital-allocation review, with an explicit cannibalisation adjustment against a break-even threshold.
+- **Set lever principles.** Wrote a one-page consumer point of view for the geo strategy: weight a promotion by area only when its return depends on the place, not the eater, and separate productised levers from manual ones.
 
 **The result:** In progress: the lifetime-value inputs were used in the capital-allocation review, and the geo-strategy owner and I agreed I'd hand over a lever sheet for next year's campaigns. No plan figure has changed because of my cross-check so far.
 

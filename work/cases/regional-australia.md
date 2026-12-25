@@ -5,7 +5,7 @@ title: "Winning regional Australia without losing the cities"
 permalink: /work/cases/regional-australia/
 description: "DoorDash won the suburbs, then America. Uber Eats didn’t want a repeat in Australia. I gave each kind of place its own plan, and seven functions one track."
 image: /assets/og/case-regional-australia.jpg
-eyebrow: "Work · Uber Eats, ANZ · 2024–26"
+eyebrow: "Work · Uber · 2024–26"
 lede: "I gave each kind of place its own plan, and seven functions one track."
 stat: "+24 pts"
 stat_label: "of regional market share, won town by town in a year"
@@ -65,7 +65,7 @@ A major competitor's exit was possible, and a slow or uncoordinated response wou
 </div>
 </details>
 <details class="fold" id="c14">
-<summary><span class="fold-title">Feeding geo strategy into ANZ annual and half-year planning</span><span class="fold-toggle" aria-hidden="true"></span></summary>
+<summary><span class="fold-title">Feeding geo strategy into annual and half-year planning</span><span class="fold-toggle" aria-hidden="true"></span></summary>
 <div class="fold-body" markdown="1">
 
 *Dec 2023 to May 2026*
@@ -74,12 +74,12 @@ Planning cycles needed city and area choices that were evidence-based and linked
 
 **The job:** Plans came in at different levels of detail, and geo choices had to fit other teams' goals, headcount and budgets that I didn't own.
 
-- **Own the geo slice.** Owned the geo plan and set the city-selection logic and city lists. Another teammate owned the overall ANZ plan document.
+- **Own the geo slice.** Owned the geo plan and set the city-selection logic and city lists. Another teammate owned the overall plan document.
 - **Feed the owners' plans.** Fed city lists into Acquisition's 2026 plan, where Acquisition owned the goals and headcount and the country GM decided.
 - **Challenge overreach.** Pushed back on a New Zealand proposal covering far more areas than the evidence supported. It became a focused list of 12 cities.
 - **Supply the review data.** Supplied priority-city data to the monthly and quarterly business reviews.
 
-**The result:** The regional growth program went into the ANZ 2026 plan as a named priority with its own goals, and was one of five growth levers in an Australia growth-insights deck shared with the global team, with me as the named contact. I did not set budgets.
+**The result:** The regional growth program went into the 2026 plan as a named priority with its own goals, and was one of five growth levers in an Australia growth-insights deck shared with the global team, with me as the named contact. I did not set budgets.
 
 **What I learned:** Planning input lands best when it's tied to a named owner's goals. Saying 'not this many' is as valuable as adding priorities.
 
@@ -88,7 +88,7 @@ Planning cycles needed city and area choices that were evidence-based and linked
 </div>
 </details>
 <details class="fold" id="c09">
-<summary><span class="fold-title">Building ANZ’s city strategy dashboards and tracker</span><span class="fold-toggle" aria-hidden="true"></span></summary>
+<summary><span class="fold-title">Building the city strategy dashboards and tracker</span><span class="fold-toggle" aria-hidden="true"></span></summary>
 <div class="fold-body" markdown="1">
 
 *Sep 2023 to May 2026*
@@ -111,21 +111,21 @@ Broad market strategy didn't give teams the local evidence they needed for city-
 </div>
 </details>
 <details class="fold" id="c25">
-<summary><span class="fold-title">Adopting hexagon-based area clusters as ANZ’s planning layer</span><span class="fold-toggle" aria-hidden="true"></span></summary>
+<summary><span class="fold-title">Making hexagon-based area clusters the planning layer</span><span class="fold-toggle" aria-hidden="true"></span></summary>
 <div class="fold-body" markdown="1">
 
 *Oct 2024 to May 2026*
 
 City-level planning was too coarse, and the global team had built an algorithm that grouped small hexagons into delivery areas.
 
-**The job:** The algorithm was global. ANZ needed it adopted quickly, made understandable to local teams, and linked to how they define and compare areas.
+**The job:** The algorithm was global. It had to be adopted quickly, made understandable to local teams, and linked to how they define and compare areas.
 
-- **Be the first adopter.** Ran ANZ's feedback round and rollout with the global strategy team, regional operations and local operations. It went live in July 2025.
+- **Be the first adopter.** Ran the feedback round and rollout with the global strategy team and the operations teams. It went live in July 2025.
 - **Add a tactical layer.** Built a rules-based grouping on top, comparing reliability, merchant coverage and share against medians, and refreshed it each quarter as governed tables.
 - **Give each area a posture.** Tagged every Australia and New Zealand area with a strategic posture, from 'build the experience' to 'defend share'.
 - **Explain it plainly.** Explained the logic in plain terms to strategy and operations colleagues.
 
-**The result:** The clusters became ANZ's base geographic layer, used to select priority areas, set sales territories, target delivery-fee offers and run the regional growth tracker, across Acquisition, Marketplace, Consumer and performance marketing. The global team built the clustering algorithm, not me.
+**The result:** The clusters became the base geographic layer for Australia and New Zealand, used to select priority areas, set sales territories, target delivery-fee offers and run the regional growth tracker, across Acquisition, Marketplace, Consumer and performance marketing. The global team built the clustering algorithm, not me.
 
 **What I learned:** Adopting a global method fast needs a local translation layer and plain explanations, not just the algorithm.
 

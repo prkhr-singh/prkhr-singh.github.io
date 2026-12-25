@@ -3,7 +3,7 @@
 # bin/build-portfolio.py checks this file against work/cards.json and adds it to llms.txt. Rerun it after a change.
 #
 #   key: its address, /work/#<key>. Don't change one once it is live.
-#   meta: company, place · years, as on the stories.
+#   meta: company · years, as on the stories.
 #   question (10 words): what a reader wants to know, in their words.
 #   answer (32 words): the problem in a line, then what I did about it.
 #   stat (3 words) / stat_label (10 words): the best result cards.json already makes public. Words are fine.
@@ -13,7 +13,7 @@
 #     neither stays in cards.json and llms.txt only.
 # Rules: nothing sensitive, no figure or claim that cards.json doesn't already make, and no client names.
 - key: signal
-  meta: Uber Eats, ANZ · 2023–26
+  meta: Uber · 2023–26
   question: Is it a real change, or just noise?
   answer: Market share moves every month, and reacting to all of it wastes money. I wrote one rule for when to act.
   stat: Adopted
@@ -26,11 +26,11 @@
     - { label: "After I moved on", text: "The market report, weekly review and regional tracker all kept running under new owners." }
   projects: [C02, C06, C12, C13, C01, C43, C21, C10, C11, C24, C26, C49]
 - key: loyalty
-  meta: Uber, APAC · 2026
+  meta: Uber · 2026
   question: Which loyalty ideas are worth paying for?
   answer: Reward every order, and most of the money can go to people who were loyal already. I put five markets’ requests on one list, and costed a new tier.
   stat: 4 of 7
-  stat_label: regional requests funded, in full or in part
+  stat_label: shared requests funded, in full or in part
   strength: Prioritisation
   work:
     - { label: "A new tier", text: "I built the budget simulator with AI. It became the working tool in weekly reviews. The idea didn’t launch." }
@@ -39,7 +39,7 @@
     - { label: "Cancellations", text: "Saying you’ll cancel isn’t leaving. I counted nobody as lost until their renewal came due." }
   projects: [C28, C30, C34, C39, C36, C07]
 - key: trust
-  meta: Uber, APAC · 2024–26
+  meta: Uber · 2024–26
   question: Can you trust work that AI helped make?
   answer: AI makes slides fast. One wrong figure, and nobody trusts the deck. I turned my own method into rules and checks.
   stat: All 178
@@ -51,7 +51,7 @@
     - { label: "The monthly report", text: "I mapped which steps AI could safely take, then scripted the refresh." }
   projects: [C83, C22]
 - key: customers
-  meta: NRI Consulting, India · 2018–23
+  meta: NRI Consulting · 2018–23
   question: What do customers really want?
   answer: Drivers don’t always do what they say they do. I ran interviews, surveys and home visits, and turned them into groups a company can design for.
   stat: Guided car makers
@@ -64,7 +64,7 @@
     - { label: "Car showrooms", text: "I helped turn service advice into daily habits, tested in short cycles with staff and managers." }
   projects: [C58, C59, C52, C53, C74, C75, C54, C71, C70]
 - key: invest
-  meta: NRI Consulting, India · 2018–23
+  meta: NRI Consulting · 2018–23
   question: Where should the money go first?
   answer: An investor can be right about the market and still back the wrong company. I set the test first, then ranked the countries, companies and technologies.
   stat: First talks
@@ -77,7 +77,7 @@
     - { label: "Grid storage in the US", text: "I planned a storage company’s expansion in phases. It set the company’s direction for development." }
   projects: [C64, C62, C76, C69, C55, C65, C57, C72, C73, C79, C60, C56]
 - key: together
-  meta: NRI Consulting, India · 2018–23
+  meta: NRI Consulting · 2018–23
   question: How do separate teams start working as one?
   answer: After one company buys another, two teams can end up doing the same job in two ways. I helped settle who owned what, and what had to happen first.
   stat: One plan
