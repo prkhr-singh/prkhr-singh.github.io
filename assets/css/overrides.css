@@ -302,13 +302,6 @@ html:not(.js) .gallery-item[hidden] { display: list-item; }
 
 .pf-note { margin-top: 2rem; text-align: center; font-size: var(--fs-small); }
 
-/* Group heading over a grid of cards (Things I'm building) */
-.ch { margin: 0 0 clamp(2rem, 5vw, 3rem); }
-.ch-head { display: flex; gap: .75rem; align-items: center; margin: 0 0 1rem; }
-.ch-head .tile { margin: 0; flex: none; }
-.ch-head h2 { margin: 0; font-size: var(--fs-h2); line-height: 1.2; }
-.ch-head p { margin: .25rem 0 0; color: var(--muted); font-size: var(--fs-small); }
-
 /* Work stories (Dec 2026): one wide card each, all the same, in rank order. The picture is the end of the
    story page's scene, so its parts are placed in shares of that window (CARD in story_scenes.py). */
 .stories { display: grid; gap: 1rem; margin: 0 0 clamp(2rem, 5vw, 3rem); }
