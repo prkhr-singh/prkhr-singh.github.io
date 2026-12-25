@@ -295,9 +295,6 @@ def check_card_lengths():
             report("_data/work_featured.yml", 0, f"{s.get('title')!r}: no picture (draw it in _tools/illustrations/story_scenes.py)")
         if len(s.get("proof") or []) != 3:
             report("_data/work_featured.yml", 0, f"{s.get('title')!r}: a story has 3 `proof` results")
-        arc = s.get("arc")
-        if arc is not None and (len(arc) != 3 or not all(a.get("when") and 0 < len(words(str(a.get("what", "")))) <= 3 for a in arc)):
-            report("_data/work_featured.yml", 0, f"{s.get('title')!r}: an `arc` is 3 of {{ when, what }}, with `what` in 3 words")
     if len(yaml.safe_load(open(os.path.join(ROOT, "_data/work_featured.yml")))) > 5:
         report("_data/work_featured.yml", 0, "more than five stories: the home page has five hills")
     # The other questions on Work: a few, each with one result and three or four examples.

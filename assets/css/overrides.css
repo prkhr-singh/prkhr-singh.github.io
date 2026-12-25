@@ -440,15 +440,6 @@ path.scene-path { fill: none; stroke: var(--sun); stroke-width: 4.5; stroke-line
 .story-sun { position: absolute; left: 73.9%; top: 7.8%; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 25.7%; height: 61.5%; margin: 0; padding: 0 2.5% 1.5%; color: var(--on-sun); font-size: var(--fs-small); line-height: 1.35; text-align: center; text-wrap: balance; }
 .story-sun strong { margin-bottom: .5rem; font-family: var(--serif); font-size: var(--fs-h1); line-height: 1; letter-spacing: -0.02em; }
 .fig-words { width: min-content; }        /* words, one on each line */
-/* three moves over time, in place of one result */
-.story-sun.arc { gap: .25rem; padding-right: 0; padding-left: 0; line-height: 1.15; }
-.story-sun.arc :is(span, small, strong) { display: block; }
-.story-sun.arc small { color: inherit; font-size: var(--fs-label); }
-.story-sun.arc strong { margin: 0; font-size: var(--fs-small); line-height: 1.15; letter-spacing: -0.01em; white-space: nowrap; }
-@media (min-width: 480px) and (max-width: 940px), (min-width: 1280px) { .story-pic .story-sun.arc { gap: .5rem; } .story-pic .story-sun.arc strong { font-size: var(--fs-body); } }
-@media (max-width: 380px) { .story-pic .story-sun, .story-pic .story-sun.arc strong { font-size: var(--fs-label); } }
-.story-head .story-sun.arc strong { font-size: var(--fs-body); }
-@media (min-width: 1100px) { .story-head .story-sun.arc { gap: .75rem; } .story-head .story-sun.arc strong { font-size: var(--fs-h3); } }
 .story-ground { background: var(--land-6); color: var(--on-deep); }
 .story-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 4.35%; padding-top: 1.5rem; padding-bottom: 2rem; list-style: none; }
 .story-steps li { display: grid; grid-row: span 4; grid-template-rows: subgrid; align-content: start; margin: 0; }

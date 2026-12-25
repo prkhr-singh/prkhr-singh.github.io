@@ -39,7 +39,7 @@ description: "Prakhar Singh turns ambiguous problems into clear strategy, backed
     {%- endif %}
     <details class="wrap hill" id="{{ s.slug }}">
       <summary>
-        {% if s.arc %}{% include arc.html story=s class="fig" %}{% else %}<span class="fig">{% if s.stat contains ' pts' %}<strong>{{ s.stat | remove: ' pts' }} <small>pts</small></strong>{% else %}<strong{% if s.stat contains ' ' %} class="fig-words"{% endif %}>{{ s.stat }}</strong>{% endif %} <span>{{ s.stat_label }}</span></span>{% endif %}
+        <span class="fig">{% if s.stat contains ' pts' %}<strong>{{ s.stat | remove: ' pts' }} <small>pts</small></strong>{% else %}<strong{% if s.stat contains ' ' %} class="fig-words"{% endif %}>{{ s.stat }}</strong>{% endif %} <span>{{ s.stat_label }}</span></span>
         <span class="hill-say">
           <span class="eyebrow">{{ s.meta }}</span>
           <h3>{{ s.hook }}</h3>

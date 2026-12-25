@@ -16,9 +16,6 @@
 #     a change in points, a time or a count. Never an exact sum of money, Uber counts or share levels. A few plain
 #     words are fine when the best result has no public figure. It says what happened, never what didn't, and makes
 #     sense without the story. A no-break space keeps words on one line.
-#   arc (optional): three of { when, what }, for a story whose result is three moves over time (short, medium and long
-#     term). It takes the place of stat in the sun and on home, and the steps use the same words. `stat` stays as the
-#     one-line version.
 #   part: what I owned. Results are often shared, so this keeps the claim fair.
 #   proof: three public results as { figure, text }, shown under "What changed" on the page and in the open hill on
 #     home. A figure can be a word. Results only, never effort.
@@ -39,7 +36,7 @@
   meta: Uber Eats, ANZ · 2024–26
   line: I gave each kind of place its own plan, and seven functions one track.
   stat: +24 pts
-  stat_label: market share gain in regional Australia
+  stat_label: of regional market share, won town by town in a year
   part: I led the strategy in a seven-function program, wrote the Menulog response and ran governance across six functions. Results are shared, and include the lift from Menulog’s exit.
   proof:
     - { figure: "About 50%", text: "more regional trips" }
@@ -75,13 +72,9 @@
   hook: A global fast-food giant sells on Uber Eats. Then it launched 99 cent delivery in its own app.
   question: How do you answer a rival who is also a key partner?
   meta: Uber Eats, Australia · 2026
-  line: I protected the customers at risk, and kept the big fee cut in reserve.
-  stat: No price war
-  stat_label: with a key partner
-  arc:
-    - { when: "Short term", what: "Cohort-level response" }
-    - { when: "Medium term", what: "No price war" }
-    - { when: "Long term", what: "Aligned incentives" }
+  line: I protected customers at risk, held the line on price, and argued for common ground.
+  stat: Common ground
+  stat_label: with a rival, and no price war
   part: I found the customers at risk, and co-wrote the response with the partner’s account team for the country GM. A global team negotiated the partnership.
   proof:
     - { figure: "Live", text: "a six-month Uber One trial for the customers at risk" }
@@ -93,15 +86,15 @@
       text: We modelled what the offer cost the chain, and found it could keep going for a long time.
       strength: Partner economics
     - ask: "Short term: who’s at risk?"
-      label: Respond by cohort
-      text: I split customers into cohorts, found the frequent ones we could lose, and recommended six months of Uber One for them.
+      label: Protect the few at risk
+      text: The evidence didn’t justify a cut for everyone. I found the frequent customers we could lose, and recommended six months of Uber One for them.
       strength: Customer segmentation
     - ask: "Medium term: do we match it?"
-      label: Stay out of a price war
-      text: With no quick end in sight, we ruled one out. A $0 fee for everyone stayed ready behind a clear trigger that never came.
+      label: Hold the line on price
+      text: A price war had no end in sight, so we ruled it out. A $0 fee for everyone stayed ready behind a clear trigger that never came.
       strength: Commercial judgement
     - ask: "Long term: how does it end?"
-      label: Align the incentives
+      label: Find common ground
       text: "We made the case to the global team in talks with the chain: deliver for its own app too, and nobody needs a price war."
       strength: Cross-functional influence
   record: In November 2026, the chain and Uber <a href="https://corporate.mcdonalds.com/corpmcd/our-stories/article/uber-expanded-partnership.html">announced a wider partnership</a>. Uber will deliver most orders from the chain’s own app, in markets including Australia.
@@ -116,7 +109,7 @@
   meta: Uber, APAC · 2026
   line: I settled the definitions and built one view with AI. Then we changed the promotions.
   stat: Millions freed
-  stat_label: in promotion dollars across APAC
+  stat_label: in promotion dollars, once the numbers agreed
   part: I took this on myself and built it end to end, from the data queries to the app and its daily checks. Market teams own the promotion decisions.
   proof:
     - { figure: "About 4 weeks", text: "from mock-up to live data" }
@@ -152,8 +145,8 @@
   question: How do you raise the price of a success without breaking it?
   meta: Uber One, Taiwan and Japan · 2026
   line: We set the rules first, planned for who might leave, then moved everyone safely.
-  stat: First ever
-  stat_label: Uber One price rises, and the playbook for the rest of the world
+  stat: World first
+  stat_label: Uber One price rise, now the global playbook
   part: With two colleagues, I co-wrote the global playbook for price changes, and we updated it after launch. I owned Japan’s public page, set how we measured the change, and wrote the regional read-out.
   proof:
     - { figure: "2 markets", text: "moved to a new price with no incidents, Taiwan first and then Japan" }

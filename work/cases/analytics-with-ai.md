@@ -8,7 +8,7 @@ image: /assets/og/case-analytics-with-ai.jpg
 eyebrow: "Work · Uber, APAC · 2026"
 lede: "I settled the definitions and built one view with AI. Then we changed the promotions."
 stat: "Millions freed"
-stat_label: "in promotion dollars across APAC"
+stat_label: "in promotion dollars, once the numbers agreed"
 next_story: apac-membership
 skills: "Ownership, Data strategy, Building with AI, Commercial judgement"
 learned: "With AI as a pair, one person can build and maintain production-grade analytics, but only if every number is reconciled to a second source before anyone sees it."

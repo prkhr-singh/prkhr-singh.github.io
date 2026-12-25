@@ -8,7 +8,7 @@ image: /assets/og/case-regional-australia.jpg
 eyebrow: "Work · Uber Eats, ANZ · 2024–26"
 lede: "I gave each kind of place its own plan, and seven functions one track."
 stat: "+24 pts"
-stat_label: "market share gain in regional Australia"
+stat_label: "of regional market share, won town by town in a year"
 next_story: rivals
 skills: "Marketplace strategy, Strategic trade-offs, Cross-functional leadership, Scenario planning"
 learned: "Explicit entry criteria and staged decisions keep multi-team investment debates grounded when evidence is incomplete. A plan also needs a trigger for re-planning, not just a start date."
