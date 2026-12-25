@@ -1,0 +1,20 @@
+{%- comment -%}
+  A Work story told as a painted film (Dec 2026), on the story page under the four steps. It shows when the story
+  has a `film` in _data/work_featured.yml. Files, named after the story's slug, are in assets/film/: <slug>-av1.mp4
+  (sharper, for newer browsers), <slug>.mp4 (for the rest) and <slug>.webp, the still it rests on.
+  Nothing downloads until someone presses play (site.js). Rules in STYLE_GUIDE.md, "Story films".
+  Usage (_layouts/case.html): {% raw %}{% include story-film.html story=s %}{% endraw %}
+{%- endcomment -%}
+{%- assign f = include.story.slug | prepend: "/assets/film/" | relative_url -%}
+<section class="story-ground story-film" id="film" aria-label="The film">
+  <figure class="container">
+    <div class="film-frame">
+      <video controls playsinline preload="none" width="1600" height="900" poster="{{ f }}.webp" aria-label="{{ include.story.film.alt }}">
+        <source src="{{ f }}-av1.mp4" type="video/mp4; codecs=&quot;av01.0.08M.08, mp4a.40.2&quot;">
+        <source src="{{ f }}.mp4" type="video/mp4">
+      </video>
+      <button class="film-play" type="button" aria-label="Play the film" hidden>{% include icon.html name="play" %}</button>
+    </div>
+    <figcaption>{{ include.story.film.line }}</figcaption>
+  </figure>
+</section>

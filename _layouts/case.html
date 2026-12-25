@@ -12,6 +12,9 @@ talk: "Got a problem like this one? Let’s talk."
 {%- assign next = site.data.work_featured | where: "slug", page.next_story | first -%}
 <article class="case">
   {% include story-head.html slug=page.story %}
+  {%- if s.film %}
+  {% include story-film.html story=s %}
+  {%- endif %}
 
   <div class="case-rows case-facts">
     <section class="container case-row">

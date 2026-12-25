@@ -448,6 +448,19 @@ path.scene-path { fill: none; stroke: var(--sun); stroke-width: 4.5; stroke-line
 .story-steps p { margin: 0 0 1rem; color: var(--on-deep-muted); line-height: 1.5; }
 .story-steps strong { padding-top: .75rem; border-top: 1px solid color-mix(in srgb, var(--on-deep) 28%, transparent); font-size: var(--fs-small); }
 .scene-part { display: none; }
+/* A story's film (_includes/story-film.html): it rests on a still in the same ground until someone presses play */
+.story-watch { display: inline-flex; align-items: center; gap: .5rem; margin-top: 1rem; font-weight: 600; text-decoration: none; }
+.story-watch:hover span { text-decoration: underline; }
+.story-film { padding-bottom: 3rem; scroll-margin-top: 1rem; }
+.story-film figure { margin-top: 0; margin-bottom: 0; }
+.film-frame { position: relative; overflow: hidden; border-radius: var(--radius); }
+.film-frame video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+.film-play { position: absolute; inset: 0; display: grid; place-items: center; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+.film-play[hidden] { display: none; }
+.film-play .icon { box-sizing: content-box; width: 2.5rem; height: 2.5rem; padding: 1.5rem; border-radius: 50%; background: var(--sun); color: var(--on-sun); }
+.film-play:hover .icon { background: var(--on-deep); }
+.film-play:focus-visible { outline-offset: -6px; border-radius: var(--radius); }
+.story-film figcaption { margin-top: .75rem; color: var(--on-deep-muted); font-size: var(--fs-small); }
 .story-ground :focus-visible { outline-color: var(--sun); }
 @media (max-width: 1100px) {
   .story-say .story-ask { max-width: 24rem; }   /* two short lines, clear of the hills */
@@ -465,9 +478,9 @@ path.scene-path { fill: none; stroke: var(--sun); stroke-width: 4.5; stroke-line
   .story-steps strong { display: block; }
   .scene-part { display: block; width: 100%; height: 8rem; margin-bottom: 1rem; border-radius: var(--radius-sm); background: var(--sky); }
 }
-@media (max-width: 480px) { .story-sun strong { font-size: var(--fs-h1); } }
+@media (max-width: 480px) { .story-sun strong { font-size: var(--fs-h1); } .film-play .icon { width: 1.5rem; height: 1.5rem; padding: 1rem; } }
 @media print {
-  .story-scene .scene, .scene-part { display: none; }
+  .story-scene .scene, .scene-part, .story-film, .story-watch { display: none; }
   .story-scene, .story-sun { position: static; width: auto; aspect-ratio: auto; align-items: start; text-align: left; }
   .story-head, .story-ground, .case-facts { width: auto; margin-left: 0; background: none; color: inherit; }
 }

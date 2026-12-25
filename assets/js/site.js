@@ -44,6 +44,17 @@
     if (!ticking) { ticking = true; requestAnimationFrame(placeHeader); }
   }, { passive: true });
 
+  /* A story's film: the still and one play button, then the browser's own controls. "Watch the film" plays it too. */
+  var film = document.querySelector('.film-frame video');
+  if (film) {
+    var play = document.querySelector('.film-play');
+    var start = function () { play.hidden = true; film.controls = true; film.play(); film.focus({ preventScroll: true }); };
+    film.controls = false;
+    play.hidden = false;
+    play.addEventListener('click', start);
+    document.querySelector('.story-watch').addEventListener('click', start);
+  }
+
   /* Reveal on scroll. Elements with .reveal fade up once; siblings stagger slightly. */
   var items = document.querySelectorAll('.reveal');
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;

@@ -137,6 +137,7 @@ The eyebrow is the section name (`About`, `Work`, `Personal`, `Building`). Story
 | Question row | `details.fold.ask-row` in `.asks` | Work only, under the stories. Question and answer on the left, one result on the right, three or four examples inside. See The other questions |
 | Story band | `<div class="story-art">` around a `card-art.html` poster | The one hero visual on a story page with no screenshot |
 | Story scene | `_includes/story-head.html` with a picture from `story_scenes.py` | Work stories only. Headline and question in the sky, the result in the sun, four steps in the ground. It replaces the page head |
+| Story film | `_includes/story-film.html` | Work stories only, one per page, under the four steps. A still with one play button. See Story films |
 | Story rows | `.case-row` in `_layouts/case.html` | Work stories only. Heading in the first of the four columns, content in the other three. On phones the heading sits on top |
 | Three results | `_includes/proof.html` | A story's `proof`. The same on its hill on home and under What changed on its page |
 | Header | `_includes/site-header.html`, sections in `_data/nav.yml` | The site's only menu, the same on every page: name, Work, Building, About, Personal, theme toggle, My CV. A section always opens its page, from home too, so a word in the menu means one thing. It slides away on the way down and returns on the way up. Phones show the four sections on a second line, with no menu button |
@@ -217,7 +218,20 @@ Added 16 Dec 2026. The site is calm, so motion is rare and slow.
 - Posters that come into view together start one after another, left to right.
 - Things travel at most about a third of the poster's width. No bouncing, spinning (but the windpump), zooming the whole poster, or colour changes.
 - With reduced motion, or without JavaScript, the poster is simply the still image.
+- A story film moves only after someone presses play (see Story films).
 - CSS: keyframes are named `pm-*` and live in the Motion part of `site.css`. Script: `site.js`.
+
+### Story films
+
+Added 25 Dec 2026, when Prakhar asked for a short painted film for each Work story.
+
+- **One film per Work story, on its story page only.** It sits under the four steps, in the same ground, at the full width of the page. "Watch the film ↓" under the question leads to it. Home and the Work card stay still.
+- **It rests on a still** with one round play button in the sun's gold, and one line under it that gives the length. No words over the picture.
+- **Nothing plays or downloads by itself.** No autoplay, no loop, no muted preview. After play, the browser's own controls take over.
+- **The film tells the whole arc**, from the client's or company's problem to the result, in 60 to 90 seconds. It opens and closes on the site's own page, and the closing line is the story's result.
+- **Its captions follow the same rules as the page**: only what the story says, no client or partner named. The film may show people, as simple painted figures and never a likeness. The rest of the landscape still has none.
+- **The page has to work without it.** Everything the film says is also in the four steps and the rows.
+- **Files** live in `assets/film/`, named after the story: `<slug>-av1.mp4` (1600 wide), `<slug>.mp4` (H.264, 1280 wide) and `<slug>.webp` (the still, under 200 KB). Each film file stays under 30 MB. The words are in the story's `film` (`line` and `alt`).
 
 ## Voice and copy
 

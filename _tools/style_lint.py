@@ -295,6 +295,13 @@ def check_card_lengths():
             report("_data/work_featured.yml", 0, f"{s.get('title')!r}: no picture (draw it in _tools/illustrations/story_scenes.py)")
         if len(s.get("proof") or []) != 3:
             report("_data/work_featured.yml", 0, f"{s.get('title')!r}: a story has 3 `proof` results")
+        if s.get("film"):
+            if not s["film"].get("line") or not s["film"].get("alt"):
+                report("_data/work_featured.yml", 0, f"{s.get('title')!r}: a `film` needs a `line` and an `alt`")
+            for name, cap in ((f"{s['slug']}-av1.mp4", 30e6), (f"{s['slug']}.mp4", 30e6), (f"{s['slug']}.webp", 200e3)):
+                path = os.path.join(ROOT, "assets/film", name)
+                if not os.path.exists(path) or os.path.getsize(path) > cap:
+                    report(f"assets/film/{name}", 0, f"missing, or over {cap / 1e6:g} MB")
     if len(yaml.safe_load(open(os.path.join(ROOT, "_data/work_featured.yml")))) > 5:
         report("_data/work_featured.yml", 0, "more than five stories: the home page has five hills")
     # The other questions on Work: a few, each with one result and three or four examples.
