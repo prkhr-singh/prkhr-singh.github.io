@@ -293,7 +293,7 @@
     }
    ],
    "artifacts": "Global price-change playbook, impact memo, measurement definitions, public-page review map and launch checklists.",
-   "outcome": "Members in Taiwan and Japan moved to the new price with no operational incident, and Japan's pre-launch tests, built from the playbook, caught a plan defect before customers saw it. Detailed retention and economics results: <redacted>.",
+   "outcome": "Members in Taiwan and Japan moved to the new price with no operational incident. The published monthly price rose about 40% in Japan and about 66% in Taiwan. Japan's pre-launch tests, built from the playbook, caught a plan defect before customers saw it. Detailed retention and economics results: <redacted>.",
    "outcome_status": "launched",
    "learning": "Measure customers at the point they actually renew, and treat a price change as a launch with named owners, live evidence and a rollback plan. Announcement-week numbers aren't a retention result.",
    "related": [

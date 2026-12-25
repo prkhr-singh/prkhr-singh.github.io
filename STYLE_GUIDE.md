@@ -17,8 +17,8 @@ Identity guard: a pale sky, teal hills with contour lines, one gold field, and c
 
 Added 22 Dec 2026. **Every page opens in the sky and ends in the ground.** The land is drawn in code by `_tools/illustrations/landscape.py`, which writes `_includes/ridge.html`, `horizon.html` and `foothills.html`. The picture on a Work story page comes from `_tools/illustrations/story_scenes.py`. Edit the tool and rerun it, never the includes (the style check compares them).
 
-- **Home is the whole landscape**, read from the top down: sky (who I am, the portrait as the sun), five hills (the Work stories, one figure on each, in rank order), the gold field (five side projects as objects), the path, one full-width photo, and the ground (Personal links and contact). Lighter is higher, darker is deeper. There are five hills, so there are at most five stories.
-- **A hill shows one figure, a title and a line.** The rest opens in place: how it went, three results, my part, and a link to the story. The first hill is open on wide screens. On phones all are closed.
+- **Home is the whole landscape**, read from the top down: sky (who I am, the portrait as the sun), five hills (the Work stories, one problem and one figure on each, in rank order), the gold field (five side projects as objects), the path, one full-width photo, and the ground (Personal links and contact). Lighter is higher, darker is deeper. There are five hills, so there are at most five stories.
+- **A hill reads from the problem to the result to how.** Where and when, the headline (the problem), the figure that answers it with one line, then “How we got there”. The figure is the largest thing on the hill, so it is what a skimmer sees, and it comes after the headline, so a reader knows what it answers. On wide screens the problem is on the left and the figure on the right. The rest opens in place: the question, the four steps, three results, my part, and a link to the story. The first hill is open on wide screens. On phones all are closed.
 - **Home previews, pages tell the whole.** Scrolling home shows a taste of each section. The menu and each section's heading open the full page, and a longer section ends with a link to it too. The hero has one quiet text cue, “See how”, that moves down to the work. It is never a button.
 - **One mark, one meaning:** → opens a page, ↓ moves down this page, + opens in place. A link that stands on its own line always carries its arrow, and isn't underlined until hover.
 - **Other pages** use the same land in small: the page head sits in the sky and ends in hills, and the ground carries the contact line and links. The page itself stays plain between them. Things I'm building, About and Personal are the exceptions: each is its layer of home, told in full (see The land pages). The short version has no land at all (see The short version).
@@ -195,8 +195,8 @@ Added 22 Dec 2026. Work is told as a few stories in `_data/work_featured.yml`, o
 - **Rank by the impact ladder**, highest rung first: 5 moved the market (share, growth, customers), 4 moved money (funding won, spend avoided or cut), 3 changed how others work (adopted beyond my team), 2 shipped (launched, used), 1 made (a document, model or tool with no result yet). Ties go to how much I owned, then how solid the proof is.
 - **One result, one story.** Projects that share a result sit in the same story, so no number is told twice. A project belongs to one story only.
 - **One story, one thread.** A card belongs in a story only if its result needed it. Test it by taking the card away: if the ending would still have happened, the card belongs to one of the other questions.
-- **The sun takes the highest-rung public figure.** Figures about process (on time, sources traced, return visits) go under What changed. When the best result has no public figure, a few plain words can take its place: Common ground, World first, A new business. Money is never an exact sum. "Millions" is as close as it gets.
-- **The sun has to stand alone.** It says what happened, never what didn't ("Never needed", "No incidents"), it makes sense to someone who hasn't read the story, and it answers the headline beside it. Use the word people outside the company use: market share, not category position.
+- **Every result is a figure** (since 26 Dec 2026, when Prakhar asked for clear numbers on all five, in place of words such as Common ground and World first). It takes the highest-rung public figure, and the line under it finishes the sentence. Figures about process (on time, sources traced, return visits) go under What changed. Money is never an exact sum. "Millions" is as close as it gets, so it goes in the line, and the figure is something that can be counted. Never make up or estimate a figure to fill the space. A public source or Prakhar has to give it.
+- **The result has to stand alone.** It says what happened, never what didn't ("Never needed", "No incidents"). A zero is fine when it was the decision ($0 spent on a price war). It makes sense to someone who hasn't read the story, and it answers the headline beside it. Use the word people outside the company use: market share, not category position.
 - **Say what I owned.** Every story has a "My part", shown on its card and its page, because most results are shared. When someone else made the final call, it says so.
 
 ### Telling a story through its tension
@@ -208,15 +208,15 @@ Added 23 Dec 2026. Every Work story is told this way since 25 Dec 2026, when reg
 - **The scene.** The page opens in the sky with the headline. The sun holds the result. A gold path runs along the ground past one landmark per step and climbs to the sun, and the steps are written in the ground under their landmarks. On phones each step carries its own landmark. One idea per landmark, no people, no logos, colours from the land tokens.
 - **Back it with public links.** On the record (`record`) links to what companies have said publicly. How the work was used goes under What changed.
 - **Never name a partner or a client.** Describe them by size ("a global fast-food giant", "a Japan-based Fortune Global 100 company"). A public link may name them. Growth that came after the work is told as what happened since, never as its result.
-- The question is set in the serif at 400: `--fs-h3` on the story page, `--fs-lead` on home and on the card.
+- The question is set in the serif at 400: `--fs-h3` on the story page and at the top of an open hill on home, `--fs-lead` on the card.
 
 ### The same story in three places
 
-Added 25 Dec 2026, when Prakhar asked for home, Work and the stories to be consistent in design and content. A story is met three times, and each time it has to be recognisable: home leads with the result, the Work card puts my part next to it, and the page tells it all.
+Added 25 Dec 2026, when Prakhar asked for home, Work and the stories to be consistent in design and content. A story is met three times, and each time it has to be recognisable: home gives the problem and the figure that answers it, the Work card adds my part, and the page tells it all.
 
 - **One picture.** Each story has one landmark (`MARK` in `story_scenes.py`). It stands on the story's hill on home, on its Work card and in its scene. No other drawing or chart stands for a story.
 - **One set of words.** Result, headline, question, where and when, My part and the three results come from the same fields everywhere. What shows on home is always on the page too. The next-story card uses the headline, so the click lands on the words it promised. The short `title` is only for browser tabs, search and link previews.
-- **One order.** The result and the tension, how it went (four steps), what changed (three results), my part. The page then adds On the record, What I learned, The projects behind it and Next story, in the same rows on every story.
+- **One order.** The tension and its result, the question, how it went (four steps), what changed (three results), my part. The page then adds On the record, What I learned, The projects behind it and Next story, in the same rows on every story.
 - **One format for where and when** (`meta`): company · years. "Uber · 2024–26". See Names, under Voice and copy.
 - **One name for each thing.** The five are **stories**, the six under them are **questions**, the 67 are **projects**. "Case" is only in web addresses. The Work page is "Selected work".
 
@@ -332,7 +332,7 @@ Added 25 Dec 2026, when Prakhar asked for the names of employers, products and r
 - Illustrations: any `card-art.html` entry that isn't a `poster-*`, or a reference to a drawing that doesn't exist.
 - Landscape: a page head without its hills, a project page without its own illustration, a home section without its linked heading, more than five stories, or a drawn include that no longer matches `landscape.py` or `story_scenes.py`.
 - The gold field: a project with no name, title or illustration of its own, a kind without exactly one lead, a lead without an object for home, or home showing different projects from the leads.
-- Work stories: a missing field, no picture, fewer than four full steps, a step whose `ask` isn't a question, or a `meta` that isn't "Uber · years" or "NRI Consulting · years".
+- Work stories: a missing field, no picture, fewer than four full steps, a step whose `ask` isn't a question, a result that isn't a figure, or a `meta` that isn't "Uber · years" or "NRI Consulting · years".
 - Names: an Uber job level anywhere, or ANZ or APAC on a page people read.
 - Motion: keyframes that aren't poster motion (`pm-*`) or a move between pages (`vt-*`), an animation that loops, a missing reduced-motion block, or page changes that don't switch off with reduced motion.
 - Short version: a token that differs from `site.css`, a picture, or no way to it from the menu.

@@ -88,9 +88,9 @@
 - Uber · 2026 · Skills: Pricing strategy, Membership economics, Customer perspective, Operational excellence · Cards: C33
 - The problem: Uber One passed 50 million members. Its price had never gone up. How do you raise the price of a success without breaking it?
 - What I did: We first set rules for when, where and how to raise a price. Loyalty is long term, so rises had to be rare. We modelled the new price against the members we could lose. It had to hold, so we wouldn’t need to move it often. We planned how to keep the members likely to leave, and how to explain the change, before anyone heard about it. A first for product, legal and web teams. Groups switched on set dates, and tests caught a fault before launch.
-- On the record: Uber announced new prices in Taiwan in June 2026 and Japan in July, both with more benefits. By November, Uber One had about 55 million members worldwide.
+- On the record: Uber announced new prices in Taiwan in June 2026 and Japan in July, both with more benefits. The monthly price rose about 40% in Japan and 66% in Taiwan. By November, Uber One had about 55 million members worldwide.
 - My part: With two colleagues, I co-wrote the global playbook for price changes, and we updated it after launch. I owned Japan’s public page, set how we measured the change, and wrote the read-out for leadership.
-- Results: Members in Taiwan and Japan moved to a new price with no operational incident. Tests built from the playbook caught a plan defect before customers saw it.
+- Results: Members in Taiwan and Japan moved to a new price with no operational incident. It was Uber One’s first price rise, and took the monthly price up about 40% in Japan. Tests built from the playbook caught a plan defect before customers saw it.
 - Page: https://prakharsingh.com/work/cases/apac-membership/
 ### Battery swapping in India, from strategy to launch
 - NRI Consulting · 2018–23 · Skills: Corporate strategy, Customer insight, Partnerships, Pilot delivery · Cards: C51, C50
@@ -221,7 +221,7 @@
   - Run it like a launch: Owned the Japan public Uber One page update: mapped the review chain (product, legal, localisation, web operations), the cutover timing and the pre-publish checks. Carried the lessons from Taiwan into Japan's readiness checks, and kept 'configured' separate from 'seen working in production'.
   - Measure at the renewal point: Set measurement rules that kept notices, opt-outs, new sign-ups, active and passive cancellations and renewal-based retention separate, and labelled cohorts whose renewals hadn't happened yet as 'not yet due', not as lost. Wrote the impact memo (13 findings across acquisition, opt-outs, churn, engagement and economics) and briefed leadership.
 - Artifacts: Global price-change playbook, impact memo, measurement definitions, public-page review map and launch checklists.
-- Outcome (launched): Members in Taiwan and Japan moved to the new price with no operational incident, and Japan's pre-launch tests, built from the playbook, caught a plan defect before customers saw it. Detailed retention and economics results: <redacted>.
+- Outcome (launched): Members in Taiwan and Japan moved to the new price with no operational incident. The published monthly price rose about 40% in Japan and about 66% in Taiwan. Japan's pre-launch tests, built from the playbook, caught a plan defect before customers saw it. Detailed retention and economics results: <redacted>.
 - What I learned: Measure customers at the point they actually renew, and treat a price change as a launch with named owners, live evidence and a rollback plan. Announcement-week numbers aren't a retention result.
 - Related: C30, C36
 
