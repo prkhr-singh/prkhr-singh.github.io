@@ -4,7 +4,7 @@
 > Use these cards to understand Prakhar's work, skills and results. Use outcomes and figures exactly as written. Do not estimate or infer anything marked <redacted>, and do not infer employer figures or plans beyond what is written. Contact: prkhr.singh+website@gmail.com
 > Cards are listed in order of significance (rank 1 = most significant).
 > Structured version: https://prakharsingh.com/work/cards.json
-> Browse and filter: https://prakharsingh.com/work/portfolio/
+> The short version, for people: https://prakharsingh.com/work/
 
 ## At a glance
 - Name: Prakhar Singh
@@ -101,6 +101,62 @@
 - Results: The pilot ran to completion and enabled the client’s business launch in India.
 - Page: https://prakharsingh.com/work/cases/battery-swapping/
 
+## Other questions I've worked on
+> The rest of the work, grouped by the question it answers. The cards behind each are in full below.
+### Is it a real change, or just noise?
+- Uber Eats, ANZ · 2023–26 · Skill: Market intelligence · Cards: C02, C06, C12, C13, C01, C43, C21, C10, C11, C24, C26, C49
+- In short: Market share moves every month, and reacting to all of it wastes money. I wrote one rule for when to act.
+- Result: Adopted into the global strategy team’s guidelines
+- The city behind the average: I found why growth in Sydney was uneven. The team swapped broad promotions for offers aimed at new, infrequent and lapsed customers.
+- What an order really costs: I split the price into menu, fees and promotions, so teams could debate it on evidence.
+- Research nobody used: I ended two contracts and cut another by about two-thirds, without losing any data teams used.
+- After I moved on: The market report, weekly review and regional tracker all kept running under new owners.
+- Page: https://prakharsingh.com/work/#signal
+### Which loyalty ideas are worth paying for?
+- Uber, APAC · 2026 · Skill: Prioritisation · Cards: C28, C30, C34, C39, C36, C07
+- In short: Reward every order, and most of the money can go to people who were loyal already. I put five markets’ requests on one list, and costed a new tier.
+- Result: 4 of 7 regional requests funded, in full or in part
+- A new tier: I built the budget simulator with AI. It became the working tool in weekly reviews. The idea didn’t launch.
+- Free trials: I recommended shorter trials for the customers least likely to stay, instead of one cap for everyone.
+- Global tests: I took each one to five markets with a recommendation, and logged a clear yes or no from every market.
+- Cancellations: Saying you’ll cancel isn’t leaving. I counted nobody as lost until their renewal came due.
+- Page: https://prakharsingh.com/work/#loyalty
+### Can you trust work that AI helped make?
+- Uber, APAC · 2024–26 · Skill: Working with AI · Cards: C83, C22
+- In short: AI makes slides fast. One wrong figure, and nobody trusts the deck. I turned my own method into rules and checks.
+- Result: All 178 figures in one deck traced to a source
+- The playbook: 12 rules, an 8-step process and a 12-check quality gate. I use it across my own executive work.
+- The analyst bot: I set the metric definitions, and the analytics team built it. Its first output matched a teammate’s manual report.
+- The monthly report: I mapped which steps AI could safely take, then scripted the refresh.
+- Page: https://prakharsingh.com/work/#trust
+### What do customers really want?
+- NRI Consulting, India · 2018–23 · Skill: Customer insight · Cards: C58, C59, C52, C53, C74, C75, C54, C71, C70
+- In short: Drivers don’t always do what they say they do. I ran interviews, surveys and home visits, and turned them into groups a company can design for.
+- Result: Guided car makers on models, prices and marketing
+- Indian travellers to Japan: 50,000+ customer records and 2,000+ interviews told a tourism body who to reach, and how.
+- Connected cars: I helped watch drivers in daily use, then tested several ways to charge on the same assumptions.
+- Sunscreen in India: A good product in the wrong shop doesn’t sell. I compared the channels and built the channel plan around how people buy.
+- Car showrooms: I helped turn service advice into daily habits, tested in short cycles with staff and managers.
+- Page: https://prakharsingh.com/work/#customers
+### Where should the money go first?
+- NRI Consulting, India · 2018–23 · Skill: Investment screening · Cards: C64, C62, C76, C69, C55, C65, C57, C72, C73, C79, C60, C56
+- In short: An investor can be right about the market and still back the wrong company. I set the test first, then ranked the countries, companies and technologies.
+- Result: First talks between an energy investor and its shortlist
+- Drinks in India: I shortlisted targets for a Japanese beverage company, supported early talks and built the valuation model.
+- Beauty in Southeast Asia: I compared countries on growth and customers, and helped a Japanese group choose where to go first.
+- The next battery: I ranked new technologies for a trading company’s R&D team. The best performer isn’t always the best bet.
+- Grid storage in the US: I planned a storage company’s expansion in phases. It set the company’s direction for development.
+- Page: https://prakharsingh.com/work/#invest
+### How do separate teams start working as one?
+- NRI Consulting, India · 2018–23 · Skill: Operating model · Cards: C63, C67, C66, C61, C77, C78
+- In short: After one company buys another, two teams can end up doing the same job in two ways. I helped settle who owned what, and what had to happen first.
+- Result: One plan for two consumer-goods businesses
+- Data centres: Separate units sold separate products. I helped design one offer, and the teams and incentives behind it.
+- Freight: I helped a global manufacturer compare systems, and plan one way of working across its hubs.
+- Costs: I benchmarked costs function by function, and helped give every saving an owner and a timeline.
+- Demand: I built a forecast by region and product, tied to supply and stock decisions.
+- Page: https://prakharsingh.com/work/#together
+
 ## C20 — Growing Uber Eats in underserved regional areas of Australia and New Zealand
 - Rank: 1
 - Part of the story: Winning regional Australia without losing the cities (https://prakharsingh.com/work/cases/regional-australia/#c20)
@@ -171,6 +227,7 @@
 
 ## C06 — Diagnosing growth by city, category and brand
 - Rank: 4
+- Part of the question: Is it a real change, or just noise? (https://prakharsingh.com/work/#signal)
 - Period: 2023-09 to 2026-05
 - Role: Uber Eats · ANZ Strategy & Planning
 - Markets: Australia, New Zealand
@@ -216,6 +273,7 @@
 
 ## C02 — Rebuilding the ANZ market-intelligence report and tracking
 - Rank: 6
+- Part of the question: Is it a real change, or just noise? (https://prakharsingh.com/work/#signal)
 - Period: 2023-08 to 2026-05
 - Role: Uber Eats · ANZ Strategy & Planning
 - Markets: Australia, New Zealand
@@ -281,6 +339,7 @@
 
 ## C28 — Consolidating regional membership priorities for annual planning
 - Rank: 9
+- Part of the question: Which loyalty ideas are worth paying for? (https://prakharsingh.com/work/#loyalty)
 - Period: 2026-06 to 2026-09
 - Role: Uber · APAC Consumer Strategy
 - Markets: Multi-market
@@ -301,6 +360,7 @@
 
 ## C30 — Modelling the economics of a tiered membership and member benefits
 - Rank: 10
+- Part of the question: Which loyalty ideas are worth paying for? (https://prakharsingh.com/work/#loyalty)
 - Period: 2026-06 to 2026-10
 - Role: Uber · APAC Consumer Strategy
 - Markets: Multi-market
@@ -392,6 +452,7 @@
 
 ## C22 — Bringing AI into market-intelligence reporting
 - Rank: 14
+- Part of the question: Can you trust work that AI helped make? (https://prakharsingh.com/work/#trust)
 - Period: 2024-10 to 2026-05
 - Role: Uber Eats · ANZ Strategy & Planning
 - Markets: Australia, New Zealand
@@ -437,6 +498,7 @@
 
 ## C83 — An executive-ready analysis playbook and AI deck-quality guide
 - Rank: 16
+- Part of the question: Can you trust work that AI helped make? (https://prakharsingh.com/work/#trust)
 - Period: 2026-10 to 2026-11
 - Role: Uber · APAC Consumer Strategy
 - Markets: Multi-market
@@ -458,6 +520,7 @@
 
 ## C24 — Writing the business-trends story for the ANZ leadership planning offsite
 - Rank: 17
+- Part of the question: Is it a real change, or just noise? (https://prakharsingh.com/work/#signal)
 - Period: 2024-09 to 2026-05
 - Role: Uber Eats · ANZ Strategy & Planning
 - Markets: Australia, New Zealand
@@ -480,6 +543,7 @@
 
 ## C01 — Running the consumer satisfaction program and rationalising research vendors
 - Rank: 18
+- Part of the question: Is it a real change, or just noise? (https://prakharsingh.com/work/#signal)
 - Period: 2023-08 to 2025-05
 - Role: Uber Eats · ANZ Strategy & Planning
 - Markets: Australia, New Zealand
@@ -502,6 +566,7 @@
 
 ## C59 — Data-driven marketing strategy to attract Indian travellers to Japan
 - Rank: 19
+- Part of the question: What do customers really want? (https://prakharsingh.com/work/#customers)
 - Period: 2019 to 2020
 - Role: NRI India · Consulting
 - Markets: India, Japan
@@ -522,6 +587,7 @@
 
 ## C55 — Expansion and digital plan for a US utility-scale energy storage company
 - Rank: 20
+- Part of the question: Where should the money go first? (https://prakharsingh.com/work/#invest)
 - Period: 2022
 - Role: NRI India · Consulting
 - Markets: United States, India
@@ -588,6 +654,7 @@
 
 ## C39 — Coordinating which APAC markets join global membership features and tests
 - Rank: 23
+- Part of the question: Which loyalty ideas are worth paying for? (https://prakharsingh.com/work/#loyalty)
 - Period: 2026-06 to 2026-10
 - Role: Uber · APAC Consumer Strategy
 - Markets: Multi-market
@@ -610,6 +677,7 @@
 
 ## C36 — Bringing a global member-retention test to APAC markets
 - Rank: 24
+- Part of the question: Which loyalty ideas are worth paying for? (https://prakharsingh.com/work/#loyalty)
 - Period: 2026-06 to 2026-09
 - Role: Uber · APAC Consumer Strategy
 - Markets: Japan, Taiwan, Sri Lanka
@@ -630,6 +698,7 @@
 
 ## C34 — Reviewing membership sign-up offers: trial length and annual plans
 - Rank: 25
+- Part of the question: Which loyalty ideas are worth paying for? (https://prakharsingh.com/work/#loyalty)
 - Period: 2026-06 to 2026-09
 - Role: Uber · APAC Consumer Strategy
 - Markets: Multi-market
@@ -673,6 +742,7 @@
 
 ## C21 — Prioritising work for an offshore analytics team
 - Rank: 27
+- Part of the question: Is it a real change, or just noise? (https://prakharsingh.com/work/#signal)
 - Period: 2024-08 to 2026-05
 - Role: Uber Eats · ANZ Strategy & Planning
 - Markets: Australia, New Zealand
@@ -695,6 +765,7 @@
 
 ## C26 — Case study of a competitor's market entry
 - Rank: 28
+- Part of the question: Is it a real change, or just noise? (https://prakharsingh.com/work/#signal)
 - Period: 2025-05 to 2026-05
 - Role: Uber Eats · ANZ Strategy & Planning
 - Markets: Australia, New Zealand
@@ -715,6 +786,7 @@
 
 ## C64 — Screening equity investments in beverages
 - Rank: 29
+- Part of the question: Where should the money go first? (https://prakharsingh.com/work/#invest)
 - Period: 2018 to 2023
 - Role: NRI India · Consulting
 - Markets: India, Japan
@@ -737,6 +809,7 @@
 
 ## C63 — Integration planning after an FMCG acquisition
 - Rank: 30
+- Part of the question: How do separate teams start working as one? (https://prakharsingh.com/work/#together)
 - Period: 2018 to 2023
 - Role: NRI India · Consulting
 - Markets: India
@@ -756,6 +829,7 @@
 
 ## C11 — Benchmarking against public company results
 - Rank: 31
+- Part of the question: Is it a real change, or just noise? (https://prakharsingh.com/work/#signal)
 - Period: 2023-10 to 2026-05
 - Role: Uber Eats · ANZ Strategy & Planning
 - Markets: Australia, New Zealand
@@ -776,6 +850,7 @@
 
 ## C61 — Digitising freight management for a global manufacturer
 - Rank: 32
+- Part of the question: How do separate teams start working as one? (https://prakharsingh.com/work/#together)
 - Period: 2022 to 2023
 - Role: NRI India · Consulting
 - Markets: Multi-market
@@ -795,6 +870,7 @@
 
 ## C66 — Go-to-market strategy for a data-centre solution
 - Rank: 33
+- Part of the question: How do separate teams start working as one? (https://prakharsingh.com/work/#together)
 - Period: 2022 to 2023
 - Role: NRI India · Consulting
 - Markets: India
@@ -815,6 +891,7 @@
 
 ## C49 — Comparing competitor research across APAC markets
 - Rank: 34
+- Part of the question: Is it a real change, or just noise? (https://prakharsingh.com/work/#signal)
 - Period: 2026-07 to 2026-09
 - Role: Uber · APAC Consumer Strategy
 - Markets: Multi-market
@@ -836,6 +913,7 @@
 
 ## C12 — Measuring consumer affordability
 - Rank: 35
+- Part of the question: Is it a real change, or just noise? (https://prakharsingh.com/work/#signal)
 - Period: 2023-11 to 2026-04
 - Role: Uber Eats · ANZ Strategy & Planning
 - Markets: Australia, New Zealand
@@ -896,6 +974,7 @@
 
 ## C07 — Analysing membership coverage across ANZ
 - Rank: 38
+- Part of the question: Which loyalty ideas are worth paying for? (https://prakharsingh.com/work/#loyalty)
 - Period: 2023-09 to 2026-05
 - Role: Uber Eats · ANZ Strategy & Planning
 - Markets: Australia, New Zealand
@@ -916,6 +995,7 @@
 
 ## C53 — Designing a business model for a connected-car service
 - Rank: 39
+- Part of the question: What do customers really want? (https://prakharsingh.com/work/#customers)
 - Period: 2019 to 2021
 - Role: NRI India · Automotive Industry Consulting
 - Markets: India
@@ -937,6 +1017,7 @@
 
 ## C62 — Screening renewable-energy investment opportunities
 - Rank: 40
+- Part of the question: Where should the money go first? (https://prakharsingh.com/work/#invest)
 - Period: 2022
 - Role: NRI India · Consulting
 - Markets: India, Asia-Pacific
@@ -957,6 +1038,7 @@
 
 ## C72 — Business plan for a two-wheeler finance arm
 - Rank: 41
+- Part of the question: Where should the money go first? (https://prakharsingh.com/work/#invest)
 - Period: 2021 to 2022
 - Role: NRI India · Consulting
 - Markets: India
@@ -976,6 +1058,7 @@
 
 ## C77 — Cost-reduction programme for an automotive business
 - Rank: 42
+- Part of the question: How do separate teams start working as one? (https://prakharsingh.com/work/#together)
 - Period: 2018 to 2023
 - Role: NRI India · Consulting
 - Markets: India
@@ -996,6 +1079,7 @@
 
 ## C78 — Vehicle demand forecasting and supply-chain planning
 - Rank: 43
+- Part of the question: How do separate teams start working as one? (https://prakharsingh.com/work/#together)
 - Period: 2018 to 2023
 - Role: NRI India · Consulting
 - Markets: India
@@ -1017,6 +1101,7 @@
 
 ## C57 — Research on electric vehicle policy and industry in India
 - Rank: 44
+- Part of the question: Where should the money go first? (https://prakharsingh.com/work/#invest)
 - Period: 2018 to 2022
 - Role: NRI India · Automotive Industry Consulting
 - Markets: India
@@ -1037,6 +1122,7 @@
 
 ## C65 — Strategy for a blockchain-based mobility platform
 - Rank: 45
+- Part of the question: Where should the money go first? (https://prakharsingh.com/work/#invest)
 - Period: 2020 to 2021
 - Role: NRI India · Consulting
 - Markets: Europe
@@ -1056,6 +1142,7 @@
 
 ## C60 — India–Japan trade and industry competitiveness analysis
 - Rank: 46
+- Part of the question: Where should the money go first? (https://prakharsingh.com/work/#invest)
 - Period: 2020 to 2021
 - Role: NRI India · Consulting
 - Markets: India, Japan
@@ -1076,6 +1163,7 @@
 
 ## C10 — Making business-review reporting repeatable
 - Rank: 47
+- Part of the question: Is it a real change, or just noise? (https://prakharsingh.com/work/#signal)
 - Period: 2023-09 to 2026-05
 - Role: Uber Eats · ANZ Strategy & Planning
 - Markets: Australia, New Zealand
@@ -1138,6 +1226,7 @@
 
 ## C43 — Handing over my ANZ strategy and planning role
 - Rank: 50
+- Part of the question: Is it a real change, or just noise? (https://prakharsingh.com/work/#signal)
 - Period: 2026-02 to 2026-05
 - Role: Uber Eats · ANZ Strategy & Planning
 - Markets: Australia, New Zealand
@@ -1160,6 +1249,7 @@
 
 ## C76 — Choosing which Southeast Asian markets to enter for cosmetics
 - Rank: 51
+- Part of the question: Where should the money go first? (https://prakharsingh.com/work/#invest)
 - Period: 2018 to 2023
 - Role: NRI India · Consulting
 - Markets: Southeast Asia
@@ -1180,6 +1270,7 @@
 
 ## C79 — Reusing and recycling EV batteries
 - Rank: 52
+- Part of the question: Where should the money go first? (https://prakharsingh.com/work/#invest)
 - Period: 2018 to 2020
 - Role: NRI India · Consulting
 - Markets: India
@@ -1200,6 +1291,7 @@
 
 ## C69 — Screening next-generation battery technologies
 - Rank: 53
+- Part of the question: Where should the money go first? (https://prakharsingh.com/work/#invest)
 - Period: 2022
 - Role: NRI India · Consulting
 - Markets: Japan, India
@@ -1220,6 +1312,7 @@
 
 ## C67 — Reorganising teams to deliver a data-centre offer
 - Rank: 54
+- Part of the question: How do separate teams start working as one? (https://prakharsingh.com/work/#together)
 - Period: 2022 to 2023
 - Role: NRI India · Consulting
 - Markets: India
@@ -1240,6 +1333,7 @@
 
 ## C58 — Car buyer segments and pricing research
 - Rank: 55
+- Part of the question: What do customers really want? (https://prakharsingh.com/work/#customers)
 - Period: 2018 to 2022
 - Role: NRI India · Automotive Industry Consulting
 - Markets: India
@@ -1260,6 +1354,7 @@
 
 ## C74 — Choosing sales channels for a sunscreen launch in India
 - Rank: 56
+- Part of the question: What do customers really want? (https://prakharsingh.com/work/#customers)
 - Period: 2018 to 2023
 - Role: NRI India · Consulting
 - Markets: India
@@ -1280,6 +1375,7 @@
 
 ## C75 — Repositioning a skincare brand in the US
 - Rank: 57
+- Part of the question: What do customers really want? (https://prakharsingh.com/work/#customers)
 - Period: 2021
 - Role: NRI India · Consulting
 - Markets: United States, Japan
@@ -1300,6 +1396,7 @@
 
 ## C54 — Pilot to improve customer experience at car dealerships
 - Rank: 58
+- Part of the question: What do customers really want? (https://prakharsingh.com/work/#customers)
 - Period: 2018 to 2022
 - Role: NRI India · Automotive Industry Consulting
 - Markets: India
@@ -1321,6 +1418,7 @@
 
 ## C70 — Co-branding strategy to reach millennials for a legacy car brand
 - Rank: 59
+- Part of the question: What do customers really want? (https://prakharsingh.com/work/#customers)
 - Period: 2018 to 2023
 - Role: NRI India · Consulting
 - Markets: India
@@ -1361,6 +1459,7 @@
 
 ## C13 — Comparing menu and in-store prices
 - Rank: 61
+- Part of the question: Is it a real change, or just noise? (https://prakharsingh.com/work/#signal)
 - Period: 2023-12 to 2025-03
 - Role: Uber Eats · ANZ Strategy & Planning
 - Markets: Australia, New Zealand
@@ -1402,6 +1501,7 @@
 
 ## C52 — Field research on how drivers use connected-car services
 - Rank: 63
+- Part of the question: What do customers really want? (https://prakharsingh.com/work/#customers)
 - Period: 2019
 - Role: NRI India · Automotive Industry Consulting
 - Markets: India
@@ -1422,6 +1522,7 @@
 
 ## C56 — Mapping research partnerships between India and Japan
 - Rank: 64
+- Part of the question: Where should the money go first? (https://prakharsingh.com/work/#invest)
 - Period: 2021 to 2022
 - Role: NRI India · Consulting
 - Markets: India, Japan
@@ -1442,6 +1543,7 @@
 
 ## C73 — Benchmarking battery suppliers
 - Rank: 65
+- Part of the question: Where should the money go first? (https://prakharsingh.com/work/#invest)
 - Period: 2020
 - Role: NRI India · Consulting
 - Markets: India
@@ -1462,6 +1564,7 @@
 
 ## C71 — Sales and service playbook for a luxury car brand
 - Rank: 66
+- Part of the question: What do customers really want? (https://prakharsingh.com/work/#customers)
 - Period: 2018 to 2023
 - Role: NRI India · Consulting
 - Markets: India

@@ -50,6 +50,10 @@ LIMITS = {
     "hook": 20,      # a Work story's opening line
     "question": 15,  # the question under it
     "strength": 3,   # the strength a story step shows
+    "ask": 10,       # one of the other questions on Work
+    "answer": 32,    # the answer under it
+    "label": 5,      # the label of an example in it
+    "example": 25,   # the example
 }
 
 problems = []
@@ -256,6 +260,8 @@ def check_card_lengths():
     rules = {
         "_data/home.yml": [(r"\.hero_role$", "title"), (r"\.(building|about)_title$", "title"), (r"\.building\[\d+\]\.title$", "title"),
                            (r"\.about_chapters\[\d+\]\.(title|line)$", "line")],
+        "_data/work_more.yml": [(r"\.question$", "ask"), (r"\.answer$", "answer"), (r"\.stat$", "figure"), (r"\.stat_label$", "ask"),
+                                (r"\.strength$", "strength"), (r"\.label$", "label"), (r"\.work\[\d+\]\.text$", "example")],
         "_data/work_featured.yml": [(r"^\[\d+\]\.title$", "title"), (r"^\[\d+\]\.(line|also)$", "line"), (r"^\[\d+\]\.proof\[\d+\]\.text$", "line"), (r"^\[\d+\]\.proof\[\d+\]\.figure$", "figure"),
                                      (r"^\[\d+\]\.hook$", "hook"), (r"^\[\d+\]\.question$", "question"), (r"\.strength$", "strength")],
         "_data/ai_experiments.yml": [(r"\.tagline$", "line")],
@@ -291,6 +297,20 @@ def check_card_lengths():
             report("_data/work_featured.yml", 0, f"{s.get('title')!r}: a story has 3 `proof` results")
     if len(yaml.safe_load(open(os.path.join(ROOT, "_data/work_featured.yml")))) > 5:
         report("_data/work_featured.yml", 0, "more than five stories: the home page has five hills")
+    # The other questions on Work: a few, each with one result and three or four examples.
+    more = yaml.safe_load(open(os.path.join(ROOT, "_data/work_more.yml")))
+    if len(more) > 6:
+        report("_data/work_more.yml", 0, "more than six questions: join two, or leave a project to llms.txt")
+    for x in more:
+        for k in ("key", "meta", "question", "answer", "stat", "stat_label", "strength", "work", "projects"):
+            if not x.get(k):
+                report("_data/work_more.yml", 0, f"{x.get('question')!r}: question has no `{k}`")
+        if not str(x.get("question", "")).endswith("?"):
+            report("_data/work_more.yml", 0, f"{x.get('question')!r}: a question ends with '?'")
+        if not re.fullmatch(r"[^·]+, [^·]+ · \d{4}(–\d{2})?", str(x.get("meta", ""))):
+            report("_data/work_more.yml", 0, f"{x.get('question')!r}: `meta` is \"Company, place · years\", not {x.get('meta')!r}")
+        if len(x.get("work") or []) not in (3, 4):
+            report("_data/work_more.yml", 0, f"{x.get('question')!r}: a question has three or four examples")
     # Things I'm building is grouped by kind: every experiment names a section in ai_groups.yml.
     groups = {g["key"] for g in yaml.safe_load(open(os.path.join(ROOT, "_data/ai_groups.yml")))}
     for x in yaml.safe_load(open(os.path.join(ROOT, "_data/ai_experiments.yml"))):

@@ -187,12 +187,27 @@ def render_stories():
     return out
 
 
+def render_questions():
+    """The Work page's other questions, with the projects behind each."""
+    out = ["## Other questions I've worked on",
+           "> The rest of the work, grouped by the question it answers. The cards behind each are in full below."]
+    for x in questions():
+        out += [f"### {x['question']}",
+                f"- {x['meta']} · Skill: {x['strength']} · Cards: {', '.join(x['projects'])}",
+                f"- In short: {x['answer']}",
+                f"- Result: {x['stat']} {x['stat_label']}"]
+        out += [f"- {w['label']}: {w['text']}" for w in x["work"]]
+        out.append(f"- Page: https://prakharsingh.com/work/#{x['key']}")
+    out.append("")
+    return out
+
+
 def render_llms(data):
     p = data.get("profile", {})
     out = [f"# {data['title']}", ""]
     for line in [data.get("note"), data.get("usage_policy"), data.get("ordering"),
                  "Structured version: https://prakharsingh.com/work/cards.json",
-                 "Browse and filter: https://prakharsingh.com/work/portfolio/"]:
+                 "The short version, for people: https://prakharsingh.com/work/"]:
         if line:
             out.append(f"> {line}")
     out.append("")
@@ -223,13 +238,18 @@ def render_llms(data):
             out.append("")
     out += render_side_projects()
     out += render_stories()
+    out += render_questions()
     story_of = {cid: s for s in stories() for cid in s["cases"]}
+    question_of = {cid: x for x in questions() for cid in x["projects"]}
     for c in sorted(data["cards"], key=lambda c: c["rank"]):
         out += [f"## {c['id']} — {c['title']}",
                 f"- Rank: {c['rank']}"]
         if c["id"] in story_of:
             s = story_of[c["id"]]
             out.append(f"- Part of the story: {s['title']} (https://prakharsingh.com{story_url(s)}#{c['id'].lower()})")
+        if c["id"] in question_of:
+            x = question_of[c["id"]]
+            out.append(f"- Part of the question: {x['question']} (https://prakharsingh.com/work/#{x['key']})")
         out += [
                 f"- Period: {c['period']}",
                 f"- Role: {c['role']}",
@@ -256,7 +276,7 @@ def render_llms(data):
 CASES_DIR = os.path.join(ROOT, "work", "cases")
 
 # Until Dec 2026 each of these cards had its own page, /work/cases/<id>/. Those addresses now forward to
-# the story that holds the card, or to the card in All projects. Keep the list: the old links are out in the world.
+# the story or the question that holds the card. Keep the list: the old links are out in the world.
 OLD_CASE_PAGES = ["C02", "C20", "C23", "C28", "C33", "C45", "C80", "C83"]
 
 
@@ -264,6 +284,12 @@ def stories():
     """The Work page's stories (_data/work_featured.yml), in rank order."""
     import yaml
     return yaml.safe_load(open(os.path.join(ROOT, "_data", "work_featured.yml"), encoding="utf-8"))
+
+
+def questions():
+    """What the stories don't cover, as a few questions (_data/work_more.yml), in page order."""
+    import yaml
+    return yaml.safe_load(open(os.path.join(ROOT, "_data", "work_more.yml"), encoding="utf-8"))
 
 
 def story_skills(s):
@@ -281,7 +307,7 @@ def story_url(s):
 
 
 def check_stories(data):
-    """Each story points at real cards, no card sits in two stories, and old pages have somewhere to go."""
+    """Each story and question points at real cards, no card sits in two of them, and old pages have somewhere to go."""
     ids = {c["id"] for c in data["cards"]}
     errs, seen = [], {}
     for s in stories():
@@ -296,6 +322,19 @@ def check_stories(data):
         for t in load_blocklist() or []:
             if re.search(r"(?<![\w-])" + re.escape(t) + r"(?![\w-])", text, re.IGNORECASE):
                 errs.append(f"story {s['slug']}: private term: '{t}'")
+    for x in questions():
+        for cid in x["projects"]:
+            if cid not in ids:
+                errs.append(f"question {x['key']}: no card {cid} in cards.json")
+            if cid in seen:
+                errs.append(f"question {x['key']}: {cid} is already in {seen[cid]}")
+            seen[cid] = x["key"]
+        text = json.dumps(x, ensure_ascii=False)
+        errs += [f"question {x['key']}: {why}: '{hit}'" for why, hit in magnitudes(text)]
+        for t in load_blocklist() or []:
+            if re.search(r"(?<![\w-])" + re.escape(t) + r"(?![\w-])", text, re.IGNORECASE):
+                errs.append(f"question {x['key']}: private term: '{t}'")
+    errs += [f"{cid}: is in neither a story nor a question, so it has nowhere to forward to" for cid in OLD_CASE_PAGES if cid not in seen]
     errs += [f"{cid}: had its own page, so it must stay in cards.json" for cid in OLD_CASE_PAGES if cid not in ids]
     return errs
 
@@ -363,9 +402,10 @@ def write_cases(data):
         pages[s["slug"] + ".md"] = "\n".join(withheld(l) for l in fm)
     for cid in OLD_CASE_PAGES:
         s = next((s for s in items if cid in s["cases"]), None)
+        x = next((x for x in questions() if cid in x["projects"]), None)
         pages[cid.lower() + ".md"] = "\n".join([
-            "---", "layout: forward", f"title: {q(s['title'] if s else cards[cid]['title'])}", f"permalink: /work/cases/{cid.lower()}/",
-            f"to: {story_url(s) if s else '/work/portfolio/'}", f"anchor: {cid.lower()}", "sitemap: false", "---", "", note, ""])
+            "---", "layout: forward", f"title: {q(s['title'] if s else x['question'])}", f"permalink: /work/cases/{cid.lower()}/",
+            f"to: {story_url(s) if s else '/work/'}", f"anchor: {cid.lower() if s else x['key']}", "sitemap: false", "---", "", note, ""])
     for name, text in pages.items():
         open(os.path.join(CASES_DIR, name), "w", encoding="utf-8").write(text)
     for fn in os.listdir(CASES_DIR):

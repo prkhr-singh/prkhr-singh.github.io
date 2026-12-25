@@ -50,14 +50,14 @@ Local preview (optional):
   - `digital_self_bio.md`: Long include used by `ai/the-digital-self.md`.
 - `assets/`
   - `css/site.css`: Design tokens (light + dark colours, fonts), base typography, layout, header/footer, shared components (`.card`, `.button`, `.eyebrow`, `.grid`, `.entry-list`, `.chip`, `.folds`/`.fold` expandable rows, `.story-art` poster band, About `.chapters`/`.path`). The type scale (`--fs-*`) and radii live in `:root`.
-  - `css/overrides.css`: Page-specific components (AI experiment pages, portfolio explorer, travel atlas, hikes). Uses the tokens from site.css; don't hard-code colours, or dark mode breaks.
+  - `css/overrides.css`: Page-specific components (AI experiment pages, Work, travel atlas, hikes). Uses the tokens from site.css; don't hard-code colours, or dark mode breaks.
   - `js/site.js`: Theme toggle, the header that hides and returns, `.reveal` fade-ins, AI page filter chips.
   - `og/*.jpg`: Link preview images (1200×630), one per section and story page, set with `image:` in each page's front matter (default `og/home.jpg` in `_config.yml`). Drawn from the live posters by `_tools/og/og.js` (build, serve `_site`, then `node _tools/og/og.js http://localhost:4000 assets/og`); add a `CARDS` entry for a new page (Work stories are picked up from `work/cases/` automatically; rerun `bin/build-portfolio.py` after so the pages point at them). `og.png` is a copy of `og/home.jpg` for old links.
   - `cv/Prakhar Singh - Redacted CV for Website - Nov 2026.pdf`: CV file linked from Work page.
 - Pages
   - `index.html`: Home, `layout: home` (one landscape, see Home below). It is HTML, not Markdown, so indented markup is safe.
   - `about.md`: About page: four chapters (poster, years and first-person title from `_data/home.yml` `about_chapters`), each a list of one-line milestones that open (`<details>`) to the full story.
-  - `work.md`: Work page: career strip, five story cards in rank order (from `_data/work_featured.yml`), All projects + CV cards.
+  - `work.md`: Work page: career strip, five story cards in rank order (from `_data/work_featured.yml`), then six other questions (from `_data/work_more.yml`) as rows that open.
   - `personal.md`: Personal pursuits hub: a photo-led Travel card plus poster cards. Writing is hidden until there are at least two posts:
     - Writing → `/writing/`
     - Travel & photography → `/personal/travel-photography/` (dotted world map in `_includes/travel-dotmap.html`: land dots from `_includes/travel-dotmap-land.svg`, generated once by `_tools/travel_dotmap.py`; visited countries and place dots come from the data files in Liquid, so nothing to regenerate. The place list sits behind "View all destinations". Map + list built from `_data/travel_places.json`, one place per line; countries in `_data/travel_countries.yml`. To refresh, run `_tools/places-diff.js` on photos.google.com/places: it returns only labels added or removed since the live list. Add each as one JSON line; counts, filter, lists and the text download update automatically)
@@ -149,7 +149,7 @@ Local preview (optional):
 - `python3 _tools/style_lint.py` (style guide), and `python3 bin/build-portfolio.py` if `work/cards.json` changed.
 
 ## Work portfolio cards
-- Source of truth: `work/cards.json` (top-level `profile` plus `cards`). The explorer page `work/portfolio.md` renders it client-side; `llms.txt` is generated from it.
+- Source of truth: `work/cards.json` (top-level `profile` plus `cards`). It is the full record for AI agents, and `llms.txt` is generated from it. People see five stories (`_data/work_featured.yml`) and six questions (`_data/work_more.yml`) on `/work/`. `work/portfolio.md`, which listed all 67 until Dec 2026, now forwards there.
 - After any card edit, run `python3 bin/build-portfolio.py`. It validates the schema, runs the confidentiality checks and regenerates `llms.txt`; fix every error before committing. `--figures` lists every number for review.
 - The same script writes one page per story (`work/cases/<slug>.md`, layout `_layouts/case.html`, URL `/work/cases/<slug>/`): the story from `_data/work_featured.yml`, then each of its cards in full from cards.json as rows that open (`#c20` opens one). "Read the story" on Work and home opens these. The eight cards that had their own page until Dec 2026 (`OLD_CASE_PAGES` in the script) keep a small forwarding page (`_layouts/forward.html`). Don't edit the generated files; edit the data and rerun.
 - Confidentiality: the site is public. No absolute financials, Uber counts, share levels, plan targets, experiment or membership metrics, names, vendor or partner names, internal codenames, or unlaunched plans. Write a withheld figure as `<redacted>`. The private term blocklist lives outside this repo at `~/.config/prakhar-portfolio/blocklist.txt` and must never be committed here.

@@ -93,7 +93,7 @@ Padding, margin and gap in rem come from one scale: **0, .25, .5, .75, 1, 1.5, 2
 | 4 | 64 | Between sections on desktop |
 | 6 | 96 | Between groups in the landscape |
 
-- Two widths only. `text` (44rem) for reading pages, and `--page-width` (77.5rem) for everything else: landing pages (front matter `width: home`), maps, galleries, the portfolio, the header, the landscape and the ground. Left edges line up from the header to the ground.
+- Two widths only. `text` (44rem) for reading pages, and `--page-width` (77.5rem) for everything else: landing pages (front matter `width: home`), maps, galleries, the header, the landscape and the ground. Left edges line up from the header to the ground.
 - Ridges use `--ridge-h`, `--ridge-up` and `--ridge-room`, which grow together on wide screens so the hills keep their shape.
 - Space between groups is at least twice the space inside a group.
 - Corners: `var(--radius-sm)` (8px) for small things, `var(--radius)` (14px) for cards, `99px` for chips and buttons, `50%` for circles.
@@ -109,7 +109,7 @@ Every page is one of four templates.
 | Home | `/` | home | One landscape: sky, five hills, gold field, path, photo, ground (see Landscape). Five stories, five objects, four chapters. A new one replaces one, it does not add a layer |
 | Hub | About, Work, Personal, Things I'm building | home | Page head, then a grid of cards. Nothing else above the fold. Work also has its career strip, and its cards are the ranked stories below |
 | Story | Each experiment page, each Work story, Fitness, posts | text, Work stories `home` | Page head, one hero visual, then three short sections. A Work story has its own set of rows, the same on all five (see Work stories) |
-| Atlas | Travel, Hikes, Reading and listening, All projects | wide or text | Page head, one stat row, one map or list, filters above it |
+| Atlas | Travel, Hikes, Reading and listening | wide or text | Page head, one stat row, one map or list, filters above it |
 
 **Page head**, the same on every page:
 
@@ -134,6 +134,7 @@ The eyebrow is the section name (`About`, `Work`, `Personal`, `Building`). Story
 | Chips | `.chip` | Filters only. Never on top of a photo |
 | Buttons | `.button` (deep teal), `.button.secondary` (outline) | At most one primary per screen |
 | Expandable rows | `.folds` > `details.fold` with `.fold-title` and `.fold-body` | Long text lives here, not on the page |
+| Question row | `details.fold.ask-row` in `.asks` | Work only, under the stories. Question and answer on the left, one result on the right, three or four examples inside. See The other questions |
 | Story band | `<div class="story-art">` around a `card-art.html` poster | The one hero visual on a story page with no screenshot |
 | Story scene | `_includes/story-head.html` with a picture from `story_scenes.py` | Work stories only. Headline and question in the sky, the result in the sun, four steps in the ground. It replaces the page head |
 | Story rows | `.case-row` in `_layouts/case.html` | Work stories only. Heading in the first of the four columns, content in the other three. On phones the heading sits on top |
@@ -153,7 +154,7 @@ Added 22 Dec 2026. Work is told as a few stories in `_data/work_featured.yml`, o
 
 - **Rank by the impact ladder**, highest rung first: 5 moved the market (share, growth, customers), 4 moved money (funding won, spend avoided or cut), 3 changed how others work (adopted beyond my team), 2 shipped (launched, used), 1 made (a document, model or tool with no result yet). Ties go to how much I owned, then how solid the proof is.
 - **One result, one story.** Projects that share a result sit in the same story, so no number is told twice. A project belongs to one story only.
-- **One story, one thread.** A card belongs in a story only if its result needed it. Test it by taking the card away: if the ending would still have happened, the card stands on its own in All projects.
+- **One story, one thread.** A card belongs in a story only if its result needed it. Test it by taking the card away: if the ending would still have happened, the card belongs to one of the other questions.
 - **The sun takes the highest-rung public figure.** Figures about process (on time, sources traced, return visits) go under What changed. When the best result has no public figure, one or two plain words can take its place: Launched, Never needed, No incidents. Money is never an exact sum. "Millions" is as close as it gets.
 - **Say what I owned.** Every story has a "My part", shown on its card and its page, because most results are shared. When someone else made the final call, it says so.
 
@@ -176,7 +177,18 @@ Added 25 Dec 2026, when Prakhar asked for home, Work and the stories to be consi
 - **One set of words.** Result, headline, question, where and when, My part and the three results come from the same fields everywhere. What shows on home is always on the page too. The next-story card uses the headline, so the click lands on the words it promised. The short `title` is only for browser tabs, search and link previews.
 - **One order.** The result and the tension, how it went (four steps), what changed (three results), my part. The page then adds On the record, What I learned, The projects behind it and Next story, in the same rows on every story.
 - **One format for where and when** (`meta`): company, place · years. "Uber Eats, ANZ · 2024–26".
-- **One name for each thing.** The five are **stories**, the 67 are **projects**. "Case" is only in web addresses. The Work page is "Selected work", the list of 67 is "All projects".
+- **One name for each thing.** The five are **stories**, the six under them are **questions**, the 67 are **projects**. "Case" is only in web addresses. The Work page is "Selected work".
+
+### The other questions
+
+Added 25 Dec 2026, when Prakhar said 67 projects are too many for a person to read. The page that listed them all is gone. What the stories don't cover is told as a few questions in `_data/work_more.yml`, under the stories on Work.
+
+- **Six at most.** To add one, join two or drop one. Three are from Uber and three from NRI.
+- **A question a reader would ask**, in ten words, then the problem and what I did about it in 32. It passes the same test as a story: every example has to answer the question above it.
+- **One result each**, the best one cards.json already makes public, in the same form as a story's (`stat`, `stat_label`). Words are fine.
+- **On phones a closed row is only the question and its result.** The answer shows when it opens.
+- **Three or four examples inside**, 25 words each. Say "I helped" where the card says I contributed.
+- **A project sits in one place only**: a story, a question, or neither. One in neither is too small for a reader. Every project stays in full in `work/cards.json` and `llms.txt`, for AI agents.
 
 ## Illustrations: layered poster
 
