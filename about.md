@@ -3,6 +3,7 @@ layout: default
 title: About
 permalink: /about/
 width: home
+body_class: land-page path-page
 image: /assets/og/about.jpg
 description: "A railway childhood, IIT Bombay, a detour for impact, then consulting and Melbourne. Prakhar Singh's path in four chapters."
 ---
@@ -16,15 +17,19 @@ description: "A railway childhood, IIT Bombay, a detour for impact, then consult
   <span class="eyebrow">About</span>
   <h1>The path <span class="soft">so far</span></h1>
   <p class="lede">A railway childhood, IIT Bombay, a detour for impact, then consulting and Melbourne.</p>
-  {% include horizon.html sec="about" %}
+  {% include horizon.html sec="path" %}
 </header>
 
-<div class="chapters">
+<div class="field">
 {%- assign c = chapters[0] %}
-<section class="card has-art chapter reveal" aria-labelledby="chapter-1">
-  {% include card-art.html name=c.art hue="about" %}
-  <span class="eyebrow">Chapter 1 · {{ c.years }}</span>
-  <h2 id="chapter-1">{{ c.title }}</h2>
+<section class="plot" aria-labelledby="chapter-1">
+  <svg class="plot-trail" viewBox="0 0 40 100" preserveAspectRatio="none" aria-hidden="true"><path d="M20 0C32 22 32 34 20 50S8 78 20 100"/></svg>
+  <div class="plot-art">{% include card-art.html name=c.art hue="about" %}</div>
+  <div class="plot-lead">
+    <span class="plot-years">{{ c.years }}</span>
+    <h2 id="chapter-1">{{ c.title }}</h2>
+    <p>{{ c.line | replace: "–", "&#8288;–&#8288;" }}</p>
+  </div>
   <ol class="path">
   <li><details>
     <summary><span class="path-year">1990s</span><span class="path-title">Born in Madhya Pradesh</span><span class="path-toggle" aria-hidden="true"></span></summary>
@@ -58,10 +63,14 @@ One of the pivotal decisions for me was to enrol myself in IIT-JEE coaching in K
   </ol>
 </section>
 {%- assign c = chapters[1] %}
-<section class="card has-art chapter reveal" aria-labelledby="chapter-2">
-  {% include card-art.html name=c.art hue="about" %}
-  <span class="eyebrow">Chapter 2 · {{ c.years }}</span>
-  <h2 id="chapter-2">{{ c.title }}</h2>
+<section class="plot" aria-labelledby="chapter-2">
+  <svg class="plot-trail" viewBox="0 0 40 100" preserveAspectRatio="none" aria-hidden="true"><path d="M20 0C32 22 32 34 20 50S8 78 20 100"/></svg>
+  <div class="plot-art">{% include card-art.html name=c.art hue="about" %}</div>
+  <div class="plot-lead">
+    <span class="plot-years">{{ c.years }}</span>
+    <h2 id="chapter-2">{{ c.title }}</h2>
+    <p>{{ c.line | replace: "–", "&#8288;–&#8288;" }}</p>
+  </div>
   <ol class="path">
   <li><details>
     <summary><span class="path-year">2011</span><span class="path-title">IIT Bombay</span>{% include org-logo.html name="iitb" %}<span class="path-toggle" aria-hidden="true"></span></summary>
@@ -87,10 +96,14 @@ Started as a Data Analyst at Indus Insights. This one was not too bad. Loved the
   </ol>
 </section>
 {%- assign c = chapters[2] %}
-<section class="card has-art chapter reveal" aria-labelledby="chapter-3">
-  {% include card-art.html name=c.art hue="about" %}
-  <span class="eyebrow">Chapter 3 · {{ c.years }}</span>
-  <h2 id="chapter-3">{{ c.title }}</h2>
+<section class="plot" aria-labelledby="chapter-3">
+  <svg class="plot-trail" viewBox="0 0 40 100" preserveAspectRatio="none" aria-hidden="true"><path d="M20 0C32 22 32 34 20 50S8 78 20 100"/></svg>
+  <div class="plot-art">{% include card-art.html name=c.art hue="about" %}</div>
+  <div class="plot-lead">
+    <span class="plot-years">{{ c.years }}</span>
+    <h2 id="chapter-3">{{ c.title }}</h2>
+    <p>{{ c.line | replace: "–", "&#8288;–&#8288;" }}</p>
+  </div>
   <ol class="path">
   <li><details>
     <summary><span class="path-year">2016</span><span class="path-title">Building a startup with friends</span><span class="path-toggle" aria-hidden="true"></span></summary>
@@ -109,10 +122,14 @@ I became fixated on impact. I appeared for the UPSC Civil Services Examination w
   </ol>
 </section>
 {%- assign c = chapters[3] %}
-<section class="card has-art chapter reveal" aria-labelledby="chapter-4">
-  {% include card-art.html name=c.art hue="about" %}
-  <span class="eyebrow">Chapter 4 · {{ c.years }}</span>
-  <h2 id="chapter-4">{{ c.title }}</h2>
+<section class="plot" aria-labelledby="chapter-4">
+  <svg class="plot-trail" viewBox="0 0 40 100" preserveAspectRatio="none" aria-hidden="true"><path d="M20 0C32 22 32 34 20 50S8 78 20 100"/></svg>
+  <div class="plot-art">{% include card-art.html name=c.art hue="about" %}</div>
+  <div class="plot-lead">
+    <span class="plot-years">{{ c.years }}</span>
+    <h2 id="chapter-4">{{ c.title }}</h2>
+    <p>{{ c.line | replace: "–", "&#8288;–&#8288;" }}</p>
+  </div>
   <ol class="path">
   <li><details>
     <summary><span class="path-year">2018</span><span class="path-title">Management consulting</span>{% include org-logo.html name="nri" label="Nomura Research Institute" %}<span class="path-toggle" aria-hidden="true"></span></summary>
@@ -137,12 +154,5 @@ Moved to Melbourne when my wife began her master’s. The shift in geography als
   </details></li>
   </ol>
 </section>
+<a class="go" href="{{ '/work/' | relative_url }}">See selected work {% include icon.html name="arrow" %}</a>
 </div>
-
-<nav class="case-next about-next" aria-label="Next">
-  <a class="card case-next-card" href="{{ '/work/' | relative_url }}">
-    <span class="eyebrow">Next</span>
-    <span class="case-next-title">Selected work, with the results</span>
-    {% include icon.html name="arrow" %}
-  </a>
-</nav>

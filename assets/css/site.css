@@ -46,7 +46,7 @@
   /* Land, from the sky down. --thing-N are the silhouettes standing on --land-N. */
   --sky: #e6eff2;
   --land-1: #cadde1; --land-2: #a9c9c8; --land-3: #83b0a8; --land-4: #3f776f; --land-5: #285c58;
-  --gold: #e9b44c; --land-6: #1d4a49; --land-7: #0f2e30;
+  --gold: #e9b44c; --sun-on-gold: #f6e3b4; --land-6: #1d4a49; --land-7: #0f2e30;
   --thing-1: #7fa5ac; --thing-2: #5f918f; --thing-3: #467f77; --thing-4: #245450; --thing-5: #143f3d;
   --on-deep: #f1f7f5; --on-deep-muted: #cfe0dc;   /* text on land-4 and deeper */
   --on-gold: #21302a;
@@ -119,7 +119,7 @@
   --map-bg: #dbe7e5;
   --sky: #101f2e;
   --land-1: #2f4c5c; --land-2: #284552; --land-3: #213c47; --land-4: #1b333c; --land-5: #162a32;
-  --gold: #735019; --land-6: #11222a; --land-7: #0a161c;
+  --gold: #735019; --sun-on-gold: #f1cf85; --land-6: #11222a; --land-7: #0a161c;
   --thing-1: #25414f; --thing-2: #172e3a; --thing-3: #132731; --thing-4: #0f2028; --thing-5: #0b181e;
   --on-gold: #fff3d6; --on-deep-muted: #b9cbc9; --sun: #f1cf85;
   --hue-about: #9cc3da;    --hue-about-bg: #182c38;
@@ -150,7 +150,7 @@
     --map-bg: #dbe7e5;
     --sky: #101f2e;
     --land-1: #2f4c5c; --land-2: #284552; --land-3: #213c47; --land-4: #1b333c; --land-5: #162a32;
-    --gold: #735019; --land-6: #11222a; --land-7: #0a161c;
+    --gold: #735019; --sun-on-gold: #f1cf85; --land-6: #11222a; --land-7: #0a161c;
     --thing-1: #25414f; --thing-2: #172e3a; --thing-3: #132731; --thing-4: #0f2028; --thing-5: #0b181e;
     --on-gold: #fff3d6; --on-deep-muted: #b9cbc9; --sun: #f1cf85;
     --hue-about: #9cc3da;    --hue-about-bg: #182c38;
@@ -557,9 +557,6 @@ html:not(.js) .filters { display: none; }
 
 .note { font-size: var(--fs-small); color: var(--muted); }
 
-/* ---------- Personal ---------- */
-.pursuits .card { min-height: 11rem; }
-
 /* ---------- Expandable rows (STYLE_GUIDE.md: long text lives here, not on the page) ----------
    <details class="fold"><summary><span class="fold-title">…</span><span class="fold-toggle"></span></summary>
    <div class="fold-body" markdown="1">…</div></details>, grouped in <div class="folds">. */
@@ -594,7 +591,7 @@ html:not(.js) .filters { display: none; }
    and again on hover or focus, then rests on the still poster. site.js adds .is-armed (hold the
    opening pose) and .is-playing, and staggers posters that come into view together. Nothing loops.
    Without JS or with reduced motion the poster stays still. --pm-d is a part's start delay. */
-.poster-motion * { transform-box: fill-box; }
+.poster-motion :is([class*="m-"], .m-smoke circle) { transform-box: fill-box; }   /* only the moving parts: on a scaled group it shifts the drawing */
 .poster-motion.is-armed :is([class*="m-"], .m-smoke circle) { animation-fill-mode: both; animation-play-state: paused; animation-delay: var(--pm-d, 0s); }
 .poster-motion.is-armed.is-playing :is([class*="m-"], .m-smoke circle) { animation-play-state: running; }
 /* Shared: the sun rises, the hills settle, birds glide, smoke and bubbles rise, paths and waves appear */
@@ -657,9 +654,6 @@ html:not(.js) .filters { display: none; }
   body { background: #fff; color: #000; }
 }
 
-@media (max-width: 600px) {
-  .pursuits .card { min-height: 0; }
-}
 
 /* ---------- Phones ---------- */
 @media (max-width: 600px) {
@@ -738,53 +732,11 @@ html:not(.js) .filters { display: none; }
   .card { --pad: 1.5rem; }
   .card-art { height: 6rem; }
 }
-@media (max-width: 600px) { .pursuits .card-art { height: 4.25rem; } }
 
-/* visual-first (Dec 2026): art-led tiles with a title only, short heads, collapsible About path */
-.vf-tiles .card { padding-bottom: 1rem; }
-.vf-tiles .card-art { height: 10.5rem; margin-bottom: 1rem; }
-.vf-tiles .card-title { margin: 0; font-size: var(--fs-lead); }
-.vf-tiles .card-title .card-arrow { margin: 0 0 0 auto; padding: 0; font-size: var(--fs-body); color: var(--faint); transition: color .3s var(--ease); }
-.vf-tiles .card:has(a.card-link:hover) .card-title .card-arrow { color: var(--accent); }
-
-/* Personal: bento with a photo-led travel card */
-.pursuits.vf-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.pursuits .vf-feature { grid-column: span 2; grid-row: span 2; }
-/* With three small cards, the last one fills the row so the bento has no gap. */
-.pursuits .vf-feature ~ .card:nth-child(4):last-child { grid-column: span 2; }
-.pursuits.vf-tiles .card-art { height: 8rem; }
-.pursuits.vf-tiles .vf-feature ~ .card:nth-child(4):last-child .card-art { height: 13rem; }
-.vf-mosaic {
-  flex: 1 1 0; min-height: 16rem; margin: 0 calc(-1 * var(--pad)) 1rem;
-  display: grid; grid-template-columns: 1.4fr 1fr; grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 3px;
-  background: var(--line); overflow: hidden;
-}
-.vf-mosaic img { width: 100%; height: 100%; min-height: 0; object-fit: cover; display: block; }
-.vf-mosaic img:first-child { grid-row: span 2; }
-@media (max-width: 900px) {
-  .pursuits.vf-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .pursuits .vf-feature { grid-row: auto; }
-  .vf-mosaic { flex: none; height: 18rem; }
-}
-@media (max-width: 600px) {
-  .vf-tiles .card-art { height: 6.5rem; }
-  .vf-tiles .card-title { font-size: var(--fs-body); }
-  .pursuits.vf-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
-  .vf-tiles .card { --pad: .9rem; padding-bottom: 1rem; }
-  .vf-tiles .card .eyebrow { font-size: var(--fs-label); }
-  .vf-tiles .card-title .tile { display: none; }
-  .pursuits.vf-tiles .card-art { height: 5rem; }
-  .pursuits.vf-tiles .vf-feature ~ .card:nth-child(4):last-child .card-art { height: 8rem; }
-  .vf-mosaic { height: 13rem; min-height: 0; }
-}
-
-/* About: four chapters (poster, first-person title, milestones). Each milestone opens to the full story. */
-.chapters { display: grid; gap: 1.5rem; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
-.chapter h2 { margin: .5rem 0 1rem; font-size: var(--fs-h2); }
-.chapter .card-art { height: auto; aspect-ratio: 300 / 118; }
+/* About: milestones, one line each. Each opens to the full story. */
 .path { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
-.path li { margin: 0; border-bottom: 1px solid var(--line); }
-.path li:last-child { border-bottom: 0; }
+.path > li { margin: 0; border-bottom: 1px solid var(--line); }
+.path > li:last-child { border-bottom: 0; }
 .path summary {
   list-style: none; cursor: pointer;
   display: grid; grid-template-columns: 3rem minmax(0, 1fr) auto; align-items: center; gap: .75rem;
@@ -799,46 +751,85 @@ html:not(.js) .filters { display: none; }
 .path-toggle::after { transform: translate(-50%, -50%) rotate(90deg); }
 .path details[open] .path-toggle::after { transform: translate(-50%, -50%) rotate(0deg); }
 .path-body { padding: 0 0 1rem calc(3rem + .75rem); color: var(--muted); font-size: var(--fs-small); }
+.path-body > * + *, .path-body p + p, .path-body li + li { margin-top: .75rem; }
 .path-body > :first-child { margin-top: 0; }
 .path-body > :last-child { margin-bottom: 0; }
-@media (max-width: 760px) {
-  .chapters { grid-template-columns: 1fr; }
-  .path-body { padding-left: 0; }
-}
+@media (max-width: 760px) { .path-body { padding-left: 0; } }
 
-/* ---------- Things I'm building: the gold field from home, told in full ----------
-   The near hill of the page head is the field itself. Each .plot is one kind of work: the object
-   home shows stands on the line, the smaller projects of that kind stand beside it. */
-.gold-page { --bg: var(--gold); }
-.gold-page .foot-far { fill: var(--land-4); }
+/* ---------- The land pages: Things I'm building, About and Personal tell home's layer in full ----------
+   The near hill of the page head is the layer itself (--lay), and it runs down to the ground. A .plot is
+   one row: an illustration standing on the land, what it stands for, and the smaller things beside it. */
+.gold-page { --lay: var(--gold); --ink: var(--on-gold); --ink-2: var(--on-gold); --mark: var(--on-gold); --rule: color-mix(in srgb, var(--on-gold) 35%, var(--lay)); }
+.path-page { --lay: var(--land-6); --ink: var(--on-deep); --ink-2: var(--on-deep-muted); --mark: var(--on-deep-muted); --rule: color-mix(in srgb, var(--on-deep) 22%, var(--lay)); }
+.life-page { --lay: var(--land-7); --ink: var(--on-deep); --ink-2: var(--on-deep-muted); --mark: var(--on-deep-muted); --rule: color-mix(in srgb, var(--on-deep) 22%, var(--lay)); }
+.land-page { --bg: var(--lay); }
+.land-page .page-head { margin-bottom: 0; }
+.land-page .horizon-near + .ridge-lines { color: var(--ink); }
+.gold-page .foot-far, .gold-page .foothills .land-things { fill: var(--land-4); }
 .gold-page .foot-mid { fill: var(--land-5); }
-.gold-page .foothills .land-things { fill: var(--land-4); }
-.gold-page .page-head { margin-bottom: 0; }
-.field { position: relative; padding-bottom: 2rem; color: var(--on-gold); }
+.path-page .foot-far, .path-page .foothills .land-things { fill: var(--land-5); }
+.path-page .foot-mid { fill: var(--land-5); }
+.life-page .foothills { display: none; }
+.field { position: relative; padding-bottom: 2rem; color: var(--ink); }
+.field :focus-visible { outline-color: var(--ink); }
 .field :is(h2, h3, p) { margin: 0; color: inherit; }
 .field a { color: inherit; text-decoration: none; }
-.field a:hover h3, .field h3 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
-.plot { display: grid; grid-template-columns: 11rem minmax(0, 1.15fr) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 1rem 3rem; padding: 1.5rem 0 0; border-bottom: 3px solid var(--on-gold); }
-.plot h2 { grid-column: 1 / -1; font-family: var(--sans); font-size: var(--fs-body); letter-spacing: 0; line-height: 1.2; }
-.plot-art { align-self: end; }
-.land-object { display: block; width: 100%; max-width: 11rem; fill: var(--on-gold); }   /* home too */
-.land-object .cut { fill: var(--gold); }
+.field a:hover h3, .field :is(h2, h3) a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
+.plot { display: grid; grid-template-columns: 23rem minmax(0, 1.1fr) minmax(0, 1fr); gap: 1rem 3rem; align-items: start; padding: 2rem 0; border-bottom: 1px solid var(--rule); }
+.plot:last-of-type { border-bottom: 0; }
+.plot-kind { grid-column: 1 / -1; font-family: var(--sans); font-size: var(--fs-body); letter-spacing: 0; line-height: 1.2; }
+/* The illustrations have no frame here: the scene is drawn in the layer's own colours, its hills fade
+   into the page (#land-fade in art-defs.html) and the subject stands on the land. --hue-* keep a little
+   of each pigment, so the greens and the apricot sun still show on the dark land. */
+.land-page { --hue-mist: var(--pig-mist); --hue-sage: var(--pig-sage); --hue-moss: var(--pig-moss); --art-paper: var(--lay); --art-ink: var(--mark); --topo-line: color-mix(in srgb, var(--lay) 70%, transparent); }
+.land-page :is(.card-art, .art-defs) { --pig-mist: color-mix(in srgb, var(--hue-mist) 16%, var(--lay)); --pig-lilac: var(--pig-mist); --pig-sage: color-mix(in srgb, var(--hue-sage) 28%, var(--lay)); --pig-slate: color-mix(in srgb, var(--hue-sage) 38%, var(--lay)); --pig-plum: var(--pig-slate); --pig-moss: color-mix(in srgb, var(--hue-moss) 45%, var(--lay)); --pig-ochre: var(--sun); }
+.gold-page :is(.card-art, .art-defs) { --pig-mist: color-mix(in srgb, var(--on-gold) 9%, var(--lay)); --pig-sage: color-mix(in srgb, var(--on-gold) 17%, var(--lay)); --pig-slate: color-mix(in srgb, var(--on-gold) 26%, var(--lay)); --pig-ochre: var(--sun-on-gold); }
+.field .card-art { height: auto; aspect-ratio: 300 / 118; margin: 0; background: none; }
+.field .card-art svg > :is(.m-far, .m-near, [d^="M0 "], [d^="M150 100 Q200"], rect[x="0"][width="300"]) { mask: url(#land-fade); }
+.field .card-art svg > rect[height="118"] { display: none; }   /* the wall behind the sofa */
+.plot-art { margin-left: -1.5rem; }   /* the faded edge runs into the margin, so the subject lines up with the words */
 .object-name { display: block; font-size: var(--fs-small); font-weight: 600; }
-.plot-lead { padding-bottom: 1.5rem; }
-.plot-lead h3 { margin-top: .25rem; font-size: var(--fs-h2); line-height: 1.16; }
-.plot-lead p { margin-top: .75rem; }
-.plot-more { display: grid; gap: 1rem; align-content: start; margin: 0; padding: 0 0 1.5rem; list-style: none; }
+.plot-lead :is(h2, h3) { margin-top: .25rem; font-size: var(--fs-h2); line-height: 1.16; }
+.plot-lead p { margin-top: .75rem; color: var(--ink-2); }
+.plot-more { display: grid; gap: 1rem; align-content: start; margin: 0; padding: 0; list-style: none; }
 .plot-more li { margin: 0; }
-.plot-more a { display: grid; grid-template-columns: 4rem minmax(0, 1fr); column-gap: 1.5rem; align-items: center; }
-.plot-more .land-object { grid-row: span 2; }
+.plot-more a { display: grid; grid-template-columns: 8rem minmax(0, 1fr); column-gap: 1.5rem; align-items: center; }
+.plot-more .card-art { grid-row: span 2; }
 .plot-more .object-name { align-self: end; }
 .plot-more h3 { align-self: start; font-size: var(--fs-lead); line-height: 1.25; }
+.field .go { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; margin-top: 1.5rem; font-weight: 600; }
+.field .go:hover { text-decoration: underline; text-underline-offset: .3em; }
+
+/* About: a gold trail runs down past the landmarks, as it runs along the path on home */
+.path-page .plot { position: relative; padding: 2rem 0 3rem; border: 0; }
+.plot-years { display: block; color: var(--sun); font-weight: 600; }
+.plot-trail { position: absolute; left: 23rem; top: 0; width: 3rem; height: 100%; overflow: visible; }
+.plot-trail path { fill: none; stroke: var(--sun); stroke-width: 4; stroke-dasharray: .1 13; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.path-page .path { --text: var(--on-deep); --muted: var(--on-deep-muted); --accent: var(--sun); --line: color-mix(in srgb, var(--on-deep) 14%, var(--lay)); --line-strong: var(--on-deep-muted); --faint: var(--on-deep-muted); border-top: 0; }
+
+/* Personal: home's photo, then the ground */
+.life-page .horizon-near { fill: var(--land-1); }
+.life-page .horizon .ridge-lines path:last-child { display: none; }
+.vista-in { position: relative; width: 100vw; margin-left: calc(50% - 50vw); }
+.vista-in img { display: block; width: 100%; height: clamp(18rem, 42vw, 42rem); object-fit: cover; object-position: 50% 62%; background: var(--land-5); }
+.vista-in svg { position: absolute; left: 0; width: 100%; }
+.vista-top { top: -1px; height: max(60px, 4.17vw); fill: var(--land-1); }
+.vista-foot { bottom: -1px; height: max(120px, 8.33vw); fill: var(--land-7); }
+.life-list { display: grid; gap: .75rem; align-content: start; margin: 0; padding: 0; list-style: none; }
+.life-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .25rem 1rem; margin: 0; }
+.life-list span { color: var(--ink-2); font-size: var(--fs-small); }
+.life-photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+.life-photos img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius-sm); }
+@media (max-width: 1100px) { .plot { grid-template-columns: 15rem minmax(0, 1.15fr) minmax(0, 1fr); column-gap: 2rem; } .plot-trail { left: 15rem; width: 2rem; } }
 @media (max-width: 820px) {
-  .plot { grid-template-columns: 5.5rem minmax(0, 1fr); gap: 1rem 1.5rem; padding-top: 1rem; }
-  .plot-art { align-self: start; }
-  .plot-lead { padding: 0; }
-  .plot-lead h3 { font-size: var(--fs-h3); }
-  .plot-more { grid-column: 1 / -1; }
-  .plot-more a { grid-template-columns: 5.5rem minmax(0, 1fr); }
-  .plot-more .land-object { width: 3.5rem; margin: 0 auto; }
+  .plot { grid-template-columns: minmax(0, 1fr); gap: 1rem; padding: 1.5rem 0; }
+  .plot-lead :is(h2, h3) { font-size: var(--fs-h3); }
+  .path-page .plot { padding: 1.5rem 0; }
+  .path-page .plot-lead, .path-page .path { margin-left: 3rem; }
+  .path-page .path summary { column-gap: .5rem; }
+  .path-page .path .org-logo { width: 2.5rem; }
+  .plot-trail { --art-h: calc((100vw - 2 * var(--gutter) + 2rem) * 118 / 300 + 1.5rem); left: 0; top: var(--art-h); height: calc(100% - var(--art-h)); }   /* starts under the picture */
+  .plot-art { margin: 0 -1rem; }
 }
+@media (max-width: 380px) { .path-page .path .org-logo { display: none; } .path-page .path summary:has(.org-logo) { grid-template-columns: 3rem minmax(0, 1fr) auto; } }
+@media print { .land-page { --lay: #fff; --on-gold: #000; --on-deep: #000; --on-deep-muted: #000; } }

@@ -3,14 +3,14 @@ layout: default
 title: Things I’m building
 permalink: /ai/
 width: home
-body_class: gold-page
+body_class: land-page gold-page
 image: /assets/og/building.jpg
 description: "Side projects built with AI, from idea to working version: Sukoon, After AI, How I AI and more experiments."
 ---
 {%- comment -%}
-  The gold field from home, told in full (STYLE_GUIDE.md, "The gold field"). One row for each kind of
-  work in _data/ai_groups.yml. Its lead is the project with a `line`: the same object and words as on
-  home. The smaller projects of that kind stand beside it. Words and objects: _data/ai_experiments.yml.
+  The gold field from home, told in full (STYLE_GUIDE.md, "The land pages"). One row for each kind of
+  work in _data/ai_groups.yml. Its lead is the project with a `line`, with the same words as on home.
+  The smaller projects of that kind stand beside it. Words and pictures: _data/ai_experiments.yml.
 {%- endcomment %}
 
 <header class="page-head">
@@ -25,8 +25,8 @@ description: "Side projects built with AI, from idea to working version: Sukoon,
 {%- assign items = site.data.ai_experiments | where: "group", g.key %}
 {%- assign lead = items | where_exp: "x", "x.line" | first %}
 <section class="plot" id="{{ g.key }}" aria-labelledby="g-{{ g.key }}">
-  <h2 id="g-{{ g.key }}">{{ g.title }}</h2>
-  <a class="plot-art" href="{{ lead.url | relative_url }}" tabindex="-1" aria-hidden="true">{% include land-object.html name=lead.object %}</a>
+  <h2 class="plot-kind" id="g-{{ g.key }}">{{ g.title }}</h2>
+  <a class="plot-art" href="{{ lead.url | relative_url }}" tabindex="-1" aria-hidden="true">{% include card-art.html name=lead.poster hue="ai" %}</a>
   <div class="plot-lead">
     <span class="object-name">{{ lead.name }}</span>
     <h3><a href="{{ lead.url | relative_url }}">{{ lead.does }}</a></h3>
@@ -34,10 +34,10 @@ description: "Side projects built with AI, from idea to working version: Sukoon,
   </div>
   <ul class="plot-more">
     {%- for p in lead.parts %}
-    <li><a href="{{ p.url | relative_url }}">{% include land-object.html name=p.object %}<span class="object-name">{{ p.name }}</span><h3>{{ p.does }}</h3></a></li>
+    <li><a href="{{ p.url | relative_url }}">{% include card-art.html name=p.poster hue="ai" %}<span class="object-name">{{ p.name }}</span><h3>{{ p.does }}</h3></a></li>
     {%- endfor %}
     {%- for x in items %}{% if x.url != lead.url %}
-    <li><a href="{{ x.url | relative_url }}">{% include land-object.html name=x.object %}<span class="object-name">{{ x.name }}</span><h3>{{ x.does }}</h3></a></li>
+    <li><a href="{{ x.url | relative_url }}">{% include card-art.html name=x.poster hue="ai" %}<span class="object-name">{{ x.name }}</span><h3>{{ x.does }}</h3></a></li>
     {%- endif %}{% endfor %}
   </ul>
 </section>

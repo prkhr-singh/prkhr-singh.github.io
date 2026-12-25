@@ -40,7 +40,7 @@ P.update({f'poster-{k}':v for k,v in g.scenes_sil().items()})
 # ---------- Sukoon ----------
 pin=lambda x,y,s=1: f'<g transform="translate({x} {y}) scale({s})"><path d="M0 0 C-6 -8 -10 -12 -10 -18 A10 10 0 0 1 10 -18 C10 -12 6 -8 0 0Z" fill="currentColor"/>{ccirc(0,-18,4)}</g>'
 house=lambda x,b,s=1: f'<g transform="translate({x} {b}) scale({s})">'+ink('M-34 -30 L0 -60 L34 -30 V0 H-34Z')+rect(16,-58,8,18)+crect(-8,-22,16,22,2)+crect(-26,-24,12,10,1)+crect(14,-24,12,10,1)+crect(-6,-44,12,10,6)+'</g>'
-P['poster-house-pins']=svg(sky((250,34,20))+ground()+tree(70,100,.8,.6)+house(150,100)+pin(112,40,.9)+pin(190,34,.9)+pin(150,22,1)+line('M112 40 Q150 8 190 34',1.4,.4,'2 4'))
+P['poster-house-pins']=svg(sky((250,34,20))+ground()+tree(70,100,.8,.6)+house(150,100)+pin(110,44,.75)+pin(190,38,.75)+pin(150,29,.75)+line('M110 44 Q150 14 190 38',1.4,.4,'2 4'))
 P['poster-deck']=svg(sky((80,36,20))+ground()+line('M128 100 L150 30 L172 100 M150 30 V100',4,.8)+rect(104,24,92,58,3)+crect(112,32,40,5,2)+''.join(crect(118+i*16,74-h,10,h,1) for i,h in enumerate([14,22,18,32,40]))+birds([(228,30),(244,40)]))
 # ---------- After AI ----------
 col=lambda x,h: rect(x,100-h,7,h,1)+rect(x-2,100-h-4,11,4,1)

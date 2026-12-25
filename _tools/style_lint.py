@@ -338,11 +338,12 @@ def check_card_lengths():
             report("_data/work_more.yml", 0, f"{x.get('question')!r}: `meta` is \"Uber · years\" or \"NRI Consulting · years\", not {x.get('meta')!r}")
         if len(x.get("work") or []) not in (3, 4):
             report("_data/work_more.yml", 0, f"{x.get('question')!r}: a question has three or four examples")
-    # The gold field: every project says plainly what it does and has its own object. Each kind has one lead
-    # (the project with a `line`), and home shows those leads in the same order.
+    # The gold field: every project says plainly what it does and has its own illustration. Each kind has one
+    # lead (the project with a `line`), which also has an object. Home shows those leads in the same order.
     rel = "_data/ai_experiments.yml"
     groups = [g["key"] for g in yaml.safe_load(open(os.path.join(ROOT, "_data/ai_groups.yml")))]
     objects = re.findall(r'when "([^"]+)"', open(os.path.join(ROOT, "_includes/land-object.html")).read())
+    posters = re.findall(r'when "(poster-[^"]+)"', open(os.path.join(ROOT, "_includes/card-art.html")).read())
     leads, seen = {}, set()
     projects = yaml.safe_load(open(os.path.join(ROOT, rel)))
     for x in projects:
@@ -351,14 +352,16 @@ def check_card_lengths():
         if x.get("line"):
             leads.setdefault(x.get("group"), []).append(x["url"])
         for y in [x] + (x.get("parts") or []):
-            for k in ("name", "url", "object", "does"):
+            for k in ("name", "url", "poster", "does"):
                 if not y.get(k):
                     report(rel, 0, f"{y.get('name') or x.get('title')!r}: project has no `{k}`")
-            if y.get("object") not in objects:
-                report(rel, 0, f"{y.get('name')!r}: unknown object {y.get('object')!r} (draw it in _includes/land-object.html)")
-            elif y["object"] in seen:
-                report(rel, 0, f"{y.get('name')!r}: the object {y['object']!r} already stands for another project")
-            seen.add(y.get("object"))
+            if y.get("poster") not in posters:
+                report(rel, 0, f"{y.get('name')!r}: unknown illustration {y.get('poster')!r} (draw it in _includes/card-art.html)")
+            elif y["poster"] in seen:
+                report(rel, 0, f"{y.get('name')!r}: the illustration {y['poster']!r} already stands for another project")
+            seen.add(y.get("poster"))
+        if x.get("line") and x.get("object") not in objects:
+            report(rel, 0, f"{x.get('name')!r}: a lead needs an object for home, not {x.get('object')!r} (draw it in _includes/land-object.html)")
     for g in groups:
         if len(leads.get(g, [])) != 1:
             report(rel, 0, f"group {g!r} has {len(leads.get(g, []))} leads: give one project a `line`")

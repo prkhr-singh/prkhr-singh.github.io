@@ -1,7 +1,8 @@
 # Side projects: everything on /ai/ (the gold field), the five on home, and llms.txt. Newest first.
 # name: the small label. does: what the project does, in plain words (8 words, starts with an -ing verb).
 #   Both show the same on home and on /ai/.
-# object: its drawing in _includes/land-object.html. One object, one project.
+# poster: its illustration in _includes/card-art.html, shown on /ai/. One poster, one project.
+# object: leads only, the solid shape on home's gold field, in _includes/land-object.html.
 # line: one line, 15 words at most. The project that leads its kind has one, and each kind has one lead.
 # group: one of the keys in ai_groups.yml, the row it stands in on /ai/.
 # parts: the pages of a series, shown beside its lead.
@@ -12,6 +13,7 @@
   url: /ai/the-feed/
   name: "The Feed"
   object: comic
+  poster: poster-door
   does: "Redrawing 15 years of tweets as a comic"
   line: "Seven chapters, 107 panels, and every tweet in it is real."
   group: story
@@ -23,6 +25,7 @@
   url: /ai/sukoon/
   name: "Sukoon"
   object: house
+  poster: poster-house-pins
   does: "Turning inspection reports into home-upkeep plans"
   line: "A phone app that prices every job and plans the year."
   group: build
@@ -34,6 +37,7 @@
   url: /ai/how-i-ai/
   name: "How I AI"
   object: steps
+  poster: poster-steps
   does: "Redesigning my own job around AI"
   line: "Eight leadership jobs, before and after AI, scored again every month."
   group: work
@@ -45,9 +49,10 @@
   url: /ai/after-ai/
   name: "After AI"
   object: scope
+  poster: poster-telescope
   parts:
-    - { name: The Next Jobs, url: /ai/the-next-jobs/, object: briefcase, does: Working out which jobs AI will start }
-    - { name: The Next Republic, url: /ai/the-next-republic/, object: hall, does: Asking how people should organise after AI }
+    - { name: The Next Jobs, url: /ai/the-next-jobs/, poster: poster-next-jobs, does: Working out which jobs AI will start }
+    - { name: The Next Republic, url: /ai/the-next-republic/, poster: poster-republic, does: Asking how people should organise after AI }
   does: "Reasoning about jobs and democracy after AI"
   line: "Two 100-slide decks. History first, predictions last."
   group: forecast
@@ -59,6 +64,7 @@
   url: /ai/wheel-or-wire-tco/
   name: "Wheel or Wire"
   object: car
+  poster: poster-car
   does: "Finding the true cost of a car"
   line: "New or used, petrol or EV, with the home loan counted in."
   group: analysis
@@ -68,7 +74,7 @@
 - title: "Waurnvale interiors"
   url: /ai/waurnvale-interiors/
   name: "Waurnvale interiors"
-  object: sofa
+  poster: poster-room
   does: "Testing whole rooms before buying a thing"
   group: analysis
   date: July 2026
@@ -77,7 +83,7 @@
 - title: "Home buying command center"
   url: /ai/home-buying-command-center/
   name: "Home buying"
-  object: search
+  poster: poster-houses
   does: "Running a house hunt from one place"
   group: analysis
   date: May 2026
@@ -86,7 +92,7 @@
 - title: "Abbotsford sublease landing page"
   url: /abbotsford-sublease.html
   name: "Abbotsford sublease"
-  object: flats
+  poster: poster-apartment
   does: "Building a rental listing in an evening"
   group: build
   date: October 2025
@@ -95,7 +101,7 @@
 - title: "How this site was built"
   url: /ai/how-this-site-was-built/
   name: "This site"
-  object: site
+  poster: poster-browser
   does: "Running a website like a product"
   group: build
   date: December 2026
@@ -104,7 +110,7 @@
 - title: "The Digital Self: an AI autobiography"
   url: /ai/the-digital-self/
   name: "The Digital Self"
-  object: head
+  poster: poster-self
   does: "Turning 5,384 tweets into an autobiography"
   group: story
   date: September 2025
@@ -113,7 +119,7 @@
 - title: "Mercor rubrics bootcamp: notes"
   url: /ai/mercor-rubrics/
   name: "Mercor rubrics"
-  object: clipboard
+  poster: poster-rubric
   does: "Learning how AI gets graded"
   group: work
   date: September 2025
