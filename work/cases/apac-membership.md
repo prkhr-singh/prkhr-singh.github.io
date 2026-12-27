@@ -7,8 +7,8 @@ description: "Uber One passed 50 million members. Its price had never gone up. W
 image: /assets/og/case-apac-membership.jpg
 eyebrow: "Work · Uber · 2026"
 lede: "We set the rules first, planned for who might leave, then moved everyone safely."
-stat: "World first"
-stat_label: "Uber One price rise, now the global playbook"
+stat: "+40%"
+stat_label: "Uber One price rise in Japan, now the global playbook"
 next_story: battery-swapping
 skills: "Pricing strategy, Membership economics, Customer perspective, Operational excellence"
 learned: "Measure customers at the point they actually renew, and treat a price change as a launch with named owners, live evidence and a rollback plan. Announcement-week numbers aren't a retention result."
@@ -33,7 +33,7 @@ Uber One prices and benefits changed in Taiwan and then Japan in 2026 (public ch
 - **Run it like a launch.** Owned the Japan public Uber One page update: mapped the review chain (product, legal, localisation, web operations), the cutover timing and the pre-publish checks. Carried the lessons from Taiwan into Japan's readiness checks, and kept 'configured' separate from 'seen working in production'.
 - **Measure at the renewal point.** Set measurement rules that kept notices, opt-outs, new sign-ups, active and passive cancellations and renewal-based retention separate, and labelled cohorts whose renewals hadn't happened yet as 'not yet due', not as lost. Wrote the impact memo (13 findings across acquisition, opt-outs, churn, engagement and economics) and briefed leadership.
 
-**The result:** Members in Taiwan and Japan moved to the new price with no operational incident, and Japan's pre-launch tests, built from the playbook, caught a plan defect before customers saw it. Detailed retention and economics results: a withheld figure.
+**The result:** Members in Taiwan and Japan moved to the new price with no operational incident. The published monthly price rose about 40% in Japan and about 66% in Taiwan. Japan's pre-launch tests, built from the playbook, caught a plan defect before customers saw it. Detailed retention and economics results: a withheld figure.
 
 **What I learned:** Measure customers at the point they actually renew, and treat a price change as a launch with named owners, live evidence and a rollback plan. Announcement-week numbers aren't a retention result.
 

@@ -311,6 +311,8 @@ def check_card_lengths():
         for st in steps:
             if not str(st.get("ask", "")).endswith("?"):
                 report("_data/work_featured.yml", 0, f"{s.get('title')!r}: `ask` is a question, so it ends with '?': {st.get('ask')!r}")
+        if not re.match(r"[+-]?\$?\d", str(s.get("stat", ""))):
+            report("_data/work_featured.yml", 0, f"{s.get('title')!r}: a story's result is a figure, so `stat` starts with one: {s.get('stat')!r}")
         if not re.fullmatch(META, str(s.get("meta", ""))):
             report("_data/work_featured.yml", 0, f"{s.get('title')!r}: `meta` is \"Uber · years\" or \"NRI Consulting · years\", not {s.get('meta')!r}")
         if f'when "{s.get("slug")}"' not in scenes:

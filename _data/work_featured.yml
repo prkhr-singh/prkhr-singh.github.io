@@ -12,10 +12,10 @@
 #   cases: card ids, most important first. The first gives the page its "What I learned".
 #   title (8 words): its name in links, search results and previews.
 #   line (15 words): what happened, in one sentence.
-#   stat / stat_label: the result, in the sun. The highest-rung figure cards.json already publishes, as a percentage,
-#     a change in points, a time or a count. Never an exact sum of money, Uber counts or share levels. A few plain
-#     words are fine when the best result has no public figure. It says what happened, never what didn't, and makes
-#     sense without the story. A no-break space keeps words on one line.
+#   stat / stat_label: the result, in the sun and on home's hill. `stat` is always a figure (it starts with a digit,
+#     +, - or $): the highest-rung one cards.json already publishes, as a percentage, a change in points, a time or a
+#     count. Never an exact sum of money, Uber counts or share levels. `stat_label` finishes the sentence the figure
+#     starts, and answers the headline (hook). A no-break space keeps words on one line.
 #   part: what I owned. Results are often shared, so this keeps the claim fair.
 #   proof: three public results as { figure, text }, shown under "What changed" on the page and in the open hill on
 #     home. A figure can be a word. Results only, never effort.
@@ -77,8 +77,8 @@
   question: How do you answer a rival who is also a key partner?
   meta: Uber · 2026
   line: I protected customers at risk, held the line on price, and argued for common ground.
-  stat: Common ground
-  stat_label: with a rival and partner, without a price war
+  stat: $0
+  stat_label: spent on a price war. A wider partnership followed.
   film:
     youtube: v-pHudMxtDI
     line: The story as a painted film, 73 seconds.
@@ -116,8 +116,8 @@
   question: How do you get leaders from debating the data to acting on it?
   meta: Uber · 2026
   line: I built one view of five markets with AI. Then we changed the promotions.
-  stat: Millions freed
-  stat_label: in promotion dollars, once the numbers agreed
+  stat: 5 markets
+  stat_label: on one set of numbers, with millions of dollars in promotions freed
   film:
     youtube: TE4S4pNrr5Q
     line: The story as a painted film, 74 seconds.
@@ -157,8 +157,8 @@
   question: How do you raise the price of a success without breaking it?
   meta: Uber · 2026
   line: We set the rules first, planned for who might leave, then moved everyone safely.
-  stat: World first
-  stat_label: Uber One price rise, now the global playbook
+  stat: +40%
+  stat_label: Uber One price rise in Japan, now the global playbook
   film:
     youtube: _jvlSNrOBq4
     line: The story as a painted film, 77 seconds.
@@ -185,9 +185,9 @@
       label: Move everyone safely
       text: A first for product, legal and web teams. Groups switched on set dates, and tests caught a fault before launch.
       strength: Operational excellence
-  record: Uber announced new prices in <a href="https://www.taiwannews.com.tw/news/6380335">Taiwan</a> in June 2026 and <a href="https://prtimes.jp/main/html/rd/p/000000120.000130465.html">Japan</a> in July, both with more benefits. By November, Uber One had <a href="https://s23.q4cdn.com/407969754/files/doc_earnings/2026/q3/transcript/Uber-Q3-26-Prepared-Remarks.pdf">about 55 million members</a> worldwide.
+  record: Uber announced new prices in <a href="https://www.taiwannews.com.tw/news/6380335">Taiwan</a> in June 2026 and <a href="https://prtimes.jp/main/html/rd/p/000000120.000130465.html">Japan</a> in July, both with more benefits. The monthly price rose about 40% in Japan and 66% in Taiwan. By November, Uber One had <a href="https://s23.q4cdn.com/407969754/files/doc_earnings/2026/q3/transcript/Uber-Q3-26-Prepared-Remarks.pdf">about 55 million members</a> worldwide.
   results:
-    - Members in Taiwan and Japan moved to a new price with no operational incident.
+    - Members in Taiwan and Japan moved to a new price with no operational incident. It was Uber One’s first price rise, and took the monthly price up about 40% in Japan.
     - Tests built from the playbook caught a plan defect before customers saw it.
 - slug: battery-swapping
   cases: [C51, C50]
@@ -196,8 +196,8 @@
   question: Of about 20 uses for a battery in India, why bet on this one?
   meta: NRI Consulting · 2018–23
   line: We pointed a Fortune Global 100 client to the use where time is money.
-  stat: "A new business"
-  stat_label: launched in India for a Fortune Global 100 client
+  stat: 1 of 20
+  stat_label: battery uses became a new business in India for a Fortune Global 100 client
   film:
     youtube: D0zbYkNsoqA
     line: The story as a painted film, 75 seconds.
