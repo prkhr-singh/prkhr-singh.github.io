@@ -1,4 +1,4 @@
-/* The short version (/short/): one column, one text size, no pictures. _layouts/short.html puts this in the page,
+/* The short version (/short/): one column, one text size, and one picture on the bare page behind it. _layouts/short.html puts this in the page,
    so nothing else has to load but the font. The tokens repeat site.css, and the style check compares them. */
 @font-face { font-family: "Inter"; src: url("/assets/fonts/inter-latin-var.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 :root {
@@ -43,3 +43,96 @@ ul { display: grid; gap: 1rem; margin-top: 1rem; }
   section > h2 + * { grid-row: 1; margin-top: 0; }
   h2 span { display: block; margin: 0; }
 }
+
+/* The round buttons that change the picture (short-view.js). Without the script the page is plain. */
+.views, .art { display: none; }
+[data-view] .views { display: flex; margin-left: auto; }
+.views button { display: grid; place-items: center; width: 2.25rem; height: 2.75rem; padding: 0; border: 0; background: none; color: var(--muted); cursor: pointer; }
+.views button::before { content: ""; grid-area: 1 / 1; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--bg) center / cover; outline: 1px solid var(--line-strong); }
+.views .icon { grid-area: 1 / 1; width: .875rem; height: .875rem; }
+.views [value="painting"]::before { background-image: url("/assets/short/button-painting.webp"); }
+.views [value="ink"]::before { background-image: url("/assets/short/button-ink.webp"); }
+.views [value="print"]::before { background-image: url("/assets/short/button-print.webp"); }
+.views [aria-pressed="true"]::before { outline: 2px solid var(--accent); outline-offset: 2px; }
+.views button:focus-visible { outline: 2px solid var(--accent); }
+@media (max-width: 559px) {
+  header { flex-wrap: wrap; gap: 0 1rem; }
+  [data-view] .views { order: 1; flex-basis: 100%; margin-left: -.25rem; }
+}
+
+/* ---- The wallpaper: a scene cut out of the paper in the bottom right corner, and what the season sheds over the whole page.
+   Each scene is one sheet of layers, 1280 by 2624 (_tools/illustrations/short_views/make.py). --x, --y, --w and --h say where
+   a layer is on it, and --at-x and --at-y where its middle goes in the scene, which is 1280 by 1140.
+   --read runs from 0 at the top of the page to 1 at its foot. Everything that moves is worked out from it. */
+[data-view]:not([data-view="plain"]) { --behind: .22; --strip: min(54vw, 32vh); }
+[data-view="painting"][data-season="rains"] { --behind: .3; }
+[data-view="print"][data-season="winter"]:not([data-hour="night"]) { --behind: .44; }
+[data-view]:not([data-view="plain"]) .art { display: block; --read: .3; }
+.drift, .veil, .wall { position: fixed; pointer-events: none; }
+.drift, .wall { opacity: 0; }
+.on :is(.drift, .wall) { opacity: 1; transition: opacity .5s ease; }
+
+/* Petals, leaves, snow, rain or stars: a near and a far layer, faint enough behind the words that they still read at 4.5:1 */
+.drift { z-index: -2; inset: 0; overflow: hidden; -webkit-mask: linear-gradient(rgb(0 0 0 / var(--behind)) 0 0); mask: linear-gradient(rgb(0 0 0 / var(--behind)) 0 0); }
+.drift::before, .drift::after { content: ""; position: absolute; inset: 0 -6vw -24vh 0; background: var(--drift); will-change: transform; }
+.drift::before { background-size: 700px; transform: translate(calc(var(--read) * -5vw), calc(var(--read) * -22vh)); }
+.drift::after { background-size: 520px; background-position: 90px 160px; opacity: .55; transform: translate(calc(var(--read) * -2vw), calc(var(--read) * -9vh)); }
+
+.wall { z-index: 2; right: 0; bottom: 0; width: var(--strip); aspect-ratio: 1280 / 1140; overflow: hidden; }
+.wall div { position: absolute; background: var(--picture) no-repeat; }
+.wall :is(.land, .front) { inset: 0; background-size: 100% auto; }
+.wall .front { background-position: 0 calc(1152 / (2624 - 1140) * 100%); }
+.wall :is(.sun, .train, .wheel) {
+  left: calc((var(--at-x) - var(--w) / 2) / 1280 * 100%); top: calc((var(--at-y) - var(--h) / 2) / 1140 * 100%);
+  width: calc(var(--w) / 1280 * 100%); aspect-ratio: var(--w) / var(--h); will-change: transform;
+  background-size: calc(1280 / var(--w) * 100%) auto; background-position: calc(var(--x) / (1280 - var(--w)) * 100%) calc(2304 / (2624 - var(--h)) * 100%);
+}
+/* The sun, or the moon, goes down behind the hills. In ink and wash there are none, so it stops at the line. */
+.wall .sky { inset: 0; background: none; }
+.wall .sun { --x: 0; --w: 220; --h: 220; transform: translateY(calc(var(--read) * (var(--down-to) - var(--at-y)) / var(--h) * 100%)); }
+[data-view="painting"] .sun { --at-x: 1175; --at-y: 142; --down-to: 513; }
+[data-view="painting"][data-hour="dusk"] .sun { --at-y: 290; }
+[data-view="ink"] .sun { --at-x: 448; --at-y: 344; --down-to: 858; }
+[data-view="ink"][data-hour="dusk"] .sun { --at-y: 666; }
+[data-view="print"] .sun { --at-x: 448; --at-y: 344; --down-to: 638; }
+[data-view="print"][data-hour="dusk"] .sun { --at-y: 560; }
+[data-view="ink"] .sky { z-index: 1; clip-path: inset(0 0 24.6% 0); }
+/* The train crosses once, out of the bare paper on the left */
+.wall .line { inset: 0; z-index: 1; background: none; -webkit-mask: linear-gradient(to right, transparent 5%, #000 30%); mask: linear-gradient(to right, transparent 5%, #000 30%); }
+.wall .train { --x: 232; --w: 440; --h: 170; --at-x: 250; transform: translateX(calc(var(--read) * 1280 / var(--w) * 100%)); }
+[data-view="painting"] .train { --at-y: 577; }
+[data-view="ink"] .train { --at-y: 804; }
+[data-view="print"] .train { --at-y: 739; }
+.wall :is(.front, .wheel) { z-index: 1; }
+.wall .wheel { --x: 684; --w: 320; --h: 320; --at-x: 904; --at-y: 246; display: none; transform: rotate(calc(var(--read) * 560deg)); }
+[data-view="print"] .wheel { display: block; }
+
+/* On a phone the scene stands in a strip at the foot of the window, and the words fade out above it */
+@media (max-width: 899px) {
+  [data-view]:not([data-view="plain"]) { scroll-padding-bottom: calc(var(--strip) * .9 + 3rem); }
+  [data-view]:not([data-view="plain"]) main { padding-bottom: calc(var(--strip) * .9 + 3rem); }
+  .veil { z-index: 1; inset: auto 0 0; height: calc(var(--strip) * .9 + 2.5rem); background: var(--bg); -webkit-mask: linear-gradient(to top, #000 calc(100% - 4rem), transparent); mask: linear-gradient(to top, #000 calc(100% - 4rem), transparent); }
+}
+/* With no height to spare, the page is plain */
+@media (max-width: 899px) and (max-height: 499px) {
+  [data-view]:not([data-view="plain"]) .art { display: none; }
+  [data-view]:not([data-view="plain"]) main { padding-bottom: 4rem; }
+}
+/* On anything wider the words keep to the left, and the scene never reaches them. --words is where they end. */
+@media (min-width: 900px) {
+  [data-view]:not([data-view="plain"]) { --left: 0px; --words: 56vw; --strip: min(45vw, 88vh); }
+  [data-view]:not([data-view="plain"]) main { max-width: calc(var(--words) - var(--left)); margin-left: var(--left); }
+  .wall { z-index: -1; overflow: visible; }
+  .drift { -webkit-mask: linear-gradient(to right, rgb(0 0 0 / var(--behind)) var(--words), #000 calc(var(--words) + 12rem)); mask: linear-gradient(to right, rgb(0 0 0 / var(--behind)) var(--words), #000 calc(var(--words) + 12rem)); }
+}
+@media (min-width: 1240px) {
+  [data-view]:not([data-view="plain"]) { --left: clamp(0px, (100vw - 1240px) * .28, 12vw); --words: calc(var(--left) + var(--text-width) + 2 * var(--gutter)); --strip: min(45vw, 88vh, 100vw - 47rem); }
+}
+/* On a small laptop, the headings go back above their words */
+@media (min-width: 900px) and (max-width: 1239px) {
+  [data-view]:not([data-view="plain"]) :is(.lead, section) { display: block; }
+  [data-view]:not([data-view="plain"]) section > h2 + * { margin-top: .25rem; }
+  [data-view]:not([data-view="plain"]) h2 span { display: inline; margin-left: .25rem; }
+}
+@media (prefers-reduced-motion: reduce) { .on :is(.drift, .wall) { transition: none; } }
+@media print { .views, .art { display: none !important; } }

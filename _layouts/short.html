@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 {%- comment -%}
   The short version (short.html, /short/): the whole site as one page of text, opened from the menu.
-  No menu, no pictures, and none of the site's stylesheets: its few styles are in the page (_includes/short.css).
+  No menu and none of the site's stylesheets: its few styles are in the page (_includes/short.css).
+  Behind the words, one painted scene on the bare page, picked for the visitor's place, season and time of day (_includes/short-view.js).
   Search engines are asked to skip it, so a search for my name still leads to the full site.
 {%- endcomment %}
 <html lang="{{ site.lang | default: "en-US" }}">
@@ -10,6 +11,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     {%- comment -%} The theme picked on the full site carries over. Without one, the page follows the system. {%- endcomment %}
     <script>try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
+    <script>
+{% include short-view.js %}
+    </script>
 {% seo %}
     <meta name="robots" content="noindex, follow">
     {% include head-custom.html %}
@@ -18,6 +22,17 @@
     </style>
   </head>
   <body>
+    <div class="art" aria-hidden="true">
+      <div class="drift"></div>
+      <div class="veil"></div>
+      <div class="wall">
+        <div class="sky"><div class="sun"></div></div>
+        <div class="land"></div>
+        <div class="line"><div class="train"></div></div>
+        <div class="front"></div>
+        <div class="wheel"></div>
+      </div>
+    </div>
 {{ content }}
     {%- comment -%} "Full version" goes back to the page the visitor came from, at the place they left it. Otherwise it opens home. {%- endcomment %}
     <script>
