@@ -32,7 +32,7 @@ Local preview (optional):
 - `_layouts/`
   - `default.html`: Base layout: the header (`_includes/site-header.html`), `<main>`, then the ground (`_includes/ground.html`).
   - `post.html`: Post layout (eyebrow, title, date, content).
-  - `short.html`: The short version only: no header or ground, its styles inline (`_includes/short.css`), and the script that takes “Full version” back to where the visitor came from.
+  - `short.html`: The short version only: no header or ground, its styles inline (`_includes/short.css`), the picture beside the words (`_includes/short-view.js`), and the script that takes “Full version” back to where the visitor came from.
   - `home.html`: Home page only: the header, then the landscape built in `index.html` (see Home below).
 - `_includes/`
   - `site-scripts.html`: The scripts at the end of `<body>`, shared by both layouts.
@@ -73,7 +73,7 @@ Local preview (optional):
   - `ai/index.md`: Things I'm building landing (menu label `Building`, URL stays `/ai/`). The gold field from home in full: one row per kind of work (`_data/ai_groups.yml`), led by the project home shows, with the smaller ones beside it. Words and pictures come from `_data/ai_experiments.yml`, for home too. Rules in STYLE_GUIDE.md, "The land pages".
   - `ai/how-this-site-was-built.md`: Details on the site build workflow.
   - `ai/the-digital-self.md`: The AI autobiography project.
-  - `short.html`: The short version (`/short/`), the whole site as one page of text, opened from the menu. It reads the same data files as home and Work. Kept out of search and the sitemap. Rules in STYLE_GUIDE.md, "The short version".
+  - `short.html`: The short version (`/short/`), the whole site as one page of text with one picture beside it, opened from the menu. The picture (`assets/short/`, painted by `_tools/illustrations/short_views/make.py`) fits the visitor's place, season and time of day, worked out from their clock and time zone. It reads the same data files as home and Work. Kept out of search and the sitemap. Rules in STYLE_GUIDE.md, "The short version".
   - `404.md`: Friendly not‑found page.
 - Posts: `_posts/YYYY-MM-DD-title.md`
 - Root extras: `robots.txt`, `sitemap.xml` (see note below), `google82a9247e862f3f74.html` (verification).

@@ -1,4 +1,4 @@
-/* The short version (/short/): one column, one text size, no pictures. _layouts/short.html puts this in the page,
+/* The short version (/short/): one column, one text size, and one picture beside it. _layouts/short.html puts this in the page,
    so nothing else has to load but the font. The tokens repeat site.css, and the style check compares them. */
 @font-face { font-family: "Inter"; src: url("/assets/fonts/inter-latin-var.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 :root {
@@ -43,3 +43,36 @@ ul { display: grid; gap: 1rem; margin-top: 1rem; }
   section > h2 + * { grid-row: 1; margin-top: 0; }
   h2 span { display: block; margin: 0; }
 }
+
+/* The picture, and the round buttons that change it (short-view.js). Without the script the page is plain. */
+.views, .art { display: none; }
+[data-view] .views { display: flex; margin-left: auto; }
+.views button { display: grid; place-items: center; width: 2.25rem; height: 2.75rem; padding: 0; border: 0; background: none; color: var(--muted); cursor: pointer; }
+.views button::before { content: ""; grid-area: 1 / 1; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--bg) center / cover; outline: 1px solid var(--line-strong); }
+.views .icon { grid-area: 1 / 1; width: .875rem; height: .875rem; }
+.views [value="painting"]::before { background-image: url("/assets/short/button-painting.webp"); }
+.views [value="ink"]::before { background-image: url("/assets/short/button-ink.webp"); }
+.views [value="print"]::before { background-image: url("/assets/short/button-print.webp"); }
+.views [aria-pressed="true"]::before { outline: 2px solid var(--accent); outline-offset: 2px; }
+.views button:focus-visible { outline: 2px solid var(--accent); }
+[data-view]:not([data-view="plain"]) .art { display: block; height: min(62vw, 46vh); }
+.art img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 68% 60%; opacity: 0; transition: opacity .4s ease; }
+.art img.on { opacity: 1; }
+@media (max-width: 559px) {
+  header { flex-wrap: wrap; gap: 0 1rem; }
+  [data-view] .views { order: 1; flex-basis: 100%; margin-left: -.25rem; }
+}
+@media (min-width: 900px) {
+  [data-view]:not([data-view="plain"]) body { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+  [data-view]:not([data-view="plain"]) main { grid-area: 1 / 1; width: 100%; margin-right: 0; }
+  [data-view]:not([data-view="plain"]) .art { grid-area: 1 / 2; position: sticky; top: 0; height: 100vh; }
+  .art img { object-position: 50% 62%; }
+}
+/* Beside the picture on a small laptop, the headings go back above their words */
+@media (min-width: 900px) and (max-width: 1239px) {
+  [data-view]:not([data-view="plain"]) :is(.lead, section) { display: block; }
+  [data-view]:not([data-view="plain"]) section > h2 + * { margin-top: .25rem; }
+  [data-view]:not([data-view="plain"]) h2 span { display: inline; margin-left: .25rem; }
+}
+@media (prefers-reduced-motion: reduce) { .art img { transition: none; } }
+@media print { .views, .art { display: none !important; } }

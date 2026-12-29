@@ -434,7 +434,8 @@ def check_motion():
 # ---- Short version ---------------------------------------------------------------------------
 def check_short():
     """The short version loads none of the site's stylesheets, so it repeats a few tokens. They have to match
-    site.css. It is text only, and the menu on every page leads to it."""
+    site.css. Its words have no pictures among them, the picture beside them exists for every season and hour,
+    and the menu on every page leads to it."""
     def tokens(path):
         out = {}
         for sel, body, _, _ in css_rules(open(os.path.join(ROOT, path)).read()):
@@ -449,7 +450,20 @@ def check_short():
                 report("_includes/short.css", 0, f"{name} in {block} is {value}, but {site.get(block, {}).get(name)} in site.css")
     page = open(os.path.join(ROOT, "short.html")).read()
     if re.search(r"<(img|svg|video|picture)\b|card-art|story-scene", page):
-        report("short.html", 0, "the short version is text only")
+        report("short.html", 0, "no pictures among the words: the one picture sits beside them (_includes/short-view.js)")
+    script = open(os.path.join(ROOT, "_includes/short-view.js")).read()
+    want = {f"button-{scene}.webp" for scene in ("painting", "ink", "print")}
+    for scene, year in re.findall(r"^    (\w+): '([a-z ]+)'\.split", script, re.M):
+        want |= {f"{scene}-{season}-{hour}-{shape}.webp" for season in year.split()
+                 for hour in ("day", "dusk", "night") for shape in ("tall", "wide")}
+    have = set(os.listdir(os.path.join(ROOT, "assets/short")))
+    for name in sorted(want - have):
+        report("assets/short", 0, f"{name} is missing: run _tools/illustrations/short_views/make.py")
+    for name in sorted(have - want):
+        report("assets/short", 0, f"{name} is never shown")
+    for name in sorted(want & have):
+        if os.path.getsize(os.path.join(ROOT, "assets/short", name)) > 260e3:
+            report("assets/short", 0, f"{name} is over 260 KB")
     if "'/short/'" not in open(os.path.join(ROOT, "_includes/site-header.html")).read():
         report("_includes/site-header.html", 0, "the menu has no way to the short version")
 
