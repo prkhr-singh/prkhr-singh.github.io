@@ -1,37 +1,25 @@
-"""A block print: carved hills, a cloud bank, a windpump, and the train going over the viaduct."""
+"""A block print: carved hills, a windpump, and the train going over the viaduct.
+The roller runs dry to the left, so the land streaks out into bare paper before it reaches the words."""
 import sys, numpy as np, cv2, math
 from ink import *
-def prt(P,W,H,hz,top,clouds,pump,via,tree,sun,seed=9):
-    S=Sheet(W,H); r=np.random.default_rng(seed); Y,X=np.mgrid[0:H,0:W].astype(np.float32); xs=np.arange(-20,W+21,10.)
+def prt(P,W,H,hz,pump,via,tree,sun,seed=9):
+    """Five layers with nothing behind them (sun, land, train, windpump, its wheel), and where the wheel turns."""
+    S=Sheet(W,H); out=[]; r=np.random.default_rng(seed); Y,X=np.mgrid[0:H,0:W].astype(np.float32); xs=np.arange(-20,W+21,10.)
     g=noise(W,H,2.2,2.2,1)*.6+noise(W,H,5,4,2)*.55+noise(W,H,90,60,3)*.25; g2=noise(W,H,2.6,2.6,4)*.6+noise(W,H,7,5,5)*.5; roll=noise(W,H,400,3,6)*.35
-    def ink(m,c,th=1.62,wob=2.2,sd=0,lay=g):
+    def ink(m,c,th=1.62,wob=2.2,sd=0,lay=g,dry=1):
         """Ink that misses a few specks of paper, like a hand-rolled block."""
         m=rough(m,wob,26,100+sd) if wob else m
-        miss=np.clip((lay+roll*.6-th)*2.2,0,1)*.75; S.ink(m*(1-miss),c)
+        miss=np.clip((lay+roll*.6-th)*2.2,0,1)*.75; S.ink(m*(1-miss)*(DRY if dry else 1),c)
+    dl=noise(W,H,330,4.2,623)+.6*noise(W,H,140,2.6,624); DRY=np.clip(((X-W*.17-np.clip((Y-hz)/(H-hz),0,1)*W*.20)/(W*.26)*1.5-.35+dl*.42*np.clip(1.4-(X/W)*1.9,0,1)),0,1)
+    def cut():
+        nonlocal S
+        out.append(S.rgba()); S=Sheet(W,H)
     def wav(b,a,sc,sd): 
         q=np.random.default_rng(sd); f=q.uniform(.7,1.3,3); p=q.uniform(0,6.3,3); return b+a*(np.sin(xs/sc*f[0]+p[0])+.45*np.sin(xs/sc*2.1*f[1]+p[1])+.2*np.sin(xs/sc*4.3*f[2]+p[2]))
     def land(ys): M=Mask(W,H); M.poly([(-30,H+20),*zip(xs,ys),(W+30,H+20)]); return M.np()
-    # ---- sky: a rolled band of blue with a ragged top, streaked where the roller ran dry
-    e=top+noise(W,8,W/5,8,20)[0]*26+noise(W,8,60,8,21)[0]*7+noise(W,8,9,8,22)[0]*3.4
-    dr=noise(W,H,360,4.2,23)+.6*noise(W,H,150,2.6,24); d=(Y-e)/150; m=np.clip((d*2.6-.25+dr*.55*np.clip(1.25-d,0,1))*3,0,1)*(Y<hz+80)
-    ink(m,P['sky'],wob=0,th=1.75)
-    lo=np.clip((Y-(hz-190))/190,0,1)+dr*.18; ink(np.clip((lo-.42)*2.6,0,1)*(Y<hz+80)*(Y>top+170),P['sky2'],wob=0,th=1.4,lay=g2)
-    if P['star']:
-        M=Mask(W,H)
-        for _ in range(int(W/14)): M.dot(r.uniform(0,W),r.uniform(top*.3,hz-230),abs(r.normal(0,1.4))+1.1)
-        S.ink(M.np(),'#f6efdc')
+    # ---- the sun
     if P.get('low'): sun=(655,hz-190,sun[2]*1.2) if H>W else (sun[0],hz-150,sun[2]*1.25)
-    M=Mask(W,H); M.dot(*sun); ink(M.np(),P['sun'],th=1.9,sd=3)
-    # ---- clouds: flat below, heaped above, the shaded side carved out
-    for ci,(cx,cy,cw,ch) in enumerate(clouds):
-        M=Mask(W,H); D=Mask(W,H); q=np.random.default_rng(300+ci); n=int(7+cw/90)
-        for i in range(n):
-            u=(i+.5)/n; env=math.sin(math.pi*u)**.62; x=cx-cw/2+cw*u; R=ch*(.24+.30*env)*q.uniform(.78,1.22)
-            for lv in range(1+int(env*2.4)): yy=cy-R*.55-lv*ch*.24; M.dot(x+q.normal(0,cw*.012),yy,R*(1-.16*lv)); D.dot(x+ch*.10,yy+ch*.15,R*(1-.16*lv)*.86)
-        M.rect(cx-cw*.5,cy-ch*.16,cx+cw*.5,cy,1,ch*.08); M.rect(cx-cw*.66,cy-ch*.05,cx+cw*.42,cy+ch*.02,1,6); M.rect(cx-cw*.2,cy+ch*.05,cx+cw*.62,cy+ch*.10,1,6)
-        a=M.np()*(Y<cy+ch*.12); ink(a,P['cl'],th=1.95,sd=10+ci)
-        b=rough(D.np(),2.2,26,140+ci)*rough(a,2.2,26,100+10+ci); hatch=(np.sin((Y+noise(W,H,120,60,7)*5)*2*np.pi/13)>-.15).astype(np.float32); sh=np.clip((Y-(cy-ch*.62))/(ch*.5),0,1)
-        ink(cv2.GaussianBlur(b*hatch*(sh>.25),(0,0),.7)+b*(sh>.86),P['cl2'],th=1.5,wob=0,lay=g2)
+    M=Mask(W,H); M.dot(*sun); ink(M.np(),P['sun'],th=1.9,sd=3,dry=0); cut()
     # ---- far hills
     ink(land(wav(hz-105,34,250,31)),P['m1'],sd=31); ink(land(wav(hz-58,24,190,32)),P['m2'],sd=32,lay=g2)
     a1=wav(hz-14,10,330,33); ink(land(a1),P['h1'],sd=33)
@@ -68,12 +56,12 @@ def prt(P,W,H,hz,top,clouds,pump,via,tree,sun,seed=9):
     Bk=Mask(W,H)
     for i in range(n+1): x=vx0+i*(vx1-vx0)/n; Bk.rect(x+st*.05,vy+16,x+st*.13,H)
     Bk.rect(vx0,vy+13,vx1,vy+17); ink(Bk.np()*V.np(),P['ink'],th=1.0,sd=52,wob=1.4,lay=g2)
-    T=Mask(W,H); Wn=Mask(W,H); train(T,tx,vy-5,k,4,Wn); t=T.np(); ink(t,P['ink'],th=2.,wob=.7,sd=53); C=Mask(W,H)
+    T=Mask(W,H); Wn=Mask(W,H); train(T,tx,vy-5,k,4,Wn); t=T.np(); cut(); ink(t,P['ink'] if not P['star'] else '#0a1420',th=2.,wob=.7,sd=53,dry=0); C=Mask(W,H)
     for i in range(4): C.rect(tx-(33+i*31+28)*k,vy-5-7.4*k,tx-(33+i*31)*k,vy-5-3.4*k)
-    ink(C.np()*t,P['coach'],th=1.9,wob=.5,sd=54); ink(Wn.np(),P['win'],th=2.4,wob=.5,sd=55)
+    ink(C.np()*t,P['coach'],th=1.9,wob=.5,sd=54,dry=0); ink(Wn.np(),P['win'],th=2.4,wob=.5,sd=55,dry=0)
     M=Mask(W,H); q=np.random.default_rng(56)
     for i in range(22): u=i/21; M.oval(tx-5.2*k-u*k*150,vy-27*k-u**.6*k*22+math.sin(u*10)*k*2.2,(3.4+u*10)*k*q.uniform(.8,1.15),(2.8+u*6)*k*q.uniform(.8,1.1))
-    ink(M.np(),P['cl'],th=1.7,wob=3,sd=57)
+    ink(M.np()*.8,P['cl2'],th=1.7,wob=3,sd=57,dry=0); cut()
     # ---- nearer land, each block with its own furrows
     y2=wav(vy+112,16,330,36); y2=y2-92*np.exp(-((xs-vx0+30)/210)**2)-100*np.exp(-((xs-vx1-60)/280)**2); m2=land(y2); ink(m2,P['h2'],sd=61,lay=g2); furrows(y2,W*.44,hz-60,46,.6,9,P['cut'],rough(m2,2.2,26,161),62)
     hedge(y2,W*.02,W*.17,40,P['hedge2'],63)
@@ -97,17 +85,14 @@ def prt(P,W,H,hz,top,clouds,pump,via,tree,sun,seed=9):
         M.line([(px-w(u),py-ph*.97*u),(px+w(v),py-ph*.97*v)],ph*.007); M.line([(px+w(u),py-ph*.97*u),(px-w(v),py-ph*.97*v)],ph*.007); M.line([(px-w(v),py-ph*.97*v),(px+w(v),py-ph*.97*v)],ph*.009)
     M.line([(px,hy),(px+ph*.30,hy-ph*.012)],ph*.012); ink(M.np(),P['pump'],sd=73,th=2.1,wob=.8)
     M=Mask(W,H); M.poly([(px+ph*.24,hy-ph*.022),(px+ph*.42,hy-ph*.085),(px+ph*.40,hy+ph*.055),(px+ph*.24,hy+ph*.012)]); ink(M.np(),P['vane'],sd=74,th=1.9,wob=1.2)
+    cut(); hub=(px,hy,ph*.205)
     M=Mask(W,H); K=Mask(W,H); R=ph*.205
     for i in range(16):
         a=i*2*math.pi/16+.08; p=[(px+math.cos(a+o)*R*l,hy+math.sin(a+o)*R*l) for o,l in ((-.05,.30),(-.145,1),(.115,1),(.05,.30))]; M.poly(p)
-    ink(M.np(),P['cl'],sd=75,th=2.0,wob=.9)
+    ink(M.np(),P['blade'],sd=75,th=2.0,wob=.9,dry=0)
     q=np.linspace(0,2*math.pi,80)
     for l in (.62,): K.line([(px+math.cos(t)*R*l,hy+math.sin(t)*R*l) for t in q],ph*.007)
     K.dot(px,hy,R*.13); 
     for i in range(16): a=i*2*math.pi/16+.08; K.line([(px+math.cos(a)*R*.1,hy+math.sin(a)*R*.1),(px+math.cos(a)*R*.99,hy+math.sin(a)*R*.99)],ph*.0045)
-    ink(K.np(),P['pump'],sd=76,th=2.2,wob=.8)
-    if P['snow']:
-        M=Mask(W,H); q=np.random.default_rng(88)
-        for _ in range(int(W*H/5200)): M.oval(q.uniform(0,W),q.uniform(0,H),*(q.uniform(1.4,4.6,2)),0)
-        S.ink(M.np()*.95,'#ffffff')
-    return S
+    ink(K.np(),P['pump'],sd=76,th=2.2,wob=.8,dry=0); cut()
+    return out,hub

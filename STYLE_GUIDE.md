@@ -94,7 +94,7 @@ Mostly neutrals, one accent, the land, muted section hues and an illustration pi
 - On pages other than home and Things I'm building, a screen is about 85% neutrals. The land takes the top and the foot.
 - UI chrome stays neutral: eyebrows, tabs, icons, headings and labels use `--text`, `--muted` or `--faint`. Section colour appears in art and data.
 - One hue per section. A card takes its section's hue and never mixes two.
-- No gradients: no gradient text, fills or washes. Layers of land are flat colours. Link underlines use a flat `currentColor` gradient.
+- No gradients: no gradient text, fills or washes. Layers of land are flat colours. Link underlines use a flat `currentColor` gradient. A `mask` may fade the short version's wallpaper into the page.
 - Cards are flat: a hairline and no shadow. `var(--shadow)` is only for things that float over content (map pins, menus). Focus and selection rings (`0 0 0 Npx var(--x)`) are fine.
 - Hover changes a border or text colour, or nudges an arrow sideways. Nothing lifts, tilts or zooms. Hovering a card may replay its poster's motion (see Motion).
 - Check every change in light and dark themes.
@@ -132,7 +132,7 @@ Every page is one of five templates.
 | Hub | About, Work, Personal, Things I'm building | home | Page head, then one list. Work has its career line and the ranked story cards below. The other three are land pages: rows on their layer of home, no cards |
 | Story | Each experiment page, each Work story, Fitness, posts | text, Work stories `home` | Page head, one hero visual, then three short sections. A Work story has its own set of rows, the same on all five (see Work stories) |
 | Atlas | Travel, Hikes, Reading and listening | wide or text | Page head, one stat row, one map or list, filters above it |
-| Short version | `/short/` | text | My name, a way back, then the whole site as text, with one picture beside it. No menu or land (see The short version) |
+| Short version | `/short/` | text | My name, a way back, then the whole site as text, on a quiet wallpaper. No menu or land (see The short version) |
 
 **Page head**, the same on every page:
 
@@ -182,14 +182,18 @@ Card body is always: eyebrow (`--fs-label`, muted), title (`--fs-lead`), one lin
 Added 25 Dec 2026, when Prakhar asked for a “very basic and simple and plain stripped down version” of the site, and chose the menu as the way in. It is for someone with one minute: the whole site as one page of text at `/short/`.
 
 - **The words are text only.** One column, one text size (`--fs-body`), Inter 400 and 600, black and grey text on the page background. No menu, land, cards, or pictures among the words.
-- **One picture beside the words**, added 29 Dec 2026, when Prakhar asked for artsy views of this page and then for one that fits where and when the visitor is. It fills the right two fifths of the window, or sits above the words below 900 px. Nothing goes on top of it, and it never sits behind text.
+- **One quiet wallpaper behind them**, added 29 Dec 2026. Prakhar asked for artsy views of this page, for one that fits where and when the visitor is, and then for “a wallpaper but with mostly nothingness”, with the picture at the bottom right, light movement on scrolling, and the snow, leaves or stars across the whole page.
+  - **Bare paper first.** The scene stands in the bottom right corner with no frame and no sky, on the page's own background. Its left edge breaks up in its own way (loose dabs, a thin line, a dry roller) before it reaches the words.
   - **Three scenes, one per place:** a mango tree in thick paint for India and its neighbours, a gum tree in ink and wash for Australia, a windpump as a block print for everywhere else. The same small train runs through all three, for the railway childhood.
   - **The season and the light are the visitor's.** Each scene has four seasons and three hours (day, dusk, night). The mango tree keeps north India's year, the gum tree south-east Australia's. The print follows the visitor's hemisphere, stays in summer in the tropics, and never shows snow where it doesn't snow.
   - **Their clock and time zone decide it, in their browser.** Never ask for a location, look one up, or send one.
-  - **The page keeps the visitor's light or dark theme.** Only the picture follows the sky.
+  - **What the season sheds floats over the whole page:** petals and leaves, snow in a cold winter, rain in the monsoon, stars at night. Full strength beside the words, and faint behind them (`--behind`), so that text still reads at 4.5:1 on top of a fleck.
+  - **The words never touch the scene.** They keep to the left from 900 px. Below that there's no empty side, so the scene stands in a strip at the bottom right and the words fade out above it. A phone on its side gets the plain page.
+  - **Only scrolling moves it.** As you read, the sun or moon goes down, the train crosses once, the windpump turns, and the flecks drift a little slower than the words. It stops when you stop, and stands still with reduced motion.
+  - **The page and the picture share one sky.** After dark the page goes dark with the picture. A theme the visitor picked wins: on a light page the picture stops at dusk, and a dark page has the night picture.
   - **Four round buttons** in the header: Plain, then the scenes. A pick is remembered. Picking the usual scene goes back to following the visitor. Plain is always one tap away, and is what a visitor gets without JavaScript or with data saving on.
-  - The art is our own, painted by `_tools/illustrations/short_views/`. It fades in once and doesn't move. Its colours are its own, not tokens. One file at a time, 260 KB at most.
-- **It opens at once.** Its few styles are in the page, and it loads one font, one picture after the words, and none of the site's stylesheets. The tokens it repeats have to match `site.css`, which the style check compares.
+  - The art is our own, painted by `_tools/illustrations/short_views/`. Its colours are its own, not tokens. A visitor loads one scene (320 KB at most, 130 KB on a phone) and one set of flecks (20 KB).
+- **It opens at once.** Its few styles are in the page, and it loads one font, the wallpaper after the words, and none of the site's stylesheets. The tokens it repeats have to match `site.css`, which the style check compares.
 - **About 250 words**, or three screens on a phone. To add a line, take one out.
 - **The same facts as the full site**, from the same data files: the five stories with their result, under the employer and my roles, then the five side projects home shows, one line on Personal, and contact. Every item links to its full page.
 - **Called “Short version”**, never “light”, which people read as the day theme. The way back is “Full version”, and it returns to the page the visitor came from.
@@ -257,7 +261,7 @@ A poster's subject is one literal object a stranger would name in two seconds (a
 
 Added 16 Dec 2026. The site is calm, so motion is rare and slow.
 
-- On a page, only posters and the windpump on home move. Story scenes stay still while you read. The windpump slows to a stop once, when the page opens. Cards still just fade in with `.reveal`. What moves between pages, and when a hill opens, is in Moving between pages. Every poster gets its hooks from `motion()` in `_tools/illustrations/poster.py`: the shared moves are found automatically, and each poster's own move is listed in `MOVES`. A new poster needs a `MOVES` entry too.
+- On a page, only posters and the windpump on home move, and the wallpaper of the short version as you scroll (see The short version). Story scenes stay still while you read. The windpump slows to a stop once, when the page opens. Cards still just fade in with `.reveal`. What moves between pages, and when a hill opens, is in Moving between pages. Every poster gets its hooks from `motion()` in `_tools/illustrations/poster.py`: the shared moves are found automatically, and each poster's own move is listed in `MOVES`. A new poster needs a `MOVES` entry too.
 - A poster plays once, in about 3.5 seconds with a slow ease-out, when it scrolls into view, and again when its card is hovered or focused. Then it rests on the still poster. Nothing loops.
 - Every poster shares the backdrop: the sun rises, the hills settle, the contour lines slide a little like a tide, and small extras drift (birds, steam, bubbles, waves, dotted paths).
 - Then the subject does one small thing that tells the card's story: a train or car rolls in, a boat rocks to rest, a hiker climbs, map pins drop, chart bars grow, windows light up, tools rise from the box. One move per poster, from the list of moves in site.css.
@@ -342,7 +346,7 @@ Added 25 Dec 2026, when Prakhar asked for the names of employers, products and r
 - Work stories: a missing field, no picture, fewer than four full steps, a step whose `ask` isn't a question, a result that isn't a figure, or a `meta` that isn't "Uber · years" or "NRI Consulting · years".
 - Names: an Uber job level anywhere, or ANZ or APAC on a page people read.
 - Motion: keyframes that aren't poster motion (`pm-*`) or a move between pages (`vt-*`), an animation that loops, a missing reduced-motion block, or page changes that don't switch off with reduced motion.
-- Short version: a token that differs from `site.css`, a picture among the words, a season or hour with no picture beside them, a picture over 260 KB, or no way to it from the menu.
+- Short version: a token that differs from `site.css`, a picture among the words, a season or hour with no wallpaper, a wallpaper that is too heavy, or no way to it from the menu.
 - Copy: em dashes, semicolons, avoided words, titles and headings not in sentence case, ledes over 15 words, and card titles and lines over their limits in `_data/home.yml`, `_data/work_featured.yml` and `_data/ai_experiments.yml`.
 
 For a deliberate one-off in CSS, end the line with `/* style-ok: <reason> */`. If the same exception is needed twice, change this guide instead.

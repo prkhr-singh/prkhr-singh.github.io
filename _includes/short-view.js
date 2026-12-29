@@ -1,4 +1,4 @@
-/* The picture beside the words on /short/: which scene, in which season, at what time of day.
+/* The wallpaper of /short/: which scene, in which season, at what time of day, and how it moves as you read.
    Everything comes from the visitor's own clock and time zone. Nothing is looked up, asked for or sent.
    _layouts/short.html puts this in the page's head, so the layout is settled before anything is drawn. */
 (function (root) {
@@ -59,43 +59,65 @@
     return { scene: scene, hour: hour, season: season };
   }
 
-  var ALT = {
-    painting: 'Painting of a mango tree in a flowering field, with a small train passing',
-    ink: 'Ink and wash picture of a gum tree, with a small train on the line',
-    print: 'Block print of a windpump over striped fields, with a small train on a viaduct'
-  };
+  var SCENES = ['painting', 'ink', 'print'];
   function here() {
     var now = new Date(), zone = '';
     try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
     return visit(zone, now, -now.getTimezoneOffset());
   }
   function saved() {
-    try { var v = localStorage.getItem('view'); return v === 'plain' || v in ALT ? v : null; } catch (e) { return null; }
+    try { var v = localStorage.getItem('view'); return v === 'plain' || SCENES.indexOf(v) >= 0 ? v : null; } catch (e) { return null; }
   }
   /* The scene for this place, unless the visitor asks their browser to save data. */
   function usual() { return navigator.connection && navigator.connection.saveData ? 'plain' : here().scene; }
 
+  /* The page and the picture share one sky. After dark the page goes dark too, unless the visitor picked the light theme:
+     then the picture stops at dusk. A dark page always has the night picture. */
+  var picked = root.getAttribute('data-theme'), system = matchMedia('(prefers-color-scheme: dark)');
+  function settle() {
+    var view = root.getAttribute('data-view'), now = here(), night = now.hour === 'night', dark = picked ? picked === 'dark' : system.matches || night;
+    if (view === 'plain') { if (!picked) root.removeAttribute('data-theme'); return ''; }
+    if (!picked) root.setAttribute('data-theme', dark ? 'dark' : 'light');
+    root.setAttribute('data-season', now.season(view));
+    root.setAttribute('data-hour', dark ? 'night' : night ? 'dusk' : now.hour);
+    return '/assets/short/' + [view, root.getAttribute('data-season'), root.getAttribute('data-hour')].join('-');
+  }
   root.setAttribute('data-view', saved() || usual());
+  settle();
 
   document.addEventListener('DOMContentLoaded', function () {
     var art = document.querySelector('.art'), buttons = document.querySelectorAll('.views button'), shown = '';
+    var wide = matchMedia('(min-width: 900px)'), still = matchMedia('(prefers-reduced-motion: reduce)');
     function draw() {
-      var view = root.getAttribute('data-view'), now = here(), file = '';
-      buttons.forEach(function (b) { b.setAttribute('aria-pressed', b.value === view); });
-      if (view !== 'plain') file = '/assets/short/' + view + '-' + now.season(view) + '-' + now.hour;
-      if (file === shown) return;
-      shown = file;
-      art.textContent = '';
-      if (!file) return;
-      var picture = document.createElement('picture'), tall = document.createElement('source'), img = new Image();
-      tall.media = '(min-width: 900px)';
-      tall.srcset = file + '-tall.webp';
-      img.alt = ALT[view];
-      img.onload = function () { img.className = 'on'; };
-      picture.append(tall, img);
-      art.append(picture);
-      img.src = file + '-wide.webp';
+      var file = settle(), left = 2;
+      buttons.forEach(function (b) { b.setAttribute('aria-pressed', b.value === root.getAttribute('data-view')); });
+      var picture = file && file + (wide.matches ? '' : '-small') + '.webp';
+      if (picture === shown) return;
+      shown = picture;
+      art.classList.remove('on');
+      if (file) [['--picture', picture], ['--drift', file + '-drift.webp']].forEach(function (part) {
+        var img = new Image();
+        img.onload = function () {
+          if (picture !== shown) return;
+          art.style.setProperty(part[0], 'url("' + part[1] + '")');
+          if (!--left) { read = -1; follow(); art.classList.add('on'); }
+        };
+        img.src = part[1];
+      });
     }
+
+    /* How far down the page the reader is. It eases there, so a flick of the wheel becomes a glide. */
+    var read = -1, frame = 0;
+    function follow() {
+      var room = root.scrollHeight - innerHeight, to = still.matches || room <= 0 ? .3 : Math.min(1, Math.max(0, scrollY / room));
+      read = read < 0 || Math.abs(to - read) < .0005 ? to : read + (to - read) * .14;
+      art.style.setProperty('--read', read.toFixed(4));
+      frame = read === to ? 0 : requestAnimationFrame(follow);
+    }
+    function wake() { if (!frame && shown) frame = requestAnimationFrame(follow); }
+    addEventListener('scroll', wake, { passive: true });
+    addEventListener('resize', wake);
+
     buttons.forEach(function (b) {
       b.addEventListener('click', function () {
         root.setAttribute('data-view', b.value);
@@ -106,6 +128,7 @@
     });
     /* A page left open moves on with the day. */
     document.addEventListener('visibilitychange', function () { if (!document.hidden) draw(); });
+    [wide, system].forEach(function (m) { if (m.addEventListener) m.addEventListener('change', draw); });
     draw();
   });
 })(document.documentElement);

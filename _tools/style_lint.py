@@ -432,9 +432,13 @@ def check_motion():
 
 
 # ---- Short version ---------------------------------------------------------------------------
+# A scene, the same at half size for phones, and what floats over the page: the most each may weigh.
+SHORT_PARTS = {"": 320e3, "-small": 130e3, "-drift": 20e3}
+
+
 def check_short():
     """The short version loads none of the site's stylesheets, so it repeats a few tokens. They have to match
-    site.css. Its words have no pictures among them, the picture beside them exists for every season and hour,
+    site.css. Its words have no pictures among them, the scene behind them exists for every season and hour,
     and the menu on every page leads to it."""
     def tokens(path):
         out = {}
@@ -450,20 +454,22 @@ def check_short():
                 report("_includes/short.css", 0, f"{name} in {block} is {value}, but {site.get(block, {}).get(name)} in site.css")
     page = open(os.path.join(ROOT, "short.html")).read()
     if re.search(r"<(img|svg|video|picture)\b|card-art|story-scene", page):
-        report("short.html", 0, "no pictures among the words: the one picture sits beside them (_includes/short-view.js)")
+        report("short.html", 0, "no pictures among the words: the one scene stands behind them (_includes/short-view.js)")
     script = open(os.path.join(ROOT, "_includes/short-view.js")).read()
-    want = {f"button-{scene}.webp" for scene in ("painting", "ink", "print")}
+    limits = {f"button-{scene}.webp": 10e3 for scene in ("painting", "ink", "print")}
     for scene, year in re.findall(r"^    (\w+): '([a-z ]+)'\.split", script, re.M):
-        want |= {f"{scene}-{season}-{hour}-{shape}.webp" for season in year.split()
-                 for hour in ("day", "dusk", "night") for shape in ("tall", "wide")}
+        for season in year.split():
+            for hour in ("day", "dusk", "night"):
+                limits.update({f"{scene}-{season}-{hour}{part}.webp": most for part, most in SHORT_PARTS.items()})
+    want = set(limits)
     have = set(os.listdir(os.path.join(ROOT, "assets/short")))
     for name in sorted(want - have):
         report("assets/short", 0, f"{name} is missing: run _tools/illustrations/short_views/make.py")
     for name in sorted(have - want):
         report("assets/short", 0, f"{name} is never shown")
     for name in sorted(want & have):
-        if os.path.getsize(os.path.join(ROOT, "assets/short", name)) > 260e3:
-            report("assets/short", 0, f"{name} is over 260 KB")
+        if os.path.getsize(os.path.join(ROOT, "assets/short", name)) > limits[name]:
+            report("assets/short", 0, f"{name} is over {limits[name] / 1e3:.0f} KB")
     if "'/short/'" not in open(os.path.join(ROOT, "_includes/site-header.html")).read():
         report("_includes/site-header.html", 0, "the menu has no way to the short version")
 

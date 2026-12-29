@@ -1,31 +1,37 @@
-"""Ink and wash: one sheet of blue, a sun, a gum tree, wattle, and a train on the line."""
+"""Ink and wash: one round brush of blue, a sun, a gum tree, wattle, and a train on the line."""
 import sys, numpy as np, cv2, math
 from ink import *
-def wash(P,W,H,box,tree,wattle,sun,tr,ground,seed=5):
-    S=Sheet(W,H); S.ink(np.ones((H,W),np.float32),P['bg'])
+def wash(P,W,H,box,blob,tree,wattle,sun,tr,ground,seed=5):
+    """Five layers with nothing behind them: the wash, the sun, the line, the train, the tree."""
+    S=Sheet(W,H); out=[]
     x0,y0,x1,y1=box
     if P.get('low'): sun=(sun[0],int(y1-(y1-y0)*.27),int(sun[2]*1.12))
     r=np.random.default_rng(seed); x0,y0,x1,y1=box; Y,X=np.mgrid[0:H,0:W].astype(np.float32)
     # ---- the wash: pigment pools at the edge, blooms in the middle, paper shows through
-    R=70.; qx=np.abs(X-(x0+x1)/2)-(x1-x0)/2+R; qy=np.abs(Y-(y0+y1)/2)-(y1-y0)/2+R
-    d=np.hypot(np.maximum(qx,0),np.maximum(qy,0))+np.minimum(np.maximum(qx,qy),0)-R
+    cx,cy,rx,ry=blob; th=np.arctan2((Y-cy)/ry,(X-cx)/rx); d=(np.hypot((X-cx)/rx,(Y-cy)/ry)-1)*min(rx,ry)
+    d=d+fbm(W,H,420,301,3)*15
     d=d+fbm(W,H,260,1,3)*11+fbm(W,H,38,7,4)*5+np.abs(noise(W,H,5,5,14))*3.4*np.clip(1-np.abs(d)/40,0,1)
     edge=np.clip(.5-d/2.2,0,1); f1=fbm(W,H,420,21,5); f2=fbm(W,H,150,33,5,1.8); st=noise(W,H,300,11,41)+.6*noise(W,H,120,5,42); g=noise(W,H,2.3,2.3,51)*.6+noise(W,H,4.6,4.6,52)*.5
     t=np.clip(.45+.27*f1+.13*f2-.18*(Y-y0)/(y1-y0),0,1)[...,None]; col=hx(P['b'])*(1-t)+hx(P['a'])*t; k=np.clip(f1*.5+f2*.25-.42,0,1)[...,None]; col=col*(1-k)+hx(P['c'])*k
     low=np.clip((Y-(y1-(y1-y0)*.42))/((y1-y0)*.42),0,1)**1.6; glow=(low*(.42 if not P.get('low') else .86))[...,None]; col=col*(1-glow)+hx(P['far'])*glow*(1 if not P['star'] else .6)+col*glow*(0 if not P['star'] else .4)
     v=1+.045*g+.012*st+.05*f2; pool=np.exp(np.minimum(d,0)/7)*.2; col=col*(v-pool)[...,None]
     den=np.clip(.985-.022*np.clip(st-.9,0,2)-.09*np.clip(g-1.0,0,2)-.10*np.clip(-f2-1.1,0,2),0,1)
-    S.ink(edge*den,np.clip(col,0,255))
+    fade=np.clip(1.06-.34*np.clip((cy-Y)/ry+.25,0,1.3)+.10*f2-.10*np.clip(st-.2,0,2),0,1); fade=fade*np.clip((X-(cx-rx)+f1*60)/260,.0,1)**.6
+    edge=edge*fade; S.ink(edge*den*(.72 if P['star'] else .86),np.clip(col,0,255))
     if P['mist']:
         mm=np.clip((Y-(y1-(y1-y0)*.42))/((y1-y0)*.4),0,1)*np.clip(.55+.4*fbm(W,H,240,17,3,3.),0,1); S.ink(cv2.GaussianBlur(mm.astype(np.float32),(0,0),9)*edge*.55,P['far'] if P['star'] else '#f1f4f2')
     # ---- stars, or a few flecks of clean paper
     M=Mask(W,H); n=int((x1-x0)*(y1-y0)/(9500 if P['star'] else 60000))
     for _ in range(n): M.dot(r.uniform(x0+20,x1-20),r.uniform(y0+16,y0+(y1-y0)*.74),abs(r.normal(0,1.5))+(.9 if P['star'] else 1.2))
     S.ink(M.np()*edge*.9,'#fbf8ec')
+    def cut():
+        nonlocal S
+        out.append(S.rgba()); S=Sheet(W,H)
     # ---- sun
     sx,sy,sr=sun; ds=np.hypot(X-sx,Y-sy)-sr+fbm(W,H,60,61,3)*1.6; m=np.clip(.5-ds/2,0,1); tt=np.clip((Y-sy)/sr*.5+.5+.2*fbm(W,H,70,66,4),0,1)[...,None]
-    if P['mist']: m=m*.8
+    cut()
     S.ink(m*.985,(hx(P['sun2'])*(1-tt)+hx(P['sun'])*tt)*(1+.035*g+.03*f2-np.exp(np.minimum(ds,0)/5)*.10)[...,None])
+    cut()
     # ---- the line, telegraph poles, the train
     gy,slope=ground; L=lambda x: gy+slope*np.sin((np.asarray(x,float)/W)*np.pi*1.3+.4)*22
     ink=Mask(W,H); outk=Mask(W,H); win=Mask(W,H)
@@ -33,25 +39,24 @@ def wash(P,W,H,box,tree,wattle,sun,tr,ground,seed=5):
         a,b=sorted(r.uniform(-.05*W,1.05*W,2)); a,b=(0,W) if j<2 else (a,b); xs=np.arange(a,b+8,8.); ys=L(xs)+j*3.2*(1 if j<2 else 2)+np.cumsum(r.normal(0,.22,len(xs)))
         outk.line(list(zip(xs,ys)),1.9 if j<2 else 1.1)
     px=np.arange(tr[2],W+200,tr[3]); 
-    def in_box(x): return x0+14<x<x1-14
     pole=[]
     for p in px:
         h=tr[1]*46; y=float(L(p)); ink.line([(p,y),(p+r.normal(0,2),y-h)],2.8); ink.line([(p-13,y-h+9),(p+13,y-h+7)],2.); ink.line([(p-10,y-h+19),(p+10,y-h+18)],1.8); pole.append((p,y-h+8))
     for (a,b),(c,e) in zip(pole,pole[1:]):
         for o in (-11,11):
             q=np.linspace(0,1,24); ink.line([(a+o+(c-a)*u,b+(e-b)*u+22*math.sin(math.pi*u)) for u in q],1.)
-    train(ink,tr[0],float(L(tr[0]-200)),tr[1],4,win)
-    I=ink.np(); S.ink(I*np.where(edge>.5,1,0)*.97,P['ink']); S.ink(I*np.where(edge>.5,0,1),P['twig']); S.ink(win.np(),P['win'])
+    I=ink.np(); LM=np.clip((X-W*.13+fbm(W,H,90,611,3)*30)/(W*.22),0,1)**1.3; I=I*LM; S.ink(I*np.where(edge>.5,1,0)*.97,P['ink']); S.ink(I*np.where(edge>.5,0,1),P['twig']);
+    S.ink(outk.np()*.9*LM,P['twig']); cut()
+    ink=Mask(W,H); train(ink,tr[0],float(L(tr[0]-200)),tr[1],4,win); S.ink(ink.np(),P['ink'] if not P['star'] else '#2c4a57'); S.ink(win.np(),P['win'])
     M=Mask(W,H); fx,fy=tr[0]-5.2*tr[1],float(L(tr[0]-200))-21*tr[1]
     for i in range(60):
         u=i/59; M.dot(fx-u*tr[1]*165+r.normal(0,3+10*u),fy-u**.55*tr[1]*30-9*math.sin(u*11)+r.normal(0,2+8*u),(3.2+u*8.5)*tr[1]/2.6*r.uniform(.6,1.1),.35+.4*(1-u))
-    S.ink(cv2.GaussianBlur(M.np(),(0,0),1.2)*edge*.8,'#f4f7f6')
-    S.ink(outk.np()*.9,P['twig'])
+    S.ink(cv2.GaussianBlur(M.np(),(0,0),1.2)*.55,'#a9bcc0' if not P['star'] else '#6f8c98'); cut()
     # ---- the ground is dots, larger as they come closer
     M=[Mask(W,H) for _ in P['dot']]; base=float(np.max(L(np.arange(0,W,20))))+10; n=int(W*(H-base)/170); fl=fbm(W,H,170,81,3,2.4)
     for _ in range(n):
         u=r.random()**.8; y=base+u*(H-base-6); x=r.uniform(0,W); q=fl[int(min(H-1,y)),int(x)%W]
-        if q+r.normal(0,.3)<.15-.55*u: continue
+        if q+r.normal(0,.3)<.15-.55*u or r.random()>np.clip((x-W*(.20+.30*u))/(W*.34),0,1)**1.6: continue
         k=r.choice(len(M),p=[.36,.27,.23,.07,.07]); M[k].oval(x,y,(1.1+4.6*u**1.4)*r.uniform(.5,1.15),(.9+3.5*u**1.4)*r.uniform(.5,1.15),r.uniform(-20,20))
     for m,c in zip(M,P['dot']): S.ink(m.np()*.95,c)
     # ---- gum tree
@@ -71,7 +76,7 @@ def wash(P,W,H,box,tree,wattle,sun,tr,ground,seed=5):
     best=None
     for sd in range(60):
         tips.clear(); grow_all(sd); q=np.array(tips); lo,hi=q[:,0].min(),q[:,0].max()
-        if lo<x0+30 or hi>x1-40 or q[:,1].min()<y0+50: continue
+        if lo<x0 or hi>x1 or q[:,1].min()<y0: continue
         sc=len(q)/90-abs((lo+hi)/2-tx-ts*.03)/ts*3-abs(hi-lo-ts*1.05)/ts*1.5-max(0,q[:,1].max()-(ty-ts*.34))/ts*4
         if best is None or sc>best[0]: best=(sc,sd)
     B=Mask(W,H); lite=Mask(W,H); tips.clear(); grow_all(best[1])
@@ -98,7 +103,7 @@ def wash(P,W,H,box,tree,wattle,sun,tr,ground,seed=5):
                 St.taper(q,3.4,1.); z=int(r.integers(0,3))
                 for i in range(15,N+1):
                     for s in (-1,1): aa=math.atan2(q[i][1]-q[i-1][1],q[i][0]-q[i-1][0])+s*.5; G[z].oval(q[i][0]+math.cos(aa)*6,q[i][1]+math.sin(aa)*6,ln*.0155,ln*.0052,math.degrees(aa))
-        tw(St,P['ink'],P['twig'],.85); [S.ink(G[z].np()*.97,P['stem'][z]) for z in range(3)]; return S
+        tw(St,P['ink'],P['twig'],.85); [S.ink(G[z].np()*.97,P['stem'][z]) for z in range(3)]; cut(); return out
     St=Mask(W,H); G=[Mask(W,H) for _ in range(3)]; Lf=Mask(W,H)
     for (wx,wy,ln,lean) in wattle:
         a=-math.pi/2+lean; x,y=wx,wy; pts=[(x,y)]; N=34
@@ -114,4 +119,4 @@ def wash(P,W,H,box,tree,wattle,sun,tr,ground,seed=5):
                 for u in range(2,8):
                     for _ in range(2): z=int(r.choice(3,p=[.5,.3,.2])); G[z].dot(q[u][0]+r.normal(0,l*.07),q[u][1]+r.normal(0,l*.07),ln*r.uniform(.0085,.0165))
     tw(St,P['ink'],P['twig'],.95); S.ink(Lf.np()*.92,P['gr'][0]); [S.ink(G[z].np()*.97,P['wattle'][z]) for z in (2,0,1)]
-    return S
+    cut(); return out
