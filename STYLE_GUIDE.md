@@ -320,7 +320,7 @@ Short, plain, first person, specific. It should read like Prakhar explaining his
   - The AI section is **Things I'm building**. Page title `Things I’m building`, menu label and eyebrow `Building`, URL `/ai/`.
   - The reading page is **Reading and listening** (`/personal/consumption/`).
   - Links: "Read the story" (Work), "See the gallery" (travel).
-- Writing stays hidden from home and the Personal hub until there are at least two posts (`site.posts.size >= 2`).
+- Writing shows as a row on the Personal hub and a link in the small print of every page's ground. One essay is enough (31 Dec 2026).
 - Essays (`_posts/`) are Prakhar's own words, published as he wrote them. They have no hero visual, and the limits above don't apply to them (31 Dec 2026).
 - Editing pass for any page: read it aloud, cut every sentence that would not be missed, then cut the adjectives.
 
