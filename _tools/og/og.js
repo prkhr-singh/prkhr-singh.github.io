@@ -17,6 +17,7 @@ const CARDS = [
   { out: 'hikes', from: '/personal/', poster: 'hike', hue: 'personal', eyebrow: 'Personal', title: 'Hikes', line: 'Every trail I’ve walked, from Melbourne river loops to New Zealand.' },
   { out: 'fitness', from: '/personal/', poster: 'run', fit: 'xMidYMid slice', hue: 'personal', eyebrow: 'Personal', title: 'Fitness', line: 'Functional fitness for a long healthspan, not for looks.' },
   { out: 'reading', from: '/personal/', poster: 'read', hue: 'personal', eyebrow: 'Personal', title: 'Reading and listening', line: 'Books, podcasts and columns, mostly as audio and always long-form.' },
+  { out: 'always-on-the-next-thing', from: '/personal/', poster: 'write', hue: 'personal', eyebrow: 'Writing', title: 'Always on the next thing', line: '2026 was a weird year for me.' },
   { out: 'sukoon', from: '/ai/', poster: 'house-pins', hue: 'ai', eyebrow: 'Building', title: 'Sukoon: a memory for every home', line: 'Every home inspection report, turned into a plan for the house.' },
   { out: 'how-i-ai', from: '/ai/', poster: 'steps', hue: 'ai', eyebrow: 'Building', title: 'How I AI: a self-audit', line: 'Eight leadership jobs, redesigned around AI. Re-issued monthly.' },
   { out: 'after-ai', from: '/ai/', poster: 'telescope', hue: 'ai', eyebrow: 'Building', title: 'After AI: reasoning from history', line: 'What comes after AI, reasoned from past revolutions.' },

@@ -321,6 +321,7 @@ Short, plain, first person, specific. It should read like Prakhar explaining his
   - The reading page is **Reading and listening** (`/personal/consumption/`).
   - Links: "Read the story" (Work), "See the gallery" (travel).
 - Writing stays hidden from home and the Personal hub until there are at least two posts (`site.posts.size >= 2`).
+- Essays (`_posts/`) are Prakhar's own words, published as he wrote them. They have no hero visual, and the limits above don't apply to them (31 Dec 2026).
 - Editing pass for any page: read it aloud, cut every sentence that would not be missed, then cut the adjectives.
 
 ### Names
