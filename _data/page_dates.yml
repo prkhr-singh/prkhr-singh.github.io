@@ -1,11 +1,11 @@
 # When each page last changed. Written by _tools/page_dates.py, don't edit by hand.
 "/": { date: 2026-12-25, hash: "3857da254cc4" }
 "/about/": { date: 2026-12-25, hash: "0dbeeb249a89" }
-"/ai/": { date: 2026-12-25, hash: "31d815bb73f4" }
+"/ai/": { date: 2027-01-01, hash: "65453862b9cd" }
 "/ai/abbotsford-sublease/": { date: 2026-12-25, hash: "a4f66ca0ce3d" }
 "/ai/after-ai/": { date: 2026-12-25, hash: "a91ef1cbc37b" }
 "/ai/home-buying-command-center/": { date: 2026-12-25, hash: "8d96493eb860" }
-"/ai/how-i-ai/": { date: 2026-12-25, hash: "b7e759aa254e" }
+"/ai/how-i-ai/": { date: 2027-01-01, hash: "d7035453f0e5" }
 "/ai/how-this-site-was-built/": { date: 2026-12-25, hash: "059fecb0cbfb" }
 "/ai/mercor-rubrics/": { date: 2026-12-25, hash: "d19c30b67dee" }
 "/ai/sukoon/": { date: 2026-12-25, hash: "1de93ba23b6e" }
@@ -17,7 +17,7 @@
 "/ai/wheel-or-wire-tco/": { date: 2026-12-25, hash: "404f59d7afc3" }
 "/assets/cv/Prakhar Singh - Redacted CV for Website - Nov 2026.pdf": { date: 2026-12-25, hash: "cf6036718070" }
 "/cv/": { date: 2026-12-25, hash: "24a0635a049c" }
-"/llms.txt": { date: 2026-12-25, hash: "7c08c9110bd1" }
+"/llms.txt": { date: 2027-01-01, hash: "35763416db8a" }
 "/personal/": { date: 2026-12-31, hash: "4100729ecb7f" }
 "/personal/consumption/": { date: 2026-12-22, hash: "ce642fa20290" }
 "/personal/fitness/": { date: 2026-12-22, hash: "9ed0d7531616" }
