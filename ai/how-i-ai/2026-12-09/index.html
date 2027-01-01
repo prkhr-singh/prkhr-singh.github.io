@@ -1,0 +1,1542 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){try{var t=localStorage.getItem('theme');}catch(e){}if(t!=='light'&&t!=='dark'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);})();</script>
+<title>How I AI · Prakhar Singh</title>
+<meta name="description" content="A self-audit, as a slide deck, of how Prakhar Singh uses AI to rebuild a strategy and operations role.">
+<meta property="og:title" content="How I AI · Prakhar Singh"><meta property="og:description" content="A self-audit, as a slide deck, of how Prakhar Singh uses AI to rebuild a strategy and operations role."><meta property="og:image" content="https://prakharsingh.com/assets/og/how-i-ai.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://prakharsingh.com/ai/how-i-ai/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f3a5f'/%3E%3Ctext x='16' y='21.5' font-family='Helvetica,Arial' font-weight='600' font-size='14' text-anchor='middle' fill='white'%3EAI%3C/text%3E%3C/svg%3E">
+<style>
+/* How I AI deck. Type scale (px): 12, 14, 17, 19, 28, 44, 176. Weights: 400, 600; serif headings 520. */
+@font-face { font-family: "Inter"; src: url("/assets/fonts/inter-latin-var.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Source Serif 4"; src: url("/assets/fonts/source-serif-4-latin-var.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }
+:root {
+  /* Site palette (STYLE_GUIDE.md): mist blue page, white slides, navy dark slides, the AI section hue
+     (violet) as the accent, teal for "working", terracotta for "falls short". Hex values live only here. */
+  --base-black: #1f3a5f;
+  --base-bg: #ffffff;
+  --base-canvas: #f2f5f9;
+  --base-tint: #f2f5f9;
+  --base-tint2: #e8edf4;
+  --base-dark-card: #142a47;
+  --base-dark-line: #2c4a72;
+  --base-dark-stroke: #34557f;
+  --base-dark-ink2: #c9d6ea;
+  --base-dark-ink3: #a9b9d3;
+  --base-ink: #141a24;
+  --base-ink2: #3d4652;
+  --base-ink3: #56606e;
+  --base-line: #dde3ec;
+  --base-blue: #5b45a8;
+  --base-blue-tint: #e9e4f7;
+  --base-blue-light: #bfaef5;
+  --base-pos: #1d6a68;
+  --base-pos-bg: #dcefec;
+  --base-neg: #a24a2c;
+  --base-neg-bg: #f6e4da;
+  --base-warn: #1f3a5f;
+  --base-warn-bg: #e3e9f2;
+  --base-mem: #1f3a5f;
+  --base-mem-bg: #e3e9f2;
+  --base-bar-lt: #c4cdda;
+  --base-on-dark: #ffffff;
+  --base-on-accent: #ffffff;
+  --font-h: "Source Serif 4", Georgia, serif;
+  --font-t: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-m: var(--font-t); /* no monospace: the site uses Inter for small figures */
+  --toc-w: 272px;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --base-black: #162338;
+  --base-bg: #1a1d22;
+  --base-canvas: #131519;
+  --base-tint: #21252b;
+  --base-tint2: #2b2f36;
+  --base-dark-card: #111b2c;
+  --base-dark-line: #2c4a72;
+  --base-dark-stroke: #34557f;
+  --base-dark-ink2: #c9d6ea;
+  --base-dark-ink3: #a9b9d3;
+  --base-ink: #ece9e2;
+  --base-ink2: #c5c7cc;
+  --base-ink3: #8e939c;
+  --base-line: #2b2f36;
+  --base-blue: #bfaef5;
+  --base-blue-tint: #29233f;
+  --base-blue-light: #bfaef5;
+  --base-pos: #7fd0c8;
+  --base-pos-bg: #17302f;
+  --base-neg: #f0a585;
+  --base-neg-bg: #36231b;
+  --base-warn: #a9c2ea;
+  --base-warn-bg: #1f2a3b;
+  --base-mem: #a9c2ea;
+  --base-mem-bg: #1f2a3b;
+  --base-bar-lt: #3d424a;
+  --base-on-dark: #ffffff;
+  --base-on-accent: #131519;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --base-black: #162338; --base-bg: #1a1d22; --base-canvas: #131519; --base-tint: #21252b; --base-tint2: #2b2f36;
+    --base-dark-card: #111b2c; --base-dark-line: #2c4a72; --base-dark-stroke: #34557f; --base-dark-ink2: #c9d6ea; --base-dark-ink3: #a9b9d3;
+    --base-ink: #ece9e2; --base-ink2: #c5c7cc; --base-ink3: #8e939c; --base-line: #2b2f36;
+    --base-blue: #bfaef5; --base-blue-tint: #29233f; --base-blue-light: #bfaef5;
+    --base-pos: #7fd0c8; --base-pos-bg: #17302f; --base-neg: #f0a585; --base-neg-bg: #36231b;
+    --base-warn: #a9c2ea; --base-warn-bg: #1f2a3b; --base-mem: #a9c2ea; --base-mem-bg: #1f2a3b;
+    --base-bar-lt: #3d424a; --base-on-dark: #ffffff; --base-on-accent: #131519; color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+b, strong, th { font-weight: 600; } /* site weights: 400, 520, 600 */
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-t);
+  color: var(--base-ink);
+  background: var(--base-canvas);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.45;
+}
+
+/* ---- Shell: persistent Left TOC + Deck Canvas ---- */
+.app { display: flex; min-height: 100vh; }
+
+.toc {
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  width: var(--toc-w);
+  background: var(--base-bg);
+  border-right: 1px solid var(--base-line);
+  display: flex;
+  flex-direction: column;
+  z-index: 40;
+  transition: transform .2s ease;
+}
+body.toc-closed .toc { transform: translateX(calc(-1 * var(--toc-w))); }
+
+.toc-hd {
+  padding: 18px 18px 14px;
+  border-bottom: 1px solid var(--base-line);
+}
+.toc-brand {
+  font: 520 14px/1.25 var(--font-h);
+  color: var(--base-ink);
+  margin-bottom: 3px;
+}
+.toc-meta {
+  font: 400 12px/1.35 var(--font-t);
+  color: var(--base-ink3);
+}
+
+.toc-controls {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--base-line);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.seg-ctrl {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: var(--base-tint);
+  border-radius: 8px;
+  padding: 2px;
+  gap: 2px;
+}
+.seg-ctrl.two { grid-template-columns: 1fr 1fr; }
+.seg-ctrl button {
+  border: 0;
+  background: transparent;
+  color: var(--base-ink2);
+  font: 400 12px/1 var(--font-t);
+  padding: 6px 4px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background .12s, color .12s;
+}
+.seg-ctrl button.on {
+  background: var(--base-bg);
+  color: var(--base-ink);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(0,0,0,.08);
+}
+
+.toc-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px 10px 24px;
+}
+.toc-sec { margin-bottom: 12px; }
+.toc-sec-t {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 8px;
+  font: 600 12px/1.25 var(--font-t);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--base-ink3);
+  text-decoration: none;
+  border-radius: 6px;
+}
+.toc-sec-t:hover { background: var(--base-tint); color: var(--base-ink); }
+.toc-sec-t .sn {
+  font-family: var(--font-m);
+  color: var(--base-blue);
+  font-size: 12px;
+}
+.toc-items { list-style: none; margin-top: 2px; }
+.toc-items a {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 5px 8px 5px 12px;
+  border-radius: 6px;
+  font: 400 12px/1.35 var(--font-t);
+  color: var(--base-ink2);
+  text-decoration: none;
+  border-left: 2px solid transparent;
+}
+.toc-items a:hover { background: var(--base-tint); color: var(--base-ink); }
+.toc-items a.active {
+  background: var(--base-blue-tint);
+  color: var(--base-blue);
+  font-weight: 600;
+  border-left-color: var(--base-blue);
+}
+.toc-items a .pn {
+  font-family: var(--font-m);
+  font-size: 12px;
+  color: var(--base-ink3);
+  min-width: 20px;
+}
+.toc-items a.active .pn { color: var(--base-blue); }
+
+.toc-ft {
+  padding: 10px 14px;
+  border-top: 1px solid var(--base-line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font: 400 12px/1 var(--font-m);
+  color: var(--base-ink3);
+}
+.toc-ft .nav-btns { display: flex; gap: 4px; }
+.toc-ft button {
+  border: 1px solid var(--base-line);
+  background: var(--base-bg);
+  color: var(--base-ink);
+  border-radius: 6px;
+  padding: 4px 9px;
+  font: 600 12px/1 var(--font-t);
+  cursor: pointer;
+}
+.toc-ft button:hover { background: var(--base-tint); }
+
+/* Floating TOC toggle button when closed or on narrow viewports */
+.toc-toggle {
+  position: fixed;
+  top: 14px;
+  left: calc(var(--toc-w) + 14px);
+  z-index: 45;
+  border: 1px solid var(--base-line);
+  background: var(--base-bg);
+  color: var(--base-ink);
+  border-radius: 8px;
+  padding: 6px 11px;
+  font: 600 12px/1 var(--font-t);
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0,0,0,.07);
+  transition: left .2s ease;
+}
+body.toc-closed .toc-toggle { left: 14px; }
+
+/* ---- Main Canvas ---- */
+.deck {
+  flex: 1;
+  margin-left: var(--toc-w);
+  padding: 28px 32px 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  transition: margin-left .2s ease;
+  min-width: 0;
+}
+body.toc-closed .deck { margin-left: 0; }
+
+/* Present mode: show one slide cleanly centered */
+body.present-mode .deck {
+  min-height: 100vh;
+  justify-content: center;
+  padding: 24px 32px;
+}
+body.present-mode .slide { display: none; }
+body.present-mode .slide.cur { display: flex; }
+
+/* Depth filters */
+body.depth-summary .slide[data-depth="detail"],
+body.depth-summary .slide[data-depth="appendix"] { display: none !important; }
+body.depth-core .slide[data-depth="appendix"] { display: none !important; }
+body.depth-summary .toc-items li[data-depth="detail"],
+body.depth-summary .toc-items li[data-depth="appendix"],
+body.depth-summary .toc-sec[data-sec="10"] { opacity: .38; }
+body.depth-core .toc-sec[data-sec="10"] { opacity: .45; }
+
+/* ---- Slide Card (Consistent Hanabe Architecture) ---- */
+.slide {
+  width: 100%;
+  max-width: 1180px;
+  min-height: 640px;
+  background: var(--base-bg);
+  border: 1px solid var(--base-line);
+  border-radius: 16px;
+  padding: 40px 48px 34px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  box-shadow: 0 4px 18px rgba(0,0,0,.04);
+  scroll-margin-top: 20px;
+}
+.slide.tall { min-height: 0; }
+
+.slide.dark {
+  background: var(--base-black);
+  color: var(--base-on-dark);
+  border-color: var(--base-dark-line);
+}
+
+/* Header anatomy: identical across every slide */
+.eyebrow {
+  font: 600 12px/18px var(--font-t);
+  color: var(--base-blue);
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  margin-bottom: 10px;
+}
+.dark .eyebrow { color: var(--base-blue-light); }
+
+.slide h1 {
+  font: 520 28px/39px var(--font-h);
+  color: var(--base-ink);
+  max-width: 980px;
+  letter-spacing: -0.01em;
+}
+.slide h2 {
+  font: 520 28px/33px var(--font-h);
+  color: var(--base-ink);
+  max-width: 980px;
+  letter-spacing: -0.01em;
+}
+.dark h1, .dark h2 { color: var(--base-on-dark); }
+
+.sub {
+  font: 400 17px/24px var(--font-t);
+  color: var(--base-ink2);
+  margin-top: 8px;
+  max-width: 920px;
+}
+.dark .sub { color: var(--base-dark-ink2); }
+.sub b, .sub strong { color: var(--base-ink); font-weight: 600; }
+.dark .sub b, .dark .sub strong { color: var(--base-on-dark); }
+
+.sbody {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin-top: 24px;
+  gap: 20px;
+  min-height: 0;
+}
+.sbody.top { justify-content: flex-start; }
+
+/* Consistent slide footer */
+.sfoot {
+  margin-top: 24px;
+  padding-top: 12px;
+  border-top: 1px solid var(--base-line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  font: 400 12px/18px var(--font-t);
+  color: var(--base-ink3);
+}
+.dark .sfoot {
+  border-top-color: var(--base-dark-line);
+  color: var(--base-dark-ink3);
+}
+.sfoot a {
+  color: var(--base-blue);
+  text-decoration: none;
+  font-weight: 600;
+}
+.dark .sfoot a { color: var(--base-blue-light); }
+.sfoot a:hover { text-decoration: underline; }
+.sfoot .pg {
+  font: 400 12px/18px var(--font-m);
+  white-space: nowrap;
+}
+.proof-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--base-blue-tint);
+  color: var(--base-blue);
+  font: 600 12px/16px var(--font-t);
+  text-decoration: none;
+  margin-left: 10px;
+  white-space: nowrap;
+}
+.proof-pill:hover { background: var(--base-blue); color: var(--base-on-accent); text-decoration: none !important; }
+
+/* ---- Archetype A: Dark Cover & Section Dividers (Hanabe .brk) ---- */
+.slide.brk {
+  justify-content: flex-end;
+  padding: 52px 56px 42px;
+  overflow: hidden;
+}
+.brk .ghost-num {
+  position: absolute;
+  right: 48px;
+  top: 28px;
+  font: 520 176px/1 var(--font-h);
+  color: transparent;
+  -webkit-text-stroke: 2px var(--base-dark-stroke);
+  user-select: none;
+  pointer-events: none;
+}
+.brk h1 { font: 520 44px/52px var(--font-h); max-width: 820px; }
+.brk.cover h1 { font: 520 44px/56px var(--font-h); max-width: 900px; }
+.brk .agenda {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 32px;
+}
+.brk .agenda.onecol { grid-template-columns: minmax(0, 1fr); max-width: 780px; }
+.brk .agenda a {
+  display: flex;
+  gap: 14px;
+  align-items: baseline;
+  padding: 11px 0;
+  border-top: 1px solid var(--base-dark-line);
+  color: var(--base-dark-ink2);
+  text-decoration: none;
+  font: 400 14px/21px var(--font-t);
+}
+.brk .agenda a:hover { color: var(--base-on-dark); }
+.brk .agenda a .an {
+  font: 400 12px/1 var(--font-m);
+  color: var(--base-blue-light);
+  min-width: 24px;
+}
+
+.cover-kpis {
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  padding-top: 22px;
+  border-top: 1px solid var(--base-dark-line);
+}
+.cover-kpis .ck-n {
+  font: 520 28px/38px var(--font-h);
+  color: var(--base-on-dark);
+}
+.cover-kpis .ck-l {
+  font: 400 14px/20px var(--font-t);
+  color: var(--base-dark-ink2);
+  margin-top: 4px;
+}
+.cover-kpis .ck-d {
+  font: 400 12px/18px var(--font-t);
+  color: var(--base-dark-ink3);
+  margin-top: 2px;
+}
+
+/* ---- Layout Grids ---- */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.48fr) minmax(0, 1fr);
+  gap: 36px;
+  align-items: center;
+}
+.split.top { align-items: start; }
+.split.eq { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; }
+.split.wide-l { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 28px; }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.min0 { min-width: 0; }
+
+/* ---- Archetype B: Big-Stat Callout Rail (Hanabe .stat!) ---- */
+.stat-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  justify-content: center;
+}
+.stat {
+  padding-left: 16px;
+  border-left: 3px solid var(--base-line);
+}
+.stat.blue { border-left-color: var(--base-blue); }
+.stat.pos { border-left-color: var(--base-pos); }
+.stat.neg { border-left-color: var(--base-neg); }
+.stat.ink { border-left-color: var(--base-ink); }
+.stat .n {
+  font: 520 28px/36px var(--font-h);
+  color: var(--base-ink);
+  letter-spacing: -0.02em;
+}
+.stat.pos .n { color: var(--base-pos); }
+.stat.neg .n { color: var(--base-neg); }
+.stat.blue .n { color: var(--base-blue); }
+.stat .l {
+  font: 600 14px/20px var(--font-t);
+  color: var(--base-ink);
+  margin-top: 4px;
+}
+.stat .d {
+  font: 400 12px/19px var(--font-t);
+  color: var(--base-ink2);
+  margin-top: 2px;
+}
+
+/* Horizontal 4-stat KPI ribbon (used cleanly atop Country Playbooks & Priority Proofs) */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.kpi-box {
+  background: var(--base-tint);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+.kpi-box .kl {
+  font: 600 12px/16px var(--font-t);
+  color: var(--base-ink3);
+  text-transform: uppercase;
+  letter-spacing: .03em;
+}
+.kpi-box .kn {
+  font: 520 19px/28px var(--font-h);
+  color: var(--base-ink);
+  margin-top: 4px;
+}
+.kpi-box .kn.pos { color: var(--base-pos); }
+.kpi-box .kn.neg { color: var(--base-neg); }
+.kpi-box .kn.blue { color: var(--base-blue); }
+.kpi-box .kd {
+  font: 400 12px/17px var(--font-t);
+  color: var(--base-ink2);
+  margin-top: 3px;
+}
+
+/* ---- Clean Action Strip & Cards (Hanabe .card + .hl) ---- */
+.action-strip {
+  background: var(--base-blue-tint);
+  border-radius: 12px;
+  padding: 14px 18px;
+  border-left: 4px solid var(--base-blue);
+}
+.action-strip .al {
+  font: 600 12px/16px var(--font-t);
+  color: var(--base-blue);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  margin-bottom: 4px;
+}
+.action-strip p {
+  font: 400 14px/21px var(--font-t);
+  color: var(--base-ink);
+}
+.action-strip .ao {
+  font: 400 12px/17px var(--font-t);
+  color: var(--base-ink2);
+  margin-top: 5px;
+}
+
+.card {
+  background: var(--base-tint);
+  border-radius: 12px;
+  padding: 20px 22px;
+}
+.card.line {
+  background: var(--base-bg);
+  border: 1px solid var(--base-line);
+}
+.card.blue { background: var(--base-blue-tint); }
+.card .clbl {
+  font: 600 12px/16px var(--font-t);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--base-ink3);
+  margin-bottom: 6px;
+}
+.card .clbl.blue { color: var(--base-blue); }
+.card .clbl.pos { color: var(--base-pos); }
+.card .clbl.neg { color: var(--base-neg); }
+.card h3 {
+  font: 520 17px/23px var(--font-h);
+  color: var(--base-ink);
+  margin-bottom: 8px;
+}
+.card p {
+  font: 400 14px/21px var(--font-t);
+  color: var(--base-ink2);
+}
+
+/* Hairline list (the clean reading list) */
+.hl { display: flex; flex-direction: column; }
+.hl > div {
+  padding: 13px 0;
+  border-top: 1px solid var(--base-line);
+  display: flex;
+  gap: 16px;
+  align-items: baseline;
+}
+.hl > div:last-child { border-bottom: 1px solid var(--base-line); }
+.hl .num {
+  font: 400 14px/20px var(--font-m);
+  color: var(--base-blue);
+  flex: 0 0 32px;
+}
+.hl .k {
+  font: 600 12px/20px var(--font-t);
+  color: var(--base-ink3);
+  text-transform: uppercase;
+  flex: 0 0 116px;
+}
+.hl .v {
+  font: 400 14px/21px var(--font-t);
+  color: var(--base-ink2);
+  flex: 1;
+}
+.hl .v b { color: var(--base-ink); font-weight: 600; }
+
+/* Dark hairline decisions (exact homage to Hanabe #27!) */
+.dark .hl > div {
+  border-top-color: var(--base-dark-line);
+  padding: 18px 0;
+  gap: 24px;
+}
+.dark .hl > div:last-child { border-bottom-color: var(--base-dark-line); }
+.dark .hl .num {
+  font: 400 19px/28px var(--font-m);
+  color: var(--base-blue-light);
+  flex: 0 0 46px;
+}
+.dark .hl .dec-t {
+  font: 520 19px/28px var(--font-h);
+  color: var(--base-on-dark);
+}
+.dark .hl .dec-d {
+  font: 400 14px/21px var(--font-t);
+  color: var(--base-dark-ink2);
+  margin-top: 4px;
+}
+
+/* ---- Clean Hairline Tables (Hanabe table.t) ---- */
+.twrap { width: 100%; overflow-x: auto; }
+table.t { width: 100%; border-collapse: collapse; }
+table.t th {
+  font: 600 12px/16px var(--font-t);
+  color: var(--base-ink3);
+  text-transform: uppercase;
+  letter-spacing: .03em;
+  text-align: left;
+  padding: 0 12px 10px 0;
+  border-bottom: 2px solid var(--base-ink);
+  vertical-align: bottom;
+}
+table.t td {
+  font: 400 14px/20px var(--font-t);
+  color: var(--base-ink2);
+  padding: 10px 12px 10px 0;
+  border-bottom: 1px solid var(--base-line);
+  vertical-align: top;
+}
+table.t.dense td { font-size: 12px; line-height: 18px; padding: 8px 10px 8px 0; }
+table.t td.k { font-weight: 600; color: var(--base-ink); }
+table.t td.num, table.t th.num { text-align: right; font-family: var(--font-m); color: var(--base-ink); white-space: nowrap; }
+table.t th.num { font-family: var(--font-t); color: var(--base-ink3); }
+table.t td.pos { color: var(--base-pos); font-weight: 600; }
+table.t td.neg { color: var(--base-neg); font-weight: 600; }
+.tfoot { font: 400 12px/18px var(--font-t); color: var(--base-ink3); margin-top: 8px; }
+
+/* Clean status tags (plain English only!) */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font: 600 12px/18px var(--font-t);
+  background: var(--base-tint2);
+  color: var(--base-ink2);
+  white-space: nowrap;
+}
+.tag.pos { background: var(--base-pos-bg); color: var(--base-pos); }
+.tag.neg { background: var(--base-neg-bg); color: var(--base-neg); }
+.tag.warn { background: var(--base-warn-bg); color: var(--base-warn); }
+.tag.blue { background: var(--base-blue-tint); color: var(--base-blue); }
+
+/* ---- Clean Charts ---- */
+.cbox { width: 100%; }
+.ctitle { font: 600 14px/21px var(--font-t); color: var(--base-ink); }
+.csub { font: 400 12px/18px var(--font-t); color: var(--base-ink3); margin: 3px 0 14px; }
+.cnote { font: 400 12px/18px var(--font-t); color: var(--base-ink3); margin-top: 10px; }
+.cleg { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 12px; font: 400 12px/18px var(--font-t); color: var(--base-ink2); }
+.cleg span { display: inline-flex; align-items: center; gap: 6px; }
+.cleg i { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+.cleg i.ink { background: var(--base-ink); }
+.cleg i.blue { background: var(--base-blue); }
+.cleg i.pos { background: var(--base-pos); }
+.cleg i.neg { background: var(--base-neg); }
+.cleg i.lt { background: var(--base-bar-lt); }
+.cleg i.mem { background: var(--base-mem); }
+
+.hb { display: flex; flex-direction: column; gap: 9px; }
+.hb-r {
+  display: grid;
+  grid-template-columns: minmax(0, 42%) minmax(0, 1fr) 96px;
+  align-items: center;
+  gap: 12px;
+}
+.hb-r.compact { grid-template-columns: minmax(0, 44%) minmax(0, 1fr) 74px; gap: 8px; }
+.hb-l { font: 400 12px/18px var(--font-t); color: var(--base-ink); overflow-wrap: break-word; }
+.hb-trk {
+  height: 22px;
+  background: var(--base-tint);
+  border-radius: 5px;
+  position: relative;
+  overflow: hidden;
+}
+.hb-trk.bi { background: transparent; }
+.hb-trk.bi::before {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0;
+  left: var(--z, 50%);
+  width: 1.5px;
+  background: var(--base-ink3);
+}
+.hb-bar {
+  position: absolute;
+  top: 2px; bottom: 2px;
+  border-radius: 4px;
+  background: var(--base-ink);
+}
+.hb-bar.blue { background: var(--base-blue); }
+.hb-bar.pos { background: var(--base-pos); }
+.hb-bar.neg { background: var(--base-neg); }
+.hb-bar.lt { background: var(--base-bar-lt); }
+.hb-bar.mem { background: var(--base-mem); }
+.hb-v { font: 400 12px/18px var(--font-m); color: var(--base-ink); text-align: right; white-space: nowrap; }
+.hb-v.pos { color: var(--base-pos); }
+.hb-v.neg { color: var(--base-neg); }
+
+/* Paired bars */
+.pb { display: flex; flex-direction: column; gap: 12px; }
+.pb-g { display: flex; flex-direction: column; gap: 4px; }
+.pb-gl { font: 600 12px/18px var(--font-t); color: var(--base-ink); }
+.pb-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 118px;
+  align-items: center;
+  gap: 10px;
+}
+.pb-trk { height: 15px; background: var(--base-tint); border-radius: 4px; position: relative; }
+.pb-trk.bi { background: transparent; }
+.pb-trk.bi::before {
+  content: '';
+  position: absolute; top: 0; bottom: 0;
+  left: var(--z, 50%);
+  width: 1.5px;
+  background: var(--base-ink3);
+}
+.pb-bar { position: absolute; top: 1px; bottom: 1px; border-radius: 3px; }
+.pb-bar.ink { background: var(--base-ink); }
+.pb-bar.blue { background: var(--base-blue); }
+.pb-bar.pos { background: var(--base-pos); }
+.pb-bar.neg { background: var(--base-neg); }
+.pb-bar.lt { background: var(--base-bar-lt); }
+.pb-bar.mem { background: var(--base-mem); }
+.pb-v { font: 400 12px/16px var(--font-m); color: var(--base-ink2); text-align: right; white-space: nowrap; }
+
+/* Heatmap */
+table.hm { width: 100%; border-collapse: separate; border-spacing: 4px; }
+table.hm th { font: 600 12px/16px var(--font-t); color: var(--base-ink3); padding: 4px 6px; text-align: center; }
+table.hm th.rl { text-align: left; color: var(--base-ink); font-size: 12px; }
+table.hm td {
+  text-align: center;
+  font: 400 12px/18px var(--font-m);
+  padding: 10px 6px;
+  border-radius: 6px;
+}
+
+/* Dot CI chart */
+.ci-list { display: flex; flex-direction: column; gap: 8px; }
+.ci-r {
+  display: grid;
+  grid-template-columns: 165px minmax(0, 1fr) 76px;
+  align-items: center;
+  gap: 10px;
+}
+.ci-l { font: 400 12px/18px var(--font-t); color: var(--base-ink); }
+.ci-l small { display: block; font-size: 12px; color: var(--base-ink3); font-weight: 400; }
+.ci-trk { height: 20px; position: relative; }
+.ci-zero { position: absolute; top: 0; bottom: 0; width: 1.5px; background: var(--base-ink3); }
+.ci-wh { position: absolute; top: 9px; height: 2px; background: var(--base-ink2); }
+.ci-dot { position: absolute; top: 5px; width: 10px; height: 10px; border-radius: 50%; margin-left: -5px; background: var(--base-blue); }
+.ci-dot.ns { background: var(--base-bg); border: 2px solid var(--base-ink3); }
+.ci-v { font: 400 12px/18px var(--font-m); text-align: right; }
+
+/* Collapsible evidence/notes drawer */
+details.notes {
+  margin-top: 12px;
+  border-top: 1px solid var(--base-line);
+  padding-top: 10px;
+}
+details.notes summary {
+  font: 600 12px/18px var(--font-t);
+  color: var(--base-ink2);
+  cursor: pointer;
+}
+details.notes ul {
+  margin: 8px 0 0 18px;
+  font: 400 14px/20px var(--font-t);
+  color: var(--base-ink2);
+}
+details.notes li { margin-bottom: 5px; }
+
+/* Interactive Explorer styling */
+.exp-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 14px;
+  align-items: center;
+}
+.exp-bar label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 600 12px/18px var(--font-t);
+  color: var(--base-ink2);
+}
+.exp-bar select {
+  font: 400 12px/18px var(--font-t);
+  color: var(--base-ink);
+  background: var(--base-tint);
+  border: 1px solid var(--base-line);
+  border-radius: 8px;
+  padding: 5px 10px;
+}
+.exp-synth {
+  background: var(--base-blue-tint);
+  border-left: 4px solid var(--base-blue);
+  border-radius: 0 10px 10px 0;
+  padding: 12px 16px;
+  font: 400 14px/20px var(--font-t);
+  color: var(--base-ink);
+  margin-bottom: 14px;
+}
+.exp-svg, .vz-svg { width: 100%; height: auto; display: block; }
+.vz-gl { stroke: var(--base-line); stroke-width: 1; }
+.vz-t { fill: var(--base-ink2); font: 400 12px/14px var(--font-t); }
+.v4-ctx {
+  background: var(--base-blue-tint);
+  border-left: 4px solid var(--base-blue);
+  border-radius: 0 10px 10px 0;
+  padding: 12px 16px;
+  font: 400 12px/19px var(--font-t);
+  color: var(--base-ink);
+}
+table.t tr.etot th, table.t tr.etot td { font-weight: 600; color: var(--base-ink); background: var(--base-tint); }
+table.t tr.etr th, table.t tr.etr td { font-weight: 600; color: var(--base-ink); }
+.code-s {
+  font: 400 12px/16px var(--font-m);
+  background: var(--base-tint);
+  padding: 1px 6px;
+  border-radius: 4px;
+  color: var(--base-ink2);
+}
+
+/* Priority Evidence Pack banner */
+.proof-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+.proof-card {
+  background: var(--base-tint);
+  border-radius: 12px;
+  padding: 18px 20px;
+  border-top: 3px solid var(--base-ink);
+}
+.proof-card.blue { border-top-color: var(--base-blue); }
+.proof-card.pos { border-top-color: var(--base-pos); }
+.proof-card.neg { border-top-color: var(--base-neg); }
+.proof-card .pl {
+  font: 600 12px/16px var(--font-t);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--base-ink3);
+  margin-bottom: 4px;
+}
+.proof-card h3 { font: 520 17px/22px var(--font-h); margin-bottom: 10px; }
+
+@media (max-width: 1120px) {
+  .split, .split.eq, .split.wide-l, .grid2, .grid3, .grid4, .kpi-strip, .cover-kpis, .proof-grid, .brk .agenda {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .slide { padding: 28px 24px 24px; min-height: 0; }
+}
+@media (max-width: 860px) {
+  :root { --toc-w: 256px; }
+  .deck { margin-left: 0; padding: 54px 14px 40px; }
+  .toc { transform: translateX(calc(-1 * var(--toc-w))); box-shadow: 4px 0 20px rgba(0,0,0,.15); }
+  body.toc-open-mob .toc { transform: translateX(0); }
+  .toc-toggle { left: 12px; }
+}
+
+/* ---- How I AI additions (tokens only; no raw colours) ---- */
+.toc-top { display:flex; align-items:flex-start; justify-content:space-between; gap:8px; }
+.toc-theme { border:1px solid var(--base-line); background:var(--base-tint); color:var(--base-ink2); border-radius:999px; padding:4px 9px; font:600 12px/1 var(--font-t); cursor:pointer; flex:none; }
+.toc-theme:hover { color:var(--base-ink); border-color:var(--base-ink3); }
+.toc-back { display:inline-block; margin-top:8px; font: 600 12px/16px var(--font-t); color:var(--base-blue); text-decoration:none; }
+.toc-back:hover { text-decoration:underline; }
+
+/* 2x2 matrix */
+.mxw { display:grid; grid-template-columns:26px minmax(0,1fr); grid-template-rows:minmax(0,1fr) 26px; gap:6px; }
+.mx-y { writing-mode:vertical-rl; transform:rotate(180deg); display:flex; justify-content:space-between; font: 600 12px/16px var(--font-t); color:var(--base-ink3); text-transform:uppercase; letter-spacing:.03em; }
+.mx-x { grid-column:2; display:flex; justify-content:space-between; font: 600 12px/16px var(--font-t); color:var(--base-ink3); text-transform:uppercase; letter-spacing:.03em; }
+.mx-y b, .mx-x b { color:var(--base-ink); }
+.mx { position:relative; display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; gap:4px; height:430px; }
+.mx .q { background:var(--base-tint); border-radius:10px; padding:12px 14px; }
+.mx .q.hi { background:var(--base-blue-tint); }
+.mx .q .qt { font: 600 12px/16px var(--font-t); text-transform:uppercase; letter-spacing:.04em; color:var(--base-ink); }
+.mx .q.hi .qt { color:var(--base-blue); }
+.mx .q .qd { font: 400 12px/17px var(--font-t); color:var(--base-ink3); margin-top:2px; max-width:240px; }
+.mx .q.r { text-align:right; }
+.mx .q.r .qd { margin-left:auto; }
+.mx .q.b { display:flex; flex-direction:column; justify-content:flex-end; }
+.dot { position:absolute; transform:translate(-7px, 7px); display:flex; align-items:center; gap:7px; white-space:nowrap; font: 600 12px/17px var(--font-t); color:var(--base-ink); }
+.dot::before { content:''; width:14px; height:14px; border-radius:50%; background:var(--base-ink); flex:0 0 14px; box-shadow:0 0 0 3px var(--base-bg); }
+.dot.blue::before { background:var(--base-blue); }
+.dot.lt::before { background:var(--base-bg); border:2px solid var(--base-ink3); }
+.dot.l { flex-direction:row-reverse; transform:translate(calc(-100% + 7px), 7px); }
+.dot small { font: 400 12px/16px var(--font-t); color:var(--base-ink3); }
+
+/* Process loop */
+.flow { display:grid; grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr) 28px minmax(0,1fr) 28px minmax(0,1fr); align-items:stretch; }
+.flow .arr { align-self:center; text-align:center; font: 400 19px/1 var(--font-m); color:var(--base-blue); }
+.step { background:var(--base-tint); border-radius:12px; padding:18px 18px 16px; border-top:3px solid var(--base-ink); }
+.step.blue { border-top-color:var(--base-blue); background:var(--base-blue-tint); }
+.step .sn { font: 400 12px/1 var(--font-m); color:var(--base-blue); }
+.step h3 { font: 520 17px/24px var(--font-h); margin:8px 0 6px; }
+.step p { font: 400 14px/20px var(--font-t); color:var(--base-ink2); }
+.step .ex { margin-top:10px; padding-top:10px; border-top:1px solid var(--base-line); font: 400 12px/18px var(--font-t); color:var(--base-ink3); }
+.step .ex b { color:var(--base-ink); font-weight: 600; }
+.loopback { margin-top:10px; border:1px dashed var(--base-bar-lt); border-top:0; border-radius:0 0 12px 12px; height:22px; position:relative; }
+.loopback span { position:absolute; left:50%; bottom:-10px; transform:translateX(-50%); background:var(--base-bg); padding:0 10px; font: 600 12px/18px var(--font-t); color:var(--base-ink3); white-space:nowrap; }
+
+/* Staircase ladder */
+.ladder { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; align-items:end; }
+.rung { border-radius:12px; padding:18px 20px; background:var(--base-tint); display:flex; flex-direction:column; }
+.rung.r1 { min-height:250px; }
+.rung.r2 { min-height:320px; }
+.rung.r3 { min-height:390px; background:var(--base-black); color:var(--base-on-dark); border:1px solid var(--base-dark-line); }
+.rung .when { font: 400 12px/16px var(--font-m); color:var(--base-ink3); }
+.rung.r3 .when { color:var(--base-dark-ink3); }
+.rung h3 { font: 520 19px/28px var(--font-h); margin:6px 0 10px; }
+.rung dl { display:grid; grid-template-columns:78px minmax(0,1fr); gap:6px 10px; font: 400 12px/19px var(--font-t); color:var(--base-ink2); }
+.rung dt { font: 600 12px/19px var(--font-t); text-transform:uppercase; letter-spacing:.03em; color:var(--base-ink3); }
+.rung.r3 dl { color:var(--base-dark-ink2); }
+.rung.r3 dt { color:var(--base-blue-light); }
+.rung .eg { margin-top:auto; padding-top:12px; font: 400 12px/18px var(--font-t); color:var(--base-ink3); }
+.rung.r3 .eg { color:var(--base-dark-ink2); }
+
+/* Horizontal timeline */
+.tl { position:relative; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:26px 18px; }
+.tl .ti { border-top:2px solid var(--base-ink); padding-top:10px; position:relative; }
+.tl .ti::before { content:''; position:absolute; top:-7px; left:0; width:12px; height:12px; border-radius:50%; background:var(--base-ink); }
+.tl .ti.blue { border-top-color:var(--base-blue); }
+.tl .ti.blue::before { background:var(--base-blue); }
+.tl .ti .td { font: 400 12px/16px var(--font-m); color:var(--base-ink3); }
+.tl .ti h4 { font: 520 14px/20px var(--font-h); margin:4px 0 4px; }
+.tl .ti p { font: 400 12px/19px var(--font-t); color:var(--base-ink2); }
+
+/* Then → now pipe rows */
+.pipe { display:flex; align-items:stretch; gap:8px; }
+.pipe > * { align-self:center; }
+.pipe .pl { flex:0 0 64px; font: 600 12px/16px var(--font-t); text-transform:uppercase; letter-spacing:.04em; color:var(--base-ink3); }
+.pipe .pb { flex:1 1 0; align-self:stretch; display:flex; align-items:center; background:var(--base-tint); border-radius:8px; padding:8px 11px; font: 400 12px/18px var(--font-t); color:var(--base-ink2); }
+.pipe.now .pl { color:var(--base-blue); }
+.pipe.now .pb { background:var(--base-blue-tint); color:var(--base-ink); }
+.pipe .pa { font: 400 14px/1 var(--font-m); color:var(--base-ink3); }
+.pipe.now .pa { color:var(--base-blue); }
+
+.card ul { list-style:none; display:flex; flex-direction:column; }
+.card li { font: 400 14px/20px var(--font-t); color:var(--base-ink2); padding:9px 0; border-top:1px solid var(--base-line); }
+.card li:first-child { border-top:0; padding-top:2px; }
+.card li b { color:var(--base-ink); font-weight: 600; }
+.card.line h3 { margin-bottom:10px; }
+.jump { display:flex; flex-wrap:wrap; gap:8px; }
+.jump a { font: 600 12px/18px var(--font-t); color:var(--base-blue); background:var(--base-blue-tint); padding:5px 12px; border-radius:999px; text-decoration:none; }
+.jump a:hover { background:var(--base-blue); color:var(--base-on-accent); }
+td .tag { margin-top:1px; }
+.then { color:var(--base-ink3); }
+
+@media (max-width: 1120px) {
+  .flow { grid-template-columns:minmax(0,1fr); }
+  .flow .arr { transform:rotate(90deg); padding:6px 0; }
+  .ladder, .tl { grid-template-columns:minmax(0,1fr); }
+  .rung.r1, .rung.r2, .rung.r3 { min-height:0; }
+  .mx { height:520px; }
+  .dot { white-space:normal; max-width:46%; }
+}
+@media print {
+  .toc, .toc-toggle { display:none !important; }
+  .deck { margin-left:0 !important; }
+  body.present-mode .slide { display:flex !important; }
+  .slide { break-after:page; box-shadow:none; }
+}
+@media (max-width: 860px) {
+  .deck, body.present-mode .deck { padding:56px 10px 24px; overflow-x:hidden; }
+  .slide, .slide.brk { padding:24px 18px 18px; min-width:0; }
+  .slide h1, .brk h1, .brk.cover h1 { font-size: 28px; line-height:32px; }
+  .slide h2 { font-size: 19px; line-height:28px; }
+  .brk .ghost-num { font-size: 44px; right:18px; top:16px; }
+  .brk .eyebrow { padding-right: 64px; }
+  .mx { height:560px; }
+  .mx .q .qd { display:none; }
+  .pipe { flex-wrap:wrap; }
+  .pipe .pb { flex:1 1 40%; }
+}
+
+/* Strategy cycle: six stages, AI row vs my row */
+.cyc-leg { display:flex; gap:18px; font: 600 12px/18px var(--font-t); color:var(--base-ink2); }
+.cyc-leg span { display:inline-flex; align-items:center; gap:7px; }
+.cyc-leg i { width:12px; height:12px; border-radius:3px; background:var(--base-tint2); display:inline-block; }
+.cyc-leg i.me { background:var(--base-blue); }
+.cycle { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:10px; }
+.stg { display:flex; flex-direction:column; gap:8px; }
+.stg .sh { font: 520 17px/22px var(--font-h); color:var(--base-ink); border-top:3px solid var(--base-ink); padding-top:9px; position:relative; }
+.stg .sh .sn { display:block; font: 400 12px/16px var(--font-m); color:var(--base-blue); margin-bottom:2px; }
+.stg .c { background:var(--base-tint); border-radius:10px; padding:12px 13px; font: 400 12px/19px var(--font-t); color:var(--base-ink2); flex:1; }
+.stg .c.me { background:var(--base-blue); color:var(--base-on-accent); font-weight: 600; flex:0 0 auto; min-height:84px; }
+.sfoot-link { margin-top:-6px; font: 600 12px/18px var(--font-t); }
+.sfoot-link a { color:var(--base-blue); text-decoration:none; }
+.sfoot-link a:hover { text-decoration:underline; }
+@media (max-width: 1120px) { .cycle { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+
+/* Edition change markers in the contents */
+.toc-items a .chg { margin-left:auto; flex:none; font: 600 12px/1 var(--font-t); padding:2px 5px; border-radius:4px; background:var(--base-tint2); color:var(--base-ink2); }
+.toc-items a .chg.new { background:var(--base-blue-tint); color:var(--base-blue); }
+.card .go { display:inline-block; margin-top:8px; font: 600 12px/1.3 var(--font-t); color:var(--base-blue); text-decoration:none; }
+.card .go:hover { text-decoration:underline; }
+
+/* Phone page turns: swipe between slides + a bottom bar with prev / page / next */
+.mnav { display:none; }
+@media (max-width: 860px) {
+  body.present-mode .deck { position:relative; justify-content:flex-start; padding-bottom:calc(84px + env(safe-area-inset-bottom)); touch-action:pan-y pinch-zoom; }
+  body.present-mode .slide.peek { display:flex; position:absolute; margin:0; z-index:1; pointer-events:none; }
+  body.present-mode .slide.cur, body.present-mode .slide.peek { will-change:transform; backface-visibility:hidden; }
+  body.present-mode .mnav {
+    display:flex; align-items:center; justify-content:space-between; gap:8px;
+    position:fixed; left:50%; transform:translateX(-50%); bottom:calc(12px + env(safe-area-inset-bottom)); z-index:40;
+    padding:5px; border:1px solid var(--base-line); border-radius:999px; background:var(--base-bg);
+    box-shadow:0 4px 16px rgba(0,0,0,.12);
+  }
+  .mnav button {
+    width:44px; height:44px; border:0; border-radius:50%; background:var(--base-tint); color:var(--base-ink);
+    font: 600 17px/1 var(--font-t); cursor:pointer; -webkit-tap-highlight-color:transparent;
+  }
+  .mnav button:active { background:var(--base-tint2); }
+  .mnav button:disabled { opacity:.35; }
+  .mnav .mpg { min-width:64px; text-align:center; font: 400 12px/1 var(--font-m); color:var(--base-ink2); }
+  body.toc-open-mob .mnav { display:none; }
+}
+
+/* The [ shortcut hint only makes sense with a keyboard */
+.toc-key { opacity:.6; }
+@media (hover: none) { .toc-key { display:none; } }
+
+</style></head>
+<body class="depth-all present-mode">
+<!-- Generated by _tools/how-i-ai/build.py. Edit the source, not this file. -->
+<div class="app">
+<nav class="toc" aria-label="Slides">
+  <div class="toc-hd"><div class="toc-top"><div><div class="toc-brand">How I AI</div><div class="toc-meta">Prakhar Singh · Edition 2 · 9 Dec 2026</div></div><button type="button" class="toc-theme" id="toc-theme">Dark</button></div><a class="toc-back" href="/ai/">← Back to Things I’m building</a></div>
+  <div class="toc-controls">
+    <div class="seg-ctrl two" id="view" role="group" aria-label="View"><button data-view="slide" class="on">Slide view</button><button data-view="scroll">Scroll view</button></div>
+    <div class="seg-ctrl" id="depth" role="group" aria-label="Depth"><button data-d="summary">Summary</button><button data-d="core">Core</button><button data-d="all" class="on">All + Apx</button></div>
+  </div>
+  <div class="toc-list"><div class='toc-sec' data-sec='00'><a class='toc-sec-t' href='#s01'>Overview</a><ul class='toc-items'><li data-depth='summary'><a href='#s01'><span class='pn'>01</span>Cover</a></li><li data-depth='summary'><a href='#s02'><span class='pn'>02</span>Executive summary</a></li><li data-depth='summary'><a href='#s03'><span class='pn'>03</span>Since the last edition<span class='chg new'>New</span></a></li></ul></div><div class='toc-sec' data-sec='01'><a class='toc-sec-t' href='#s04'><span class='sn'>01</span>The thesis</a><ul class='toc-items'><li data-depth='detail'><a href='#s04'><span class='pn'>04</span>Section overview</a></li><li data-depth='summary'><a href='#s05'><span class='pn'>05</span>The strategy cycle</a></li><li data-depth='detail'><a href='#s06'><span class='pn'>06</span>Productivity → operating model</a></li><li data-depth='detail'><a href='#s07'><span class='pn'>07</span>How I adopt new capability<span class='chg'>Updated</span></a></li></ul></div><div class='toc-sec' data-sec='02'><a class='toc-sec-t' href='#s08'><span class='sn'>02</span>The role, redesigned</a><ul class='toc-items'><li data-depth='detail'><a href='#s08'><span class='pn'>08</span>Section overview</a></li><li data-depth='detail'><a href='#s09'><span class='pn'>09</span>Eight responsibilities<span class='chg'>Updated</span></a></li><li data-depth='summary'><a href='#s10'><span class='pn'>10</span>2x2: where AI sits</a></li></ul></div><div class='toc-sec' data-sec='03'><a class='toc-sec-t' href='#s11'><span class='sn'>03</span>Then vs now</a><ul class='toc-items'><li data-depth='detail'><a href='#s11'><span class='pn'>11</span>Section overview</a></li><li data-depth='summary'><a href='#s12'><span class='pn'>12</span>Operating rhythm<span class='chg'>Updated</span></a></li><li data-depth='detail'><a href='#s13'><span class='pn'>13</span>Investment stewardship</a></li><li data-depth='detail'><a href='#s14'><span class='pn'>14</span>Leadership material<span class='chg'>Updated</span></a></li></ul></div><div class='toc-sec' data-sec='04'><a class='toc-sec-t' href='#s15'><span class='sn'>04</span>Pushing the boundary</a><ul class='toc-items'><li data-depth='detail'><a href='#s15'><span class='pn'>15</span>Section overview</a></li><li data-depth='detail'><a href='#s16'><span class='pn'>16</span>Agents in my operating rhythm<span class='chg'>Updated</span></a></li></ul></div><div class='toc-sec' data-sec='05'><a class='toc-sec-t' href='#s17'><span class='sn'>05</span>Self-audit</a><ul class='toc-items'><li data-depth='detail'><a href='#s17'><span class='pn'>17</span>Section overview</a></li><li data-depth='summary'><a href='#s18'><span class='pn'>18</span>2x2: ambition vs adoption<span class='chg'>Updated</span></a></li><li data-depth='detail'><a href='#s19'><span class='pn'>19</span>Scorecard<span class='chg'>Updated</span></a></li><li data-depth='detail'><a href='#s20'><span class='pn'>20</span>Five principles</a></li></ul></div><div class='toc-sec' data-sec='06'><a class='toc-sec-t' href='#s21'><span class='sn'>06</span>What's next</a><ul class='toc-items'><li data-depth='summary'><a href='#s21'><span class='pn'>21</span>What I&#x27;m doing next<span class='chg'>Updated</span></a></li></ul></div><div class='toc-sec' data-sec='10'><a class='toc-sec-t' href='#s22'><span class='sn'>A</span>Appendix</a><ul class='toc-items'><li data-depth='appendix'><a href='#s22'><span class='pn'>22</span>A1 · How the evidence system was built<span class='chg'>Updated</span></a></li><li data-depth='appendix'><a href='#s23'><span class='pn'>23</span>A2 · Project inventory<span class='chg'>Updated</span></a></li><li data-depth='appendix'><a href='#s24'><span class='pn'>24</span>A3 · Tool stack<span class='chg'>Updated</span></a></li></ul></div></div>
+  <div class="toc-ft"><span id="pg">1 / 24</span><span class="nav-btns"><button id="prev" aria-label="Previous slide">←</button><button id="next" aria-label="Next slide">→</button></span></div>
+</nav>
+<button class="toc-toggle" id="toc-toggle" aria-label="Toggle contents">☰ Contents <span class="toc-key" aria-hidden="true">[</span></button>
+<nav class="mnav" id="mnav" aria-label="Slide navigation"><button class="mprev" aria-label="Previous slide">←</button><span class="mpg">1 / 24</span><button class="mnext" aria-label="Next slide">→</button></nav>
+<main class="deck">
+<section class='slide dark brk cover' id='s01' data-depth='summary'><div class='ghost-num'>AI</div><div class='eyebrow'>How I AI · a self-audit · Edition 2 · 9 Dec 2026</div><h1>AI hasn't made my job faster. It has changed what the job is.</h1><p class='sub'>AI now carries the production in strategy work, so I redesigned my role around judgement: sensing, deciding, aligning and setting standards, and I rebuild the system whenever better tools arrive.</p><div class='cover-kpis'><div><div class='ck-n'>8</div><div class='ck-l'>responsibilities redesigned</div><div class='ck-d'>around what AI can now carry</div></div><div><div class='ck-n'>5</div><div class='ck-l'>markets on one evidence system</div><div class='ck-d'>one set of definitions, refreshed four times a day</div></div><div><div class='ck-n'>Same day</div><div class='ck-l'>from leadership question to evidence</div><div class='ck-d'>where it once took an analyst queue</div></div><div><div class='ck-n'>3</div><div class='ck-l'>agents in my operating rhythm</div><div class='ck-d'>agenda, stakeholders and trust in numbers</div></div></div><div class='sfoot'><span>How I AI · Prakhar Singh</span><span class='pg'>01 / 24</span></div></section>
+<section class='slide ' id='s02' data-depth='summary'><div class='eyebrow'>Executive summary</div><h1>AI has changed what a strategy lead spends time on; my next step is changing how the whole function works.</h1><div class='sbody'>
+<div class='grid2'>
+  <div class='card line'><div class='clbl blue'>What I found</div><div class='hl'>
+    <div><span class='num'>01</span><span class='v'><b>The strategy cycle has a new division of labour.</b> AI carries the production at every stage; I own the signal, the call, the alignment and the standard.</span></div>
+    <div><span class='num'>02</span><span class='v'><b>Eight leadership responsibilities were redesigned,</b> not just sped up, from setting direction to building team capability.</span></div>
+    <div><span class='num'>03</span><span class='v'><b>Evidence that came through an analyst queue now arrives the same day,</b> across five markets, from a system I built myself.</span></div>
+    <div><span class='num'>04</span><span class='v'><b>The constraint has moved from capacity to adoption.</b> The next gains need the organisation to work differently, not more tools.</span></div>
+  </div></div>
+  <div class='card line'><div class='clbl blue'>What I'm doing next</div><div class='hl'>
+    <div><span class='num'>01</span><span class='v'><b>Re-wire the regional business review</b> around one evidence system, owned by a team rather than by me.</span></div>
+    <div><span class='num'>02</span><span class='v'><b>Propose an AI-native operating model</b> for strategy work: roles, rhythms and standards.</span></div>
+    <div><span class='num'>03</span><span class='v'><b>Turn my leadership-material standard and strategy radar into team tools.</b></span></div>
+    <div><span class='num'>04</span><span class='v'><b>Bring AI preparation to the human-led work:</b> partner negotiations, leadership one-to-ones and coaching.</span></div>
+  </div></div>
+</div>
+<div class='jump'><a href='#s03'>What changed in this edition</a><a href='#s04'>01 The thesis</a><a href='#s08'>02 The role, redesigned</a><a href='#s11'>03 Then vs now</a><a href='#s15'>04 Pushing the boundary</a><a href='#s17'>05 Self-audit</a><a href='#s21'>06 What's next</a></div>
+</div><div class='sfoot'><span>How I AI · Prakhar Singh</span><span class='pg'>02 / 24</span></div></section>
+<section class='slide ' id='s03' data-depth='summary'><div class='eyebrow'>What changed · Edition 2</div><h1>A week on: two new systems, an agent that acts on a reply, commentary live, and a first push on adoption.</h1><p class='sub'>Compared with edition 1 of 2 December 2026. Use the edition menu in the contents to open earlier editions.</p><div class='sbody'>
+<div class='grid3'>
+  <div class='card line'><div class='clbl blue'>New</div><h3>Deck scoring tool</h3>
+    <p>Scores every deck against my leadership standard, with the judge checked against my own review comments. Fixes I approve update the skill, so one correction improves every future deck.</p>
+    <a class='go' href='#s14'>Leadership material →</a></div>
+  <div class='card line'><div class='clbl blue'>New</div><h3>Company-wide planning analysis</h3>
+    <p>Grouped a year of company planning requests into themes with embedding models, then matched them against hackathon ideas to show which themes nobody was tackling.</p>
+    <a class='go' href='#s23'>Project inventory →</a></div>
+  <div class='card line'><div class='clbl blue'>Upgraded</div><h3>The radar acts on a reply</h3>
+    <p>Replying to the weekly brief with bet numbers starts one agent per bet, and the answers come back in the same thread. The weekly check now also watches for definition changes.</p>
+    <a class='go' href='#s16'>Agents →</a></div>
+  <div class='card line'><div class='clbl pos'>Now live</div><h3>Weekly commentary</h3>
+    <p>AI-drafted commentary moved from pilot to live for five markets, with every figure checked automatically before sign-off.</p>
+    <a class='go' href='#s12'>Operating rhythm →</a></div>
+  <div class='card line'><div class='clbl pos'>Adoption</div><h3>Teaching, not just building</h3>
+    <p>A talk at a company-wide AI showcase, a show-and-tell on the data workspace, and an access guide written after access blocked colleagues.</p>
+    <a class='go' href='#s19'>Scorecard →</a></div>
+  <div class='card line'><div class='clbl neg'>Not yet</div><h3>Still falling short</h3>
+    <p>No system has a team owner. Returning use of the evidence system has slipped towards my stop threshold. Agents' read-only limits are written rules, not technical locks.</p>
+    <a class='go' href='#s18'>Ambition vs adoption →</a></div>
+</div></div><div class='sfoot'><span>How I AI · Prakhar Singh</span><span class='pg'>03 / 24</span></div></section>
+<section class='slide dark brk' id='s04' data-depth='detail'><div class='ghost-num'>01</div><div class='eyebrow'>Section 01</div><h1>The thesis</h1><p class='sub'>When AI carries the production, a strategy lead's value moves to judgement, influence and the standards others work to.</p><div class='agenda onecol'><a href='#s05'><span class='an'>05</span>The strategy cycle: who now does what</a><a href='#s06'><span class='an'>06</span>Productivity → capability → operating model</a><a href='#s07'><span class='an'>07</span>How I adopt: try, redesign, discard, institutionalise</a></div><div class='sfoot'><span>How I AI · Prakhar Singh</span><span class='pg'>04 / 24</span></div></section>
+<section class='slide ' id='s05' data-depth='summary'><div class='eyebrow'>01 · The thesis</div><h1>AI now carries the production in every stage of the strategy cycle, so my time goes to the calls only a lead can make.</h1><div class='sbody'>
+<div class='cyc-leg'><span><i></i>AI now carries</span><span><i class='me'></i>I now own</span></div>
+<div class='cycle'>
+  <div class='stg'><div class='sh'><span class='sn'>01</span>Sense</div><div class='c'>Scans leadership discussion, team channels and data movements every week</div><div class='c me'>Choose which signals deserve a bet</div></div>
+  <div class='stg'><div class='sh'><span class='sn'>02</span>Diagnose</div><div class='c'>Pulls, reconciles and cuts evidence across five markets, same day</div><div class='c me'>Decide what the numbers mean</div></div>
+  <div class='stg'><div class='sh'><span class='sn'>03</span>Decide</div><div class='c'>Simulates options and trade-offs live, in the room</div><div class='c me'>Make the recommendation and own it</div></div>
+  <div class='stg'><div class='sh'><span class='sn'>04</span>Align</div><div class='c'>Prepares every meeting and tracks every action</div><div class='c me'>Negotiate, persuade and build trust</div></div>
+  <div class='stg'><div class='sh'><span class='sn'>05</span>Communicate</div><div class='c'>Drafts decision papers and commentary to one standard</div><div class='c me'>Shape the argument and the ask</div></div>
+  <div class='stg'><div class='sh'><span class='sn'>06</span>Learn</div><div class='c'>Checks the numbers weekly and logs every correction as a rule</div><div class='c me'>Set the standards and coach others</div></div>
+</div>
+<div class='action-strip'><div class='al'>The shift</div><p>Before AI, most of my week went to the grey row, much of it through an analyst queue. Now the grey row largely runs as a system, and my week goes to the blue row.</p></div>
+</div><div class='sfoot'><span>How I AI · Prakhar Singh</span><span class='pg'>05 / 24</span></div></section>
+<section class='slide ' id='s06' data-depth='detail'><div class='eyebrow'>01 · The thesis</div><h2>My use of AI moved from personal productivity to new capability to a new operating model, and each step raised what one lead can cover.</h2><p class='sub'>The first step saves time. The second adds capability. Only the third changes how decisions get made.</p><div class='sbody'>
+<div class='ladder'>
+  <div class='rung r1'><div class='when'>2024 – 2025</div><h3>Productivity</h3>
+    <dl><dt>Changes</dt><dd>Existing tasks get faster: research, summaries, first drafts.</dd>
+        <dt>My role</dt><dd>Still producing the work, with evidence coming through an analyst.</dd></dl>
+    <div class='eg'>Chat assistants and notebook tools for market reporting.</div></div>
+  <div class='rung r2'><div class='when'>2025 – mid 2026</div><h3>Capability</h3>
+    <dl><dt>Changes</dt><dd>New things become possible without new headcount or an engineering queue.</dd>
+        <dt>My role</dt><dd>Specify what is needed, verify it, and put it in front of decision makers.</dd></dl>
+    <div class='eg'>Pricing simulators used in weekly cross-functional reviews; a five-market evidence system.</div></div>
+  <div class='rung r3'><div class='when'>Late 2026 →</div><h3>Operating model</h3>
+    <dl><dt>Changes</dt><dd>How the function senses, decides and communicates.</dd>
+        <dt>My role</dt><dd>Design the system, set the standards, own the calls, and bring others along.</dd></dl>
+    <div class='eg'>Agents shape my weekly agenda; leadership material meets one written standard; reviews run from one source.</div></div>
+</div>
+</div><div class='sfoot'><span>How I AI · Prakhar Singh</span><span class='pg'>06 / 24</span></div></section>
+<section class='slide ' id='s07' data-depth='detail'><div class='eyebrow'>01 · The thesis</div><h2>Every new capability goes through the same loop: try it on live work, redesign around it, discard the old way, make it the standard.</h2><p class='sub'>The loop is deliberately short. Models improve faster than annual plans, so most cycles take weeks.</p><div class='sbody'>
+<div class='flow'>
+  <div class='step'><div class='sn'>01</div><h3>Try</h3><p>Use each new model or tool on live work within weeks of release. I form a view from practice, not from demos.</p>
+    <div class='ex'><b>Example:</b> moved from chat assistants to coding agents the month they could handle real strategy work.</div></div>
+  <div class='arr'>→</div>
+  <div class='step'><div class='sn'>02</div><h3>Redesign</h3><p>Rebuild the workflow around what is now possible, rather than speeding up the old one.</p>
+    <div class='ex'><b>Example:</b> a request for a better tracker became one evidence system for five markets.</div></div>
+  <div class='arr'>→</div>
+  <div class='step'><div class='sn'>03</div><h3>Discard</h3><p>Retire last month's approach the moment a better one exists, however much effort it took.</p>
+    <div class='ex'><b>Example:</b> one investment audit went through fourteen versions in three weeks, each scored against my standard.</div></div>
+  <div class='arr'>→</div>
+  <div class='step blue'><div class='sn'>04</div><h3>Institutionalise</h3><p>Write it down as a standard, skill or playbook, so it works without me and others can build on it.</p>
+    <div class='ex'><b>Example:</b> the standard runs as a reusable skill with a scoring tool, and about 30 written rules steer every AI tool I use.</div></div>
+</div>
+<div class='loopback'><span>↺ back to Try when a better model or tool lands</span></div>
+<div class='action-strip'><div class='al'>How I get better</div><p>More reps. Keep trying new things. Audit my own use. Link each use to business impact. Iterate. There is no other way to get better.</p></div>
+</div><div class='sfoot'><span>How I AI · Prakhar Singh</span><span class='pg'>07 / 24</span></div></section>
+<section class='slide dark brk' id='s08' data-depth='detail'><div class='ghost-num'>02</div><div class='eyebrow'>Section 02</div><h1>The role, redesigned</h1><p class='sub'>I broke a senior strategy role into eight responsibilities and redesigned each one around what AI can now carry.</p><div class='agenda onecol'><a href='#s09'><span class='an'>09</span>Eight responsibilities: before AI, now, and what stays mine</a><a href='#s10'><span class='an'>10</span>2x2: where AI sits in each responsibility</a></div><div class='sfoot'><span>How I AI · Prakhar Singh</span><span class='pg'>08 / 24</span></div></section>
+<section class='slide ' id='s09' data-depth='detail'><div class='eyebrow'>02 · The role, redesigned</div><h2>I redesigned each of eight leadership responsibilities so AI carries the production and I keep the judgement.</h2><p class='sub'>The test for every redesign: does it give me more time for the right-hand column?</p><div class='sbody'><div class='twrap'><table class='t dense'><thead><tr><th>Responsibility</th><th>Before AI</th><th>AI-native now</th><th>What stays mine</th></tr></thead><tbody><tr><td class=k>Set direction and priorities</td><td><span class='then'>Plans built on static models</span></td><td>Simulators test scenarios live in the review</td><td>The trade-offs and the recommendation</td></tr><tr><td class=k>Sense the market and the organisation</td><td><span class='then'>Reading channels when time allowed</span></td><td>Weekly radar turns signals into three bets; a reply starts the deep dive</td><td>Which bets to back</td></tr><tr><td class=k>Diagnose performance</td><td><span class='then'>Analyst queue; answers in days</span></td><td>One evidence system across five markets; answers the same day</td><td>What the numbers mean</td></tr><tr><td class=k>Steward investment in pricing and promos</td><td><span class='then'>Reviewed at market totals</span></td><td>Cohort-level audit of spend against strategy intent</td><td>Where money should move</td></tr><tr><td class=k>Run the operating rhythm</td><td><span class='then'>Weekly commentary written by hand</span></td><td>AI drafts for five markets weekly; every figure checked automatically</td><td>Which issues reach leadership</td></tr><tr><td class=k>Make the case to leadership</td><td><span class='then'>Decks built slide by slide</span></td><td>One written standard, run as a skill and scored automatically</td><td>The argument and the ask</td></tr><tr><td class=k>Align cross-functional partners</td><td><span class='then'>Manual preparation and follow-up</span></td><td>Daily agent prepares meetings and tracks actions</td><td>Relationships and negotiation</td></tr><tr><td class=k>Build team capability</td><td><span class='then'>One-to-one advice, repeated</span></td><td>Playbooks, walk-throughs and access guides others use without me</td><td>Coaching and judgement</td></tr></tbody></table></div><div class='tfoot'>9 December 2026. The right-hand column is the point: each redesign frees time for it.</div></div><div class='sfoot'><span>How I AI · Prakhar Singh</span><span class='pg'>09 / 24</span></div></section>
+<section class='slide ' id='s10' data-depth='summary'><div class='eyebrow'>02 · The role, redesigned</div><h1>AI now runs the evidence and drafts the case; direction, alignment and coaching stay human-led, with AI preparing the ground.</h1><div class='sbody'>
+<div class='split'>
+  <div class='min0'><div class='cbox'><div class='ctitle'>Eight responsibilities, placed by judgement needed and by how far AI runs them</div><div class='csub'>Position reflects 9 December 2026</div><div class='mxw'><div class='mx-y'><span>AI prepares</span><b>How far AI runs it →</b><span>AI runs it</span></div><div class='mx'><div class='q  hi'><div class='qt'>Delegated</div><div class='qd'>AI runs it end to end; I audit.</div></div><div class='q r'><div class='qt'>Co-pilot</div><div class='qd'>AI drafts and simulates; I decide.</div></div><div class='q b'><div class='qt'>Next to automate</div><div class='qd'>Kept close to empty: anything that lands here is redesigned next.</div></div><div class='q r b'><div class='qt'>Human-led</div><div class='qd'>AI prepares the ground; I lead.</div></div><div class='dot blue' style='left:10%;bottom:76%'>Diagnose performance</div><div class='dot blue' style='left:16%;bottom:68%'>Operating rhythm</div><div class='dot l' style='left:92%;bottom:84%'>Sense the market</div><div class='dot ' style='left:58%;bottom:72%'>Make the case</div><div class='dot l' style='left:92%;bottom:60%'>Steward investment</div><div class='dot ' style='left:58%;bottom:40%'>Set direction</div><div class='dot l' style='left:92%;bottom:34%'>Align partners</div><div class='dot l' style='left:92%;bottom:22%'>Build capability</div></div><div class='mx-x'><span>Low</span><b>Judgement needed →</b><span>High</span></div></div></div></div>
+  <div class='stat-rail'><div class='stat blue'><div class='n'>2 of 8</div><div class='l'>delegated to AI</div><div class='d'>Evidence and the weekly rhythm. I audit; I don't produce.</div></div><div class='stat ink'><div class='n'>3 of 8</div><div class='l'>co-piloted</div><div class='d'>Sensing, investment and the case to leadership. AI drafts; the call is mine.</div></div><div class='stat ink'><div class='n'>3 of 8</div><div class='l'>human-led</div><div class='d'>Direction, alignment and coaching. AI prepares; trust is built in person.</div></div><div class='action-strip'><div class='al'>Next step</div><p>Move the case to leadership toward delegated once drafts hold up without my rewrites.</p></div></div>
+</div></div><div class='sfoot'><span>How I AI · Prakhar Singh</span><span class='pg'>10 / 24</span></div></section>
+<section class='slide dark brk' id='s11' data-depth='detail'><div class='ghost-num'>03</div><div class='eyebrow'>Section 03</div><h1>Then vs now</h1><p class='sub'>The same responsibilities, before AI and now. Build details sit in the appendix.</p><div class='agenda onecol'><a href='#s12'><span class='an'>12</span>Operating rhythm: analyst queue → same-day evidence</a><a href='#s13'><span class='an'>13</span>Investment: market totals → spend against strategy intent</a><a href='#s14'><span class='an'>14</span>Leadership material: craft → standard</a></div><div class='sfoot'><span>How I AI · Prakhar Singh</span><span class='pg'>11 / 24</span></div></section>
+<section class='slide ' id='s12' data-depth='summary'><div class='eyebrow'>03 · Then vs now</div><h1>Leadership questions that once waited on an analyst queue now get answered the same day, across five markets.</h1><div class='sbody'>
+<div class='split top'>
+  <div class='min0'><div class='twrap'><table class='t dense'><thead><tr><th></th><th>Then: analyst and spreadsheet</th><th>Now: one evidence system</th></tr></thead><tbody><tr><td class=k>Question to evidence</td><td><span class='then'>Request to an offshore analyst; days</span></td><td>Asked and answered the same day</td></tr><tr><td class=k>Coverage</td><td><span class='then'>One market, one spreadsheet tracker</span></td><td>Five markets, one set of definitions</td></tr><tr><td class=k>Trust</td><td><span class='then'>Gaps found when someone spotted them</span></td><td>Matched to official figures before launch; checked weekly by an agent</td></tr><tr><td class=k>Narrative</td><td><span class='then'>Weekly commentary written by hand</span></td><td>Live AI drafts for five markets; every figure checked before sign-off</td></tr><tr><td class=k>Changes</td><td><span class='then'>Raised in a twice-weekly sync</span></td><td>Shipped the same day</td></tr><tr><td class=k>Who built it</td><td><span class='then'>Analyst queries plus my spreadsheet</span></td><td>Me, on my own time, alongside the day job</td></tr></tbody></table></div></div>
+  <div class='stat-rail'><div class='stat blue'><div class='n'>Same day</div><div class='l'>from leadership question to evidence</div><div class='d'>No analysis queue between the question and the answer</div></div><div class='stat ink'><div class='n'>5</div><div class='l'>markets on one standard</div><div class='d'>So markets are compared like for like</div></div><div class='stat ink'><div class='n'>Live</div><div class='l'>weekly commentary in five markets</div><div class='d'>Anything that fails the figure check falls back to plain data</div></div><div class='action-strip'><div class='al'>Next step</div><p>Re-wire the regional business review to run from this system, with a team as owner.</p></div></div>
+</div>
+<div class='sfoot-link'><a href='#s22'>How it was built: see appendix A1 →</a></div></div><div class='sfoot'><span>How I AI · Prakhar Singh</span><span class='pg'>12 / 24</span></div></section>
+<section class='slide ' id='s13' data-depth='detail'><div class='eyebrow'>03 · Then vs now</div><h2>Pricing and promo spend is now reviewed against strategy intent, cohort by cohort, at a depth routine reporting never reached.</h2><div class='sbody'>
+<div class='split top'>
+  <div class='min0'><div class='twrap'><table class='t dense'><thead><tr><th></th><th>Then: routine reporting</th><th>Now: AI-assisted audit</th></tr></thead><tbody><tr><td class=k>Question asked</td><td><span class='then'>How are we doing?</span></td><td>Is spend going where the strategy says it should?</td></tr><tr><td class=k>Unit of analysis</td><td><span class='then'>Market totals</span></td><td>Customer cohorts, month by month</td></tr><tr><td class=k>Scope</td><td><span class='then'>One market at a time</span></td><td>Five markets and 24 months, side by side</td></tr><tr><td class=k>Method</td><td><span class='then'>Trend reading</span></td><td>Same-customer panels, cohort mix and lever simulators</td></tr><tr><td class=k>Output</td><td><span class='then'>Monthly report</span></td><td>Decision-ready audit with proof appendix and explorers</td></tr><tr><td class=k>Turnaround</td><td><span class='then'>Weeks</span></td><td>Days, with every figure traced to source</td></tr></tbody></table></div><div class='tfoot'>Findings stay private; this slide describes the approach only.</div></div>
+  <div class='stat-rail'><div class='stat blue'><div class='n'>5</div><div class='l'>markets in one audit</div><div class='d'>Same method and definitions, side by side</div></div><div class='stat ink'><div class='n'>24</div><div class='l'>months of history</div><div class='d'>Long enough to see cohorts mature</div></div><div class='stat ink'><div class='n'>10</div><div class='l'>customer cohorts</div><div class='d'>Each with its own levers and simulator</div></div><div class='action-strip'><div class='al'>Next step</div><p>Make this a standard half-yearly review that any market team can run.</p></div></div>
+</div></div><div class='sfoot'><span>How I AI · Prakhar Singh</span><span class='pg'>13 / 24</span></div></section>
+<section class='slide ' id='s14' data-depth='detail'><div class='eyebrow'>03 · Then vs now</div><h2>Leadership material now meets one written standard that is scored automatically, so my time goes into the argument.</h2><div class='sbody'>
+<div class='split top'>
+  <div class='min0'><div class='twrap'><table class='t dense'><thead><tr><th></th><th>Then</th><th>Now</th></tr></thead><tbody><tr><td class=k>Decision papers</td><td><span class='then'>Quality varied with the week</span></td><td>One standard of eight principles, run as a reusable skill</td></tr><tr><td class=k>Getting better</td><td><span class='then'>The same flaws fixed by hand each week</span></td><td>A scoring tool learns from my review comments and proposes rule changes I approve</td></tr><tr><td class=k>Numbers</td><td><span class='then'>Proofread by eye</span></td><td>Every figure traced to source before it reaches leadership</td></tr><tr><td class=k>Explaining a new system</td><td><span class='then'>Repeated live demos</span></td><td>Narrated 3-minute video, generated in 2 days</td></tr><tr><td class=k>Review</td><td><span class='then'>Comments by email on static slides</span></td><td>Leaders comment on the page, line by line</td></tr><tr><td class=k>Staying ahead of the agenda</td><td><span class='then'>Reading channels when there was time</span></td><td>Weekly radar brief with three bets and first moves</td></tr></tbody></table></div></div>
+  <div class='stat-rail'><div class='stat blue'><div class='n'>7</div><div class='l'>versions of the standard in 8 weeks</div><div class='d'>Each round of leadership feedback became a written rule</div></div><div class='stat ink'><div class='n'>178 / 178</div><div class='l'>figures traced in one audit</div><div class='d'>Nothing reaches leadership without a source</div></div><div class='stat ink'><div class='n'>+27 pts</div><div class='l'>deck quality across iterations</div><div class='d'>Scored out of 100 on the eight principles by the new tool</div></div><div class='action-strip'><div class='al'>Next step</div><p>Make the standard and its scoring tool the team default for anything that reaches regional leadership.</p></div></div>
+</div></div><div class='sfoot'><span>How I AI · Prakhar Singh</span><span class='pg'>14 / 24</span></div></section>
+<section class='slide dark brk' id='s15' data-depth='detail'><div class='ghost-num'>04</div><div class='eyebrow'>Section 04</div><h1>Pushing the boundary</h1><p class='sub'>The most ambitious work is not faster output. It is agents inside my operating rhythm, and fixing friction at its source.</p><div class='agenda onecol'><a href='#s16'><span class='an'>16</span>Agents in my operating rhythm</a></div><div class='sfoot'><span>How I AI · Prakhar Singh</span><span class='pg'>15 / 24</span></div></section>
+<section class='slide ' id='s16' data-depth='detail'><div class='eyebrow'>04 · Pushing the boundary</div><h2>Three agents now run parts of my operating rhythm, and the radar now acts on my reply rather than only reporting.</h2><p class='sub'>Guardrails: agents read widely but send nothing to other people, and every output reaches me first. Read-only is a written rule they follow, not yet a technical lock.</p><div class='sbody'>
+<div class='grid3'>
+  <div class='card line'><div class='clbl blue'>Weekly · sets the agenda</div><h3>Strategy radar</h3>
+    <ul><li><b>Reads</b> leadership discussion, team channels and data movements.</li>
+        <li><b>Proposes</b> three bets, each with a first move of two to four hours.</li>
+        <li><b>Acts on a reply:</b> bet numbers start one agent per bet, with answers in the thread.</li></ul></div>
+  <div class='card line'><div class='clbl blue'>Daily · runs the stakeholder rhythm</div><h3>Chief of staff</h3>
+    <ul><li><b>Builds</b> my agenda from calendar, messages and documents.</li>
+        <li><b>Prepares</b> context for each meeting and tracks the actions that come out.</li>
+        <li><b>Hands off</b> context between AI tools through one shared log.</li></ul></div>
+  <div class='card line'><div class='clbl blue'>Weekly · protects trust</div><h3>Evidence self-check</h3>
+    <ul><li><b>Compares</b> what leaders see against the source data.</li>
+        <li><b>Alerts</b> me only when something is off, with the likely cause.</li>
+        <li><b>Watches</b> for definition changes in the source reports, not just mismatched numbers.</li></ul></div>
+</div>
+<div class='grid2'>
+  <div class='action-strip'><div class='al'>What makes it compound</div><p>All three share one memory: a role brief, a handoff log and about 30 rules from past corrections. A correction made once applies everywhere.</p></div>
+  <div class='action-strip'><div class='al'>Fixing friction at source</div><p>When leaders' review comments got lost in email, I wrote the fix in the company's main codebase myself. It is proposed and awaiting review.</p></div>
+</div>
+</div><div class='sfoot'><span>How I AI · Prakhar Singh</span><span class='pg'>16 / 24</span></div></section>
+<section class='slide dark brk' id='s17' data-depth='detail'><div class='ghost-num'>05</div><div class='eyebrow'>Section 05</div><h1>Self-audit</h1><p class='sub'>Where this is working, where it is not, and the principles I now lead by.</p><div class='agenda onecol'><a href='#s18'><span class='an'>18</span>2x2: ambition vs adoption</a><a href='#s19'><span class='an'>19</span>Scorecard: working, not yet, changing</a><a href='#s20'><span class='an'>20</span>Five principles</a></div><div class='sfoot'><span>How I AI · Prakhar Singh</span><span class='pg'>17 / 24</span></div></section>
+<section class='slide ' id='s18' data-depth='summary'><div class='eyebrow'>05 · Self-audit</div><h1>The constraint has moved from capacity to adoption: the next gains need the organisation to change, not more tools.</h1><div class='sbody'>
+<div class='split'>
+  <div class='min0'><div class='cbox'><div class='ctitle'>My AI work, placed by ambition and by who relies on it</div><div class='csub'>Position reflects 9 December 2026. Hollow dots are retired or not yet live.</div><div class='mxw'><div class='mx-y'><span>Just me</span><b>Who relies on it →</b><span>Teams and leaders</span></div><div class='mx'><div class='q '><div class='qt'>Efficiency at scale</div><div class='qd'>Old work done faster, used widely.</div></div><div class='q r hi'><div class='qt'>Changed operating model</div><div class='qd'>New ways of working others rely on. The goal.</div></div><div class='q b'><div class='qt'>Personal productivity</div><div class='qd'>Saves me time; nobody else sees it.</div></div><div class='q r b'><div class='qt'>Ambitious but mine</div><div class='qd'>New capability that mostly I use.</div></div><div class='dot lt' style='left:8%;bottom:62%'>AI-drafted reporting, 2024–25</div><div class='dot ' style='left:52%;bottom:70%'>Pricing simulators</div><div class='dot blue l' style='left:92%;bottom:76%'>Evidence system</div><div class='dot l' style='left:92%;bottom:62%'>AI commentary</div><div class='dot ' style='left:20%;bottom:34%'>Leadership standard</div><div class='dot ' style='left:54%;bottom:40%'>Chief-of-staff agent</div><div class='dot l' style='left:92%;bottom:32%'>Strategy radar</div><div class='dot lt l' style='left:92%;bottom:22%'>Codebase fix (not yet live)</div><div class='dot ' style='left:54%;bottom:13%'>Deck scoring</div><div class='dot l' style='left:76%;bottom:54%'>Planning analysis</div></div><div class='mx-x'><span>Speeds up old work</span><b>Ambition →</b><span>Changes how we work</span></div></div></div></div>
+  <div class='stat-rail'><div class='stat blue'><div class='n'>1</div><div class='l'>in the goal quadrant</div><div class='d'>The evidence system, used across five markets; returning use has slipped since launch</div></div><div class='stat ink'><div class='n'>5</div><div class='l'>still rely mainly on me</div><div class='d'>Agents, the leadership standard and its scoring tool, and the codebase fix</div></div><div class='stat neg'><div class='n'>0</div><div class='l'>with a team owner yet</div><div class='d'>Every system still depends on me</div></div><div class='action-strip'><div class='al'>Next step</div><p>Spend the next quarter on adoption, meaning forums, owners and standards, rather than new builds.</p></div></div>
+</div></div><div class='sfoot'><span>How I AI · Prakhar Singh</span><span class='pg'>18 / 24</span></div></section>
+<section class='slide ' id='s19' data-depth='detail'><div class='eyebrow'>05 · Self-audit</div><h2>Time for judgement and trust in the numbers have improved; institutionalising the change is where I still fall short.</h2><div class='sbody'>
+<div class='grid3'>
+  <div class='card line'><div class='clbl pos'>Working</div><h3>Keep doing</h3>
+    <ul><li><b>Time for judgement.</b> Production no longer crowds out sensing, deciding and aligning.</li>
+        <li><b>Trust in the numbers.</b> Every figure traced, every system matched to official figures before leaders see it.</li>
+        <li><b>Corrections compound.</b> A scoring tool turns my review comments into rules every future deck follows.</li></ul></div>
+  <div class='card line'><div class='clbl neg'>Not yet</div><h3>Falling short</h3>
+    <ul><li><b>Institutionalised.</b> The systems still depend on me, not on a team.</li>
+        <li><b>Forums re-wired.</b> Leadership reviews have not yet been redesigned around the new evidence.</li>
+        <li><b>Building ahead of demand.</b> Two new systems this month, still no team owner for any of them.</li>
+        <li><b>Technical guardrails.</b> Agents' read-only limits are written rules, not locks.</li></ul></div>
+  <div class='card line'><div class='clbl blue'>Changing</div><h3>Doing differently</h3>
+    <ul><li><b>Owner first.</b> Agree who will own and use a system before I build it.</li>
+        <li><b>Measure decisions, not output.</b> Track adoption and the calls it informs.</li>
+        <li><b>Teach as I build.</b> Walk-throughs and access guides, so others can use what I build.</li></ul></div>
+</div></div><div class='sfoot'><span>How I AI · Prakhar Singh</span><span class='pg'>19 / 24</span></div></section>
+<section class='slide ' id='s20' data-depth='detail'><div class='eyebrow'>05 · Self-audit</div><h2>Five principles sit behind all of this; the last two matter more as the tools get stronger.</h2><p class='sub'>Stronger models make output cheap. Trust, judgement and adoption stay scarce.</p><div class='sbody'>
+<div class='hl'>
+  <div><span class='num'>01</span><span class='k'>Lead from the front</span><span class='v'><b>Use each new capability on real work before forming a view on it.</b> Policy written from demos ages badly.</span></div>
+  <div><span class='num'>02</span><span class='k'>Redesign</span><span class='v'><b>Rebuild the workflow around what is now possible.</b> Speeding up the old workflow leaves most of the value on the table.</span></div>
+  <div><span class='num'>03</span><span class='k'>Discard freely</span><span class='v'><b>Retire an approach the moment a better one exists.</b> Its age and the effort it took are not reasons to keep it.</span></div>
+  <div><span class='num'>04</span><span class='k'>Own the number</span><span class='v'><b>Speed only counts if leaders can trust it.</b> Every figure traces to source, and every system matches official figures.</span></div>
+  <div><span class='num'>05</span><span class='k'>Institutionalise</span><span class='v'><b>A tool that depends on me is not yet a capability.</b> Write it down, hand it over and make it the standard.</span></div>
+</div></div><div class='sfoot'><span>How I AI · Prakhar Singh</span><span class='pg'>20 / 24</span></div></section>
+<section class='slide dark dark' id='s21' data-depth='summary'><div class='eyebrow'>06 · What's next</div><h1>Next I turn a personal operating model into the team's, and keep the loop running.</h1><div class='sbody'>
+<div class='hl'>
+  <div><span class='num'>01</span><div><div class='dec-t'>Re-wire the regional business review around one evidence system</div>
+    <div class='dec-d'>Hand it to a team owner with a named owner per market. Stop if returning use falls below half for a month. <b>Progress:</b> an access guide now clears the first blocker for new users; no owner yet.</div></div></div>
+  <div><span class='num'>02</span><div><div class='dec-t'>Propose an AI-native operating model for strategy work</div>
+    <div class='dec-d'>Roles, rhythms and standards for a team where AI carries the production. Pilot it in one forum before scaling.</div></div></div>
+  <div><span class='num'>03</span><div><div class='dec-t'>Turn the leadership standard and strategy radar into team tools</div>
+    <div class='dec-d'>Package both so peers run them without me. Target three regular users next quarter. <b>Progress:</b> the standard now has a scoring tool; no peer users yet.</div></div></div>
+  <div><span class='num'>04</span><div><div class='dec-t'>Bring AI preparation to the human-led work</div>
+    <div class='dec-d'>Partner negotiations, leadership one-to-ones and coaching. Stop if the preparation is worse than what I would write myself.</div></div></div>
+</div></div><div class='sfoot'><span>How I AI · Prakhar Singh</span><span class='pg'>21 / 24</span></div></section>
+<section class='slide ' id='s22' data-depth='appendix'><div class='eyebrow'>Appendix A1</div><h2>Built on my own time in ten weeks, the evidence system has the engineering discipline of a production tool.</h2><div class='sbody'>
+<div class='split top'>
+  <div class='min0'><div class='twrap'><table class='t dense'><thead><tr><th>Aspect</th><th>Detail</th></tr></thead><tbody><tr><td class=k>Build</td><td>About 420 commits over ten weeks, on my own time alongside the day job</td></tr><tr><td class=k>Time to live</td><td>Two weeks from first commit, including data pipeline and deploys</td></tr><tr><td class=k>Quality</td><td>About 515 tests, a rehearsal deploy before every release, and a weekly automated check against the official reports</td></tr><tr><td class=k>Refresh</td><td>Automatic, four times a day, across five markets</td></tr><tr><td class=k>Commentary</td><td>One model with another as automatic backup; reviewers steer the drafts in plain English</td></tr><tr><td class=k>Feedback loop</td><td>A change to the company's main codebase so review comments reach the fix automatically; proposed, not yet merged</td></tr><tr><td class=k>Onboarding</td><td>Written guide, contribution notes and a generated 3-minute video</td></tr></tbody></table></div></div>
+  <div class='stat-rail'><div class='stat blue'><div class='n'>~420</div><div class='l'>commits in ten weeks</div><div class='d'>Built solo with coding agents</div></div><div class='stat ink'><div class='n'>~515</div><div class='l'>automated tests</div><div class='d'>The discipline of a production tool</div></div><div class='stat ink'><div class='n'>4×</div><div class='l'>refreshes a day</div><div class='d'>No one runs it by hand</div></div><div class='action-strip'><div class='al'>Next step</div><p>Move the code to a team-owned repository with contribution notes.</p></div></div>
+</div></div><div class='sfoot'><span>How I AI · Prakhar Singh</span><span class='pg'>22 / 24</span></div></section>
+<section class='slide ' id='s23' data-depth='appendix'><div class='eyebrow'>Appendix A2</div><h2>Sixteen projects in two years, with thirteen of them in the last six months.</h2><div class='sbody'><div class='twrap'><table class='t dense'><thead><tr><th>Project</th><th>When</th><th>Responsibility it changes</th><th>Status</th></tr></thead><tbody><tr><td class=k>AI-assisted market reporting</td><td>2024 – 2025</td><td>Operating rhythm</td><td><span class='tag '>Replaced</span></td></tr><tr><td class=k>This website, built with a coding agent</td><td>Sep 2025</td><td>Personal</td><td><span class='tag pos'>Live</span></td></tr><tr><td class=k>Personal decision tools: home, interiors, car</td><td>May – Aug 2026</td><td>Personal</td><td><span class='tag pos'>Public</span></td></tr><tr><td class=k>Chief-of-staff agent system</td><td>Jun 2026 →</td><td>Align partners</td><td><span class='tag pos'>Live, private</span></td></tr><tr><td class=k>Pricing-tier budget simulators, two markets</td><td>Jul – Sep 2026</td><td>Set direction</td><td><span class='tag pos'>Used in reviews</span></td></tr><tr><td class=k>Five-market evidence system</td><td>Sep 2026 →</td><td>Diagnose performance</td><td><span class='tag pos'>Live</span></td></tr><tr><td class=k>Narrated explainer video</td><td>Oct 2026</td><td>Build capability</td><td><span class='tag pos'>Delivered</span></td></tr><tr><td class=k>Review-comment fix in the main codebase</td><td>Oct 2026</td><td>Make the case</td><td><span class='tag warn'>Proposed</span></td></tr><tr><td class=k>Leadership-material standard, seven versions, and skill</td><td>Oct – Nov 2026</td><td>Make the case</td><td><span class='tag pos'>Live</span></td></tr><tr><td class=k>AI-drafted weekly commentary</td><td>Oct 2026 →</td><td>Operating rhythm</td><td><span class='tag pos'>Live</span></td></tr><tr><td class=k>Five-market pricing and promo audit</td><td>Nov 2026</td><td>Steward investment</td><td><span class='tag pos'>Delivered</span></td></tr><tr><td class=k>Weekly evidence self-check</td><td>Nov 2026 →</td><td>Diagnose performance</td><td><span class='tag pos'>Live</span></td></tr><tr><td class=k>Weekly strategy radar, now acting on a reply</td><td>Late 2026 →</td><td>Sense the market</td><td><span class='tag pos'>Live, private</span></td></tr><tr><td class=k>Company planning requests matched to hackathon ideas</td><td>Dec 2026</td><td>Sense the market</td><td><span class='tag pos'>Delivered</span></td></tr><tr><td class=k>Deck scoring and skill-improvement tool</td><td>Dec 2026 →</td><td>Make the case</td><td><span class='tag pos'>Live, private</span></td></tr><tr><td class=k>Walk-throughs and an access guide for the evidence system</td><td>Dec 2026</td><td>Build capability</td><td><span class='tag pos'>Delivered</span></td></tr></tbody></table></div><div class='tfoot'>Work projects are described by approach only. Personal projects are linked from the AI page of this site.</div></div><div class='sfoot'><span>How I AI · Prakhar Singh</span><span class='pg'>23 / 24</span></div></section>
+<section class='slide ' id='s24' data-depth='appendix'><div class='eyebrow'>Appendix A3</div><h2>The stack is layered so that I can swap any one tool without rebuilding the rest.</h2><div class='sbody'><div class='twrap'><table class='t'><thead><tr><th>Layer</th><th>What I use</th><th>What it does for me</th></tr></thead><tbody><tr><td class=k>Models</td><td>Claude, Gemini and GPT models, plus embedding models</td><td>Reasoning, writing, code, and grouping text by meaning; I switch as new versions land</td></tr><tr><td class=k>Coding agents</td><td>Claude Code, Codex and Cursor</td><td>Build and maintain systems and decks from plain-English specs</td></tr><tr><td class=k>Connectors</td><td>MCP servers for documents, chat, calendar and data</td><td>Let agents read the sources I would otherwise copy and paste</td></tr><tr><td class=k>Quality</td><td>Test suites, screenshot checks, a figure-tracing script, a vision-model deck judge</td><td>Catch errors before a leader does</td></tr><tr><td class=k>Media</td><td>Text-to-speech and automated screen capture</td><td>Explainer videos without a recording session</td></tr><tr><td class=k>Memory</td><td>Shared role brief, handoff log, about 30 written rules</td><td>Every tool starts from the same context and past corrections</td></tr><tr><td class=k>Scheduling</td><td>Timed jobs on a cloud workspace</td><td>Agents run weekly or daily without me starting them</td></tr></tbody></table></div><div class='tfoot'>Named tools are public products. Internal platforms are described generically.</div></div><div class='sfoot'><span>How I AI · Prakhar Singh</span><span class='pg'>24 / 24</span></div></section>
+</main></div>
+<script>
+(function () {
+  var root = document.documentElement;
+  var themeBtn = document.getElementById('toc-theme');
+  function syncThemeBtn() {
+    if (!themeBtn) return;
+    var dark = root.getAttribute('data-theme') === 'dark';
+    themeBtn.textContent = dark ? 'Light' : 'Dark';
+    themeBtn.setAttribute('aria-label', 'Switch to ' + (dark ? 'light' : 'dark') + ' theme');
+  }
+  if (themeBtn) {
+    syncThemeBtn();
+    themeBtn.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      syncThemeBtn();
+    });
+  }
+
+  var B = document.body;
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var links = {};
+  Array.prototype.forEach.call(document.querySelectorAll('.toc-items a'), function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  var depth = 'all', cur = 0;
+
+  function allowed(s) {
+    var d = s.getAttribute('data-depth');
+    if (depth === 'all') return true;
+    if (depth === 'core') return d !== 'appendix';
+    return d === 'summary';
+  }
+  function visible() { return slides.filter(allowed); }
+  function mark(id) {
+    Object.keys(links).forEach(function (k) { links[k].classList.toggle('active', k === id); });
+    var a = links[id];
+    // Scroll only the contents list: scrollIntoView would also scroll the page (the list is off-screen on phones).
+    var list = a && a.closest('.toc-list');
+    if (list && B.classList.contains('present-mode')) {
+      var top = a.offsetTop - list.offsetTop, bot = top + a.offsetHeight;
+      if (top < list.scrollTop) list.scrollTop = top;
+      else if (bot > list.scrollTop + list.clientHeight) list.scrollTop = bot - list.clientHeight;
+    }
+  }
+  var mpg = document.querySelector('.mnav .mpg');
+  function counter() {
+    var v = visible(), i = v.indexOf(slides[cur]);
+    var t = (i < 0 ? 1 : i + 1) + ' / ' + v.length;
+    document.getElementById('pg').textContent = t;
+    if (mpg) mpg.textContent = t;
+    var mn = document.getElementById('mnav');
+    if (mn) {
+      mn.querySelector('.mprev').disabled = i <= 0;
+      mn.querySelector('.mnext').disabled = i >= v.length - 1;
+    }
+  }
+  function show(i) {
+    cur = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach(function (s, j) { s.classList.toggle('cur', j === cur); });
+    mark(slides[cur].id);
+    counter();
+    if (history.replaceState) history.replaceState(null, '', '#' + slides[cur].id);
+    if (B.classList.contains('present-mode')) toTop();
+    else slides[cur].scrollIntoView({ block: 'start' });
+  }
+  function neighbour(dir) {
+    var v = visible(), i = v.indexOf(slides[cur]);
+    return i < 0 ? null : v[i + dir] || null;
+  }
+  // Jump, don't glide: the page sets smooth scrolling, which would scroll the new slide up after it lands.
+  function toTop() {
+    var h = document.documentElement, was = h.style.scrollBehavior;
+    h.style.scrollBehavior = 'auto';
+    try { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); } catch (e) { window.scrollTo(0, 0); }
+    h.style.scrollBehavior = was;
+  }
+  function step(dir) {
+    var v = visible(), i = v.indexOf(slides[cur]);
+    if (i < 0) { show(slides.indexOf(v[0])); return; }
+    var n = neighbour(dir);
+    if (!n) return;
+    if (swipeable()) { slideTo(n, dir, 0, 0); return; }
+    show(slides.indexOf(n));
+  }
+
+  /* ---- Phone page turns: the slide follows the finger and the next one slides in beside it ---- */
+  var deck = document.querySelector('.deck');
+  var phone = window.matchMedia('(max-width: 860px)');
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var GAP = 16, busy = false;
+  function swipeable() { return phone.matches && B.classList.contains('present-mode'); }
+  function place(n, dir) {
+    // Put the incoming slide beside the current one, its top where it will sit once it is current.
+    // show() scrolls to the top, so that spot is the deck's top padding, measured from the top of the screen now.
+    var c = slides[cur];
+    n.classList.add('peek');
+    n.style.top = (window.scrollY + (parseFloat(getComputedStyle(deck).paddingTop) || 0)) + 'px';
+    n.style.left = c.offsetLeft + 'px';
+    n.style.width = c.offsetWidth + 'px';
+  }
+  function move(c, n, dx, dir, ms) {
+    var w = c.offsetWidth + GAP;
+    var t = ms ? 'transform ' + ms + 'ms cubic-bezier(.22,.8,.24,1)' : 'none';
+    c.style.transition = t; c.style.transform = 'translate3d(' + dx + 'px,0,0)';
+    if (n) { n.style.transition = t; n.style.transform = 'translate3d(' + (dx + dir * w) + 'px,0,0)'; }
+  }
+  function clean(el) {
+    if (!el) return;
+    el.classList.remove('peek');
+    el.style.transition = el.style.transform = el.style.top = el.style.left = el.style.width = '';
+  }
+  function after(el, ms, fn) {
+    var done = false;
+    function go() { if (done) return; done = true; el.removeEventListener('transitionend', go); fn(); }
+    el.addEventListener('transitionend', go);
+    setTimeout(go, ms + 80);
+  }
+  // Animate from the current drag offset dx to the neighbour n (dir 1 = next, -1 = previous).
+  function slideTo(n, dir, dx, speed) {
+    var c = slides[cur];
+    if (busy || still.matches) { show(slides.indexOf(n)); return; }
+    busy = true;
+    if (!n.classList.contains('peek')) { place(n, dir); move(c, n, dx, dir, 0); n.offsetWidth; }
+    var w = c.offsetWidth + GAP, left = w - Math.abs(dx);
+    var ms = Math.round(Math.max(180, Math.min(380, speed > 0.3 ? left / speed : 300 * left / w + 80)));
+    move(c, n, -dir * w, dir, ms);
+    after(n, ms, function () {
+      clean(c); clean(n);
+      busy = false;
+      show(slides.indexOf(n));
+    });
+  }
+  function snapBack(n, dir, dx) {
+    var c = slides[cur], ms = 240;
+    busy = true;
+    move(c, n, 0, dir, ms);
+    after(c, ms, function () { clean(c); clean(n); busy = false; });
+  }
+
+  if (deck && ('ontouchstart' in window || navigator.maxTouchPoints > 0)) {
+    var g = null;
+    function scrollsSideways(el) {
+      for (; el && el !== deck; el = el.parentElement) {
+        if (el.scrollWidth > el.clientWidth + 1) {
+          var ox = getComputedStyle(el).overflowX;
+          if (ox === 'auto' || ox === 'scroll') return true;
+        }
+      }
+      return false;
+    }
+    deck.addEventListener('touchstart', function (e) {
+      if (!swipeable() || busy || e.touches.length !== 1 || scrollsSideways(e.target)) { g = null; return; }
+      var t = e.touches[0];
+      g = { x: t.clientX, y: t.clientY, dx: 0, axis: null, n: null, dir: 0, pts: [[t.clientX, Date.now()]] };
+    }, { passive: true });
+    deck.addEventListener('touchmove', function (e) {
+      if (!g) return;
+      if (e.touches.length !== 1) { cancel(); return; }
+      var t = e.touches[0], dx = t.clientX - g.x, dy = t.clientY - g.y;
+      if (!g.axis) {
+        if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+        g.axis = Math.abs(dx) > Math.abs(dy) * 1.2 ? 'x' : 'y';
+        if (g.axis === 'y') { g = null; return; }
+        g.x = t.clientX; dx = 0;   // start from here so the slide doesn't jump by the lock distance
+      }
+      e.preventDefault();
+      var dir = dx < 0 ? 1 : -1;
+      if (dir !== g.dir) {
+        if (g.n) clean(g.n);
+        g.dir = dir; g.n = neighbour(dir);
+        if (g.n) place(g.n, dir);
+      }
+      // Rubber-band at the first and last slide.
+      g.dx = g.n ? dx : dx / 3;
+      move(slides[cur], g.n, g.dx, dir, 0);
+      g.pts.push([t.clientX, Date.now()]);
+      if (g.pts.length > 5) g.pts.shift();
+    }, { passive: false });
+    function cancel() {
+      if (g && g.axis === 'x') snapBack(g.n, g.dir, g.dx);
+      g = null;
+    }
+    function end() {
+      if (!g) return;
+      if (g.axis !== 'x') { g = null; return; }
+      var p = g.pts, a = p[0], b = p[p.length - 1], dt = Math.max(1, b[1] - a[1]);
+      var v = (b[0] - a[0]) / dt;                         // px per ms, + = rightwards
+      var w = slides[cur].offsetWidth;
+      var fast = Math.abs(v) > 0.35, towards = (v < 0 ? 1 : -1) === g.dir;
+      var far = Math.abs(g.dx) > w * 0.28;
+      // A quick flick turns the page; a slow drag turns it past ~a quarter; flicking back cancels.
+      if (g.n && (fast ? towards : far)) slideTo(g.n, g.dir, g.dx, Math.abs(v));
+      else snapBack(g.n, g.dir, g.dx);
+      g = null;
+    }
+    deck.addEventListener('touchend', end);
+    deck.addEventListener('touchcancel', cancel);
+  }
+  function seg(groupId, attr, fn) {
+    var g = document.getElementById(groupId);
+    g.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      Array.prototype.forEach.call(g.querySelectorAll('button'), function (x) { x.classList.toggle('on', x === b); });
+      fn(b.getAttribute(attr));
+    });
+  }
+  seg('view', 'data-view', function (v) {
+    B.classList.toggle('present-mode', v === 'slide');
+    show(cur);
+  });
+  seg('depth', 'data-d', function (d) {
+    depth = d;
+    B.classList.remove('depth-all', 'depth-core', 'depth-summary');
+    B.classList.add('depth-' + d);
+    if (!allowed(slides[cur])) show(slides.indexOf(visible()[0])); else counter();
+  });
+  document.getElementById('prev').addEventListener('click', function () { step(-1); });
+  document.getElementById('next').addEventListener('click', function () { step(1); });
+  var mn = document.getElementById('mnav');
+  if (mn) {
+    mn.querySelector('.mprev').addEventListener('click', function () { step(-1); });
+    mn.querySelector('.mnext').addEventListener('click', function () { step(1); });
+  }
+  function toggleToc() {
+    if (window.matchMedia('(max-width: 860px)').matches) B.classList.toggle('toc-open-mob');
+    else B.classList.toggle('toc-closed');
+  }
+  document.getElementById('toc-toggle').addEventListener('click', toggleToc);
+
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="#"]'); if (!a) return;
+    var i = slides.indexOf(document.getElementById(a.getAttribute('href').slice(1)));
+    if (i < 0) return;
+    e.preventDefault();
+    if (!allowed(slides[i])) { document.querySelector('#depth button[data-d="all"]').click(); }
+    B.classList.remove('toc-open-mob');
+    show(i);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === '[') { toggleToc(); return; }
+    if (!B.classList.contains('present-mode')) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); step(1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); step(-1); }
+    if (e.key === 'Home') show(slides.indexOf(visible()[0]));
+    if (e.key === 'End') { var v = visible(); show(slides.indexOf(v[v.length - 1])); }
+  });
+
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      if (B.classList.contains('present-mode')) return;
+      es.forEach(function (en) {
+        if (en.isIntersecting) { cur = slides.indexOf(en.target); mark(en.target.id); counter(); }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    slides.forEach(function (s) { io.observe(s); });
+  }
+
+  var start = slides.indexOf(document.getElementById(location.hash.slice(1)));
+  show(start < 0 ? 0 : start);
+  // The browser scrolls to the #slide anchor once the page loads; in slide view that just hides its top.
+  window.addEventListener('load', function () {
+    setTimeout(function () { if (B.classList.contains('present-mode')) toTop(); }, 0);
+  });
+})();
+
+</script>
+<script>window.HOWIAI_EDITIONS = [{"id": "2026-12-02", "n": 1, "label": "2 Dec 2026", "note": "First edition.", "url": "/ai/how-i-ai/2026-12-02/"}, {"id": "2026-12-09", "n": 2, "label": "9 Dec 2026", "note": "Radar acts on a reply, deck scoring, planning analysis, commentary live.", "url": "/ai/how-i-ai/"}];</script>
+<script src='/ai/how-i-ai/versions.js' data-edition='2026-12-09'></script>
+<script src="/assets/js/visits.js" defer></script>
+</body></html>

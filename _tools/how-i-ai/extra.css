@@ -160,3 +160,14 @@ td .tag { margin-top:1px; }
 /* The [ shortcut hint only makes sense with a keyboard */
 .toc-key { opacity:.6; }
 @media (hover: none) { .toc-key { display:none; } }
+
+/* Outcome bar: one stacked bar with a legend (research lab) */
+.outc { margin: 4px 0; }
+.obar { display:flex; gap:3px; height:34px; margin:10px 0 8px; }
+.obar span { display:flex; align-items:center; padding-left:10px; border-radius:6px; font: 600 14px/20px var(--font-t); min-width:38px; }
+.oleg { display:flex; flex-wrap:wrap; gap:6px 20px; font: 400 12px/18px var(--font-t); color:var(--base-ink2); }
+.oleg span { display:inline-flex; align-items:center; gap:7px; }
+.oleg i { width:12px; height:12px; border-radius:3px; flex:none; }
+.o1 { background:var(--base-bar-lt); color:var(--base-ink); }
+.o2 { background:var(--base-blue); color:var(--base-on-accent); }
+.o3 { background:var(--base-tint2); color:var(--base-ink); }

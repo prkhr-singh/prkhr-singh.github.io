@@ -9,6 +9,18 @@
 # title, date, detail, summary: for llms.txt. title is the project's full name (sentence case).
 # The style check (_tools/style_lint.py) enforces the limits.
 
+- title: "How I AI: a self-audit"
+  url: /ai/how-i-ai/
+  name: "How I AI"
+  object: steps
+  poster: poster-steps
+  does: "Redesigning my own job around AI"
+  line: "Eight leadership jobs, before and after AI, scored again every month."
+  group: work
+  date: January 2027
+  detail: 26 slides · updated monthly
+  summary: "When AI carries the production, a strategy lead's job changes. This deck shows how I redesigned eight leadership responsibilities around that, from sensing and diagnosis to making the case to leadership. It compares how each was done before AI with how it's done now, scores where the approach is working and where it falls short, and sets out what I'm changing next. I re-issue it monthly as my use of AI changes, and every earlier edition stays one click away."
+
 - title: "The Feed: my life as a graphic novel"
   url: /ai/the-feed/
   name: "The Feed"
@@ -32,18 +44,6 @@
   date: December 2026
   detail: Phone app · pitch deck
   summary: "Every Australian home comes with a long inspection report and no plan. I built a phone app that turns the report into priced jobs, a 3D house and a yearly care plan, and a pitch deck for the business behind it."
-
-- title: "How I AI: a self-audit"
-  url: /ai/how-i-ai/
-  name: "How I AI"
-  object: steps
-  poster: poster-steps
-  does: "Redesigning my own job around AI"
-  line: "Eight leadership jobs, before and after AI, scored again every month."
-  group: work
-  date: December 2026
-  detail: 24 slides · updated monthly
-  summary: "When AI carries the production, a strategy lead's job changes. This deck shows how I redesigned eight leadership responsibilities around that, from sensing and diagnosis to making the case to leadership. It compares how each was done before AI with how it's done now, scores where the approach is working and where it falls short, and sets out what I'm changing next. I re-issue it monthly as my use of AI changes, and every earlier edition stays one click away."
 
 - title: "After AI: reasoning from history"
   url: /ai/after-ai/
