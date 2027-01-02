@@ -70,15 +70,15 @@
 - Page: https://prakharsingh.com/work/cases/regional-australia/
 ### Partner and rival: answering 99 cent delivery
 - Uber · 2026 · Skills: Partner economics, Customer segmentation, Commercial judgement, Cross-functional influence · Cards: C45
-- The problem: A global fast-food giant sells on Uber Eats. Then it launched 99 cent delivery in its own app. How do you answer a rival who is also a key partner?
+- The problem: A global fast-food partner launches its own 99 cent delivery. How do you respond without starting a price war? The catch: this rival was a key partner, and could afford to keep going.
 - What I did: We modelled what the offer cost the chain, and found it could keep going for a long time. The evidence didn’t justify a cut for everyone. I found the frequent customers we could lose, and recommended six months of Uber One for them. A price war had no end in sight, so we ruled it out. A $0 fee for everyone stayed ready behind a clear trigger that never came. We made the case to the global team in talks with the chain: deliver for its own app too, and nobody needs a price war.
 - On the record: In November 2026, the chain and Uber announced a wider partnership. Uber will deliver most orders from the chain’s own app, in markets including Australia.
 - My part: I found the customers at risk, and co-wrote the response with the partner’s account team for the country GM. A global team negotiated the partnership.
-- Results: The targeted trial went live, and the broad fee cut was never needed. In November 2026, the chain and Uber announced a wider partnership. A global team negotiated it, and we had made our case to them.
+- Results: Uber Eats lost no market share, and there was no price war. The targeted trial went live, and the broad fee cut was never needed. In November 2026, the chain and Uber announced a wider partnership. A global team negotiated it, and we had made our case to them.
 - Page: https://prakharsingh.com/work/cases/rivals/
 ### Settling the numbers: one view, built with AI
 - Uber · 2026 · Skills: Ownership, Data strategy, Building with AI, Commercial judgement · Cards: C80, C81, C82
-- The problem: When every team brings its own number, the meeting is about the number. How do you get leaders from debating the data to acting on it?
+- The problem: Every team brings its own number. How do you get leaders to stop debating and start deciding? The catch: fixing it was nobody’s job.
 - What I did: Data teams had global priorities. Operations needed one view of five markets. Nobody owned the gap, so I did. Numbers stopped matching once we cut them by market or customer. I set standard cuts, and matched them to finance. With Claude Code, I got it live in about four weeks. AI now drafts the weekly notes, and a person checks them. One baseline let us compare promotions. We changed who gets them, which ones we run, and the limits.
 - On the record: The problem is a known one. In 2021, Uber’s engineers wrote about the same metric showing different numbers in different tools.
 - My part: I took this on myself and built it end to end, from the data queries to the app and its daily checks. Market teams own the promotion decisions.
@@ -86,7 +86,7 @@
 - Page: https://prakharsingh.com/work/cases/analytics-with-ai/
 ### Raising the price of a success
 - Uber · 2026 · Skills: Pricing strategy, Membership economics, Customer perspective, Operational excellence · Cards: C33
-- The problem: Uber One passed 50 million members. Its price had never gone up. How do you raise the price of a success without breaking it?
+- The problem: Uber One passed 50 million members. How do you raise its price for the first time without breaking it? The catch: there was no playbook for it yet.
 - What I did: We first set rules for when, where and how to raise a price. Loyalty is long term, so rises had to be rare. We modelled the new price against the members we could lose. It had to hold, so we wouldn’t need to move it often. We planned how to keep the members likely to leave, and how to explain the change, before anyone heard about it. A first for product, legal and web teams. Groups switched on set dates, and tests caught a fault before launch.
 - On the record: Uber announced new prices in Taiwan in June 2026 and Japan in July, both with more benefits. The monthly price rose about 40% in Japan and 66% in Taiwan. By November, Uber One had about 55 million members worldwide.
 - My part: With two colleagues, I co-wrote the global playbook for price changes, and we updated it after launch. I owned Japan’s public page, set how we measured the change, and wrote the read-out for leadership.
@@ -94,7 +94,7 @@
 - Page: https://prakharsingh.com/work/cases/apac-membership/
 ### Battery swapping in India, from strategy to launch
 - NRI Consulting · 2018–23 · Skills: Corporate strategy, Customer insight, Partnerships, Pilot delivery · Cards: C51, C50
-- The problem: An electric rickshaw takes hours to charge. A parked rickshaw earns nothing. Of about 20 uses for a battery in India, why bet on this one?
+- The problem: An electric rickshaw earns nothing while it charges. Could swapping the battery be a business? The catch: it was one of about 20 uses we could bet on.
 - What I did: Our client, a Japan-based Fortune Global 100 company, made batteries. We tested about 20 uses against its strengths. Drivers earn only on the move, so three-wheelers came first. We surveyed 10+ cities and sized the best trips. It needed vehicles to fit the battery and places to swap. We met 50+ firms, from vehicle makers to metro operators. Eight partners ran it for six months, through Indian weather and daily handling. We fixed faults as we went.
 - On the record: In December 2022, rickshaw swapping opened at five metro stations in Bengaluru. The same network now lists Delhi and Mumbai too. India’s government drafted a swapping policy that year. It says charging takes at least 3 to 4 hours, and swapping takes minutes.
 - My part: I led a two-tier consulting team on the strategy, then a five-person project office on the pilot.
@@ -333,7 +333,7 @@
   - Hold the big cut back: Built monitoring with control and placebo groups, and held the broad fee cut behind a clear trigger instead of launching it pre-emptively.
   - Argue for shared incentives: Co-wrote the response deck for the country GM with the account team for that chain, and made the case to the global team in partnership talks: deliver for the chain's own app too, so both sides want the same thing.
 - Artifacts: Customer segmentation, scenario model, monitoring plan with triggers, leadership deck.
-- Outcome (launched): The targeted trial went live, the trigger-based monitoring ran as designed, and the broad fee cut was never needed. In November 2026 the chain and Uber announced a wider partnership, negotiated by a global team, with Uber delivering most orders from the chain's own app in markets including Australia.
+- Outcome (launched): The targeted trial went live, the trigger-based monitoring ran as designed, and the broad fee cut was never needed. Uber Eats lost no market share. In November 2026 the chain and Uber announced a wider partnership, negotiated by a global team, with Uber delivering most orders from the chain's own app in markets including Australia.
 - What I learned: A credible response doesn't have to be immediate or broad. Uptake of the trial came in far below the full-uptake assumption in my cost model, so I now model opt-in explicitly.
 - Related: C23, C07
 

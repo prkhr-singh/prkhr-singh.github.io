@@ -3,12 +3,12 @@ layout: case
 width: home
 title: "Partner and rival: answering 99 cent delivery"
 permalink: /work/cases/rivals/
-description: "A global fast-food giant sells on Uber Eats. Then it launched 99 cent delivery in its own app. I protected customers at risk, held the line on price, and argued for common ground."
+description: "A global fast-food partner launches its own 99 cent delivery. How do you respond without starting a price war? I protected customers at risk, held the line on price, and argued for common ground."
 image: /assets/og/case-rivals.jpg
 eyebrow: "Work · Uber · 2026"
 lede: "I protected customers at risk, held the line on price, and argued for common ground."
-stat: "$0"
-stat_label: "spent on a price war. A wider partnership followed."
+stat: "0 pts"
+stat_label: "of market share lost, without a price war"
 next_story: analytics-with-ai
 skills: "Partner economics, Customer segmentation, Commercial judgement, Cross-functional influence"
 learned: "A credible response doesn't have to be immediate or broad. Uptake of the trial came in far below the full-uptake assumption in my cost model, so I now model opt-in explicitly."
@@ -33,7 +33,7 @@ A global fast-food chain that also sells on Uber Eats launched a $0.99 delivery 
 - **Hold the big cut back.** Built monitoring with control and placebo groups, and held the broad fee cut behind a clear trigger instead of launching it pre-emptively.
 - **Argue for shared incentives.** Co-wrote the response deck for the country GM with the account team for that chain, and made the case to the global team in partnership talks: deliver for the chain's own app too, so both sides want the same thing.
 
-**The result:** The targeted trial went live, the trigger-based monitoring ran as designed, and the broad fee cut was never needed. In November 2026 the chain and Uber announced a wider partnership, negotiated by a global team, with Uber delivering most orders from the chain's own app in markets including Australia.
+**The result:** The targeted trial went live, the trigger-based monitoring ran as designed, and the broad fee cut was never needed. Uber Eats lost no market share. In November 2026 the chain and Uber announced a wider partnership, negotiated by a global team, with Uber delivering most orders from the chain's own app in markets including Australia.
 
 **What I learned:** A credible response doesn't have to be immediate or broad. Uptake of the trial came in far below the full-uptake assumption in my cost model, so I now model opt-in explicitly.
 

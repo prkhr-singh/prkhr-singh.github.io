@@ -48,7 +48,7 @@ LIMITS = {
     "line": 15,      # card lines, taglines, outcomes, ledes
     "figure": 3,     # the three results under an open hill on the home page
     "hook": 20,      # a Work story's opening line
-    "question": 15,  # the question under it
+    "catch": 15,     # the line under it: what made it hard
     "strength": 3,   # the strength a story step shows
     "ask": 10,       # one of the other questions on Work
     "answer": 32,    # the answer under it
@@ -286,7 +286,7 @@ def check_card_lengths():
         "_data/work_more.yml": [(r"\.question$", "ask"), (r"\.answer$", "answer"), (r"\.stat$", "figure"), (r"\.stat_label$", "ask"),
                                 (r"\.strength$", "strength"), (r"\.label$", "label"), (r"\.work\[\d+\]\.text$", "example")],
         "_data/work_featured.yml": [(r"^\[\d+\]\.title$", "title"), (r"^\[\d+\]\.(line|also)$", "line"), (r"^\[\d+\]\.proof\[\d+\]\.text$", "line"), (r"^\[\d+\]\.proof\[\d+\]\.figure$", "figure"),
-                                     (r"^\[\d+\]\.hook$", "hook"), (r"^\[\d+\]\.question$", "question"), (r"\.strength$", "strength")],
+                                     (r"^\[\d+\]\.hook$", "hook"), (r"^\[\d+\]\.catch$", "catch"), (r"\.strength$", "strength")],
         "_data/ai_experiments.yml": [(r"\.does$", "title"), (r"\.line$", "line")],
     }
     for rel, checks in rules.items():
@@ -298,14 +298,18 @@ def check_card_lengths():
                 if re.search(pat, p) and len(words(v)) > LIMITS[kind]:
                     report(rel, 0, f"{p} is {len(words(v))} words, limit {LIMITS[kind]}: {v[:60]!r}")
     # Work stories: each says what I owned and what changed, so a shared result stays fair. It is told through
-    # its tension: a headline, a question, four steps with a strength each, public links and a picture.
+    # its tension: a headline, the catch, four steps with a strength each, public links and a picture.
     scenes = open(os.path.join(ROOT, "_includes/story-scene.html")).read()
     for s in yaml.safe_load(open(os.path.join(ROOT, "_data/work_featured.yml"))):
         steps = s.get("steps") or []
         for k in ("slug", "cases", "title", "meta", "line", "stat", "stat_label", "part", "steps", "results", "proof",
-                  "hook", "question", "record"):
+                  "hook", "catch", "record"):
             if not s.get(k):
                 report("_data/work_featured.yml", 0, f"{s.get('title')!r}: story has no `{k}`")
+        if not str(s.get("hook", "")).endswith("?"):
+            report("_data/work_featured.yml", 0, f"{s.get('title')!r}: `hook` ends on the question I solved, so it ends with '?'")
+        if not str(s.get("catch", "")).startswith("The catch: "):
+            report("_data/work_featured.yml", 0, f"{s.get('title')!r}: `catch` starts with 'The catch: '")
         if len(steps) != 4 or not all(st.get(k) for st in steps for k in ("ask", "label", "text", "strength")):
             report("_data/work_featured.yml", 0, f"{s.get('title')!r}: a story has 4 steps, each with ask, label, text and strength")
         for st in steps:

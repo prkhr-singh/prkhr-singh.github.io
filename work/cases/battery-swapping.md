@@ -3,7 +3,7 @@ layout: case
 width: home
 title: "Battery swapping in India, from strategy to launch"
 permalink: /work/cases/battery-swapping/
-description: "An electric rickshaw takes hours to charge. A parked rickshaw earns nothing. We pointed a Fortune Global 100 client to the use where time is money."
+description: "An electric rickshaw earns nothing while it charges. Could swapping the battery be a business? We pointed a Fortune Global 100 client to the use where time is money."
 image: /assets/og/case-battery-swapping.jpg
 eyebrow: "Work · NRI Consulting · 2018–23"
 lede: "We pointed a Fortune Global 100 client to the use where time is money."

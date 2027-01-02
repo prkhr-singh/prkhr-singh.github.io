@@ -21,8 +21,8 @@
 #     home. A figure can be a word. Results only, never effort.
 #   results: the same as plain sentences, for llms.txt.
 #   related (optional): { title, url } of a side project shown on the story page.
-#   hook (20 words): the real tension, or a problem people already know. It can end on the question I solved. It is the headline everywhere.
-#   question (15 words): what I had to answer. When the hook already asks it, this is the catch: what made it hard.
+#   hook (20 words): the problem people already know, ending on the question I solved. It is the headline everywhere.
+#   catch (15 words): what made it hard, starting “The catch:”. It sits under the headline, so there are never two questions in a row.
 #   meta: company and years, always "Uber · years" or "NRI Consulting · years" (STYLE_GUIDE.md, "Names").
 #   steps: four of { ask, label, text, strength }. `ask` is a question, and each step ends with the strength it shows.
 #   record: public links that back the story, shown under "On the record". HTML links are fine.
@@ -32,7 +32,7 @@
   cases: [C20, C23, C14, C09, C25]
   title: Winning regional Australia without losing the cities
   hook: DoorDash won America suburb by suburb. How does Uber Eats stop a repeat in Australia?
-  question: "The catch: we couldn’t lose the big cities to do it."
+  catch: "The catch: we couldn’t lose the big cities to do it."
   meta: Uber · 2024–26
   line: I gave each kind of place its own plan, and seven functions one track.
   stat: +24 pts
@@ -73,12 +73,12 @@
 - slug: rivals
   cases: [C45]
   title: "Partner and rival: answering 99 cent delivery"
-  hook: A global fast-food giant sells on Uber Eats. Then it launched 99 cent delivery in its own app.
-  question: How do you answer a rival who is also a key partner?
+  hook: A global fast-food partner launches its own 99 cent delivery. How do you respond without starting a price war?
+  catch: "The catch: this rival was a key partner, and could afford to keep going."
   meta: Uber · 2026
   line: I protected customers at risk, held the line on price, and argued for common ground.
-  stat: $0
-  stat_label: spent on a price war. A wider partnership followed.
+  stat: 0 pts
+  stat_label: of market share lost, without a price war
   film:
     youtube: v-pHudMxtDI
     line: The story as a painted film, 73 seconds.
@@ -107,13 +107,14 @@
       strength: Cross-functional influence
   record: In November 2026, the chain and Uber <a href="https://corporate.mcdonalds.com/corpmcd/our-stories/article/uber-expanded-partnership.html">announced a wider partnership</a>. Uber will deliver most orders from the chain’s own app, in markets including Australia.
   results:
+    - Uber Eats lost no market share, and there was no price war.
     - The targeted trial went live, and the broad fee cut was never needed.
     - In November 2026, the chain and Uber announced a wider partnership. A global team negotiated it, and we had made our case to them.
 - slug: analytics-with-ai
   cases: [C80, C81, C82]
   title: "Settling the numbers: one view, built with AI"
-  hook: When every team brings its own number, the meeting is about the number.
-  question: How do you get leaders from debating the data to acting on it?
+  hook: Every team brings its own number. How do you get leaders to stop debating and start deciding?
+  catch: "The catch: fixing it was nobody’s job."
   meta: Uber · 2026
   line: I built one view of five markets with AI. Then we changed the promotions.
   stat: 5 markets
@@ -153,8 +154,8 @@
 - slug: apac-membership
   cases: [C33]
   title: Raising the price of a success
-  hook: Uber One passed 50 million members. Its price had never gone up.
-  question: How do you raise the price of a success without breaking it?
+  hook: Uber One passed 50 million members. How do you raise its price for the first time without breaking it?
+  catch: "The catch: there was no playbook for it yet."
   meta: Uber · 2026
   line: We set the rules first, planned for who might leave, then moved everyone safely.
   stat: +40%
@@ -192,8 +193,8 @@
 - slug: battery-swapping
   cases: [C51, C50]
   title: Battery swapping in India, from strategy to launch
-  hook: An electric rickshaw takes hours to charge. A parked rickshaw earns nothing.
-  question: Of about 20 uses for a battery in India, why bet on this one?
+  hook: An electric rickshaw earns nothing while it charges. Could swapping the battery be a business?
+  catch: "The catch: it was one of about 20 uses we could bet on."
   meta: NRI Consulting · 2018–23
   line: We pointed a Fortune Global 100 client to the use where time is money.
   stat: 1 of 20

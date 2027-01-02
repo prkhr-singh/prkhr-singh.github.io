@@ -1,5 +1,5 @@
 {%- comment -%}
-  The top of a Work story told through its tension (Dec 2026). The opening line and question sit in the
+  The top of a Work story told through its tension (Dec 2026). The headline and the catch sit in the
   sky, the result is the sun, and the four steps stand in the ground under their landmarks. The rows under it
   are in _layouts/case.html. Words come from _data/work_featured.yml, the picture from story-scene.html.
   Usage (_layouts/case.html): {% raw %}{% include story-head.html slug=page.story %}{% endraw %}
@@ -11,7 +11,7 @@
       <div class="story-say">
         <span class="eyebrow">Work · {{ s.meta }}</span>
         <h1>{{ s.hook }}</h1>
-        <p class="story-ask">{{ s.question }}</p>
+        <p class="story-ask">{{ s.catch }}</p>
         {%- if s.film.youtube %}
         <a class="story-watch" href="#film"><span>Watch the film</span>{% include icon.html name="arrow-down" %}</a>
         {%- endif %}

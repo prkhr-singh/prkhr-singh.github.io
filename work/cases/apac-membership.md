@@ -3,7 +3,7 @@ layout: case
 width: home
 title: "Raising the price of a success"
 permalink: /work/cases/apac-membership/
-description: "Uber One passed 50 million members. Its price had never gone up. We set the rules first, planned for who might leave, then moved everyone safely."
+description: "Uber One passed 50 million members. How do you raise its price for the first time without breaking it? We set the rules first, planned for who might leave, then moved everyone safely."
 image: /assets/og/case-apac-membership.jpg
 eyebrow: "Work · Uber · 2026"
 lede: "We set the rules first, planned for who might leave, then moved everyone safely."

@@ -177,7 +177,7 @@ def render_stories():
     for s in stories():
         out += [f"### {s['title']}",
                 f"- {s['meta']} · Skills: {', '.join(story_skills(s))} · Cards: {', '.join(s['cases'])}"]
-        out += [f"- The problem: {plain(s['hook'])} {s['question']}",
+        out += [f"- The problem: {plain(s['hook'])} {s['catch']}",
                 f"- What I did: {' '.join(plain(b['text']) for b in s['steps'])}",
                 f"- On the record: {plain(s['record'])}",
                 f"- My part: {s['part']}",

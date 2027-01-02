@@ -3,7 +3,7 @@ layout: case
 width: home
 title: "Settling the numbers: one view, built with AI"
 permalink: /work/cases/analytics-with-ai/
-description: "When every team brings its own number, the meeting is about the number. I built one view of five markets with AI. Then we changed the promotions."
+description: "Every team brings its own number. How do you get leaders to stop debating and start deciding? I built one view of five markets with AI. Then we changed the promotions."
 image: /assets/og/case-analytics-with-ai.jpg
 eyebrow: "Work · Uber · 2026"
 lede: "I built one view of five markets with AI. Then we changed the promotions."
