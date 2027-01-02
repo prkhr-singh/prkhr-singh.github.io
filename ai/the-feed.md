@@ -8,8 +8,8 @@ description: "The Feed: 15 years of Prakhar Singh's tweets, redrawn as a seven-c
 
 <header class="page-head project-head">
   <span class="eyebrow">Building · December 2026</span>
-  <h1>The Feed</h1>
-  <p class="lede">15 years of my tweets, redrawn as a graphic novel.</p>
+  <h1>The Feed: my life as a graphic novel</h1>
+  {% include project-ask.html %}
   {% include project-hill.html %}
 </header>
 

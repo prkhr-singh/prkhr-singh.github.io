@@ -35,7 +35,7 @@ description: "Strategy and operations work at Uber and NRI: regional growth, ans
     <div class="story-body">
       <span class="eyebrow">{{ s.meta }}</span>
       <h2><a class="card-link" href="{{ '/work/cases/' | append: s.slug | append: '/' | relative_url }}">{{ s.hook }}</a></h2>
-      <p class="story-ask">{{ s.question }}</p>
+      <p class="story-ask">{{ s.catch }}</p>
       <p>{{ s.line }}</p>
       <p class="story-part"><strong>My part</strong> {{ s.part }}</p>
       {%- assign skills = s.steps | map: "strength" %}

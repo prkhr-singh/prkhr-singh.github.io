@@ -9,6 +9,7 @@ description: "An editable five-year cost model for buying a car in Australia: ne
 <header class="page-head project-head">
   <span class="eyebrow">Building · August 2026</span>
   <h1>Wheel or Wire: total cost of ownership</h1>
+  {% include project-ask.html %}
   {% include project-hill.html %}
 </header>
 
@@ -17,8 +18,6 @@ description: "An editable five-year cost model for buying a car in Australia: ne
   <a href="{{ '/assets/ai/walkthroughs/wheel-or-wire-tco.pdf' | relative_url }}" target="_blank" rel="noopener">Open the editable model and result (PDF, 1.2 MB) →</a>
   <p>A short walkthrough of the product comparison, editable assumptions and five-year total-cost result.</p>
 </div>
-
-A car's price is obvious. Its cost is not.
 
 I am analytical enough that buying a car immediately produced a list of conditions. When does a used car make more sense than a new one? At what mileage does petrol become more expensive than an EV? How much should I value a better finance offer, a longer warranty, lower servicing costs or an uncertain resale value?
 

@@ -7,11 +7,11 @@ const path = require('path');
 const fs = require('fs');
 
 const CARDS = [
-  { out: 'home', from: '/', portrait: true, eyebrow: 'Strategy and operations in consumer tech, Melbourne', title: 'Hi, I’m Prakhar. I turn ambiguous problems into clear strategy, backed by data and real conversations.', line: '' },
-  { out: 'about', from: '/about/', poster: 'railway', hue: 'about', eyebrow: 'About', title: 'The path so far', line: 'A railway childhood, IIT Bombay, a detour for impact, then consulting and Melbourne.' },
+  { out: 'home', from: '/', portrait: true, eyebrow: 'Strategy, operations and planning · Consumer tech · Melbourne, Australia', title: 'Hi, I’m Prakhar. I turn ambiguous problems into clear strategy, backed by quantitative and qualitative data.', line: '' },
+  { out: 'about', from: '/about/', poster: 'railway', hue: 'about', eyebrow: 'About', title: 'The path so far', line: 'A railway childhood in India, IIT Bombay, a detour for impact, then consulting and Melbourne.' },
   { out: 'work', from: '/work/', poster: 'briefcase', hue: 'work', eyebrow: 'Work', title: 'Selected work', line: 'Ambiguous problems turned into decisions, then run across teams.' },
   { out: 'cv', from: '/work/', poster: 'cv', hue: 'about', eyebrow: 'Work', title: 'CV', line: 'Strategy and operations at Uber and NRI Consulting. IIT Bombay.' },
-  { out: 'building', from: '/ai/', poster: 'house-pins', hue: 'ai', eyebrow: 'Building', title: 'Things I’m building', line: 'I turn my own problems into things that work, built with AI.' },
+  { out: 'building', from: '/ai/', poster: 'house-pins', hue: 'ai', eyebrow: 'Building', title: 'Things I’m building', line: 'Problems I found myself and keep returning to, with AI doing the building.' },
   { out: 'personal', from: '/personal/', poster: 'hike', hue: 'personal', eyebrow: 'Personal', title: 'Personal pursuits', line: 'Travel, hikes, fitness and reading.' },
   { out: 'travel', from: '/personal/travel-photography/', photo: 'img[src*="/travel/"]', eyebrow: 'Personal', title: 'Travel and photography', line: 'Every place I’ve been, on one map, with photos.' },
   { out: 'hikes', from: '/personal/', poster: 'hike', hue: 'personal', eyebrow: 'Personal', title: 'Hikes', line: 'Every trail I’ve walked, from Melbourne river loops to New Zealand.' },
@@ -57,7 +57,7 @@ const CSS = `
   .og-art .card-art svg { width: 100%; height: 100%; }
   .og-art > img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .og.is-home { grid-template-columns: 1fr 400px; gap: 40px; align-items: start; padding-top: 64px; overflow: hidden; }
-  .og.is-home .og-eyebrow { margin: 0; text-transform: none; letter-spacing: 0; font-weight: 400; font-size: 23px; }
+  .og.is-home .og-eyebrow { margin: 0; text-transform: none; letter-spacing: 0; font-weight: 400; font-size: 23px; text-wrap: balance; }
   .og.is-home h1 { font-size: 59px; line-height: 1.09; margin: 18px 0 0; }
   .og.is-home .og-art { width: 400px; height: 400px; margin-top: 70px; box-sizing: border-box; padding: 15px; border: 0; border-radius: 50%; background: var(--sun); }
   .og.is-home .og-art img { border-radius: 50%; }

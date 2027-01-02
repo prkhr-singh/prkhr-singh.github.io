@@ -1,4 +1,4 @@
-# Photo gallery on the Travel & Photography page. Order here = order on the page.
+# Photo gallery on the Travel and photography page. Order here = order on the page.
 # Images live in assets/img/travel/<category>/<file>-{600,1000,1600}.webp (longest side in px, metadata stripped).
 # w/h are the 1600 version's size. highlight: true puts a photo in the default 'Highlights' view.
 # Captions name the city or region only, never an exact spot.

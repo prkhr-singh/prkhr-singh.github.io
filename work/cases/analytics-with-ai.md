@@ -3,12 +3,12 @@ layout: case
 width: home
 title: "Settling the numbers: one view, built with AI"
 permalink: /work/cases/analytics-with-ai/
-description: "When every team brings its own number, the meeting is about the number. I built one view of five markets with AI. Then we changed the promotions."
+description: "Every team builds reports, then debates the numbers. How do you find promotion dollars to put to better use? I built one base with AI. Deeper analysis on it changed promotions in five markets."
 image: /assets/og/case-analytics-with-ai.jpg
 eyebrow: "Work · Uber · 2026"
-lede: "I built one view of five markets with AI. Then we changed the promotions."
-stat: "5 markets"
-stat_label: "on one set of numbers, with millions of dollars in promotions freed"
+lede: "I built one base with AI. Deeper analysis on it changed promotions in five markets."
+stat: "Millions freed"
+stat_label: "in promotion dollars, once 5 markets had one set of numbers"
 next_story: apac-membership
 skills: "Ownership, Data strategy, Building with AI, Commercial judgement"
 learned: "With AI as a pair, one person can build and maintain production-grade analytics, but only if every number is reconciled to a second source before anyone sees it."
