@@ -93,7 +93,7 @@ description: "Travel, hikes, fitness and reading: what Prakhar Singh does outsid
   </div>
   <ul class="life-list">
     {%- for p in site.posts limit: 3 %}
-    <li><b>{{ p.title }}</b><span>{{ p.date | date: "%B %Y" }}</span></li>
+    <li><b>{{ p.title }}</b></li>
     {%- endfor %}
   </ul>
 </section>

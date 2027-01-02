@@ -225,6 +225,10 @@ def check_copy():
         for i, line in visible_text_lines(rel, text):
             if "—" in line or "&mdash;" in line:
                 report(rel, i, "em dash in copy: use a full stop, comma or colon")
+            if re.search(r"\]\((?:https://prakharsingh\.com)?/20\d\d/\d\d/", line):
+                report(rel, i, "dated link to an essay: use /writing/<name>/")
+            if rel in ("writing.md", "personal.md", "_layouts/post.html") and re.search(r"\b(?:p|post|page)\.date\b(?!\s*\|\s*date: \"%Y\")", line):
+                report(rel, i, "essays show their year and no exact date")
             bm = BANNED.search(prose(line)) if rel.endswith((".md", ".yml")) else None
             if bm:
                 report(rel, i, f"word the guide avoids: {bm.group(0)!r}")

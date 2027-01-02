@@ -33,7 +33,7 @@ There is good news too. More people use the five market system than before, and 
 
 I think this is because AI has made starting almost free. Finishing costs the same as it always did. To hand something over, I have to find someone who wants to own it, teach them how it works, and then let go of it. No model does that for me (so far).
 
-I wrote in [my last essay](/2026/12/31/always-on-the-next-thing/) that most of the things I picked in 2026 do not end by themselves, and that I never decided when to end them. The audit says the same thing about my work. The research programme had a budget, a bar and an end date, and it finished. My other builds have no end date, and they are all still with me.
+I wrote in [my last essay](/writing/always-on-the-next-thing/) that most of the things I picked in 2026 do not end by themselves, and that I never decided when to end them. The audit says the same thing about my work. The research programme had a budget, a bar and an end date, and it finished. My other builds have no end date, and they are all still with me.
 
 So the plan now is to finish. The five market system gets an owner before I start another build at work. Two or three of the 35 leads go to a real test, and I close the rest. The scoring tool gets used on every deck before it goes out, or I retire it.
 

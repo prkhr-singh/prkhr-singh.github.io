@@ -52,6 +52,12 @@ defaults:
       path: ""
     values:
       image: /assets/og/home.jpg
+  # An essay's address has no date in it (Jan 2027). The old dated ones forward from writing/old-addresses/.
+  - scope:
+      path: ""
+      type: posts
+    values:
+      permalink: /writing/:title/
 
 twitter:
   username: prkhr
