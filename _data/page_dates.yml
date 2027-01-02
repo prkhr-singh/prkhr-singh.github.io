@@ -1,5 +1,5 @@
 # When each page last changed. Written by _tools/page_dates.py, don't edit by hand.
-"/": { date: 2027-01-02, hash: "30fc83dc94ed" }
+"/": { date: 2027-01-02, hash: "fc2c93250d3b" }
 "/about/": { date: 2026-12-25, hash: "0dbeeb249a89" }
 "/ai/": { date: 2027-01-01, hash: "65453862b9cd" }
 "/ai/abbotsford-sublease/": { date: 2026-12-25, hash: "a4f66ca0ce3d" }
@@ -17,13 +17,13 @@
 "/ai/wheel-or-wire-tco/": { date: 2026-12-25, hash: "404f59d7afc3" }
 "/assets/cv/Prakhar Singh - Redacted CV for Website - Nov 2026.pdf": { date: 2026-12-25, hash: "cf6036718070" }
 "/cv/": { date: 2026-12-25, hash: "24a0635a049c" }
-"/llms.txt": { date: 2027-01-02, hash: "54d6aa199d69" }
+"/llms.txt": { date: 2027-01-02, hash: "7e1a887fe1e5" }
 "/personal/": { date: 2026-12-31, hash: "4100729ecb7f" }
 "/personal/consumption/": { date: 2026-12-22, hash: "ce642fa20290" }
 "/personal/fitness/": { date: 2026-12-22, hash: "9ed0d7531616" }
 "/personal/hikes/": { date: 2026-12-22, hash: "e5e0552e6726" }
 "/personal/travel-photography/": { date: 2026-12-22, hash: "526bf26aff96" }
-"/work/": { date: 2027-01-02, hash: "0d34c8bb4f7c" }
+"/work/": { date: 2027-01-02, hash: "3ea8a879bd86" }
 "/work/cards.json": { date: 2027-01-02, hash: "cb419c719183" }
 "/work/cases/analytics-with-ai/": { date: 2027-01-02, hash: "1938a06854f5" }
 "/work/cases/apac-membership/": { date: 2027-01-02, hash: "44dad43ec79e" }

@@ -166,8 +166,8 @@
     alt: "A painted goose sleeps on golden eggs with a price tag round its neck, beside a sign that says do not touch."
   part: With two colleagues, I co-wrote the global playbook for price changes, and we updated it after launch. I owned Japan’s public page, set how we measured the change, and wrote the read-out for leadership.
   proof:
-    - { figure: "2 markets", text: "moved to a new price with no incidents, Taiwan first and then Japan" }
-    - { figure: "Caught early", text: "a plan defect, before any customer saw it" }
+    - { figure: "2 markets", text: "moved to a new price with no incidents, Taiwan and then Japan" }
+    - { figure: "+66%", text: "price rise in Taiwan, the first for Uber One anywhere" }
     - { figure: "Global", text: "playbook for price changes, updated with what we learned" }
   steps:
     - ask: Should we?
@@ -184,12 +184,12 @@
       strength: Customer perspective
     - ask: How do we land it?
       label: Move everyone safely
-      text: A first for product, legal and web teams. Groups switched on set dates, and tests caught a fault before launch.
+      text: A first for product, legal and web teams. Groups switched on set dates, after tests and a final go-ahead.
       strength: Operational excellence
   record: Uber announced new prices in <a href="https://www.taiwannews.com.tw/news/6380335">Taiwan</a> in June 2026 and <a href="https://prtimes.jp/main/html/rd/p/000000120.000130465.html">Japan</a> in July, both with more benefits. The monthly price rose about 40% in Japan and 66% in Taiwan. By November, Uber One had <a href="https://s23.q4cdn.com/407969754/files/doc_earnings/2026/q3/transcript/Uber-Q3-26-Prepared-Remarks.pdf">about 55 million members</a> worldwide.
   results:
-    - Members in Taiwan and Japan moved to a new price with no operational incident. It was Uber One’s first price rise, and took the monthly price up about 40% in Japan.
-    - Tests built from the playbook caught a plan defect before customers saw it.
+    - Members in Taiwan and Japan moved to a new price with no operational incident. It was Uber One’s first price rise, and took the monthly price up about 40% in Japan and 66% in Taiwan.
+    - The playbook we wrote for it is now the global one for price changes, updated with what we learned.
 - slug: battery-swapping
   cases: [C51, C50]
   title: Battery swapping in India, from strategy to launch
