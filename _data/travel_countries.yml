@@ -1,4 +1,4 @@
-# Countries and territories on the Travel & Photography page, in display order.
+# Countries and territories on the Travel and photography page, in display order.
 # To add a new country: add a line here, then add its places to travel_places.json
 # with the same `code`. The dropdown, region lists and counts update automatically.
 - { code: IN, name: India }

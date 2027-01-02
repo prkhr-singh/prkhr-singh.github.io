@@ -96,12 +96,13 @@
 .chapters-row h3 { margin-top: .25rem; font-size: var(--fs-h3); line-height: 1.2; }
 .chapters-row p { margin: .5rem 0 0; color: var(--on-deep-muted); }
 .ground-path .go, .lay-gold .wrap > .go { margin-top: 1.5rem; }
-.vista { position: relative; }
-.vista img { display: block; background: var(--land-5); width: 100%; height: clamp(16rem, 46vw, 46rem); object-fit: cover; object-position: 50% 40%; }
+/* --note-up: the note sits on the dark mountains, just above the water or the hill, whichever is higher */
+.vista { --photo-h: clamp(16rem, 46vw, 46rem); --note-up: calc(max(.6 * var(--photo-h) - 20vw, .58 * var(--ridge-up)) + .5rem); position: relative; }
+.vista img { display: block; background: var(--land-5); width: 100%; height: var(--photo-h); object-fit: cover; object-position: 50% 40%; }
 .outside { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem 2rem; margin: .5rem 0 0; padding: 0; list-style: none; }
 .outside li { margin: 0; }
 .outside a { display: block; text-decoration: none; }
-.outside b { display: block; font-family: var(--serif); font-size: var(--fs-h2); line-height: 1.1; }
+.outside b { display: block; font-family: var(--serif); font-size: var(--fs-h3); line-height: 1.2; }
 .outside span { display: block; margin-top: .5rem; color: var(--on-deep-muted); }
 .outside a:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
 
@@ -141,7 +142,7 @@
   .chapters-row { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; margin-top: 1.5rem; }
   .chapters-row li { padding-left: 1.5rem; }
   .chapters-row p { display: none; }        /* the About page tells it, the titles carry the story here */
-  .vista img { height: 14rem; }
+  .vista { --photo-h: 14rem; }
   .outside { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 0; }
   .outside span { margin-top: .25rem; }
 }

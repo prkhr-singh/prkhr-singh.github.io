@@ -2,7 +2,7 @@
 layout: home
 title: Prakhar Singh
 image: /assets/og/home.jpg
-description: "Prakhar Singh leads strategy and operations in consumer tech from Melbourne: marketplace growth, pricing, subscriptions and analytics built with AI."
+description: "Prakhar Singh leads strategy, operations and planning in consumer tech from Melbourne: marketplace growth, pricing, subscriptions and AI-built analytics."
 ---
 {%- comment -%}
   Home page (Dec 2026): one landscape, read from the sky down. Sky (who I am), five hills (the
@@ -94,15 +94,17 @@ description: "Prakhar Singh leads strategy and operations in consumer tech from 
 {%- comment -%} ===== Personal: a photo, then the links ===== {%- endcomment %}
 <section class="vista" id="personal" aria-label="Outside work">
   <img src="{{ '/assets/img/travel/water/milford-sound-fiordland-1600.webp' | relative_url }}" srcset="{{ '/assets/img/travel/water/milford-sound-fiordland-1000.webp' | relative_url }} 1000w, {{ '/assets/img/travel/water/milford-sound-fiordland-1600.webp' | relative_url }} 1600w" sizes="100vw" alt="Milford Sound in Fiordland, New Zealand, from the water" loading="lazy" decoding="async">
+  {%- assign shot = site.data.travel_photos.photos | where: "file", "milford-sound-fiordland" | first %}
+  <p class="photo-note">{{ shot.title }}<span>, {{ shot.place }}</span> · {{ shot.date }}</p>
 </section>
 <section class="lay lay-6 on-deep" aria-labelledby="personal-heading">
   {% include ridge.html name="land-6" %}
   <div class="wrap">
     {% include section-way.html key="personal" id="personal-heading" %}
     <ul class="outside" aria-labelledby="personal-heading">
-      <li><a href="{{ '/personal/hikes/' | relative_url }}"><b>{{ hike_count }} trails</b><span>{{ hike_km | round }} km on foot. Latest: {{ site.data.hikes.last.title }}</span></a></li>
-      <li><a href="{{ '/personal/travel-photography/' | relative_url }}"><b>{{ site.data.travel_countries.size }} countries</b><span>{{ site.data.travel_places.size }} places on one map, with photos</span></a></li>
-      <li><a href="{{ '/personal/consumption/' | relative_url }}"><b>Reading</b><span>Latest: {{ latest_book.title }}</span></a></li>
+      <li><a href="{{ '/personal/travel-photography/' | relative_url }}"><b>Travel and photography</b><span>{{ site.data.travel_countries.size }} countries on one map, and {{ site.data.travel_photos.photos.size }} favourite photos</span></a></li>
+      <li><a href="{{ '/personal/hikes/' | relative_url }}"><b>Hikes</b><span>{{ hike_count }} trails, {{ hike_km | round }} km. Latest: {{ site.data.hikes.last.title }}</span></a></li>
+      <li><a href="{{ '/personal/consumption/' | relative_url }}"><b>Reading and listening</b><span>Latest: {{ latest_book.title }}</span></a></li>
       <li><a href="{{ '/personal/fitness/' | relative_url }}"><b>Fitness</b><span>Zone-2 cardio, strength and yoga each week</span></a></li>
     </ul>
   </div>

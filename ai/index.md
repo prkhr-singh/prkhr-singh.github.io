@@ -16,7 +16,7 @@ description: "Side projects built with AI, from idea to working version: Sukoon,
 <header class="page-head">
   <span class="eyebrow">Building · {{ site.data.ai_experiments | size }} experiments</span>
   <h1>Things I’m <span class="soft">building</span></h1>
-  <p class="lede">I turn my own problems into things that work, built with AI.</p>
+  <p class="lede">Problems I found myself and keep returning to, with AI doing the building.</p>
   {% include horizon.html sec="field" %}
 </header>
 

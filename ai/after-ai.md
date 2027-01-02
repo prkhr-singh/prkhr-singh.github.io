@@ -9,6 +9,7 @@ description: "Two slide decks that take rules from past revolutions, test them o
 <header class="page-head project-head">
   <span class="eyebrow">Building · November 2026 · Series of two</span>
   <h1>After AI: reasoning from history</h1>
+  {% include project-ask.html %}
   {% include project-hill.html %}
 </header>
 

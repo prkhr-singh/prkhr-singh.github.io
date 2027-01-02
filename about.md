@@ -48,7 +48,7 @@ Mom had the typical sacrificing attitude, coupled with intellectual depth (she h
 Looking back on my school days, the main thing going for me was the discipline of caring about homework and results. Thankfully, I didn't have to go the extra mile to get top rank, and looking back, I love that I had an easy childhood: play, study, have fun, excel.
 
 Given that my dad was in Indian Railways, it meant two things: 
-1. We got a few passes every year for free travel on Railways, and I guess that got me into travelling? We went to a lot of far-off places in India: north, east, west and south. This wouldn't have been possible in those days without that privilege of free passes.
+1. We got a few passes every year for free travel on Railways, and I guess that got me into travelling? We went to a lot of far-off places in India: north, east, west and south. This wouldn't have been possible in those days without that free travel.
 2. We had to move between cities fairly frequently, every 3-4 years. And that made me comfortable with being mobile. And I have called quite a few cities home, thanks to that comfortability: Katni, Jabalpur, Bhopal, Kota, Mumbai, Bangalore, Gurgaon, Melbourne.
 
 </div>

@@ -1,0 +1,6 @@
+{%- comment -%}
+  The lede of a project that leads its kind: the same context and question as on home and /ai/.
+  It finds them by the page's address, in _data/ai_experiments.yml, so they can't drift apart.
+{%- endcomment -%}
+{%- assign x = site.data.ai_experiments | where: "url", page.url | first -%}
+<p class="lede">{{ x.context }} {{ x.ask }}</p>
