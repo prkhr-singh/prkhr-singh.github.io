@@ -78,7 +78,7 @@
 - Page: https://prakharsingh.com/work/cases/rivals/
 ### Settling the numbers: one view, built with AI
 - Uber · 2026 · Skills: Ownership, Data strategy, Building with AI, Commercial judgement · Cards: C80, C81, C82
-- The problem: Every team brings its own number. How do you get leaders to stop debating and start deciding? The catch: fixing it was nobody’s job.
+- The problem: Every team builds its own report, then debates whose number is right. How do you free them to act? The catch: fixing it was nobody’s job.
 - What I did: Data teams had global priorities. Operations needed one view of five markets. Nobody owned the gap, so I did. Numbers stopped matching once we cut them by market or customer. I set standard cuts, and matched them to finance. With Claude Code, I got it live in about four weeks. AI now drafts the weekly notes, and a person checks them. One baseline let us compare promotions. We changed who gets them, which ones we run, and the limits.
 - On the record: The problem is a known one. In 2021, Uber’s engineers wrote about the same metric showing different numbers in different tools.
 - My part: I took this on myself and built it end to end, from the data queries to the app and its daily checks. Market teams own the promotion decisions.
