@@ -7,8 +7,8 @@ description: "Our client’s battery works well in Japan. How do you find its be
 image: /assets/og/case-battery-swapping.jpg
 eyebrow: "Work · NRI Consulting · 2018–23"
 lede: "We chose electric rickshaws, where a battery swap saves drivers hours of earning time."
-stat: "1 of 20"
-stat_label: "battery uses became a new business in India for a Fortune Global 100 client"
+stat: "$18M"
+stat_label: "invested by a Fortune Global 100 client in a new company in India, on our plan"
 next_story: regional-australia
 skills: "Corporate strategy, Customer insight, Partnerships, Pilot delivery"
 learned: "Pilots are as much about careful observation and fixing problems as about how the technology performs. Clear owners and a shared record make later scaling decisions credible."
@@ -33,7 +33,7 @@ The battery-swapping entry strategy (C50) needed real-world proof. Vehicles, bat
 - **Fix problems in short loops.** Used kaizen and agile methods: regular operating reviews, one shared issue tracker, and fixes tested on the ground before the next review.
 - **Record what was proven.** Organised the evidence into a clear view of what the pilot tested, what worked and what was still unresolved before scaling.
 
-**The result:** The pilot ran to completion and enabled the client's business launch. Pilot budget: a withheld figure.
+**The result:** The pilot ran to completion and enabled the client's business launch. In November 2021 the client set up a new company in India with published capital of about $18M. Pilot budget: a withheld figure.
 
 **What I learned:** Pilots are as much about careful observation and fixing problems as about how the technology performs. Clear owners and a shared record make later scaling decisions credible.
 

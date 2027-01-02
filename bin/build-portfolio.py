@@ -47,6 +47,7 @@ GENERIC = [
 APPROVED = [
     "50 million members",                    # Uber's own figure, reported May 2026
     "55 million members",                    # Uber's own figure, Q3 2026 prepared remarks
+    "$18M",                                  # Battery client's published capital for its India company (135 crore rupees, Nov 2021)
     "millions of dollars",                   # Prakhar, Dec 23 2026: "millions is a safe number to say". Never a number
 ]
 

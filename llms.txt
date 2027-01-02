@@ -96,9 +96,9 @@
 - NRI Consulting · 2018–23 · Skills: Corporate strategy, Customer insight, Partnerships, Pilot delivery · Cards: C51, C50
 - The problem: Our client’s battery works well in Japan. How do you find its best use in India? The catch: it had to hold up in Indian weather and daily use.
 - What I did: Our client, a Japan-based Fortune Global 100 company, made batteries. We tested about 20 uses against its strengths. Drivers earn only on the move, so three-wheelers came first. We surveyed 10+ cities and sized the best trips. It needed vehicles to fit the battery and places to swap. We met 50+ firms, from vehicle makers to metro operators. Eight partners ran it for six months, through Indian weather and daily handling. We fixed faults as we went.
-- On the record: In December 2022, rickshaw swapping opened at five metro stations in Bengaluru. The same network now lists Delhi and Mumbai too. India’s government drafted a swapping policy that year. It says charging takes at least 3 to 4 hours, and swapping takes minutes.
+- On the record: In November 2021, the client set up a new company in Bengaluru with 135 crore rupees of capital, about $18M at the time. In December 2022, rickshaw swapping opened at five metro stations in Bengaluru. The same network now lists Delhi and Mumbai too. India’s government drafted a swapping policy that year. It says charging takes at least 3 to 4 hours, and swapping takes minutes.
 - My part: I led a two-tier consulting team on the strategy, then a five-person project office on the pilot.
-- Results: The pilot ran to completion and enabled the client’s business launch in India.
+- Results: The plan and pilot led to the client’s launch in India. In November 2021 it put about $18M of capital into a new company there, a published figure.
 - Page: https://prakharsingh.com/work/cases/battery-swapping/
 
 ## Other questions I've worked on
@@ -625,7 +625,7 @@
   - Fix problems in short loops: Used kaizen and agile methods: regular operating reviews, one shared issue tracker, and fixes tested on the ground before the next review.
   - Record what was proven: Organised the evidence into a clear view of what the pilot tested, what worked and what was still unresolved before scaling.
 - Artifacts: Pilot plan, operations and issue trackers, partner updates, operating-review decks and a final report.
-- Outcome (launched): The pilot ran to completion and enabled the client's business launch. Pilot budget: <redacted>.
+- Outcome (launched): The pilot ran to completion and enabled the client's business launch. In November 2021 the client set up a new company in India with published capital of about $18M. Pilot budget: <redacted>.
 - What I learned: Pilots are as much about careful observation and fixing problems as about how the technology performs. Clear owners and a shared record make later scaling decisions credible.
 - Related: C50, C54
 

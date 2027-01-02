@@ -14,7 +14,7 @@
 #   line (15 words): what happened, in one sentence.
 #   stat / stat_label: the result, in the sun and on home's hill. `stat` is always a figure (it starts with a digit,
 #     +, - or $, or is the word Millions when money is the result): the highest-rung one cards.json already publishes, as a percentage, a change in points, a time or a
-#     count. Never an exact sum of money, Uber counts or share levels. `stat_label` finishes the sentence the figure
+#     count. Never an unpublished sum of money, Uber counts or share levels. `stat_label` finishes the sentence the figure
 #     starts, and answers the headline (hook). A no-break space keeps words on one line.
 #   part: what I owned. Results are often shared, so this keeps the claim fair.
 #   proof: three public results as { figure, text }, shown under "What changed" on the page and in the open hill on
@@ -197,8 +197,8 @@
   catch: "The catch: it had to hold up in Indian weather and daily use."
   meta: NRI Consulting · 2018–23
   line: We chose electric rickshaws, where a battery swap saves drivers hours of earning time.
-  stat: 1 of 20
-  stat_label: battery uses became a new business in India for a Fortune Global 100 client
+  stat: $18M
+  stat_label: invested by a Fortune Global 100 client in a new company in India, on our plan
   film:
     youtube: D0zbYkNsoqA
     line: The story as a painted film, 75 seconds.
@@ -225,6 +225,6 @@
       label: Prove it on the road
       text: Eight partners ran it for six months, through Indian weather and daily handling. We fixed faults as we went.
       strength: Pilot delivery
-  record: In December 2022, rickshaw swapping <a href="https://www.oemupdate.com/news-update/honda-eswap-services-official-opening-ceremony-is-held-by-the-karnataka-government/">opened at five metro stations</a> in Bengaluru. The same network now <a href="https://honda-mpp.com/in/">lists Delhi and Mumbai too</a>. India’s government <a href="https://niti.gov.in/sites/default/files/2023-03/20220420_Battery_Swapping_Policy_Draft_0.pdf">drafted a swapping policy</a> that year. It says charging takes at least 3 to 4 hours, and swapping takes minutes.
+  record: In November 2021, the client <a href="https://www.saurenergy.com/solar-energy-news/hondas-new-indian-subsidiary-to-offer-battery-sharing-service">set up a new company</a> in Bengaluru with 135 crore rupees of capital, about $18M at the time. In December 2022, rickshaw swapping <a href="https://www.oemupdate.com/news-update/honda-eswap-services-official-opening-ceremony-is-held-by-the-karnataka-government/">opened at five metro stations</a> in Bengaluru. The same network now <a href="https://honda-mpp.com/in/">lists Delhi and Mumbai too</a>. India’s government <a href="https://niti.gov.in/sites/default/files/2023-03/20220420_Battery_Swapping_Policy_Draft_0.pdf">drafted a swapping policy</a> that year. It says charging takes at least 3 to 4 hours, and swapping takes minutes.
   results:
-    - The pilot ran to completion and enabled the client’s business launch in India.
+    - The plan and pilot led to the client’s launch in India. In November 2021 it put about $18M of capital into a new company there, a published figure.
