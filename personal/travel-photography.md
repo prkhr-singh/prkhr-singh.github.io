@@ -1,6 +1,6 @@
 ---
 layout: default
-title: Travel & photography
+title: Travel and photography
 permalink: /personal/travel-photography/
 travel_map_page: true
 image: /assets/og/travel.jpg
@@ -17,7 +17,7 @@ For a new country, also add it to _data/travel_countries.yml. Counts, filters an
 <div class="travel-page">
   <header class="page-head">
     <span class="eyebrow">Personal</span>
-    <h1>Travel &amp; photography</h1>
+    <h1>Travel and photography</h1>
     <p class="lede">Every place in my photo library on one map, and a hundred favourite photos.</p>
     {% include horizon.html sec="personal" %}
   </header>

@@ -1,12 +1,12 @@
-# The kinds of work on /ai/, one row each on the gold field, in the order home shows their leads.
+# The kinds of work on /ai/, one row each on the gold field, in the order home shows their leads (home leaves out the last one).
 # Every entry in ai_experiments.yml names one by `group`. title: sentence case.
 - key: build
   title: Building products
 - key: story
-  title: Storytelling
-- key: forecast
-  title: Crystal ball gazing
+  title: Know thyself
 - key: work
   title: Rethinking my own work
+- key: forecast
+  title: Making sense of AI
 - key: analysis
   title: Everyday analysis

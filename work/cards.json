@@ -293,7 +293,7 @@
     }
    ],
    "artifacts": "Global price-change playbook, impact memo, measurement definitions, public-page review map and launch checklists.",
-   "outcome": "Members in Taiwan and Japan moved to the new price with no operational incident. The published monthly price rose about 40% in Japan and about 66% in Taiwan. Japan's pre-launch tests, built from the playbook, caught a plan defect before customers saw it. Detailed retention and economics results: <redacted>.",
+   "outcome": "Members in Taiwan and Japan moved to the new price with no operational incident. The published monthly price rose about 40% in Japan and about 66% in Taiwan. Japan's pre-launch tests, built from the playbook, caught a plan defect before customers saw it. The price rise added millions of dollars a year to the bottom line. Detailed retention and economics results: <redacted>.",
    "outcome_status": "launched",
    "learning": "Measure customers at the point they actually renew, and treat a price change as a launch with named owners, live evidence and a rollback plan. Announcement-week numbers aren't a retention result.",
    "related": [
@@ -643,7 +643,7 @@
     }
    ],
    "artifacts": "Customer segmentation, scenario model, monitoring plan with triggers, leadership deck.",
-   "outcome": "The targeted trial went live, the trigger-based monitoring ran as designed, and the broad fee cut was never needed. In November 2026 the chain and Uber announced a wider partnership, negotiated by a global team, with Uber delivering most orders from the chain's own app in markets including Australia.",
+   "outcome": "The targeted trial went live, the trigger-based monitoring ran as designed, and the broad fee cut was never needed. Uber Eats lost no market share. In November 2026 the chain and Uber announced a wider partnership, negotiated by a global team, with Uber delivering most orders from the chain's own app in markets including Australia.",
    "outcome_status": "launched",
    "learning": "A credible response doesn't have to be immediate or broad. Uptake of the trial came in far below the full-uptake assumption in my cost model, so I now model opt-in explicitly.",
    "related": [
@@ -1512,7 +1512,7 @@
     }
    ],
    "artifacts": "Pilot plan, operations and issue trackers, partner updates, operating-review decks and a final report.",
-   "outcome": "The pilot ran to completion and enabled the client's business launch. Pilot budget: <redacted>.",
+   "outcome": "The pilot ran to completion and enabled the client's business launch. In November 2021 the client set up a new company in India with published capital of about $18M. Pilot budget: <redacted>.",
    "outcome_status": "launched",
    "learning": "Pilots are as much about careful observation and fixing problems as about how the technology performs. Clear owners and a shared record make later scaling decisions credible.",
    "related": [

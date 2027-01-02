@@ -16,7 +16,7 @@ description: "Side projects built with AI, from idea to working version: Sukoon,
 <header class="page-head">
   <span class="eyebrow">Building · {{ site.data.ai_experiments | size }} experiments</span>
   <h1>Things I’m <span class="soft">building</span></h1>
-  <p class="lede">I turn my own problems into things that work, built with AI.</p>
+  <p class="lede">Problems I found myself and keep returning to, with AI doing the building.</p>
   {% include horizon.html sec="field" %}
 </header>
 
@@ -29,7 +29,8 @@ description: "Side projects built with AI, from idea to working version: Sukoon,
   <a class="plot-art" href="{{ lead.url | relative_url }}" tabindex="-1" aria-hidden="true">{% include card-art.html name=lead.poster hue="ai" %}</a>
   <div class="plot-lead">
     <span class="object-name">{{ lead.name }}</span>
-    <h3><a href="{{ lead.url | relative_url }}">{{ lead.does }}</a></h3>
+    <p class="plot-context">{{ lead.context }}</p>
+    <h3><a href="{{ lead.url | relative_url }}">{{ lead.ask }}</a></h3>
     <p>{{ lead.line }}</p>
   </div>
   <ul class="plot-more">

@@ -13,16 +13,16 @@
 #   title (8 words): its name in links, search results and previews.
 #   line (15 words): what happened, in one sentence.
 #   stat / stat_label: the result, in the sun and on home's hill. `stat` is always a figure (it starts with a digit,
-#     +, - or $): the highest-rung one cards.json already publishes, as a percentage, a change in points, a time or a
-#     count. Never an exact sum of money, Uber counts or share levels. `stat_label` finishes the sentence the figure
+#     +, - or $, or the word Millions, with one or two small words after it, when money is the result): the highest-rung one cards.json already publishes, as a percentage, a change in points, a time or a
+#     count. Never an unpublished sum of money, Uber counts or share levels. `stat_label` finishes the sentence the figure
 #     starts, and answers the headline (hook). A no-break space keeps words on one line.
 #   part: what I owned. Results are often shared, so this keeps the claim fair.
 #   proof: three public results as { figure, text }, shown under "What changed" on the page and in the open hill on
 #     home. A figure can be a word. Results only, never effort.
 #   results: the same as plain sentences, for llms.txt.
 #   related (optional): { title, url } of a side project shown on the story page.
-#   hook (20 words): the real tension, or a problem people already know. It is the headline everywhere.
-#   question (15 words): what I had to answer.
+#   hook (20 words): the problem people already know, ending on the question I solved. It is the headline everywhere.
+#   catch (15 words): what made it hard, starting “The catch:”. It sits under the headline, so there are never two questions in a row.
 #   meta: company and years, always "Uber · years" or "NRI Consulting · years" (STYLE_GUIDE.md, "Names").
 #   steps: four of { ask, label, text, strength }. `ask` is a question, and each step ends with the strength it shows.
 #   record: public links that back the story, shown under "On the record". HTML links are fine.
@@ -31,8 +31,8 @@
 - slug: regional-australia
   cases: [C20, C23, C14, C09, C25]
   title: Winning regional Australia without losing the cities
-  hook: DoorDash won the suburbs, then America. Uber Eats didn’t want a repeat in Australia.
-  question: How do you win regional Australia without losing the big cities?
+  hook: DoorDash won America suburb by suburb. How does Uber Eats stop a repeat in Australia?
+  catch: "The catch: we couldn’t lose the big cities to do it."
   meta: Uber · 2024–26
   line: I gave each kind of place its own plan, and seven functions one track.
   stat: +24 pts
@@ -73,12 +73,12 @@
 - slug: rivals
   cases: [C45]
   title: "Partner and rival: answering 99 cent delivery"
-  hook: A global fast-food giant sells on Uber Eats. Then it launched 99 cent delivery in its own app.
-  question: How do you answer a rival who is also a key partner?
+  hook: A global fast-food partner launches its own 99 cent delivery. How do you respond without starting a price war?
+  catch: "The catch: this rival was a key partner, and could afford to keep going."
   meta: Uber · 2026
   line: I protected customers at risk, held the line on price, and argued for common ground.
-  stat: $0
-  stat_label: spent on a price war. A wider partnership followed.
+  stat: 0 pts
+  stat_label: of market share lost, without a price war
   film:
     youtube: v-pHudMxtDI
     line: The story as a painted film, 73 seconds.
@@ -107,17 +107,18 @@
       strength: Cross-functional influence
   record: In November 2026, the chain and Uber <a href="https://corporate.mcdonalds.com/corpmcd/our-stories/article/uber-expanded-partnership.html">announced a wider partnership</a>. Uber will deliver most orders from the chain’s own app, in markets including Australia.
   results:
+    - Uber Eats lost no market share, and there was no price war.
     - The targeted trial went live, and the broad fee cut was never needed.
     - In November 2026, the chain and Uber announced a wider partnership. A global team negotiated it, and we had made our case to them.
 - slug: analytics-with-ai
   cases: [C80, C81, C82]
   title: "Settling the numbers: one view, built with AI"
-  hook: When every team brings its own number, the meeting is about the number.
-  question: How do you get leaders from debating the data to acting on it?
+  hook: Every team builds reports, then debates the numbers. How do you find promotion dollars to put to better use?
+  catch: "The catch: getting to one set of numbers was nobody’s job."
   meta: Uber · 2026
-  line: I built one view of five markets with AI. Then we changed the promotions.
-  stat: 5 markets
-  stat_label: on one set of numbers, with millions of dollars in promotions freed
+  line: I built one base with AI. Deeper analysis on it changed promotions in five markets.
+  stat: Millions freed
+  stat_label: in promotion dollars, once 5 markets had one set of numbers
   film:
     youtube: TE4S4pNrr5Q
     line: The story as a painted film, 74 seconds.
@@ -142,7 +143,7 @@
       strength: Building with AI
     - ask: What do we change?
       label: Act on the answer
-      text: One baseline let us compare promotions. We changed who gets them, which ones we run, and the limits.
+      text: With one base, we could dig deeper into promotions. We changed who gets them, which ones we run, and the limits.
       strength: Commercial judgement
   record: "The problem is a known one. In 2021, Uber’s engineers <a href=\"https://www.uber.com/us/en/blog/umetric/\">wrote about the same metric</a> showing different numbers in different tools."
   results:
@@ -153,20 +154,20 @@
 - slug: apac-membership
   cases: [C33]
   title: Raising the price of a success
-  hook: Uber One passed 50 million members. Its price had never gone up.
-  question: How do you raise the price of a success without breaking it?
+  hook: "Uber One: 50 million members, no price rise in 4+ years. How do you decide when, where and how much?"
+  catch: "The catch: there was no playbook for it yet."
   meta: Uber · 2026
-  line: We set the rules first, planned for who might leave, then moved everyone safely.
-  stat: +40%
-  stat_label: Uber One price rise in Japan, now the global playbook
+  line: We set the rules first, then the message and timing for each group of members.
+  stat: Millions a year
+  stat_label: in dollars, added to the bottom line by Uber One’s first price rise
   film:
     youtube: _jvlSNrOBq4
     line: The story as a painted film, 77 seconds.
     alt: "A painted goose sleeps on golden eggs with a price tag round its neck, beside a sign that says do not touch."
-  part: With two colleagues, I co-wrote the global playbook for price changes, and we updated it after launch. I owned Japan’s public page, set how we measured the change, and wrote the read-out for leadership.
+  part: With two colleagues, I co-wrote the global playbook for price changes, and we updated it after launch. I set how we measured the change, owned the results, and led the conversation with leadership on what they meant.
   proof:
-    - { figure: "2 markets", text: "moved to a new price with no incidents, Taiwan first and then Japan" }
-    - { figure: "Caught early", text: "a plan defect, before any customer saw it" }
+    - { figure: "2 markets", text: "moved to a new price with no incidents, Taiwan and then Japan" }
+    - { figure: "+40%", text: "price rise in Japan, after +66% in Taiwan, the first anywhere" }
     - { figure: "Global", text: "playbook for price changes, updated with what we learned" }
   steps:
     - ask: Should we?
@@ -183,21 +184,22 @@
       strength: Customer perspective
     - ask: How do we land it?
       label: Move everyone safely
-      text: A first for product, legal and web teams. Groups switched on set dates, and tests caught a fault before launch.
+      text: A first for product, legal and web teams. Groups switched on set dates, after tests and a final check.
       strength: Operational excellence
   record: Uber announced new prices in <a href="https://www.taiwannews.com.tw/news/6380335">Taiwan</a> in June 2026 and <a href="https://prtimes.jp/main/html/rd/p/000000120.000130465.html">Japan</a> in July, both with more benefits. The monthly price rose about 40% in Japan and 66% in Taiwan. By November, Uber One had <a href="https://s23.q4cdn.com/407969754/files/doc_earnings/2026/q3/transcript/Uber-Q3-26-Prepared-Remarks.pdf">about 55 million members</a> worldwide.
   results:
-    - Members in Taiwan and Japan moved to a new price with no operational incident. It was Uber One’s first price rise, and took the monthly price up about 40% in Japan.
-    - Tests built from the playbook caught a plan defect before customers saw it.
+    - Uber One’s first price rise added millions of dollars a year to the bottom line.
+    - Members in Taiwan and Japan moved to a new price with no operational incident. It was Uber One’s first price rise, and took the monthly price up about 40% in Japan and 66% in Taiwan.
+    - The playbook we wrote for it is now the global one for price changes, updated with what we learned.
 - slug: battery-swapping
   cases: [C51, C50]
   title: Battery swapping in India, from strategy to launch
-  hook: An electric rickshaw takes hours to charge. A parked rickshaw earns nothing.
-  question: Of about 20 uses for a battery in India, why bet on this one?
+  hook: Our client’s battery works well in Japan. How do you find its best use in India?
+  catch: "The catch: it had to hold up in Indian weather and daily use."
   meta: NRI Consulting · 2018–23
-  line: We pointed a Fortune Global 100 client to the use where time is money.
-  stat: 1 of 20
-  stat_label: battery uses became a new business in India for a Fortune Global 100 client
+  line: We chose electric rickshaws, where a battery swap saves drivers hours of earning time.
+  stat: $18M
+  stat_label: invested by a Fortune Global 100 client in a new company in India, on our plan
   film:
     youtube: D0zbYkNsoqA
     line: The story as a painted film, 75 seconds.
@@ -224,6 +226,6 @@
       label: Prove it on the road
       text: Eight partners ran it for six months, through Indian weather and daily handling. We fixed faults as we went.
       strength: Pilot delivery
-  record: In December 2022, rickshaw swapping <a href="https://www.oemupdate.com/news-update/honda-eswap-services-official-opening-ceremony-is-held-by-the-karnataka-government/">opened at five metro stations</a> in Bengaluru. The same network now <a href="https://honda-mpp.com/in/">lists Delhi and Mumbai too</a>. India’s government <a href="https://niti.gov.in/sites/default/files/2023-03/20220420_Battery_Swapping_Policy_Draft_0.pdf">drafted a swapping policy</a> that year. It says charging takes at least 3 to 4 hours, and swapping takes minutes.
+  record: In November 2021, the client <a href="https://www.saurenergy.com/solar-energy-news/hondas-new-indian-subsidiary-to-offer-battery-sharing-service">set up a new company</a> in Bengaluru with 135 crore rupees of capital, about $18M at the time. In December 2022, rickshaw swapping <a href="https://www.oemupdate.com/news-update/honda-eswap-services-official-opening-ceremony-is-held-by-the-karnataka-government/">opened at five metro stations</a> in Bengaluru. The same network now <a href="https://honda-mpp.com/in/">lists Delhi and Mumbai too</a>. India’s government <a href="https://niti.gov.in/sites/default/files/2023-03/20220420_Battery_Swapping_Policy_Draft_0.pdf">drafted a swapping policy</a> that year. It says charging takes at least 3 to 4 hours, and swapping takes minutes.
   results:
-    - The pilot ran to completion and enabled the client’s business launch in India.
+    - The plan and pilot led to the client’s launch in India. In November 2021 it put about $18M of capital into a new company there, a published figure.

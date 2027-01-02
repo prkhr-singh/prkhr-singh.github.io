@@ -47,6 +47,7 @@ GENERIC = [
 APPROVED = [
     "50 million members",                    # Uber's own figure, reported May 2026
     "55 million members",                    # Uber's own figure, Q3 2026 prepared remarks
+    "$18M",                                  # Battery client's published capital for its India company (135 crore rupees, Nov 2021)
     "millions of dollars",                   # Prakhar, Dec 23 2026: "millions is a safe number to say". Never a number
 ]
 
@@ -177,7 +178,7 @@ def render_stories():
     for s in stories():
         out += [f"### {s['title']}",
                 f"- {s['meta']} · Skills: {', '.join(story_skills(s))} · Cards: {', '.join(s['cases'])}"]
-        out += [f"- The problem: {plain(s['hook'])} {s['question']}",
+        out += [f"- The problem: {plain(s['hook'])} {s['catch']}",
                 f"- What I did: {' '.join(plain(b['text']) for b in s['steps'])}",
                 f"- On the record: {plain(s['record'])}",
                 f"- My part: {s['part']}",

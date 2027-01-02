@@ -65,6 +65,11 @@ RICKSHAW = ('<path fill-rule="evenodd" d="M-46-10V-52Q-46-64-34-64H14Q24-64 30-5
 SWAP = ('<path fill-rule="evenodd" d="M-24 0V-76H24V0ZM-16-68V-52H-3V-68ZM3-68V-52H16V-68ZM-16-46V-30H-3V-46ZM3-46V-30H16V-46Z"/>')
 TENT = '<path fill-rule="evenodd" d="M-40 0-3-54-8-61-3-64 0-59 3-64 8-61 3-54 40 0ZM-9 0H9L0-26Z"/>'
 
+# The gold field: a home and a telescope, for the side projects
+COTTAGE = ('<path fill-rule="evenodd" d="M-42-46 0-82 20-65V-82H30V-56L42-46V0H-42ZM-30-40V-26H-15V-40ZM15-40V-26H30V-40ZM-8 0H8V-26H-8Z"/>')
+TELESCOPE = ('<path d="M-1-48-20 0H-14L0-38 14 0H20L1-48ZM-2.5-44H2.5V0H-2.5Z"/><g transform="rotate(-24 0 -54)">'
+             '<path d="M-38-62H22V-44H-38ZM20-67H36V-39H20ZM-48-58H-36V-48H-48Z"/></g>')
+
 # A goose facing right, with its egg behind it (.egg takes its own colour where a drawing wants one)
 GOOSE = ('<path d="M-66-52C-50-50-36-56-18-56C0-56 12-50 20-46C26-56 20-70 22-84C24-98 42-102 50-90L66-84 49-80C40-80 36-76 38-66'
          'C42-48 46-28 28-16C12-6-20-6-38-18C-52-28-60-40-66-52Z"/><path d="M-6-14H-2V-2H6V1H-6ZM10-14H14V-2H22V1H10Z"/>'
@@ -111,6 +116,8 @@ ON_HOME = {
     "land-4": stand(r["land-4"], .65, .9, GOOSE),
     # Battery swapping: the three-wheeler and its station
     "land-5": stand(r["land-5"], .5, 1, RICKSHAW) + stand(r["land-5"], .555, .9, SWAP),
+    # Problems of my own: a home to look after, a future to make out
+    "gold": (stand(r["gold"], .5, .8, TREE) + stand(r["gold"], .54, .9, COTTAGE) + stand(r["gold"], .61, .95, TELESCOPE, dy=-4)),
 }
 
 

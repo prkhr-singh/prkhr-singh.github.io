@@ -5,7 +5,7 @@ permalink: /about/
 width: home
 body_class: land-page path-page
 image: /assets/og/about.jpg
-description: "A railway childhood, IIT Bombay, a detour for impact, then consulting and Melbourne. Prakhar Singh's path in four chapters."
+description: "A railway childhood in India, IIT Bombay, a detour for impact, then consulting and Melbourne. Prakhar Singh's path in four chapters."
 ---
 {%- comment -%}
   Four chapters, the same as the home page's About row (titles, years and posters live in
@@ -16,7 +16,7 @@ description: "A railway childhood, IIT Bombay, a detour for impact, then consult
 <header class="page-head">
   <span class="eyebrow">About</span>
   <h1>The path <span class="soft">so far</span></h1>
-  <p class="lede">A railway childhood, IIT Bombay, a detour for impact, then consulting and Melbourne.</p>
+  <p class="lede">A railway childhood in India, IIT Bombay, a detour for impact, then consulting and Melbourne.</p>
   {% include horizon.html sec="path" %}
 </header>
 
@@ -48,7 +48,7 @@ Mom had the typical sacrificing attitude, coupled with intellectual depth (she h
 Looking back on my school days, the main thing going for me was the discipline of caring about homework and results. Thankfully, I didn't have to go the extra mile to get top rank, and looking back, I love that I had an easy childhood: play, study, have fun, excel.
 
 Given that my dad was in Indian Railways, it meant two things: 
-1. We got a few passes every year for free travel on Railways, and I guess that got me into travelling? We went to a lot of far-off places in India: north, east, west and south. This wouldn't have been possible in those days without that privilege of free passes.
+1. We got a few passes every year for free travel on Railways, and I guess that got me into travelling? We went to a lot of far-off places in India: north, east, west and south. This wouldn't have been possible in those days without that free travel.
 2. We had to move between cities fairly frequently, every 3-4 years. And that made me comfortable with being mobile. And I have called quite a few cities home, thanks to that comfortability: Katni, Jabalpur, Bhopal, Kota, Mumbai, Bangalore, Gurgaon, Melbourne.
 
 </div>
