@@ -3,7 +3,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     {%- comment -%} Set the colour theme before first paint so there is no flash. {%- endcomment -%}
     <script>(function(){try{var t=localStorage.getItem('theme');}catch(e){}if(t!=='light'&&t!=='dark'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);document.documentElement.classList.add('js');})();</script>
+{%- if page.layout == 'post' %}
+    {%- comment -%} An essay shows its year and no exact date, so the date comes out of what search results and link previews read too. {%- endcomment -%}
+    {%- assign when = page.date | date_to_xmlschema -%}
+    {%- capture seo %}{% seo %}{% endcapture -%}
+    {%- capture published %}<meta property="article:published_time" content="{{ when }}" />{% endcapture -%}
+    {%- capture modified %}<meta property="article:modified_time" content="{{ when }}" />{% endcapture -%}
+    {%- capture ld_published %}"datePublished":"{{ when }}",{% endcapture -%}
+    {%- capture ld_modified %}"dateModified":"{{ when }}",{% endcapture %}
+{{ seo | remove: published | remove: modified | remove: ld_published | remove: ld_modified }}
+{%- else %}
 {% seo %}
+{%- endif %}
     <meta name="theme-color" content="#e6eff2" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#101f2e" media="(prefers-color-scheme: dark)">
     <link rel="preload" href="{{ '/assets/fonts/inter-latin-var.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>

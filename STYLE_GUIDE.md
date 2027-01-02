@@ -326,6 +326,7 @@ Short, plain, first person, specific. It should read like Prakhar explaining his
   - Links: "Read the story" (Work), "See the gallery" (travel).
 - Writing shows as a row on the Personal hub and a link in the small print of every page's ground. One essay is enough (31 Dec 2026).
 - Essays (`_posts/`) are Prakhar's own ideas and outlines, often drafted with AI in his voice, and published word for word as he signed them off. They have no hero visual, and the limits above don't apply to them (31 Dec 2026).
+- **Essays carry a year, never an exact date** (2 Jan 2027, his ask), because he may publish several at once. The year is in the eyebrow (`Writing · 2027`). The lists on Writing and Personal show titles only, newest first, and the address is `/writing/<name>/`. The date in the file's name and front matter only sets the order. It stays in the feed and the sitemap, which need it, and is taken out of what search results and link previews read (`_includes/site-head.html`).
 - **How I write** (2 Jan 2027, his ask) says so to readers: one small muted note under the list on Writing and at the end of every essay, because most people open an essay from a link. Its words live in `_includes/writing-note.html` only. It is never a badge, a pop-up or a line above the essay.
 - Editing pass for any page: read it aloud, cut every sentence that would not be missed, then cut the adjectives.
 

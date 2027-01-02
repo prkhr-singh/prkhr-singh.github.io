@@ -31,7 +31,7 @@ Local preview (optional):
 - `_config.yml`: Site metadata, theme, plugins, SEO/analytics tokens, social links, `logo`, `favicon`.
 - `_layouts/`
   - `default.html`: Base layout: the header (`_includes/site-header.html`), `<main>`, then the ground (`_includes/ground.html`).
-  - `post.html`: Post layout (eyebrow, title, date, content, then `_includes/writing-note.html`, which says how AI helps with the essays; the same note closes `writing.md`).
+  - `post.html`: Post layout (eyebrow with the year, title, content, then `_includes/writing-note.html`, which says how AI helps with the essays; the same note closes `writing.md`).
   - `short.html`: The short version only: no header or ground, its styles inline (`_includes/short.css`), the wallpaper behind the words (`_includes/short-view.js`), and the script that takes “Full version” back to where the visitor came from.
   - `home.html`: Home page only: the header, then the landscape built in `index.html` (see Home below).
 - `_includes/`
@@ -74,7 +74,7 @@ Local preview (optional):
   - `ai/the-digital-self.md`: The AI autobiography project.
   - `short.html`: The short version (`/short/`), the whole site as one page of text on a quiet wallpaper, opened from the menu. The wallpaper fits the visitor's place, season and time of day, worked out from their clock and time zone, and moves a little as the page scrolls. Each one is three files in `assets/short/`: a sheet of cut-out layers, the same at half size for phones, and what floats over the whole page. `_tools/illustrations/short_views/make.py` paints them all, and `_includes/short.css` places the layers. It reads the same data files as home and Work. Kept out of search and the sitemap. Rules in STYLE_GUIDE.md, "The short version".
   - `404.md`: Friendly not‑found page.
-- Posts: `_posts/YYYY-MM-DD-title.md`
+- Posts: `_posts/YYYY-MM-DD-title.md`, shown at `/writing/<title>/`
 - Root extras: `robots.txt`, `sitemap.xml` (see note below), `google82a9247e862f3f74.html` (verification).
 
 ## Layout & Presentation
@@ -125,6 +125,9 @@ Local preview (optional):
   date: YYYY-MM-DD
   ---
   Content in Markdown.
+- It opens at `/writing/<title part of the file name>/`. Readers see the year only, so link to an essay by that address, never a dated one (the style check looks). The date sets the order, so give posts of the same day a time too (`2027-01-02 21:00:00 +1100`, and not in the future, or Jekyll leaves the post out).
+- Add a `CARDS` entry in `_tools/og/og.js` for its link preview image, and set `image:` to it.
+- The three essays from before 2 Jan 2027 had dated addresses, which forward from `writing/old-addresses/`.
 
 2) Add a new page
 - Create `page-name.md` with:
