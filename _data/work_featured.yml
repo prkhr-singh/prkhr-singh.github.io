@@ -13,7 +13,7 @@
 #   title (8 words): its name in links, search results and previews.
 #   line (15 words): what happened, in one sentence.
 #   stat / stat_label: the result, in the sun and on home's hill. `stat` is always a figure (it starts with a digit,
-#     +, - or $): the highest-rung one cards.json already publishes, as a percentage, a change in points, a time or a
+#     +, - or $, or is the word Millions when money is the result): the highest-rung one cards.json already publishes, as a percentage, a change in points, a time or a
 #     count. Never an exact sum of money, Uber counts or share levels. `stat_label` finishes the sentence the figure
 #     starts, and answers the headline (hook). A no-break space keeps words on one line.
 #   part: what I owned. Results are often shared, so this keeps the claim fair.
@@ -113,12 +113,12 @@
 - slug: analytics-with-ai
   cases: [C80, C81, C82]
   title: "Settling the numbers: one view, built with AI"
-  hook: Every team builds reports, then debates the numbers. How do you give them one base to act from?
-  catch: "The catch: fixing it was nobody’s job."
+  hook: Every team builds reports, then debates the numbers. How do you find promotion dollars to put to better use?
+  catch: "The catch: getting to one set of numbers was nobody’s job."
   meta: Uber · 2026
   line: I built one base with AI. Deeper analysis on it changed promotions in five markets.
-  stat: 5 markets
-  stat_label: on one set of numbers, with millions of dollars in promotions freed
+  stat: Millions
+  stat_label: of dollars in promotions freed, once 5 markets had one set of numbers
   film:
     youtube: TE4S4pNrr5Q
     line: The story as a painted film, 74 seconds.
