@@ -8,7 +8,6 @@ sitemap: false
 <header class="page-head">
   <span class="eyebrow">Personal · Writing</span>
   <h1>Writing</h1>
-  <p class="lede">A mix of short notes and longer posts.</p>
   {% include horizon.html sec="personal" %}
 </header>
 
