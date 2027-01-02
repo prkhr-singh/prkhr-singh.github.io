@@ -3,10 +3,10 @@ layout: case
 width: home
 title: "Raising the price of a success"
 permalink: /work/cases/apac-membership/
-description: "Uber One passed 50 million members. How do you raise its price for the first time without breaking it? We set the rules first, planned for who might leave, then moved everyone safely."
+description: "Uber One: 50 million members, no price rise in 4+ years. How do you decide when, where and how much? We set the rules first, then the message and timing for each group of members."
 image: /assets/og/case-apac-membership.jpg
 eyebrow: "Work · Uber · 2026"
-lede: "We set the rules first, planned for who might leave, then moved everyone safely."
+lede: "We set the rules first, then the message and timing for each group of members."
 stat: "+40%"
 stat_label: "Uber One price rise in Japan, now the global playbook"
 next_story: battery-swapping
