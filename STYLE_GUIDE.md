@@ -322,7 +322,8 @@ Short, plain, first person, specific. It should read like Prakhar explaining his
   - The reading page is **Reading and listening** (`/personal/consumption/`).
   - Links: "Read the story" (Work), "See the gallery" (travel).
 - Writing shows as a row on the Personal hub and a link in the small print of every page's ground. One essay is enough (31 Dec 2026).
-- Essays (`_posts/`) are Prakhar's own words, published as he wrote them. They have no hero visual, and the limits above don't apply to them (31 Dec 2026).
+- Essays (`_posts/`) are Prakhar's own ideas and outlines, often drafted with AI in his voice, and published word for word as he signed them off. They have no hero visual, and the limits above don't apply to them (31 Dec 2026).
+- **How I write** (2 Jan 2027, his ask) says so to readers: one small muted note under the list on Writing and at the end of every essay, because most people open an essay from a link. Its words live in `_includes/writing-note.html` only. It is never a badge, a pop-up or a line above the essay.
 - Editing pass for any page: read it aloud, cut every sentence that would not be missed, then cut the adjectives.
 
 ### Names
