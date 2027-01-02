@@ -587,6 +587,9 @@ html:not(.js) .filters { display: none; }
 /* ---------- Writing + posts ---------- */
 .post-head h1 { margin-bottom: .5rem; }
 .post-head time { color: var(--muted); font-size: var(--fs-small); }
+.writing-note { margin: 2rem 0 0; }
+.writing-note strong { margin-right: .35em; color: var(--text); }
+.post > .writing-note { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
 
 /* ---------- Motion ---------- */
 .js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .7s var(--ease), transform .7s var(--ease); transition-delay: var(--delay, 0s); }

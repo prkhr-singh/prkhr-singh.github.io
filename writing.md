@@ -20,3 +20,5 @@ sitemap: false
   </a></li>
 {%- endfor %}
 </ul>
+
+{% include writing-note.html %}

@@ -31,7 +31,7 @@ Local preview (optional):
 - `_config.yml`: Site metadata, theme, plugins, SEO/analytics tokens, social links, `logo`, `favicon`.
 - `_layouts/`
   - `default.html`: Base layout: the header (`_includes/site-header.html`), `<main>`, then the ground (`_includes/ground.html`).
-  - `post.html`: Post layout (eyebrow, title, date, content).
+  - `post.html`: Post layout (eyebrow, title, date, content, then `_includes/writing-note.html`, which says how AI helps with the essays; the same note closes `writing.md`).
   - `short.html`: The short version only: no header or ground, its styles inline (`_includes/short.css`), the wallpaper behind the words (`_includes/short-view.js`), and the script that takes “Full version” back to where the visitor came from.
   - `home.html`: Home page only: the header, then the landscape built in `index.html` (see Home below).
 - `_includes/`
