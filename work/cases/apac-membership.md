@@ -7,8 +7,8 @@ description: "Uber One: 50 million members, no price rise in 4+ years. How do yo
 image: /assets/og/case-apac-membership.jpg
 eyebrow: "Work · Uber · 2026"
 lede: "We set the rules first, then the message and timing for each group of members."
-stat: "+40%"
-stat_label: "Uber One price rise in Japan, now the global playbook"
+stat: "Millions"
+stat_label: "of dollars a year to the bottom line, from Uber One’s first price rise"
 next_story: battery-swapping
 skills: "Pricing strategy, Membership economics, Customer perspective, Operational excellence"
 learned: "Measure customers at the point they actually renew, and treat a price change as a launch with named owners, live evidence and a rollback plan. Announcement-week numbers aren't a retention result."

@@ -158,8 +158,8 @@
   catch: "The catch: there was no playbook for it yet."
   meta: Uber · 2026
   line: We set the rules first, then the message and timing for each group of members.
-  stat: +40%
-  stat_label: Uber One price rise in Japan, now the global playbook
+  stat: Millions
+  stat_label: of dollars a year to the bottom line, from Uber One’s first price rise
   film:
     youtube: _jvlSNrOBq4
     line: The story as a painted film, 77 seconds.
@@ -167,7 +167,7 @@
   part: With two colleagues, I co-wrote the global playbook for price changes, and we updated it after launch. I set how we measured the change, owned the results, and led the conversation with leadership on what they meant.
   proof:
     - { figure: "2 markets", text: "moved to a new price with no incidents, Taiwan and then Japan" }
-    - { figure: "+66%", text: "price rise in Taiwan, the first for Uber One anywhere" }
+    - { figure: "+40%", text: "price rise in Japan, after +66% in Taiwan, the first anywhere" }
     - { figure: "Global", text: "playbook for price changes, updated with what we learned" }
   steps:
     - ask: Should we?

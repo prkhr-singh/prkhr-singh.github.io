@@ -1,5 +1,6 @@
 {%- comment -%}
-  The site's one menu, the same on every page: name, four sections, short version, theme toggle, My CV.
+  The site's one menu, the same on every page: name, four sections, then the two
+  buttons that change how the site is shown (short version, theme). My CV is on Work and in the ground.
   A section always opens its page, from home too, and the current one is marked.
   It slides away while you scroll down and comes back when you scroll up (site.js).
   Needs `is_home` (true on /) and `u` (page.url).
@@ -24,7 +25,6 @@
             <span class="theme-icon theme-icon-sun">{% include icon.html name="sun" %}</span>
             <span class="theme-icon theme-icon-moon">{% include icon.html name="moon" %}</span>
           </button>
-          <a class="button site-cv" href="{{ '/cv/' | relative_url }}"{% if u == '/cv/' %} aria-current="page"{% endif %}>My CV</a>
         </div>
       </div>
     </header>
