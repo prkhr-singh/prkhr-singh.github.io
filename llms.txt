@@ -62,7 +62,7 @@
 > Each story leads to one result. The cards behind it are in full below.
 ### Winning regional Australia without losing the cities
 - Uber · 2024–26 · Skills: Marketplace strategy, Strategic trade-offs, Cross-functional leadership, Scenario planning · Cards: C20, C23, C14, C09, C25
-- The problem: DoorDash won the suburbs, then America. Uber Eats didn’t want a repeat in Australia. How do you win regional Australia without losing the big cities?
+- The problem: DoorDash won America suburb by suburb. How does Uber Eats stop a repeat in Australia? The catch: we couldn’t lose the big cities to do it.
 - What I did: I sorted places by what it takes to bring in restaurants, customers and couriers. Each type got its own plan. Big cities had to hold while the regions grew. We put money where it counted, and cut one long list to 12. Each team had its own targets. I brought seven functions onto one plan and one tracker, and it became a named 2026 priority. Months before Menulog quit, I wrote the response and ran two drills. When it did, six teams were live in 48 hours.
 - On the record: In 2019, DoorDash’s CEO credited the suburbs for its lead in America. In 2026, Uber’s CEO told investors that delivery was growing faster in less dense areas, and pointed to the size of Australia’s. When Menulog closed, it sent its customers to Uber Eats. Uber’s corporate development team led that deal, using what we knew about Menulog on the ground.
 - My part: I led the strategy in a seven-function program, wrote the Menulog response and ran governance across six functions. Results are shared, and include the lift from Menulog’s exit.

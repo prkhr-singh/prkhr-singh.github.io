@@ -3,7 +3,7 @@ layout: case
 width: home
 title: "Winning regional Australia without losing the cities"
 permalink: /work/cases/regional-australia/
-description: "DoorDash won the suburbs, then America. Uber Eats didn’t want a repeat in Australia. I gave each kind of place its own plan, and seven functions one track."
+description: "DoorDash won America suburb by suburb. How does Uber Eats stop a repeat in Australia? I gave each kind of place its own plan, and seven functions one track."
 image: /assets/og/case-regional-australia.jpg
 eyebrow: "Work · Uber · 2024–26"
 lede: "I gave each kind of place its own plan, and seven functions one track."

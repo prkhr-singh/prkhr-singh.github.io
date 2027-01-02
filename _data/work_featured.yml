@@ -21,8 +21,8 @@
 #     home. A figure can be a word. Results only, never effort.
 #   results: the same as plain sentences, for llms.txt.
 #   related (optional): { title, url } of a side project shown on the story page.
-#   hook (20 words): the real tension, or a problem people already know. It is the headline everywhere.
-#   question (15 words): what I had to answer.
+#   hook (20 words): the real tension, or a problem people already know. It can end on the question I solved. It is the headline everywhere.
+#   question (15 words): what I had to answer. When the hook already asks it, this is the catch: what made it hard.
 #   meta: company and years, always "Uber · years" or "NRI Consulting · years" (STYLE_GUIDE.md, "Names").
 #   steps: four of { ask, label, text, strength }. `ask` is a question, and each step ends with the strength it shows.
 #   record: public links that back the story, shown under "On the record". HTML links are fine.
@@ -31,8 +31,8 @@
 - slug: regional-australia
   cases: [C20, C23, C14, C09, C25]
   title: Winning regional Australia without losing the cities
-  hook: DoorDash won the suburbs, then America. Uber Eats didn’t want a repeat in Australia.
-  question: How do you win regional Australia without losing the big cities?
+  hook: DoorDash won America suburb by suburb. How does Uber Eats stop a repeat in Australia?
+  question: "The catch: we couldn’t lose the big cities to do it."
   meta: Uber · 2024–26
   line: I gave each kind of place its own plan, and seven functions one track.
   stat: +24 pts
