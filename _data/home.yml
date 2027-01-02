@@ -4,7 +4,7 @@
 # This file holds only what the other data files don't. Same facts as the pages, no new figures.
 
 # Hero: role in a few words, no employer (the hero never names one).
-hero_role: Strategy and operations in consumer tech, Melbourne
+hero_role: Strategy, operations and planning · Consumer tech · Melbourne, Australia
 
 # The gold field: four side projects, by their url in ai_experiments.yml. Name and title come
 # from there, so home and /ai/ always say the same. They lead their kinds, in the same order. Everyday analysis stays on /ai/.
@@ -22,7 +22,7 @@ building:
 about_title: The path that got me here
 about_chapters:
   - years: "1990s–2009"
-    title: I grew up on the move, thanks to the railways
+    title: I grew up moving around India, thanks to the railways
     art: poster-railway
     line: Dad worked for Indian Railways. We got free train travel, and moved every 3–4 years.
   - years: "2011–15"

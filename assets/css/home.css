@@ -38,7 +38,7 @@
 /* ---------- Sky: who I am, with the portrait as the sun behind the first hill ---------- */
 .sky { position: relative; padding: 2rem 0 calc(var(--ridge-room) + 1rem); background: var(--sky); }
 .sky-in { display: grid; grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr); gap: 3rem; align-items: start; }
-.sky-role { margin: 0 0 1rem; color: var(--muted); }
+.sky-role { text-wrap: balance; margin: 0 0 1rem; color: var(--muted); }
 .sky h1 { margin: 0; font-size: var(--fs-display); line-height: 1.08; }
 /* The cue sits in the open sky above the hill, so it takes no height of its own. */
 .sky-how { display: flex; width: fit-content; align-items: center; gap: .5rem; min-height: 2.75rem; margin: 1rem 0 -4rem; color: var(--text); font-weight: 600; text-underline-offset: .3em; }

@@ -5,7 +5,7 @@ permalink: /about/
 width: home
 body_class: land-page path-page
 image: /assets/og/about.jpg
-description: "A railway childhood, IIT Bombay, a detour for impact, then consulting and Melbourne. Prakhar Singh's path in four chapters."
+description: "A railway childhood in India, IIT Bombay, a detour for impact, then consulting and Melbourne. Prakhar Singh's path in four chapters."
 ---
 {%- comment -%}
   Four chapters, the same as the home page's About row (titles, years and posters live in
@@ -16,7 +16,7 @@ description: "A railway childhood, IIT Bombay, a detour for impact, then consult
 <header class="page-head">
   <span class="eyebrow">About</span>
   <h1>The path <span class="soft">so far</span></h1>
-  <p class="lede">A railway childhood, IIT Bombay, a detour for impact, then consulting and Melbourne.</p>
+  <p class="lede">A railway childhood in India, IIT Bombay, a detour for impact, then consulting and Melbourne.</p>
   {% include horizon.html sec="path" %}
 </header>
 
