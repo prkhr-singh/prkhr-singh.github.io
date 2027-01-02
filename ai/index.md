@@ -8,8 +8,8 @@ image: /assets/og/building.jpg
 description: "Side projects built with AI, from idea to working version: Sukoon, After AI, How I AI and more experiments."
 ---
 {%- comment -%}
-  The gold field from home, told in full (STYLE_GUIDE.md, "The land pages"). One row for each kind of
-  work in _data/ai_groups.yml. Its lead is the project with a `line`, with the same words as on home.
+  The gold field from home, told in full (STYLE_GUIDE.md, "The land pages"). One hill for each kind of
+  work in _data/ai_groups.yml, a deeper gold each time. Its lead is the project with a `line`, with the same words as on home.
   The smaller projects of that kind stand beside it. Words and pictures: _data/ai_experiments.yml.
 {%- endcomment %}
 
@@ -24,7 +24,9 @@ description: "Side projects built with AI, from idea to working version: Sukoon,
 {%- for g in site.data.ai_groups %}
 {%- assign items = site.data.ai_experiments | where: "group", g.key %}
 {%- assign lead = items | where_exp: "x", "x.line" | first %}
-<section class="plot" id="{{ g.key }}" aria-labelledby="g-{{ g.key }}">
+{%- capture layer %}land-{{ forloop.index }}{% endcapture %}
+<section class="plot plot-hill at-{{ forloop.index }}" id="{{ g.key }}" aria-labelledby="g-{{ g.key }}">
+  {%- unless forloop.first %}{% include ridge.html name=layer bare=true %}{% endunless %}
   <h2 class="plot-kind" id="g-{{ g.key }}">{{ g.title }}</h2>
   <a class="plot-art" href="{{ lead.url | relative_url }}" tabindex="-1" aria-hidden="true">{% include card-art.html name=lead.poster hue="ai" %}</a>
   <div class="plot-lead">

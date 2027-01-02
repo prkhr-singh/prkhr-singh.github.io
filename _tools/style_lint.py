@@ -386,7 +386,8 @@ def check_card_lengths():
 def check_landscape():
     """Every page opens in the sky: a page head ends in hills, and on a project page
     the project's own illustration stands on them. Each menu section on home starts with
-    a link to its page, and the drawn includes match the tool that draws them."""
+    a link to its page, land pages have no cards, home's scene matches the words under it,
+    and the drawn includes match the tool that draws them."""
     pages = [f for g in ("*.md", "ai/*.md", "personal/*.md", "work/*.md", "_layouts/*.html") for f in glob.glob(os.path.join(ROOT, g))]
     projects = set(re.findall(r"\burl: (/ai/[\w-]+/)", open(os.path.join(ROOT, "_data/ai_experiments.yml")).read()))
     for f in pages:
@@ -395,6 +396,9 @@ def check_landscape():
             continue
         text = open(f).read()
         project = f"/{rel[:-3]}/" in projects
+        if re.search(r"^body_class:.*\bland-page\b", text, re.M):      # the land is the page, so nothing sits in a box on it
+            for m in re.finditer(r'class="(?:[^"]* )?card[ "]', text):
+                report(rel, text.count("\n", 0, m.start()) + 1, "a card on a land page: put it on the hill itself (.story or .plot)")
         for m in re.finditer(r'<header class="(?:page|post)-head[^"]*">.*?</header>', text, re.S):
             if project and ("project-head" not in m.group(0) or "include project-hill.html" not in m.group(0)):
                 report(rel, text.count("\n", 0, m.start()) + 1, "project page without its illustration: use class \"page-head project-head\" and end it with {% include project-hill.html %}")
@@ -409,6 +413,19 @@ def check_landscape():
     sys.path.insert(0, os.path.join(ROOT, "_tools/illustrations"))
     import landscape
     import story_scenes
+    # Home's scene stands above the words, so it shows the same projects in the same order
+    posters = {}
+    for entry in open(os.path.join(ROOT, "_data/ai_experiments.yml")).read().split("\n- ")[1:]:
+        url, poster = re.search(r"\burl: (\S+)", entry), re.search(r"\bposter: (\S+)", entry)
+        if url and poster:
+            posters[url.group(1)] = poster.group(1)
+    block = re.search(r"^building:\n((?:  - .*\n)+)", open(os.path.join(ROOT, "_data/home.yml")).read(), re.M)
+    words = [posters.get(u) for u in re.findall(r"- (\S+)", block.group(1))] if block else []
+    if words != [g[0] for g in landscape.GOLD]:
+        report("_tools/illustrations/landscape.py", 0, f"GOLD shows {[g[0] for g in landscape.GOLD]}, but `building` in _data/home.yml is {words}: same projects, same order, then rerun it")
+    groups = len(re.findall(r"^- ", open(os.path.join(ROOT, "_data/ai_groups.yml")).read(), re.M))
+    if groups > 5:
+        report("_data/ai_groups.yml", 0, f"{groups} kinds of work, but there are five golds (.at-1 to .at-5 in site.css): merge two")
     for tool in (landscape, story_scenes):
         for name, text in tool.drawings().items():
             if open(os.path.join(ROOT, "_includes", name)).read() != text:

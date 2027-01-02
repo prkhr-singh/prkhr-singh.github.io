@@ -28,7 +28,7 @@ description: "Travel, hikes, fitness and reading: what Prakhar Singh does outsid
 </div>
 
 <div class="field">
-<section class="plot">
+<section class="plot plot-hill at-1">
   <a class="plot-art" href="{{ '/personal/travel-photography/' | relative_url }}" tabindex="-1" aria-hidden="true">{% include card-art.html name="poster-globe" hue="personal" %}</a>
   <div class="plot-lead">
     <span class="object-name">Travel and photography</span>
@@ -41,7 +41,8 @@ description: "Travel, hikes, fitness and reading: what Prakhar Singh does outsid
     {%- endfor %}
   </div>
 </section>
-<section class="plot">
+<section class="plot plot-hill at-2">
+  {% include ridge.html name="land-2" bare=true %}
   <a class="plot-art" href="{{ '/personal/hikes/' | relative_url }}" tabindex="-1" aria-hidden="true">{% include card-art.html name="poster-hike" hue="personal" %}</a>
   <div class="plot-lead">
     <span class="object-name">Hikes</span>
@@ -54,7 +55,8 @@ description: "Travel, hikes, fitness and reading: what Prakhar Singh does outsid
     {%- endfor %}
   </ul>
 </section>
-<section class="plot">
+<section class="plot plot-hill at-3">
+  {% include ridge.html name="land-3" bare=true %}
   <a class="plot-art" href="{{ '/personal/consumption/' | relative_url }}" tabindex="-1" aria-hidden="true">{% include card-art.html name="poster-read" hue="personal" %}</a>
   <div class="plot-lead">
     <span class="object-name">Reading and listening</span>
@@ -67,7 +69,8 @@ description: "Travel, hikes, fitness and reading: what Prakhar Singh does outsid
     {%- endfor %}
   </ul>
 </section>
-<section class="plot">
+<section class="plot plot-hill at-4">
+  {% include ridge.html name="land-4" bare=true %}
   <a class="plot-art" href="{{ '/personal/fitness/' | relative_url }}" tabindex="-1" aria-hidden="true">{% include card-art.html name="poster-run" hue="personal" %}</a>
   <div class="plot-lead">
     <span class="object-name">Fitness</span>
@@ -81,7 +84,8 @@ description: "Travel, hikes, fitness and reading: what Prakhar Singh does outsid
   </ul>
 </section>
 {%- if site.posts.size > 0 %}
-<section class="plot">
+<section class="plot plot-hill at-5">
+  {% include ridge.html name="land-5" bare=true %}
   <a class="plot-art" href="{{ '/writing/' | relative_url }}" tabindex="-1" aria-hidden="true">{% include card-art.html name="poster-write" hue="personal" %}</a>
   <div class="plot-lead">
     <span class="object-name">Writing</span>

@@ -75,11 +75,13 @@ description: "Prakhar Singh leads strategy, operations and planning in consumer 
   <div class="wrap">
     {% include section-way.html key="ai" id="build-heading" title=home.building_title %}
     <p class="way-line">{{ home.building_line }}</p>
+    <div class="gold-view">{% include gold-scene.html %}</div>
     <ul class="builds">
       {%- for u in home.building %}
       {%- assign x = experiments | where: "url", u | first %}
       {%- assign kind = site.data.ai_groups | where: "key", x.group | first %}
       <li>
+        {% include card-art.html name=x.poster hue="ai" %}
         <span class="object-name">{{ kind.title }}</span>
         <p>{{ x.context }}</p>
         <h3>{{ x.ask }}</h3>

@@ -1,5 +1,5 @@
 /* Page changes that show where you went (Dec 2026, STYLE_GUIDE.md "Moving between pages"). Two trips only:
-   a Work card opens into its story and Back closes it ("open", "close"), and between the four sections the
+   a story on Work opens into its page and Back closes it ("open", "close"), and between the four sections the
    hills stay while the landmark on them changes ("place"). Every other link is instant.
    The browser draws the change (view transitions). This names what carries across, and the CSS is in the
    "Moving between pages" part of site.css. It loads in <head>, because a page has to be ready to answer
@@ -56,7 +56,7 @@
     undo.push(function () { scene.setAttribute('viewBox', was); scene.style.cssText = ''; });
   }
 
-  /* Names a story's parts, on its page or on its card, and measures the picture: its size, how many pixels one unit
+  /* Names a story's parts, on its page or on Work (its "card"), and measures the picture: its size, how many pixels one unit
      of the drawing takes, and how far the drawing's end (1176, 456, where the card's window stops) is from its corner. */
   function nameStory(slug) {
     var card = !story(here), box, pic, scene, mark;
@@ -64,9 +64,6 @@
       box = find('.stories a[href$="/cases/' + slug + '/"]');
       box = box && box.closest('.story');
       if (!box) return;
-      box.style.transition = 'none';          /* it may still be waiting to fade in */
-      box.classList.add('is-visible');
-      undo.push(function () { box.style.transition = ''; });
     } else box = find('.story-head');
     pic = card ? box.querySelector('.story-pic') : box;
     scene = box && box.querySelector('.scene');

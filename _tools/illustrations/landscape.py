@@ -2,17 +2,20 @@
 """The landscape: hill ridges with contour lines and small silhouettes (STYLE_GUIDE.md, "Landscape").
 
 Run from anywhere:  python3 _tools/illustrations/landscape.py
-Writes three includes. Edit this file and rerun, don't edit them:
+Writes four includes. Edit this file and rerun, don't edit them:
   _includes/ridge.html    the top edge of one land layer on the home page, by name
   _includes/horizon.html  the hills under a page head, by section (work, ai, about, personal, plain),
-                          and field for the gold page
+                          and field, path and hills for the land pages
   _includes/foothills.html  the hills above the ground at the foot of every page but home
+  _includes/gold-scene.html  the four projects on home's gold field, standing on one hill. Each is taken from its
+                          poster in card-art.html, so rerun this after a change there
 
 A ridge is a smooth line through a few points (x as a share of the width, y in units). Silhouettes
 are placed by x, and stand on the line. Colours are tokens from site.css, never values.
 """
 import bisect
 import os
+import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 W = 1440
@@ -65,11 +68,6 @@ RICKSHAW = ('<path fill-rule="evenodd" d="M-46-10V-52Q-46-64-34-64H14Q24-64 30-5
 SWAP = ('<path fill-rule="evenodd" d="M-24 0V-76H24V0ZM-16-68V-52H-3V-68ZM3-68V-52H16V-68ZM-16-46V-30H-3V-46ZM3-46V-30H16V-46Z"/>')
 TENT = '<path fill-rule="evenodd" d="M-40 0-3-54-8-61-3-64 0-59 3-64 8-61 3-54 40 0ZM-9 0H9L0-26Z"/>'
 
-# The gold field: a home and a telescope, for the side projects
-COTTAGE = ('<path fill-rule="evenodd" d="M-42-46 0-82 20-65V-82H30V-56L42-46V0H-42ZM-30-40V-26H-15V-40ZM15-40V-26H30V-40ZM-8 0H8V-26H-8Z"/>')
-TELESCOPE = ('<path d="M-1-48-20 0H-14L0-38 14 0H20L1-48ZM-2.5-44H2.5V0H-2.5Z"/><g transform="rotate(-24 0 -54)">'
-             '<path d="M-38-62H22V-44H-38ZM20-67H36V-39H20ZM-48-58H-36V-48H-48Z"/></g>')
-
 # A goose facing right, with its egg behind it (.egg takes its own colour where a drawing wants one)
 GOOSE = ('<path d="M-66-52C-50-50-36-56-18-56C0-56 12-50 20-46C26-56 20-70 22-84C24-98 42-102 50-90L66-84 49-80C40-80 36-76 38-66'
          'C42-48 46-28 28-16C12-6-20-6-38-18C-52-28-60-40-66-52Z"/><path d="M-6-14H-2V-2H6V1H-6ZM10-14H14V-2H22V1H10Z"/>'
@@ -116,15 +114,15 @@ ON_HOME = {
     "land-4": stand(r["land-4"], .65, .9, GOOSE),
     # Battery swapping: the three-wheeler and its station
     "land-5": stand(r["land-5"], .5, 1, RICKSHAW) + stand(r["land-5"], .555, .9, SWAP),
-    # Problems of my own: a home to look after, a future to make out
-    "gold": (stand(r["gold"], .5, .8, TREE) + stand(r["gold"], .54, .9, COTTAGE) + stand(r["gold"], .61, .95, TELESCOPE, dy=-4)),
+    # Nothing on "gold": its four projects stand in the field itself (gold_scene)
 }
 
 
 def ridge_svg(name, lines=7, height=520):
     line = HOME[name]
     contours = "".join(f'<path d="{line.path(26 + k * k * 3.2 + k * 22, max(.15, 1 - k * .12))}"/>' for k in range(1, lines))
-    things = f'<g class="land-things">{ON_HOME[name]}</g>' if name in ON_HOME else ""
+    # bare=true leaves the landmarks out: on the other land pages each hill holds a picture of its own
+    things = f'{{%- unless include.bare -%}}<g class="land-things">{ON_HOME[name]}</g>{{%- endunless -%}}' if name in ON_HOME else ""
     return (f'<svg class="ridge" viewBox="0 0 {W} {height}" preserveAspectRatio="xMidYMin slice" aria-hidden="true">{things}'
             f'<path class="ridge-fill" d="{line.path()}V{height}H0Z"/><g class="ridge-lines">{contours}</g></svg>')
 
@@ -134,6 +132,7 @@ FAR = Ridge([(0, 92), (.2, 66), (.42, 104), (.62, 82), (.82, 58), (1, 92)])
 NEAR = Ridge([(0, 128), (.24, 112), (.5, 146), (.76, 118), (1, 140)])
 SECTIONS = {
     "work": [(.80, .95, SIGN), (.755, .8, TREE), (.735, .6, TREE)],
+    "hills": [(.80, .95, SIGN), (.755, .8, TREE), (.735, .6, TREE)],       # Work itself: the near hill is its first story's
     "ai": [],       # A project page: its own illustration stands here (_includes/project-hill.html)
     "path": [(.80, .8, WINDPUMP), (.765, .62, HOUSE), (.745, .7, TREE)],     # About: the near hill is the path's dark land
     "field": [(.80, .95, DOME), (.755, .8, TREE)],      # Things I'm building: the near hill is the gold field
@@ -146,7 +145,7 @@ SECTIONS = {
 def horizon_svg(things, height=160, field=False, keep="xMid"):
     """keep="xMax" crops narrow screens from the left, so the high point stays in view under a project's illustration."""
     far = "".join(f'<path d="{FAR.path(20 + k * 17, 1 - k * .14)}"/>' for k in range(3))
-    # The gold field carries contour lines on down the page, as on home
+    # On a land page the contour lines run on down the first layer, as on home
     near = ""
     if field:
         near = '<g class="ridge-lines">' + "".join(
@@ -169,18 +168,51 @@ def foothills_svg(height=170):
             f'<g class="land-things">{stand(FOOT[0][1], .22, .8, TREE)}{stand(FOOT[0][1], .245, .6, TREE)}</g>{hills}</svg>')
 
 
+# ---- Home's gold field: the four projects, each above its own words, on one hill across the page ----
+# Poster, the share of the scene its column starts at, where the drawing starts in the poster, and its size.
+# In the order of `building` in _data/home.yml (the style check compares).
+SCENE_W, SCENE_H, FLOOR = 1216, 176, 100      # a poster's own ground is at y = 100
+GOLD = [("poster-house-pins", 0, 38, 1.25), ("poster-door", .2566, 112, 1.2), ("poster-steps", .5132, 36, 1.08),
+        ("poster-telescope", .7697, 24, 1.2)]
+BACK = Ridge([(-.09, 126), (.06, 128), (.22, 110), (.46, 133), (.7, 130), (.94, 104), (1.09, 116)], SCENE_W)
+FRONT = Ridge([(-.09, 160), (.1, 164), (.34, 154), (.62, 156), (.84, 163), (1.09, 156)], SCENE_W)
+
+
+def subject(name):
+    """A poster without its sky and land: only what stands on it."""
+    art = open(os.path.join(ROOT, "_includes/card-art.html")).read()
+    art = art[art.index(f'when "{name}"'):]
+    art = art[art.index(">", art.index("<svg")) + 1:art.index("</svg>")]
+    for land in (r"<defs>.*?</defs>", r'<circle class="m-sun"[^>]*/>', r'<path class="m-(?:far|near)"[^>]*/>',
+                 r'<rect x="0" y="100" width="300"[^>]*/>', r'<path d="M150 100 Q200[^>]*/>'):
+        art = re.sub(land, "", art, flags=re.S)
+    return art.strip()
+
+
+def gold_scene():
+    lines = "".join(f'<path d="{BACK.path(d, 1 - d * .004)}"/>' for d in (12, 24, 36))
+    things = "".join(
+        f'<g transform="translate({start * SCENE_W - left * size:.1f} {FRONT.y(start + .09) + 3 - FLOOR * size:.1f}) scale({size})">{subject(name)}</g>'
+        for name, start, left, size in GOLD)
+    return (f'<svg class="gold-scene poster-motion" viewBox="0 0 {SCENE_W} {SCENE_H}" aria-hidden="true">'
+            f'<circle class="scene-sun m-sun" cx="880" cy="72" r="46"/><g mask="url(#scene-fade)">'
+            f'<path class="hill-far" d="{BACK.path()}V230H{BACK.p[0][0]:.0f}Z"/><g class="ridge-lines">{lines}</g>'
+            f'<path class="hill-near" d="{FRONT.path()}V230H{FRONT.p[0][0]:.0f}Z"/></g>{things}</svg>')
+
+
 NOTE = "{%- comment -%} Drawn by _tools/illustrations/landscape.py. Edit that and rerun it, not this file. {%- endcomment -%}\n"
 
 
 def drawings():
     """Each include and its text. The style check compares these with what is in the repo."""
     ridges = "\n".join(f'{{%- when "{n}" -%}}\n{ridge_svg(n)}' for n in HOME)
-    heads = "\n".join(("{%- else -%}" if n == "plain" else f'{{%- when "{n}" -%}}') + "\n" + horizon_svg(t, field=n in ("field", "path"), keep="xMax" if n == "ai" else "xMid")
+    heads = "\n".join(("{%- else -%}" if n == "plain" else f'{{%- when "{n}" -%}}') + "\n" + horizon_svg(t, field=n in ("field", "path", "hills"), keep="xMax" if n == "ai" else "xMid")
                       for n, t in SECTIONS.items())
     return {name: NOTE + text + "\n" for name, text in {
         "ridge.html": "{%- case include.name -%}\n" + ridges + "\n{%- endcase -%}",
         "horizon.html": "{%- case include.sec -%}\n" + heads + "\n{%- endcase -%}",
         "foothills.html": foothills_svg(),
+        "gold-scene.html": gold_scene(),
     }.items()}
 
 
