@@ -7,8 +7,8 @@ description: "Every team builds reports, then debates the numbers. How do you fi
 image: /assets/og/case-analytics-with-ai.jpg
 eyebrow: "Work · Uber · 2026"
 lede: "I built one base with AI. Deeper analysis on it changed promotions in five markets."
-stat: "Millions"
-stat_label: "of dollars in promotions freed, once 5 markets had one set of numbers"
+stat: "Millions freed"
+stat_label: "in promotion dollars, once 5 markets had one set of numbers"
 next_story: apac-membership
 skills: "Ownership, Data strategy, Building with AI, Commercial judgement"
 learned: "With AI as a pair, one person can build and maintain production-grade analytics, but only if every number is reconciled to a second source before anyone sees it."

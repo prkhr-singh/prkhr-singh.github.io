@@ -13,7 +13,7 @@
 #   title (8 words): its name in links, search results and previews.
 #   line (15 words): what happened, in one sentence.
 #   stat / stat_label: the result, in the sun and on home's hill. `stat` is always a figure (it starts with a digit,
-#     +, - or $, or is the word Millions when money is the result): the highest-rung one cards.json already publishes, as a percentage, a change in points, a time or a
+#     +, - or $, or the word Millions, with one or two small words after it, when money is the result): the highest-rung one cards.json already publishes, as a percentage, a change in points, a time or a
 #     count. Never an unpublished sum of money, Uber counts or share levels. `stat_label` finishes the sentence the figure
 #     starts, and answers the headline (hook). A no-break space keeps words on one line.
 #   part: what I owned. Results are often shared, so this keeps the claim fair.
@@ -117,8 +117,8 @@
   catch: "The catch: getting to one set of numbers was nobody’s job."
   meta: Uber · 2026
   line: I built one base with AI. Deeper analysis on it changed promotions in five markets.
-  stat: Millions
-  stat_label: of dollars in promotions freed, once 5 markets had one set of numbers
+  stat: Millions freed
+  stat_label: in promotion dollars, once 5 markets had one set of numbers
   film:
     youtube: TE4S4pNrr5Q
     line: The story as a painted film, 74 seconds.
@@ -158,8 +158,8 @@
   catch: "The catch: there was no playbook for it yet."
   meta: Uber · 2026
   line: We set the rules first, then the message and timing for each group of members.
-  stat: Millions
-  stat_label: of dollars a year to the bottom line, from Uber One’s first price rise
+  stat: Millions a year
+  stat_label: in dollars, added to the bottom line by Uber One’s first price rise
   film:
     youtube: _jvlSNrOBq4
     line: The story as a painted film, 77 seconds.
@@ -188,6 +188,7 @@
       strength: Operational excellence
   record: Uber announced new prices in <a href="https://www.taiwannews.com.tw/news/6380335">Taiwan</a> in June 2026 and <a href="https://prtimes.jp/main/html/rd/p/000000120.000130465.html">Japan</a> in July, both with more benefits. The monthly price rose about 40% in Japan and 66% in Taiwan. By November, Uber One had <a href="https://s23.q4cdn.com/407969754/files/doc_earnings/2026/q3/transcript/Uber-Q3-26-Prepared-Remarks.pdf">about 55 million members</a> worldwide.
   results:
+    - Uber One’s first price rise added millions of dollars a year to the bottom line.
     - Members in Taiwan and Japan moved to a new price with no operational incident. It was Uber One’s first price rise, and took the monthly price up about 40% in Japan and 66% in Taiwan.
     - The playbook we wrote for it is now the global one for price changes, updated with what we learned.
 - slug: battery-swapping
