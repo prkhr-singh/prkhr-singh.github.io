@@ -46,7 +46,7 @@
   /* Land, from the sky down. --thing-N are the silhouettes standing on --land-N. */
   --sky: #e6eff2;
   --land-1: #cadde1; --land-2: #a9c9c8; --land-3: #83b0a8; --land-4: #3f776f; --land-5: #285c58;
-  --gold: #e9b44c; --sun-on-gold: #f6e3b4; --land-6: #1d4a49; --land-7: #0f2e30;
+  --gold-1: #f0c671; --gold: #e9b44c; --gold-3: #dda640; --gold-4: #d09735; --gold-5: #c2892b; --sun-on-gold: #f6e3b4; --land-6: #1d4a49; --land-7: #0f2e30;
   --thing-1: #7fa5ac; --thing-2: #5f918f; --thing-3: #467f77; --thing-4: #245450; --thing-5: #143f3d;
   --on-deep: #f1f7f5; --on-deep-muted: #cfe0dc;   /* text on land-4 and deeper */
   --on-gold: #21302a;
@@ -120,7 +120,7 @@
   --map-bg: #dbe7e5;
   --sky: #101f2e;
   --land-1: #2f4c5c; --land-2: #284552; --land-3: #213c47; --land-4: #1b333c; --land-5: #162a32;
-  --gold: #735019; --sun-on-gold: #f1cf85; --land-6: #11222a; --land-7: #0a161c;
+  --gold-1: #86602a; --gold: #735019; --gold-3: #664715; --gold-4: #593e12; --gold-5: #4c350f; --sun-on-gold: #f1cf85; --land-6: #11222a; --land-7: #0a161c;
   --thing-1: #25414f; --thing-2: #172e3a; --thing-3: #132731; --thing-4: #0f2028; --thing-5: #0b181e;
   --on-gold: #fff3d6; --on-deep-muted: #b9cbc9; --sun: #f1cf85;
   --hue-about: #9cc3da;    --hue-about-bg: #182c38;
@@ -151,7 +151,7 @@
     --map-bg: #dbe7e5;
     --sky: #101f2e;
     --land-1: #2f4c5c; --land-2: #284552; --land-3: #213c47; --land-4: #1b333c; --land-5: #162a32;
-    --gold: #735019; --sun-on-gold: #f1cf85; --land-6: #11222a; --land-7: #0a161c;
+    --gold-1: #86602a; --gold: #735019; --gold-3: #664715; --gold-4: #593e12; --gold-5: #4c350f; --sun-on-gold: #f1cf85; --land-6: #11222a; --land-7: #0a161c;
     --thing-1: #25414f; --thing-2: #172e3a; --thing-3: #132731; --thing-4: #0f2028; --thing-5: #0b181e;
     --on-gold: #fff3d6; --on-deep-muted: #b9cbc9; --sun: #f1cf85;
     --hue-about: #9cc3da;    --hue-about-bg: #182c38;
@@ -337,7 +337,7 @@ main.page-text { max-width: calc(var(--text-width) + 2 * var(--gutter)); }
   --horizon: max(160px, 11.12vw);
 }
 .page-head::before, .post-head::before { content: ""; position: absolute; z-index: -2; inset: 0 0 1px 50%; width: 100vw; margin-left: -50vw; background: var(--sky); }
-.horizon { position: absolute; z-index: -1; left: 50%; bottom: 0; width: 100vw; max-width: none; height: var(--horizon); margin-left: -50vw; overflow: visible; }
+.horizon { position: absolute; z-index: -1; left: 50%; bottom: 0; width: 100vw; max-width: none; height: var(--horizon); margin-left: -50vw; overflow: clip visible; }   /* the lines may run on down, never sideways */
 .horizon-far { fill: var(--land-1); }
 .horizon-near { fill: var(--bg); }
 .land-things { fill: var(--thing, var(--thing-1)); }
@@ -654,7 +654,7 @@ html:not(.js) .filters { display: none; }
 @keyframes pm-flag { 15% { transform: skewY(-10deg) scaleX(.85); } 35% { transform: skewY(7deg) scaleX(.95); } 55% { transform: skewY(-4deg) scaleX(.92); } 75% { transform: skewY(2deg); } }
 
 /* Moving between pages (Dec 2026, STYLE_GUIDE.md "Moving between pages"). assets/js/move.js names the parts that carry
-   across and says which trip it is: "open" (a Work card into its story), "close" (Back) or "place" (between sections).
+   across and says which trip it is: "open" (a story on Work into its page), "close" (Back) or "place" (between sections).
    Every other link is instant. --move is the time everything travels in. The switch that turns it on, and off with reduced
    motion, is in _includes/site-head.html. */
 .lifted { position: absolute; z-index: 5; overflow: visible; pointer-events: none; }   /* a copy of a landmark, only during the change */
@@ -663,7 +663,7 @@ html:not(.js) .filters { display: none; }
 ::view-transition-group(top) { z-index: 9; }
 ::view-transition-old(top) { animation: none; }   /* solid under the new one, so the page never shows through the menu */
 ::view-transition-new(top) { animation: vt-in .4s ease both; }
-/* A story opens. Its card shows the last stretch of the story's scene, so the picture widens to the whole scene (--page-fit
+/* A story opens. Work shows the last stretch of the story's scene, so the picture widens to the whole scene (--page-fit
    and --card-fit keep the two lined up) and the landmark goes to its own step. The other words fade out before the new ones fade in. */
 ::view-transition-group(scene) { z-index: 1; overflow: clip; }
 ::view-transition-group(landmark) { z-index: 2; }
@@ -677,9 +677,9 @@ html:not(.js) .filters { display: none; }
 :root:active-view-transition-type(open, close)::view-transition-old(root) { animation: vt-out .2s ease both; }
 :root:active-view-transition-type(open, close)::view-transition-new(root) { animation: vt-in .35s .2s ease both; }
 :root:active-view-transition-type(open)::view-transition-old(scene) { z-index: 1; animation: vt-out .25s ease both, vt-card-out var(--move) var(--move-ease) both; }
-:root:active-view-transition-type(open)::view-transition-new(scene) { animation: vt-widen var(--move) var(--move-ease) both; }
+:root:active-view-transition-type(open)::view-transition-new(scene) { animation: vt-in .25s ease both, vt-widen var(--move) var(--move-ease) both; }   /* the sky fades in: on Work the picture has none */
 :root:active-view-transition-type(open)::view-transition-new(words) { animation: vt-in .35s .35s ease both; }
-:root:active-view-transition-type(close)::view-transition-old(scene) { animation: vt-narrow var(--move) var(--move-ease) both; }
+:root:active-view-transition-type(close)::view-transition-old(scene) { animation: vt-out .25s .45s ease both, vt-narrow var(--move) var(--move-ease) both; }
 :root:active-view-transition-type(close)::view-transition-new(scene) { z-index: 1; animation: vt-in .25s .45s ease both, vt-card-in var(--move) var(--move-ease) both; }
 :root:active-view-transition-type(close)::view-transition-old(words) { animation: vt-out .15s ease both; }
 /* Between sections the land stays. The old landmark sinks behind the hill and the next one rises. The old page stays
@@ -827,37 +827,60 @@ body:has(.project-head) :is(.card-art, .art-defs) {
 @media (max-width: 1400px) { .project-head { padding-bottom: calc(1.4 * var(--horizon)); } }   /* the illustration goes under the words */
 @media (max-width: 820px) { .project-head { --horizon: 120px; } }
 
-/* ---------- The land pages: Things I'm building, Personal and About tell home's layer in full ----------
+
+/* ---------- Layers of land: home and Work ----------
+   Every layer is a .lay whose top edge is a ridge drawn by _tools/illustrations/landscape.py. The ridge rises over
+   the layer above, and that layer leaves room for it (--ridge-up and --ridge-room). */
+.wrap { position: relative; max-width: calc(var(--page-width) + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter); }
+.lay { position: relative; padding: 3rem 0 var(--ridge-room); background: var(--lay); }
+:is(.lay, .ground-path) :is(h2, h3) { margin: 0; color: inherit; }
+.ridge { position: absolute; left: 0; top: calc(-1 * var(--ridge-up)); width: 100%; height: var(--ridge-h); pointer-events: none; overflow: visible; }
+.ridge-fill { fill: var(--lay); }
+.lay a { color: inherit; text-decoration-color: currentColor; }
+.lay-1 { --lay: var(--land-1); --thing: var(--thing-1); }
+.lay-2 { --lay: var(--land-2); --thing: var(--thing-2); }
+.lay-3 { --lay: var(--land-3); --thing: var(--thing-3); }
+.lay-4 { --lay: var(--land-4); --thing: var(--thing-4); }
+.lay-5 { --lay: var(--land-5); --thing: var(--thing-5); }
+.lay-gold { --lay: var(--gold); color: var(--on-gold); }
+.lay-6 { --lay: var(--land-6); }
+.on-deep { color: var(--on-deep); }
+.on-deep :focus-visible { outline-color: var(--sun); }
+:is(.lay, .ground-path) .go { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; font-weight: 600; text-decoration: none; }
+.lay .go:hover { text-decoration: underline; text-underline-offset: .3em; }
+.lay .go:hover .icon { transform: translateX(4px); }
+@media (max-width: 820px) { .lay { padding-top: 1.5rem; } }
+@media print { .ridge { display: none; } .lay { padding: 1rem 0; background: none; color: inherit; } }
+
+/* ---------- The land pages: Work, Things I'm building, Personal and About tell home's layer in full ----------
    The near hill of the page head is the layer itself (--lay), and it runs down to the ground. A .plot is
    one row: an illustration standing on the land, what it stands for, and the smaller things beside it. */
-.gold-page { --lay: var(--gold); --ink: var(--on-gold); --ink-2: var(--on-gold); --mark: var(--on-gold); --rule: color-mix(in srgb, var(--on-gold) 35%, var(--lay)); }
-.path-page { --lay: var(--land-7); --ink: var(--on-deep); --ink-2: var(--on-deep-muted); --mark: var(--on-deep-muted); --rule: color-mix(in srgb, var(--on-deep) 22%, var(--lay)); }
-.life-page { --lay: var(--land-6); --ink: var(--on-deep); --ink-2: var(--on-deep-muted); --mark: var(--on-deep-muted); --rule: color-mix(in srgb, var(--on-deep) 22%, var(--lay)); }
+:is(.gold-page, .home) { --lay: var(--gold); --ink: var(--on-gold); --ink-2: var(--on-gold); --mark: var(--on-gold); }
+.path-page { --lay: var(--land-7); --ink: var(--on-deep); --ink-2: var(--on-deep-muted); --mark: var(--on-deep-muted); }
+.life-page { --lay: color-mix(in srgb, var(--land-4) 40%, var(--land-5)); --ink: var(--on-deep); --ink-2: var(--on-deep-muted); --mark: var(--on-deep-muted); }
 .land-page { --bg: var(--lay); }
 .land-page .page-head { margin-bottom: 0; }
 .land-page .horizon-near + .ridge-lines { color: var(--ink); }
 .gold-page .foot-far, .gold-page .foothills .land-things { fill: var(--land-4); }
 .gold-page .foot-mid { fill: var(--land-5); }
-.life-page .foot-far, .life-page .foothills .land-things { fill: var(--land-5); }
-.life-page .foot-mid { fill: var(--land-5); }
+:is(.life-page, .hills-page) :is(.foot-far, .foot-mid, .foothills .land-things) { fill: var(--land-5); }
 .path-page .foothills { display: none; }
 .field { position: relative; padding-bottom: 2rem; color: var(--ink); }
 .field :focus-visible { outline-color: var(--ink); }
 .field :is(h2, h3, p) { margin: 0; color: inherit; }
 .field a { color: inherit; text-decoration: none; }
 .field a:hover h3, .field :is(h2, h3) a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
-.plot { display: grid; grid-template-columns: 23rem minmax(0, 1.1fr) minmax(0, 1fr); gap: 1rem 3rem; align-items: start; padding: 2rem 0; border-bottom: 1px solid var(--rule); }
-.plot:last-of-type { border-bottom: 0; }
+.plot { display: grid; grid-template-columns: 23rem minmax(0, 1.1fr) minmax(0, 1fr); gap: 1rem 3rem; align-items: start; padding: 2rem 0; }
 .plot-kind { grid-column: 1 / -1; font-family: var(--sans); font-size: var(--fs-body); letter-spacing: 0; line-height: 1.2; }
 /* The illustrations have no frame here: the scene is drawn in the layer's own colours, its hills fade
    into the page (#land-fade in art-defs.html) and the subject stands on the land. --hue-* keep a little
    of each pigment, so the greens and the apricot sun still show on the dark land. */
-.land-page { --hue-mist: var(--pig-mist); --hue-sage: var(--pig-sage); --hue-moss: var(--pig-moss); --art-paper: var(--lay); --art-ink: var(--mark); --topo-line: color-mix(in srgb, var(--lay) 70%, transparent); }
-.land-page :is(.card-art, .art-defs) { --pig-mist: color-mix(in srgb, var(--hue-mist) 16%, var(--lay)); --pig-lilac: var(--pig-mist); --pig-sage: color-mix(in srgb, var(--hue-sage) 28%, var(--lay)); --pig-slate: color-mix(in srgb, var(--hue-sage) 38%, var(--lay)); --pig-plum: var(--pig-slate); --pig-moss: color-mix(in srgb, var(--hue-moss) 45%, var(--lay)); --pig-ochre: var(--sun); }
-.gold-page :is(.card-art, .art-defs) { --pig-mist: color-mix(in srgb, var(--on-gold) 9%, var(--lay)); --pig-sage: color-mix(in srgb, var(--on-gold) 17%, var(--lay)); --pig-slate: color-mix(in srgb, var(--on-gold) 26%, var(--lay)); --pig-ochre: var(--sun-on-gold); }
-:is(.field, .project-art) .card-art { height: auto; aspect-ratio: 300 / 118; margin: 0; background: none; }
-:is(.field, .project-art) .card-art svg > :is(.m-far, .m-near, [d^="M0 "], [d^="M150 100 Q200"], rect[x="0"][width="300"]) { mask: url(#land-fade); }
-:is(.field, .project-art) .card-art svg > rect[height="118"] { display: none; }   /* the wall behind the sofa */
+:is(.land-page, .home) { --hue-mist: var(--pig-mist); --hue-sage: var(--pig-sage); --hue-moss: var(--pig-moss); --art-paper: var(--lay); --art-ink: var(--mark); --topo-line: color-mix(in srgb, var(--lay) 70%, transparent); }
+:is(.land-page, .home) :is(.card-art, .art-defs) { --pig-mist: color-mix(in srgb, var(--hue-mist) 16%, var(--lay)); --pig-lilac: var(--pig-mist); --pig-sage: color-mix(in srgb, var(--hue-sage) 28%, var(--lay)); --pig-slate: color-mix(in srgb, var(--hue-sage) 38%, var(--lay)); --pig-plum: var(--pig-slate); --pig-moss: color-mix(in srgb, var(--hue-moss) 45%, var(--lay)); --pig-ochre: var(--sun); }
+:is(.gold-page, .home) :is(.card-art, .art-defs) { --pig-mist: color-mix(in srgb, var(--on-gold) 9%, var(--lay)); --pig-sage: color-mix(in srgb, var(--on-gold) 17%, var(--lay)); --pig-slate: color-mix(in srgb, var(--on-gold) 26%, var(--lay)); --pig-ochre: var(--sun-on-gold); }
+:is(.field, .builds, .project-art) .card-art { height: auto; aspect-ratio: 300 / 118; margin: 0; background: none; }
+:is(.field, .builds, .project-art) .card-art svg > :is(.m-far, .m-near, [d^="M0 "], [d^="M150 100 Q200"], rect[x="0"][width="300"]) { mask: url(#land-fade); }
+:is(.field, .builds, .project-art) .card-art svg > rect[height="118"] { display: none; }   /* the wall behind the sofa */
 .plot-art { margin-left: -1.5rem; }   /* the faded edge runs into the margin, so the subject lines up with the words */
 .object-name { display: block; font-size: var(--fs-small); font-weight: 600; }
 .plot-lead :is(h2, h3) { margin-top: .25rem; font-size: var(--fs-h2); line-height: 1.16; }
@@ -872,8 +895,29 @@ body:has(.project-head) :is(.card-art, .art-defs) {
 .field .go { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; margin-top: 1.5rem; font-weight: 600; }
 .field .go:hover { text-decoration: underline; text-underline-offset: .3em; }
 
+/* Things I'm building and Personal: one hill for each row, deeper each time, like the stories on Work. The first is
+   the near hill of the page head (or of the photo), so only the others bring their own ridge. */
+.plot-hill { --art-paper: var(--lay); --topo-line: color-mix(in srgb, var(--lay) 70%, transparent); position: relative; z-index: 0; padding: 3rem 0 max(130px, 10vw); }
+.at-1 { padding-top: 2rem; }
+.plot-hill:not(.at-1)::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: calc(50% - 50vw); width: 100vw; background: var(--lay); }
+.plot-hill .ridge { z-index: -1; left: calc(50% - 50vw); width: 100vw; max-width: none; }
+.plot-hill .ridge-lines { color: var(--ink); }
+.gold-page { --lay: var(--gold-1); --last: var(--gold-5); }
+.gold-page .at-2 { --lay: var(--gold); }
+.gold-page .at-3 { --lay: var(--gold-3); }
+.gold-page .at-4 { --lay: var(--gold-4); }
+.gold-page .at-5 { --lay: var(--gold-5); }
+.life-page { --last: color-mix(in srgb, var(--land-6) 60%, var(--land-7)); }
+.life-page .at-2 { --lay: var(--land-5); }
+.life-page .at-3 { --lay: color-mix(in srgb, var(--land-5) 50%, var(--land-6)); }
+.life-page .at-4 { --lay: var(--land-6); }
+.life-page .at-5 { --lay: var(--last); }
+main:has(.plot-hill, .lay) { padding-bottom: 0; }
+main:has(.plot-hill) .field { padding-bottom: 0; }
+main:has(.plot-hill, .lay) + .ground .foothills { background: var(--last); }
+
 /* About: a gold trail runs down past the landmarks, as it runs along the path on home */
-.path-page .plot { position: relative; padding: 2rem 0 3rem; border: 0; }
+.path-page .plot { position: relative; padding: 2rem 0 3rem; }
 .plot-years { display: block; color: var(--sun); font-weight: 600; }
 .plot-trail { position: absolute; left: 23rem; top: 0; width: 3rem; height: 100%; overflow: visible; }
 .plot-trail path { fill: none; stroke: var(--sun); stroke-width: 4; stroke-dasharray: .1 13; stroke-linecap: round; vector-effect: non-scaling-stroke; }
@@ -881,6 +925,7 @@ body:has(.project-head) :is(.card-art, .art-defs) {
 
 /* Personal: home's photo, then its layer */
 .life-page .horizon-near { fill: var(--land-1); }
+.hills-page .horizon-far { fill: color-mix(in srgb, var(--land-1) 50%, var(--sky)); }
 .life-page .horizon .ridge-lines path:last-child { display: none; }
 .vista-in { --photo-h: clamp(18rem, 42vw, 42rem); --note-up: calc(max(.38 * var(--photo-h) - 3.5vw, .92 * max(120px, 8.33vw)) + .5rem); position: relative; width: 100vw; margin-left: calc(50% - 50vw); }
 .vista-in img { display: block; width: 100%; height: var(--photo-h); object-fit: cover; object-position: 50% 62%; background: var(--land-5); }
@@ -892,10 +937,14 @@ body:has(.project-head) :is(.card-art, .art-defs) {
 .life-list span { color: var(--ink-2); font-size: var(--fs-small); }
 .life-photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
 .life-photos img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius-sm); }
-@media (max-width: 1100px) { .plot { grid-template-columns: 15rem minmax(0, 1.15fr) minmax(0, 1fr); column-gap: 2rem; } .plot-trail { left: 15rem; width: 2rem; } }
+@media (max-width: 1100px) { .plot { grid-template-columns: 15rem minmax(0, 1.15fr) minmax(0, 1fr); column-gap: 2rem; } .plot-trail { left: 15rem; width: 2rem; } .plot-more a { grid-template-columns: 6rem minmax(0, 1fr); column-gap: .75rem; } }
+@media (min-width: 821px) and (max-width: 960px) { .plot-more a { grid-template-columns: minmax(0, 1fr); } .plot-more .card-art { display: none; } }   /* too narrow for both, and the words matter more */
 @media (max-width: 820px) {
   .plot { grid-template-columns: minmax(0, 1fr); gap: 1rem; padding: 1.5rem 0; }
+  .plot-more a { grid-template-columns: 8rem minmax(0, 1fr); column-gap: 1.5rem; }
   .plot-lead :is(h2, h3) { font-size: var(--fs-h3); }
+  .plot-hill { padding: 2rem 0 100px; }
+  .at-1 { padding-top: 1.5rem; }
   .path-page .plot { padding: 1.5rem 0; }
   .path-page .plot-lead, .path-page .path { margin-left: 3rem; }
   .path-page .path summary { column-gap: .5rem; }
@@ -904,4 +953,4 @@ body:has(.project-head) :is(.card-art, .art-defs) {
   .plot-art { margin: 0 -1rem; }
 }
 @media (max-width: 380px) { .path-page .path .org-logo { display: none; } .path-page .path summary:has(.org-logo) { grid-template-columns: 3rem minmax(0, 1fr) auto; } }
-@media print { .land-page { --lay: #fff; --on-gold: #000; --on-deep: #000; --on-deep-muted: #000; } }
+@media print { .land-page .plot-hill { --lay: #fff; padding: 1rem 0; } .plot-hill::before { display: none; } .land-page { --lay: #fff; --on-gold: #000; --on-deep: #000; --on-deep-muted: #000; } }

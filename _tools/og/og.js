@@ -47,6 +47,7 @@ if (fs.existsSync(CASES_DIR)) {
 const CSS = `
   body > *:not(.og):not(svg[aria-hidden]) { display: none !important; }
   body { margin: 0; background: var(--sky); }
+  body.gold-page { --lay: var(--gold); } body.life-page { --lay: var(--land-6); }   /* one colour per section, though the pages deepen */
   .og { position: fixed; inset: 0; width: 1200px; height: 630px; display: grid; grid-template-columns: 1fr 540px;
         gap: 56px; align-items: center; padding: 0 72px; box-sizing: border-box; font-family: var(--sans); color: var(--text); }
   .og-who { display: flex; align-items: center; gap: 14px; font-family: var(--serif); font-size: 30px; font-weight: 600; }
@@ -85,6 +86,7 @@ const CSS = `
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1, colorScheme: 'light', reducedMotion: 'reduce' });
   for (const c of CARDS.filter(c => c.out.startsWith(only))) {
     await page.goto(base + c.from, { waitUntil: 'load' });
+    if (c.poster && !await page.$(`svg[data-motion="${c.poster}"]`)) { console.log('kept', c.out + ':', c.poster, 'is not drawn on', c.from, 'any more'); continue; }
     await page.evaluate(async ({ c, css }) => {
       const s = document.createElement('style'); s.textContent = css; document.head.appendChild(s);
       document.documentElement.setAttribute('data-theme', 'light');

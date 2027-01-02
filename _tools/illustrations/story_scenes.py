@@ -6,12 +6,12 @@ Writes _includes/story-scene.html. Edit this file and rerun, don't edit that one
 
   {% include story-scene.html name="rivals" %}           the whole scene, behind the story's opening line
   {% include story-scene.html name="rivals" part="2" %}  one step's landmark on its own, for phones
-  {% include story-scene.html name="rivals" part="card" %}  the end of the scene, with the story's own landmark, for the Work card
+  {% include story-scene.html name="rivals" part="card" %}  the end of the scene, with the story's own landmark, for Work
 
 The scene is drawn 1104 units wide, the same as the page's content, so each landmark stands above its
 step's column. The hills carry on past both edges to fill a wide screen. The sun holds the story's
 result (its words are HTML, see _includes/story-head.html), and the gold path climbs to it.
-Each story has one landmark of its own (MARK). It stands on the story's hill on home, on its card and on its page.
+Each story has one landmark of its own (MARK). It stands on the story's hill on home, on its hill on Work and on its page.
 Colours are tokens from site.css, never values.
 """
 import os
@@ -22,7 +22,7 @@ W = 1200                     # shares and x positions are out of 1200, and the c
 LEFT, WIDTH, HEIGHT = 48, 1104, 462
 STEPS = [56, 344, 632, 920]  # where each step's column starts, and the path has a stop
 SUN = (1006, 178, 142)
-CARD = (596, 24, 580, 432)   # the window a Work card shows (.story-pic in overrides.css places the sun's words by it)
+CARD = (596, 24, 580, 432)   # the window Work shows (.story-land in overrides.css places the sun's words by it)
 INK, CUT, GOLD = "var(--land-6)", "var(--on-deep)", "var(--sun)"
 
 
@@ -111,7 +111,7 @@ class Scene:
         return self.near.y(x / W)
 
     def put(self, step, x, scale, shape, sink=4, mark=False):
-        """`mark` tags the story's one landmark (MARK), which move.js carries from the Work card to the page."""
+        """`mark` tags the story's one landmark (MARK), which move.js carries from Work to the page."""
         tag = '<g class="mark"' if mark else "<g"
         self.steps[step - 1] += f'{tag} transform="translate({x} {self.y(x) + sink:.1f}) scale({scale})">{shape}</g>'
 

@@ -3,6 +3,7 @@ layout: default
 title: Strategy and operations work at Uber and NRI
 permalink: /work/
 width: home
+body_class: land-page hills-page
 image: /assets/og/work.jpg
 description: "Strategy and operations work at Uber and NRI: regional growth, answering a rival, AI-built analytics, a first price rise and a launch."
 ---
@@ -17,9 +18,20 @@ description: "Strategy and operations work at Uber and NRI: regional growth, ans
     <a class="button" href="{{ cv }}" target="_blank" rel="noopener">Download my CV {% include icon.html name="download" %}</a>
     <a class="button secondary" href="mailto:{{ site.author.email }}">Email me</a>
   </div>
-  {% include horizon.html sec="work" %}
+  {% include horizon.html sec="hills" %}
 </header>
 
+{%- comment -%}
+  Home's five hills, told in full (STYLE_GUIDE.md, "The land pages"). The career line and the first story stand on the
+  near hill of the page head, and every other story has its own hill. Words: _data/work_featured.yml.
+{%- endcomment %}
+<div class="stories">
+{%- for s in stories %}
+{%- capture layer -%}land-{{ forloop.index }}{%- endcapture %}
+<section class="lay lay-{{ forloop.index }}{% if forloop.index > 3 %} on-deep{% endif %}" aria-labelledby="s-{{ s.slug }}">
+  {%- unless forloop.first %}{% include ridge.html name=layer bare=true %}{% endunless %}
+  <div class="wrap">
+  {%- if forloop.first %}
 <ol class="pf-path" aria-label="Where I have studied and worked">
   <li><span class="pf-tick" aria-hidden="true">2011</span><span class="pf-bar"></span>{% include org-logo.html name="iitb" %}<span class="pf-text"><strong>IIT Bombay</strong><small>2011–15</small></span></li>
   <li><span class="pf-tick" aria-hidden="true">2014</span><span class="pf-bar pf-during"></span>{% include org-logo.html name="goldman" label="Goldman Sachs" %}<span class="pf-text"><strong>Internship</strong><small>2014</small></span></li>
@@ -27,25 +39,28 @@ description: "Strategy and operations work at Uber and NRI: regional growth, ans
   <li><span class="pf-tick" aria-hidden="true">2018</span><span class="pf-bar"></span>{% include org-logo.html name="nri" label="NRI" %}<span class="pf-text"><strong>Management consulting</strong><small>2018–23</small></span></li>
   <li><span class="pf-tick" aria-hidden="true">2023</span><span class="pf-tick pf-now" aria-hidden="true">Now</span><span class="pf-bar"></span>{% include org-logo.html name="uber" label="Uber" %}<span class="pf-text"><strong>Strategy and operations</strong><small>2023–</small></span></li>
 </ol>
-
-<section class="stories stagger" aria-label="Selected work">
-{%- for s in stories %}
-  <article class="card story reveal">
+  {%- endif %}
+  <article class="story">
     <div class="story-pic"><div class="story-land">{% include story-scene.html name=s.slug part="card" %}{% include story-sun.html story=s %}</div></div>
     <div class="story-body">
       <span class="eyebrow">{{ s.meta }}</span>
-      <h2><a class="card-link" href="{{ '/work/cases/' | append: s.slug | append: '/' | relative_url }}">{{ s.hook }}</a></h2>
+      <h2 id="s-{{ s.slug }}"><a href="{{ '/work/cases/' | append: s.slug | append: '/' | relative_url }}">{{ s.hook }}</a></h2>
       <p class="story-ask">{{ s.catch }}</p>
       <p>{{ s.line }}</p>
       <p class="story-part"><strong>My part</strong> {{ s.part }}</p>
       {%- assign skills = s.steps | map: "strength" %}
       <p class="story-skills">{% for k in skills %}<span>{{ k }}{% unless forloop.last %} ·{% endunless %}</span> {% endfor %}</p>
-      <span class="card-arrow">Read the story {% include icon.html name="arrow" %}</span>
+      <span class="go">Read the story {% include icon.html name="arrow" %}</span>
     </div>
   </article>
-{%- endfor %}
+  </div>
 </section>
+{%- endfor %}
+</div>
 
+<div class="lay lay-6 on-deep">
+{% include ridge.html name="land-6" bare=true %}
+<div class="wrap">
 <section class="asks" id="more" aria-labelledby="more-heading">
   <h2 id="more-heading">Other questions I’ve worked on</h2>
   <div class="folds">
@@ -65,9 +80,8 @@ description: "Strategy and operations work at Uber and NRI: regional growth, ans
   </div>
 </section>
 
-<div class="pf-before pf-ai reveal">
-  <span class="tile tile-sm tile-ai">{% include icon.html name="stars" %}</span>
-  <p><strong>Outside work, I build with AI too.</strong> <a href="{{ '/ai/how-this-site-was-built/' | relative_url }}">This site</a>, a <a href="{{ '/ai/how-i-ai/' | relative_url }}">monthly self-audit of how I use AI</a> and <a href="{{ '/ai/sukoon/' | relative_url }}">an app for home inspection reports</a>. <a href="{{ '/ai/' | relative_url }}">See everything I’m building</a>.</p>
-</div>
+<p class="pf-ai"><strong>Outside work, I build with AI too.</strong> <a href="{{ '/ai/how-this-site-was-built/' | relative_url }}">This site</a>, a <a href="{{ '/ai/how-i-ai/' | relative_url }}">monthly self-audit of how I use AI</a> and <a href="{{ '/ai/sukoon/' | relative_url }}">an app for home inspection reports</a>. <a href="{{ '/ai/' | relative_url }}">See everything I’m building</a>.</p>
 
 <p class="note pf-note">For AI agents: <a href="{{ '/llms.txt' | relative_url }}">llms.txt</a> · <a href="{{ '/work/cards.json' | relative_url }}">cards.json</a></p>
+</div>
+</div>

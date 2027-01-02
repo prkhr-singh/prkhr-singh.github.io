@@ -15,36 +15,39 @@ Identity guard: a pale sky, teal hills with contour lines, one gold field, and c
 
 ## Landscape
 
-Added 22 Dec 2026. **Every page opens in the sky and ends in the ground.** The land is drawn in code by `_tools/illustrations/landscape.py`, which writes `_includes/ridge.html`, `horizon.html` and `foothills.html`. The picture on a Work story page comes from `_tools/illustrations/story_scenes.py`. Edit the tool and rerun it, never the includes (the style check compares them).
+Added 22 Dec 2026. **Every page opens in the sky and ends in the ground.** The land is drawn in code by `_tools/illustrations/landscape.py`, which writes `_includes/ridge.html`, `horizon.html`, `foothills.html` and `gold-scene.html`. The picture on a Work story page comes from `_tools/illustrations/story_scenes.py`. Edit the tool and rerun it, never the includes (the style check compares them).
 
 - **Home is the whole landscape**, read from the top down: sky (who I am, the portrait as the sun), five hills (the Work stories, one problem and one figure on each, in rank order), the gold field (four side projects), one full-width photo with the Personal links under it, and the ground (the path, About in short, then contact). About comes last, in the menu too, so the page ends on who I am and how to reach me (Prakhar, 2 Jan 2027). Lighter is higher, darker is deeper. There are five hills, so there are at most five stories.
 - **A hill reads from the problem to the result to how.** Where and when, the headline (the problem, as the question I solved), the figure that answers it with one line, then “How we got there”. The figure is the largest thing on the hill, so it is what a skimmer sees, and it comes after the headline, so a reader knows what it answers. On wide screens the problem is on the left and the figure on the right. The rest opens in place: the catch, the four steps, three results, my part, and a link to the story. The first hill is open on wide screens. On phones all are closed.
 - **Home previews, pages tell the whole.** Scrolling home shows a taste of each section. The menu and each section's heading open the full page, and a longer section ends with a link to it too. The hero has one quiet text cue, “See how”, that moves down to the work. It is never a button.
 - **One mark, one meaning:** → opens a page, ↓ moves down this page, + opens in place. A link that stands on its own line always carries its arrow, and isn't underlined until hover.
-- **Other pages** use the same land in small: the page head sits in the sky and ends in hills, and the ground carries the contact line and links. The page itself stays plain between them. Things I'm building, Personal and About are the exceptions: each is its layer of home, told in full (see The land pages). The short version has no land, only one picture beside its words (see The short version).
-- **Silhouettes** stand on the ridge and say something about the layer. A story's hill carries that story's own landmark (see Work stories): a windpump for regional Australia, an umbrella over a few homes for the customers worth protecting, a crane for building one view, a goose and its egg for a success nobody wants to break, a three-wheeler for battery swapping. The gold hill has a home and a telescope, for problems of my own. Page heads have a signpost (Work), dish (Building), windpump (About) or tent (Personal). A project page has its own illustration there instead (see Page templates). One idea per ridge, no people, in `--thing-N` (`--land-7` on the gold hill). They are the only pictures in a layer: no icons among its words (Prakhar, 2 Jan 2027: the five large icons on the gold field looked out of place).
+- **Other pages** use the same land in small: the page head sits in the sky and ends in hills, and the ground carries the contact line and links. The page itself stays plain between them. Work, Things I'm building, Personal and About are the exceptions: each is its part of home, told in full (see The land pages). The short version has no land, only one picture beside its words (see The short version).
+- **Silhouettes** stand on the ridge and say something about the layer. A story's hill carries that story's own landmark (see Work stories): a windpump for regional Australia, an umbrella over a few homes for the customers worth protecting, a crane for building one view, a goose and its egg for a success nobody wants to break, a three-wheeler for battery swapping. The gold field has one scene instead, its four projects standing together above their own words (see Side projects). Page heads have a signpost (Work), dish (Building), windpump (About) or tent (Personal). A project page has its own illustration there instead (see Page templates). One idea per ridge, no people, in `--thing-N`. They are the only pictures in a layer: no icons among its words (Prakhar, 2 Jan 2027: the five large icons on the gold field looked out of place).
 - **Contour lines** follow the ridge and stay faint. They live only in hills and posters, never behind body text on other pages.
 - **Gold is for one thing per screen**: the gold field, the portrait's ring, the sun and path of one story, or the email button on the ground.
 
 ### The land pages
 
-Added 25 Dec 2026. Prakhar asked whether the other pages matched home, chose the illustrations over flat icons, and wanted them “effortlessly blended” into the background. Things I'm building, Personal and About each take one layer of home and tell it in full, so a visitor who clicks through is still in the same place.
+Added 25 Dec 2026. Prakhar asked whether the other pages matched home, chose the illustrations over flat icons, and wanted them “effortlessly blended” into the background. Each of the four sections takes its part of home and tells it in full, so a visitor who clicks through is still in the same place. Work joined them on 2 Jan 2027, when Prakhar saw that Work (white cards on a blank page) and Building "feel like they are part of different themes", and picked its pictures drawn into the hills.
 
-| Page | Layer | Body class | What only this page has |
+| Page | Part of home | Body class | What only this page has |
 | --- | --- | --- | --- |
-| Things I'm building | The gold field (`--gold`) | `land-page gold-page` | One row for each kind of work |
-| Personal | The photo and the hill under it (`--land-6`) | `land-page life-page` | Home's Milford Sound photo, between the page head and the rows |
+| Work | The five hills (`--land-1` to `--land-5`), then one more (`--land-6`) for the other questions | `land-page hills-page` | The career line on the first hill, and a gold sun holding each result |
+| Things I'm building | The gold field, in five golds (`--gold-1` to `--gold-5`, the second is home's `--gold`) | `land-page gold-page` | One hill for each kind of work |
+| Personal | The photo and the hill under it, in five greens (from between `--land-4` and `--land-5` to between `--land-6` and `--land-7`) | `land-page life-page` | Home's Milford Sound photo, between the page head and the hills |
 | About | The ground (`--land-7`) | `land-page path-page` | The gold dotted trail, running down past four chapters |
 
-- **The layer runs from the page head to the ground.** The near hill of the page head is the layer itself. No cards and no icons beside headings.
-- **One row for each thing** (`.plot`), five at most: its illustration, then what it is, then the smaller things beside it (projects, milestones, latest trips, books). On phones they stack in that order.
-- **Illustrations have no frame here.** The scene is drawn in the layer's own colours: hills a little lighter or darker than the land and fading into it at the sides, the subject solid in the layer's text colour, light on dark land. Only the sun keeps its own colour: pale (`--sun-on-gold`) on the gold field, gold on About, apricot on Personal. Never put a poster in a box on coloured land.
+- **The land runs from the page head to the ground.** The near hill of the page head is the first hill itself. No cards and no icons beside headings (the style check looks for cards).
+- **One hill for each thing, a step deeper each time** (Prakhar, 2 Jan 2027, after seeing Work deepen as it scrolls). A new colour means the next story, kind of work or pursuit, so there are no lines between them. About is the exception: one colour all the way down, because its gold trail is one unbroken path.
+- **Deeper, but always readable.** Text keeps 4.5 to 1 on every hill in both themes. That sets the last gold and the first green, so check it before changing either.
+- **One row on each hill** (`.plot`, or `.story` on Work), five at most: its illustration, then what it is, then the smaller things beside it (projects, milestones, latest trips, books). On phones they stack in that order.
+- **Illustrations have no frame here.** The scene is drawn in the layer's own colours: hills a little lighter or darker than the land and fading into it at the sides, the subject solid in the layer's text colour, light on dark land. Only the sun keeps its own colour: pale (`--sun-on-gold`) on the gold field, gold on Work and About, apricot on Personal. On Work the sun holds the result and the path is gold too. Never put a poster in a box on coloured land.
 - **Home's words come along.** Figures and titles are the same on home and on the page, from the same data.
 
 **Side projects** are met twice, on home and on Things I'm building, and have to be recognisable.
 
 - **One row for each kind of work** (`_data/ai_groups.yml`). The project that leads it is large, the smaller ones of that kind stand beside it. The kind is a small label in Inter 600, like a section's name on home.
-- **Home shows four of the leads**, in the same order (Everyday analysis stays on the page), in words only: the kind, the context, the question, then the project's name as the link. Silhouettes stand on the hill above them (see Landscape). Illustrations side by side would be too small to read. One line under the heading says why I build them.
+- **Home shows four of the leads**, in the same order (Everyday analysis stays on the page), in words: the kind, the context, the question, then the project's name as the link. **One scene stands above them**: the four projects' own illustrations on one hill, each over its own words, with one sun between them (`gold-scene.html`, which takes the subjects from `card-art.html`). On phones each illustration stands above its question instead, the same as on the page. Prakhar picked it on 2 Jan 2027: in words only the field "looks odd", and five large icons had looked out of place. One line under the heading says why I build them.
 - **One set of words.** Name and title come from `_data/ai_experiments.yml` on both. A lead is told like a Work story (Prakhar, 2 Jan 2027: "context sentence followed by problem statement question works best"): one sentence of context (12 words), then the question it answers (10 words). Every other project has a title that says plainly what it does and starts with an -ing verb ("Testing whole rooms before buying a thing", 8 words). The name is the small label above it. Only a lead adds a line, 15 words.
 - **One illustration, one project.**
 
@@ -77,7 +80,7 @@ Mostly neutrals, one accent, the land, muted section hues and an illustration pi
 | Role | Token | Where it may appear |
 | --- | --- | --- |
 | Background | `--bg` (morning mist #f3f8f8) | Page only |
-| Sky and land | `--sky`, `--land-1` to `--land-7`, `--gold`, `--thing-1` to `--thing-5` | Home layers, the land pages, page heads, the ground |
+| Sky and land | `--sky`, `--land-1` to `--land-7`, `--gold`, `--gold-1` to `--gold-5` (Things I'm building only), `--thing-1` to `--thing-5` | Home layers, the land pages, page heads, the ground |
 | Text on land | `--text` down to `--land-3`, `--on-deep` and `--on-deep-muted` below it, `--on-gold` | Same |
 | Sun | `--sun`, `--on-sun`, `--sun-on-gold` (only in illustrations on the gold field) | Portrait ring, a story's result and path, years and trail on the path, email button on the ground |
 | Surface | `--surface`, `--surface-2` | Cards, inputs |
@@ -120,7 +123,7 @@ Padding, margin and gap in rem come from one scale: **0, .25, .5, .75, 1, 1.5, 2
 - Space between groups is at least twice the space inside a group.
 - Corners: `var(--radius-sm)` (8px) for small things, `var(--radius)` (14px) for cards, `99px` for chips and buttons, `50%` for circles.
 - Borders are solid hairlines (`1px solid var(--line)`) or nothing. No dashed or dotted lines.
-- Phone: one column for reading, card padding 1rem, and no page longer than about six screens (home is 6.0 on a 390 px phone).
+- Phone: one column for reading, card padding 1rem, and no page longer than about eight screens. Work is the longest at 7.9 on a 390 px phone, then home at 7.0, Things I'm building at 4.9 and Personal at 4.4. The hills and pictures Prakhar picked on 2 Jan 2027 added about half a screen to each, so nothing else gets added to Work or home without taking something out.
 
 ## Page templates
 
@@ -129,7 +132,7 @@ Every page is one of five templates.
 | Template | Pages | Width | Shape |
 | --- | --- | --- | --- |
 | Home | `/` | home | One landscape: sky, five hills, gold field, photo and Personal, path on the ground (see Landscape). Five stories, four side projects, four chapters. A new one replaces one, it does not add a layer |
-| Hub | Work, Things I'm building, Personal, About | home | Page head, then one list. Work has its career line and the ranked story cards below. The other three are land pages: rows on their layer of home, no cards |
+| Hub | Work, Things I'm building, Personal, About | home | Page head, then one list. All four are land pages: one hill for each thing (About has one for all), no cards. Work also has its career line and, last, the other questions |
 | Story | Each experiment page, each Work story, Fitness, posts | text, Work stories `home` | Page head, one hero visual, then three short sections. A Work story has its own set of rows, the same on all five (see Work stories) |
 | Atlas | Travel, Hikes, Reading and listening | wide or text | Page head, one stat row, one map or list, filters above it |
 | Short version | `/short/` | text | My name, a way back, then the whole site as text, on a quiet wallpaper. No menu or land (see The short version) |
@@ -154,7 +157,7 @@ The eyebrow is the section name (`Work`, `Building`, `Personal`, `About`). Story
 | Component | Markup | Rules |
 | --- | --- | --- |
 | Picture card | `.card.has-art` with a photo or `card-art.html` band first | The default card. Eyebrow, title, at most one line, link |
-| Story card | `.card.story` with `.story-pic` first (`story-scene.html` with `part="card"`, and `story-sun.html`) | Work only. The end of the story page's scene, with the story's own landmark, and the result in the sun. See Work stories |
+| Story on its hill | `.lay` with `.story`: `.story-pic` first (`story-scene.html` with `part="card"`, and `story-sun.html`), then `.story-body` | Work only. The end of the story page's scene, with the story's own landmark, drawn in the hill's own colours and fading into it, and the result in the sun. The whole story is one link and ends with "Read the story →". See Work stories |
 | Stat row | `.travel-stats`, `.hikes-stats` | Once per page, under the page head. No boxes around each figure |
 | Chips | `.chip` | Filters only. Never on top of a photo |
 | Buttons | `.button` (deep teal), `.button.secondary` (outline) | At most one primary per screen |
@@ -168,7 +171,7 @@ The eyebrow is the section name (`Work`, `Building`, `Personal`, `About`). Story
 | Three results | `_includes/proof.html` | A story's `proof`. The same on its hill on home and under What changed on its page |
 | Header | `_includes/site-header.html`, sections in `_data/nav.yml` | The site's only menu, the same on every page: name, Work, Building, Personal, About, then the short version and the theme toggle. A section always opens its page, from home too, so a word in the menu means one thing. It slides away on the way down and returns on the way up. Phones show the four sections on a second line, with no menu button. Two text styles only: my name (serif 600, `--fs-lead`, so its small letters match the links in height) and everything else (Inter 400, `--fs-body`). The current section is marked by its underline, never by weight. No My CV here: Work opens with it and every page's ground links to it, and the two buttons no longer sit between content links (Prakhar, 2 Jan 2027). The short version and the theme toggle are two round icon buttons with a hairline, side by side and last in the row, because both change how the site is shown. No third one |
 | Photo note | `.photo-note` inside a full-width photo | Where and when, from `_data/travel_photos.yml`, bottom right in `--on-photo`. Plain words on the photo's dark part, with no box or shade behind them, so place it with `--note-up` and check it reads. Home and Personal only (Prakhar, 2 Jan 2027). Phones show the place and date without the region |
-| Row on the land | `.plot`: `.plot-art` with a `card-art.html` poster, `.plot-lead`, then `.plot-more`, `.path` or `.life-list` | The land pages only: Things I'm building, Personal and About (see The land pages) |
+| Row on the land | `.plot`: `.plot-art` with a `card-art.html` poster, `.plot-lead`, then `.plot-more`, `.path` or `.life-list`. With `.plot-hill` and `.at-1` to `.at-5`, and `ridge.html` with `bare=true` from the second on, it is a hill of its own | Things I'm building, Personal and About (see The land pages) |
 | Section heading | `{% include section-way.html key="work" id="…" %}` | Home only, at the start of each of the four sections. The section's menu name and an arrow, then the heading if there is one, all one link to its page |
 | Hill | `details.hill` in `index.html` | Home only, one per Work story (see Landscape) |
 | Ground | `_includes/ground.html` | The foot of every page: the contact line, Email me, my links, the small print. A page can set its own line with `talk:`. No other contact band |
@@ -202,31 +205,31 @@ Added 25 Dec 2026, when Prakhar asked for a “very basic and simple and plain s
 
 ## Work stories
 
-Added 22 Dec 2026. Work is told as a few stories in `_data/work_featured.yml`, ordered by what they moved. Every story gets the same wide card: its scene with the result on the left, then the headline, the catch, one line on what happened, my part and the strengths on the right (the strengths drop out on phones). Order alone shows rank.
+Added 22 Dec 2026. Work is told as a few stories in `_data/work_featured.yml`, ordered by what they moved. On Work every story stands on its own hill, in the same colour as on home: its scene with the result on the left, then the headline, the catch, one line on what happened, my part and the strengths on the right (the strengths drop out on phones and tablets). Order alone shows rank.
 
 - **Rank by the impact ladder**, highest rung first: 5 moved the market (share, growth, customers), 4 moved money (funding won, spend avoided or cut), 3 changed how others work (adopted beyond my team), 2 shipped (launched, used), 1 made (a document, model or tool with no result yet). Ties go to how much I owned, then how solid the proof is.
 - **One result, one story.** Projects that share a result sit in the same story, so no number is told twice. A project belongs to one story only.
 - **One story, one thread.** A card belongs in a story only if its result needed it. Test it by taking the card away: if the ending would still have happened, the card belongs to one of the other questions.
 - **Every result is a figure** (since 26 Dec 2026, when Prakhar asked for clear numbers on all five, in place of words such as Common ground and World first). It takes the highest-rung public figure, and the line under it finishes the sentence. Figures about process (on time, sources traced, return visits) go under What changed. Money from inside a company is never an exact sum. It is Millions, with what happened to it in the small words beside it (Millions freed, Millions a year), so two stories never show the same result. When money is the biggest thing a story moved, it leads, as "Millions", a rounded floor Prakhar has cleared, or a sum the company has published itself ($18M for the battery client's India company), because it shows the size of the result (Prakhar, 2 Jan 2027). The headline then asks the question the money answers. Never make up or estimate a figure to fill the space. A public source or Prakhar has to give it.
 - **The result has to stand alone.** It says what happened, never what didn't ("Never needed", "No incidents"). A zero is fine when holding steady was the goal (0 pts of market share lost). It makes sense to someone who hasn't read the story, and it answers the headline beside it. Use the word people outside the company use: market share, not category position.
-- **Say what I owned.** Every story has a "My part", shown on its card and its page, because most results are shared. When someone else made the final call, it says so.
+- **Say what I owned.** Every story has a "My part", shown on Work and on its page, because most results are shared. When someone else made the final call, it says so.
 
 ### Telling a story through its tension
 
 Added 23 Dec 2026. Every Work story is told this way since 25 Dec 2026, when regional Australia and battery swapping were rewritten. The older form, with skill labels and a result band as the hero, is gone.
 
-- **Open with the question I solved.** The headline (`hook`, 20 words) is a problem people already know, and ends on the question I had to answer, so the figure beside it reads as the answer. The line under it (`catch`, 15 words, starting “The catch:”) is what made it hard, never a second question. The same headline is used on home, on the Work card and on the story page. Since 2 Jan 2027, when Prakhar asked for the headlines to read as questions he solved. Before that the headline was the tension and the question sat under it.
+- **Open with the question I solved.** The headline (`hook`, 20 words) is a problem people already know, and ends on the question I had to answer, so the figure beside it reads as the answer. The line under it (`catch`, 15 words, starting “The catch:”) is what made it hard, never a second question. The same headline is used on home, on Work and on the story page. Since 2 Jan 2027, when Prakhar asked for the headlines to read as questions he solved. Before that the headline was the tension and the question sat under it.
 - **Four steps, each one a decision.** A small label asks the question of that moment ("Who could we lose?"), then a short verb-led title, two or three short sentences, and the strength it shows (`strength`, 3 words). Strengths are shown where they were used.
 - **The scene.** The page opens in the sky with the headline. The sun holds the result. A gold path runs along the ground past one landmark per step and climbs to the sun, and the steps are written in the ground under their landmarks. On phones each step carries its own landmark. One idea per landmark, no people, no logos, colours from the land tokens.
 - **Back it with public links.** On the record (`record`) links to what companies have said publicly. How the work was used goes under What changed.
 - **Never name a partner or a client.** Describe them by size ("a global fast-food giant", "a Japan-based Fortune Global 100 company"). A public link may name them. Growth that came after the work is told as what happened since, never as its result.
-- The catch is set in the serif at 400: `--fs-h3` on the story page and at the top of an open hill on home, `--fs-lead` on the card.
+- The catch is set in the serif at 400: `--fs-h3` on the story page and at the top of an open hill on home, `--fs-lead` on Work.
 
 ### The same story in three places
 
-Added 25 Dec 2026, when Prakhar asked for home, Work and the stories to be consistent in design and content. A story is met three times, and each time it has to be recognisable: home gives the problem and the figure that answers it, the Work card adds my part, and the page tells it all.
+Added 25 Dec 2026, when Prakhar asked for home, Work and the stories to be consistent in design and content. A story is met three times, and each time it has to be recognisable: home gives the problem and the figure that answers it, Work adds my part, and the page tells it all.
 
-- **One picture.** Each story has one landmark (`MARK` in `story_scenes.py`). It stands on the story's hill on home, on its Work card and in its scene. No other drawing or chart stands for a story.
+- **One picture.** Each story has one landmark (`MARK` in `story_scenes.py`). It stands on the story's hill on home, on its hill on Work and in its scene. No other drawing or chart stands for a story.
 - **One set of words.** Result, headline, catch, where and when, My part and the three results come from the same fields everywhere. What shows on home is always on the page too. The next-story card uses the headline, so the click lands on the words it promised. The short `title` is only for browser tabs, search and link previews.
 - **One order.** The question and its result, the catch, how it went (four steps), what changed (three results), my part. The page then adds On the record, What I learned, The projects behind it and Next story, in the same rows on every story.
 - **One format for where and when** (`meta`): company · years. "Uber · 2024–26". See Names, under Voice and copy.
@@ -276,7 +279,7 @@ Added 16 Dec 2026. The site is calm, so motion is rare and slow.
 
 Added 25 Dec 2026, when Prakhar asked whether any transitions would be meaningful and picked three. Each one shows a visitor where they went. If a movement doesn't do that, leave it out.
 
-- **A story opens out of its Work card, and Back closes it onto the same card.** The card shows the end of the story's scene, so its picture widens to the whole scene and the landmark goes to its own step. The headline and the result fade, because words that travel cross the sun.
+- **A story opens out of its hill on Work, and Back closes it onto the same hill.** Work shows the end of the story's scene, so the picture widens to the whole scene, its sky fades in, and the landmark goes to its own step. The headline and the result fade, because words that travel cross the sun.
 - **Between Work, Building, Personal and About the land stays.** The old landmark sinks behind the hill and the next one rises. On phones the landmark is off the side of the screen, so only the words and the land change.
 - **A hill on home opens smoothly** and pushes the ones below it down. A second tap turns it around from where it is.
 - **Every other link is instant.** That includes home to a story, one story to the next, and Back from further down a story, where the picture is already off the screen.
@@ -289,7 +292,7 @@ Added 25 Dec 2026, when Prakhar asked whether any transitions would be meaningfu
 
 Added 25 Dec 2026, when Prakhar asked for a short painted film for each Work story.
 
-- **One film per Work story, on its story page only.** It sits under the four steps, in the same ground, at the full width of the page. "Watch the film ↓" under the catch leads to it. Home and the Work card stay still.
+- **One film per Work story, on its story page only.** It sits under the four steps, in the same ground, at the full width of the page. "Watch the film ↓" under the catch leads to it. Home and Work stay still.
 - **It rests on a still** with one round play button in the sun's gold, and one line under it that gives the length. No words over the picture. Pick a moment where the button covers no face or painted word, on a phone too.
 - **Nothing plays or loads by itself.** No autoplay, no loop, no muted preview. The film is on YouTube (Prakhar's choice, 25 Dec 2026), and YouTube's player loads only after someone presses play, from its privacy-enhanced address (`youtube-nocookie.com`). Then YouTube's own controls take over.
 - **The film tells the whole arc**, from the client's or company's problem to the result, in 60 to 90 seconds. It opens and closes on the site's own page, and the closing line is the story's result.
@@ -344,8 +347,8 @@ Added 25 Dec 2026, when Prakhar asked for the names of employers, products and r
 
 - CSS: a font size that isn't a `--fs-*` token, a weight, letter-spacing, radius, shadow or rem spacing value off the lists above, a shadow on a card, a dashed or dotted border, a hover that lifts, tilts or zooms, a raw colour outside the token blocks, or any gradient besides link underlines.
 - Illustrations: any `card-art.html` entry that isn't a `poster-*`, or a reference to a drawing that doesn't exist.
-- Landscape: a page head without its hills, a project page without its own illustration, a home section without its linked heading, more than five stories, or a drawn include that no longer matches `landscape.py` or `story_scenes.py`.
-- The gold field: a project with no name, title or illustration of its own, a kind without exactly one lead, a lead without its context and question, or home showing anything but four of the leads.
+- Landscape: a page head without its hills, a project page without its own illustration, a home section without its linked heading, more than five stories, a card on a land page, more than five hills on Things I'm building, or a drawn include that no longer matches `landscape.py` or `story_scenes.py`.
+- The gold field: a project with no name, title or illustration of its own, a kind without exactly one lead, a lead without its context and question, home showing anything but four of the leads, or a scene on home that shows other projects, or another order, than the words under it.
 - Work stories: a missing field, no picture, fewer than four full steps, a step whose `ask` isn't a question, a result that isn't a figure, or a `meta` that isn't "Uber · years" or "NRI Consulting · years".
 - Names: an Uber job level anywhere, or ANZ or APAC on a page people read.
 - Motion: keyframes that aren't poster motion (`pm-*`) or a move between pages (`vt-*`), an animation that loops, a missing reduced-motion block, or page changes that don't switch off with reduced motion.
