@@ -17,7 +17,8 @@
 .lay-3 { --lay: var(--land-3); --thing: var(--thing-3); }
 .lay-4 { --lay: var(--land-4); --thing: var(--thing-4); }
 .lay-5 { --lay: var(--land-5); --thing: var(--thing-5); }
-.lay-gold { --lay: var(--gold); color: var(--on-gold); }
+/* The green hill behind is darker than the gold, so these silhouettes take the deepest green */
+.lay-gold { --lay: var(--gold); --thing: var(--land-7); color: var(--on-gold); }
 .lay-6 { --lay: var(--land-6); }
 .home .ground { --lay: var(--land-7); }
 .on-deep { color: var(--on-deep); }
@@ -76,15 +77,13 @@
 .hill-open .go { margin-top: .5rem; }
 .all-work { display: flex; flex-wrap: wrap; gap: 0 2rem; margin-top: 3rem; }
 
-/* ---------- The gold field: five things I built, as objects ---------- */
-.objects { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2rem 1.5rem; margin: 2rem 0 0; padding: 0; list-style: none; }
-.objects li { margin: 0; }
-.objects a { display: block; text-decoration: none; }
-.land-object { display: block; width: 100%; max-width: 11rem; fill: var(--on-gold); }
-.land-object .cut { fill: var(--gold); }
-.object-name { padding-top: 1rem; border-top: 3px solid var(--on-gold); }
-.objects h3 { margin-top: .25rem; font-size: var(--fs-h3); line-height: 1.2; }
-.objects a:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
+/* ---------- The gold field: four things I built: the context, the question, then the project. What stands for them is on the hill ---------- */
+.way-line { max-width: 46em; margin: .75rem 0 0; }
+.builds { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; margin: 2rem 0 0; padding: 0; list-style: none; }
+.builds li { margin: 0; }
+.builds p { margin: .5rem 0 0; }
+.builds h3 { margin-top: .25rem; font-size: var(--fs-h3); line-height: 1.2; }
+.builds .go { margin-top: .25rem; }
 
 /* ---------- The path, a photo, and the links on the ground ---------- */
 .lay-6 { padding-bottom: 6rem; }
@@ -96,7 +95,7 @@
 .chapters-row .years { display: block; color: var(--sun); font-weight: 600; }
 .chapters-row h3 { margin-top: .25rem; font-size: var(--fs-h3); line-height: 1.2; }
 .chapters-row p { margin: .5rem 0 0; color: var(--on-deep-muted); }
-.lay-6 .go, .lay-gold .go { margin-top: 1.5rem; }
+.lay-6 .go, .lay-gold .wrap > .go { margin-top: 1.5rem; }
 .vista { position: relative; }
 .vista img { display: block; background: var(--land-5); width: 100%; height: clamp(16rem, 46vw, 46rem); object-fit: cover; object-position: 50% 40%; }
 .outside { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem 2rem; margin: 0 0 6rem; padding: 0; list-style: none; }
@@ -132,14 +131,10 @@
   .hill-part { margin-top: 1.5rem; }
   .all-work { margin-top: 1.5rem; }
 
-  .objects { grid-template-columns: minmax(0, 1fr); gap: 1rem; margin-top: 1rem; }
-  .objects a { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); column-gap: 1.5rem; align-items: center; }
-  .land-object { grid-row: span 2; }
-  .object-name { align-self: end; padding: 0; border: 0; }
-  .objects h3 { align-self: start; margin: 0; }
+  .builds { grid-template-columns: minmax(0, 1fr); gap: 1rem; margin-top: 1.5rem; }
 
   .lay-6 { padding-bottom: 3rem; }
-  .lay-6 .go, .lay-gold .go { margin-top: 1rem; }
+  .lay-6 .go, .lay-gold .wrap > .go { margin-top: 1rem; }
   .trail { display: none; }
   .trail-down { display: block; position: absolute; left: 0; top: .25rem; width: 4px; height: calc(100% + 1rem); overflow: visible; }
   .trail-down line { fill: none; stroke: var(--sun); stroke-width: 4; stroke-dasharray: .1 11; stroke-linecap: round; }

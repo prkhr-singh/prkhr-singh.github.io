@@ -60,7 +60,7 @@ description: "Prakhar Singh in one page of text: strategy and operations at Uber
     <ul class="one-line">
       {%- for u in home.building %}
       {%- assign x = experiments | where: "url", u | first %}
-      <li><a href="{{ x.url | relative_url }}">{{ x.name }}</a> {{ x.does }}</li>
+      <li><a href="{{ x.url | relative_url }}">{{ x.name }}</a> {{ x.context }} {{ x.ask }}</li>
       {%- endfor %}
     </ul>
   </section>

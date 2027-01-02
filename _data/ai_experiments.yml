@@ -1,8 +1,9 @@
 # Side projects: everything on /ai/ (the gold field), the five on home, and llms.txt. Newest first.
-# name: the small label. does: what the project does, in plain words (8 words, starts with an -ing verb).
-#   Both show the same on home and on /ai/.
+# name: the small label.
+# context, ask: leads only. One sentence of context (12 words), then the question the project answers (10 words).
+# does: every other project. What it does, in plain words (8 words, starts with an -ing verb).
+#   All of them show the same on home, on /ai/ and on the short version.
 # poster: its illustration in _includes/card-art.html, shown on /ai/ and at the head of its page. One poster, one project.
-# object: leads only, the solid shape on home's gold field, in _includes/land-object.html.
 # line: one line, 15 words at most. The project that leads its kind has one, and each kind has one lead.
 # group: one of the keys in ai_groups.yml, the row it stands in on /ai/.
 # parts: the pages of a series, shown beside its lead.
@@ -12,9 +13,9 @@
 - title: "How I AI: a self-audit"
   url: /ai/how-i-ai/
   name: "How I AI"
-  object: steps
   poster: poster-steps
-  does: "Redesigning my own job around AI"
+  context: "When AI carries the production, a strategy job changes."
+  ask: "How do I redesign my own job around it?"
   line: "Eight leadership jobs, before and after AI, scored again every month."
   group: work
   date: January 2027
@@ -24,9 +25,9 @@
 - title: "The Feed: my life as a graphic novel"
   url: /ai/the-feed/
   name: "The Feed"
-  object: comic
   poster: poster-door
-  does: "Redrawing 15 years of tweets as a comic"
+  context: "I tweeted for 15 years."
+  ask: "What do those tweets say about who I am?"
   line: "Seven chapters, 107 panels, and every tweet in it is real."
   group: story
   date: December 2026
@@ -36,9 +37,9 @@
 - title: "Sukoon: a memory for every home"
   url: /ai/sukoon/
   name: "Sukoon"
-  object: house
   poster: poster-house-pins
-  does: "Turning inspection reports into home-upkeep plans"
+  context: "A house needs many trades, each on its own schedule."
+  ask: "Can one record of it become the maintenance plan?"
   line: "A phone app that prices every job and plans the year."
   group: build
   date: December 2026
@@ -48,12 +49,12 @@
 - title: "After AI: reasoning from history"
   url: /ai/after-ai/
   name: "After AI"
-  object: scope
   poster: poster-telescope
   parts:
     - { name: The Next Jobs, url: /ai/the-next-jobs/, poster: poster-next-jobs, does: Working out which jobs AI will start }
     - { name: The Next Republic, url: /ai/the-next-republic/, poster: poster-republic, does: Asking how people should organise after AI }
-  does: "Reasoning about jobs and democracy after AI"
+  context: "Most talk about AI is about what it can do today."
+  ask: "What will it do to jobs and democracy?"
   line: "Two 100-slide decks. History first, predictions last."
   group: forecast
   date: November 2026
@@ -63,9 +64,9 @@
 - title: "Wheel or Wire: total cost of ownership"
   url: /ai/wheel-or-wire-tco/
   name: "Wheel or Wire"
-  object: car
   poster: poster-car
-  does: "Finding the true cost of a car"
+  context: "A car’s price is obvious. Its cost is not."
+  ask: "Which car is really the cheapest to own?"
   line: "New or used, petrol or EV, with the home loan counted in."
   group: analysis
   date: August 2026

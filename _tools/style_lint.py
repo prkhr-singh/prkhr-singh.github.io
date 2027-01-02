@@ -50,7 +50,8 @@ LIMITS = {
     "hook": 20,      # a Work story's opening line
     "catch": 15,     # the line under it: what made it hard
     "strength": 3,   # the strength a story step shows
-    "ask": 10,       # one of the other questions on Work
+    "context": 12,   # a side project's sentence of context, before its question
+    "ask": 10,       # one of the other questions on Work, or a side project's
     "answer": 32,    # the answer under it
     "label": 5,      # the label of an example in it
     "example": 25,   # the example
@@ -281,13 +282,13 @@ def check_card_lengths():
         print("note: PyYAML not installed, card length checks skipped")
         return
     rules = {
-        "_data/home.yml": [(r"\.hero_role$", "title"), (r"\.(building|about)_title$", "title"),
+        "_data/home.yml": [(r"\.hero_role$", "title"), (r"\.(building|about)_title$", "title"), (r"\.building_line$", "line"),
                            (r"\.about_chapters\[\d+\]\.(title|line)$", "line")],
         "_data/work_more.yml": [(r"\.question$", "ask"), (r"\.answer$", "answer"), (r"\.stat$", "figure"), (r"\.stat_label$", "ask"),
                                 (r"\.strength$", "strength"), (r"\.label$", "label"), (r"\.work\[\d+\]\.text$", "example")],
         "_data/work_featured.yml": [(r"^\[\d+\]\.title$", "title"), (r"^\[\d+\]\.(line|also)$", "line"), (r"^\[\d+\]\.proof\[\d+\]\.text$", "line"), (r"^\[\d+\]\.proof\[\d+\]\.figure$", "figure"),
                                      (r"^\[\d+\]\.hook$", "hook"), (r"^\[\d+\]\.catch$", "catch"), (r"\.strength$", "strength")],
-        "_data/ai_experiments.yml": [(r"\.does$", "title"), (r"\.line$", "line")],
+        "_data/ai_experiments.yml": [(r"\.does$", "title"), (r"\.context$", "context"), (r"\.ask$", "ask"), (r"\.line$", "line")],
     }
     for rel, checks in rules.items():
         data = yaml.safe_load(open(os.path.join(ROOT, rel)))
@@ -350,10 +351,9 @@ def check_card_lengths():
         if len(x.get("work") or []) not in (3, 4):
             report("_data/work_more.yml", 0, f"{x.get('question')!r}: a question has three or four examples")
     # The gold field: every project says plainly what it does and has its own illustration. Each kind has one
-    # lead (the project with a `line`), which also has an object. Home shows those leads in the same order.
+    # lead (the project with a `line`). Home shows those leads in the same order.
     rel = "_data/ai_experiments.yml"
     groups = [g["key"] for g in yaml.safe_load(open(os.path.join(ROOT, "_data/ai_groups.yml")))]
-    objects = re.findall(r'when "([^"]+)"', open(os.path.join(ROOT, "_includes/land-object.html")).read())
     posters = re.findall(r'when "(poster-[^"]+)"', open(os.path.join(ROOT, "_includes/card-art.html")).read())
     leads, seen = {}, set()
     projects = yaml.safe_load(open(os.path.join(ROOT, rel)))
@@ -362,8 +362,11 @@ def check_card_lengths():
             report(rel, 0, f"{x.get('title')!r}: group {x.get('group')!r} is not a key in _data/ai_groups.yml")
         if x.get("line"):
             leads.setdefault(x.get("group"), []).append(x["url"])
+        if x.get("ask") and not x["ask"].endswith("?"):
+            report(rel, 0, f"{x.get('name')!r}: `ask` ends with '?'")
         for y in [x] + (x.get("parts") or []):
-            for k in ("name", "url", "poster", "does"):
+            # A lead is told as context, then question. The others say what they do.
+            for k in ("name", "url", "poster") + (("context", "ask") if y.get("line") else ("does",)):
                 if not y.get(k):
                     report(rel, 0, f"{y.get('name') or x.get('title')!r}: project has no `{k}`")
             if y.get("poster") not in posters:
@@ -371,14 +374,12 @@ def check_card_lengths():
             elif y["poster"] in seen:
                 report(rel, 0, f"{y.get('name')!r}: the illustration {y['poster']!r} already stands for another project")
             seen.add(y.get("poster"))
-        if x.get("line") and x.get("object") not in objects:
-            report(rel, 0, f"{x.get('name')!r}: a lead needs an object for home, not {x.get('object')!r} (draw it in _includes/land-object.html)")
     for g in groups:
         if len(leads.get(g, [])) != 1:
             report(rel, 0, f"group {g!r} has {len(leads.get(g, []))} leads: give one project a `line`")
     home = yaml.safe_load(open(os.path.join(ROOT, "_data/home.yml")))["building"]
-    if home != [u for g in groups for u in leads.get(g, [])]:
-        report("_data/home.yml", 0, "`building` is not the lead of each kind in _data/ai_groups.yml, in the same order")
+    if len(home) != 4 or home != [u for g in groups for u in leads.get(g, []) if u in home]:
+        report("_data/home.yml", 0, "`building` is four of the leads, in the order of their kinds in _data/ai_groups.yml")
 
 
 # ---- Landscape -------------------------------------------------------------------------------

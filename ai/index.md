@@ -29,7 +29,8 @@ description: "Side projects built with AI, from idea to working version: Sukoon,
   <a class="plot-art" href="{{ lead.url | relative_url }}" tabindex="-1" aria-hidden="true">{% include card-art.html name=lead.poster hue="ai" %}</a>
   <div class="plot-lead">
     <span class="object-name">{{ lead.name }}</span>
-    <h3><a href="{{ lead.url | relative_url }}">{{ lead.does }}</a></h3>
+    <p class="plot-context">{{ lead.context }}</p>
+    <h3><a href="{{ lead.url | relative_url }}">{{ lead.ask }}</a></h3>
     <p>{{ lead.line }}</p>
   </div>
   <ul class="plot-more">

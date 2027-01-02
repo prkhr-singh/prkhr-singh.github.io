@@ -859,6 +859,7 @@ body:has(.project-head) :is(.card-art, .art-defs) {
 .object-name { display: block; font-size: var(--fs-small); font-weight: 600; }
 .plot-lead :is(h2, h3) { margin-top: .25rem; font-size: var(--fs-h2); line-height: 1.16; }
 .plot-lead p { margin-top: .75rem; color: var(--ink-2); }
+.plot-lead .plot-context { margin-top: .5rem; }
 .plot-more { display: grid; gap: 1rem; align-content: start; margin: 0; padding: 0; list-style: none; }
 .plot-more li { margin: 0; }
 .plot-more a { display: grid; grid-template-columns: 8rem minmax(0, 1fr); column-gap: 1.5rem; align-items: center; }
