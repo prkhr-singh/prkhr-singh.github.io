@@ -3,10 +3,10 @@ layout: case
 width: home
 title: "Battery swapping in India, from strategy to launch"
 permalink: /work/cases/battery-swapping/
-description: "An electric rickshaw earns nothing while it charges. Could swapping the battery be a business? We pointed a Fortune Global 100 client to the use where time is money."
+description: "Our client’s battery works well in Japan. How do you find its best use in India? We chose electric rickshaws, where a battery swap saves drivers hours of earning time."
 image: /assets/og/case-battery-swapping.jpg
 eyebrow: "Work · NRI Consulting · 2018–23"
-lede: "We pointed a Fortune Global 100 client to the use where time is money."
+lede: "We chose electric rickshaws, where a battery swap saves drivers hours of earning time."
 stat: "1 of 20"
 stat_label: "battery uses became a new business in India for a Fortune Global 100 client"
 next_story: regional-australia
