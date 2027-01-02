@@ -17,24 +17,24 @@ Identity guard: a pale sky, teal hills with contour lines, one gold field, and c
 
 Added 22 Dec 2026. **Every page opens in the sky and ends in the ground.** The land is drawn in code by `_tools/illustrations/landscape.py`, which writes `_includes/ridge.html`, `horizon.html` and `foothills.html`. The picture on a Work story page comes from `_tools/illustrations/story_scenes.py`. Edit the tool and rerun it, never the includes (the style check compares them).
 
-- **Home is the whole landscape**, read from the top down: sky (who I am, the portrait as the sun), five hills (the Work stories, one problem and one figure on each, in rank order), the gold field (four side projects), the path, one full-width photo, and the ground (Personal links and contact). Lighter is higher, darker is deeper. There are five hills, so there are at most five stories.
+- **Home is the whole landscape**, read from the top down: sky (who I am, the portrait as the sun), five hills (the Work stories, one problem and one figure on each, in rank order), the gold field (four side projects), one full-width photo with the Personal links under it, and the ground (the path, About in short, then contact). About comes last, in the menu too, so the page ends on who I am and how to reach me (Prakhar, 2 Jan 2027). Lighter is higher, darker is deeper. There are five hills, so there are at most five stories.
 - **A hill reads from the problem to the result to how.** Where and when, the headline (the problem, as the question I solved), the figure that answers it with one line, then “How we got there”. The figure is the largest thing on the hill, so it is what a skimmer sees, and it comes after the headline, so a reader knows what it answers. On wide screens the problem is on the left and the figure on the right. The rest opens in place: the catch, the four steps, three results, my part, and a link to the story. The first hill is open on wide screens. On phones all are closed.
 - **Home previews, pages tell the whole.** Scrolling home shows a taste of each section. The menu and each section's heading open the full page, and a longer section ends with a link to it too. The hero has one quiet text cue, “See how”, that moves down to the work. It is never a button.
 - **One mark, one meaning:** → opens a page, ↓ moves down this page, + opens in place. A link that stands on its own line always carries its arrow, and isn't underlined until hover.
-- **Other pages** use the same land in small: the page head sits in the sky and ends in hills, and the ground carries the contact line and links. The page itself stays plain between them. Things I'm building, About and Personal are the exceptions: each is its layer of home, told in full (see The land pages). The short version has no land, only one picture beside its words (see The short version).
+- **Other pages** use the same land in small: the page head sits in the sky and ends in hills, and the ground carries the contact line and links. The page itself stays plain between them. Things I'm building, Personal and About are the exceptions: each is its layer of home, told in full (see The land pages). The short version has no land, only one picture beside its words (see The short version).
 - **Silhouettes** stand on the ridge and say something about the layer. A story's hill carries that story's own landmark (see Work stories): a windpump for regional Australia, an umbrella over a few homes for the customers worth protecting, a crane for building one view, a goose and its egg for a success nobody wants to break, a three-wheeler for battery swapping. The gold hill has a home and a telescope, for problems of my own. Page heads have a signpost (Work), dish (Building), windpump (About) or tent (Personal). A project page has its own illustration there instead (see Page templates). One idea per ridge, no people, in `--thing-N` (`--land-7` on the gold hill). They are the only pictures in a layer: no icons among its words (Prakhar, 2 Jan 2027: the five large icons on the gold field looked out of place).
 - **Contour lines** follow the ridge and stay faint. They live only in hills and posters, never behind body text on other pages.
 - **Gold is for one thing per screen**: the gold field, the portrait's ring, the sun and path of one story, or the email button on the ground.
 
 ### The land pages
 
-Added 25 Dec 2026. Prakhar asked whether the other pages matched home, chose the illustrations over flat icons, and wanted them “effortlessly blended” into the background. Things I'm building, About and Personal each take one layer of home and tell it in full, so a visitor who clicks through is still in the same place.
+Added 25 Dec 2026. Prakhar asked whether the other pages matched home, chose the illustrations over flat icons, and wanted them “effortlessly blended” into the background. Things I'm building, Personal and About each take one layer of home and tell it in full, so a visitor who clicks through is still in the same place.
 
 | Page | Layer | Body class | What only this page has |
 | --- | --- | --- | --- |
 | Things I'm building | The gold field (`--gold`) | `land-page gold-page` | One row for each kind of work |
-| About | The path (`--land-6`) | `land-page path-page` | The gold dotted trail, running down past four chapters |
-| Personal | The photo and the ground (`--land-7`) | `land-page life-page` | Home's Milford Sound photo, between the page head and the rows |
+| Personal | The photo and the hill under it (`--land-6`) | `land-page life-page` | Home's Milford Sound photo, between the page head and the rows |
+| About | The ground (`--land-7`) | `land-page path-page` | The gold dotted trail, running down past four chapters |
 
 - **The layer runs from the page head to the ground.** The near hill of the page head is the layer itself. No cards and no icons beside headings.
 - **One row for each thing** (`.plot`), five at most: its illustration, then what it is, then the smaller things beside it (projects, milestones, latest trips, books). On phones they stack in that order.
@@ -128,8 +128,8 @@ Every page is one of five templates.
 
 | Template | Pages | Width | Shape |
 | --- | --- | --- | --- |
-| Home | `/` | home | One landscape: sky, five hills, gold field, path, photo, ground (see Landscape). Five stories, four side projects, four chapters. A new one replaces one, it does not add a layer |
-| Hub | About, Work, Personal, Things I'm building | home | Page head, then one list. Work has its career line and the ranked story cards below. The other three are land pages: rows on their layer of home, no cards |
+| Home | `/` | home | One landscape: sky, five hills, gold field, photo and Personal, path on the ground (see Landscape). Five stories, four side projects, four chapters. A new one replaces one, it does not add a layer |
+| Hub | Work, Things I'm building, Personal, About | home | Page head, then one list. Work has its career line and the ranked story cards below. The other three are land pages: rows on their layer of home, no cards |
 | Story | Each experiment page, each Work story, Fitness, posts | text, Work stories `home` | Page head, one hero visual, then three short sections. A Work story has its own set of rows, the same on all five (see Work stories) |
 | Atlas | Travel, Hikes, Reading and listening | wide or text | Page head, one stat row, one map or list, filters above it |
 | Short version | `/short/` | text | My name, a way back, then the whole site as text, on a quiet wallpaper. No menu or land (see The short version) |
@@ -145,7 +145,7 @@ Every page is one of five templates.
 </header>
 ```
 
-The eyebrow is the section name (`About`, `Work`, `Personal`, `Building`). Story pages may add a date or count after a middle dot (`Building · May 2026`). No breadcrumbs. The lede is optional, one line, 15 words or fewer. The hills come last: `sec` is `work`, `ai`, `about` or `personal`, `field` on Things I'm building and `path` on About.
+The eyebrow is the section name (`Work`, `Building`, `Personal`, `About`). Story pages may add a date or count after a middle dot (`Building · May 2026`). No breadcrumbs. The lede is optional, one line, 15 words or fewer. The hills come last: `sec` is `work`, `ai`, `about` or `personal`, `field` on Things I'm building and `path` on About.
 
 **On a project page the project's own illustration stands on the far hill** (25 Dec 2026, when Prakhar asked for each project page to have its own). It is the one from Things I'm building, so a visitor who clicks a project sees the same picture grow. The header takes the class `project-head` and ends with `{% include project-hill.html %}` instead of the horizon. As on the land pages there is no frame: the scene is drawn in the colours of the sky and the hill, the subject in the text colour, and only the sun is gold. Below 1400 px it stands under the title, so it never touches the words. No second copy of the illustration further down the page.
 
@@ -166,8 +166,8 @@ The eyebrow is the section name (`About`, `Work`, `Personal`, `Building`). Story
 | Story film | `_includes/story-film.html` | Work stories only, one per page, under the four steps. A still with one play button. See Story films |
 | Story rows | `.case-row` in `_layouts/case.html` | Work stories only. Heading in the first of the four columns, content in the other three. On phones the heading sits on top |
 | Three results | `_includes/proof.html` | A story's `proof`. The same on its hill on home and under What changed on its page |
-| Header | `_includes/site-header.html`, sections in `_data/nav.yml` | The site's only menu, the same on every page: name, Work, Building, About, Personal, short version, theme toggle, My CV. A section always opens its page, from home too, so a word in the menu means one thing. It slides away on the way down and returns on the way up. Phones show the four sections on a second line, with no menu button. Two text styles only: my name (serif 600, `--fs-lead`, so its small letters match the links in height) and everything else (Inter 400, `--fs-body`, My CV included). The current section is marked by its underline, never by weight. My CV is a soft `--land-1` pill that turns teal on hover, as tall as the toggle, so the page keeps its one solid button. The short version and the theme toggle are two round icon buttons with a hairline, side by side, because both change how the site is shown. No third one |
-| Row on the land | `.plot`: `.plot-art` with a `card-art.html` poster, `.plot-lead`, then `.plot-more`, `.path` or `.life-list` | The land pages only: Things I'm building, About and Personal (see The land pages) |
+| Header | `_includes/site-header.html`, sections in `_data/nav.yml` | The site's only menu, the same on every page: name, Work, Building, Personal, About, short version, theme toggle, My CV. A section always opens its page, from home too, so a word in the menu means one thing. It slides away on the way down and returns on the way up. Phones show the four sections on a second line, with no menu button. Two text styles only: my name (serif 600, `--fs-lead`, so its small letters match the links in height) and everything else (Inter 400, `--fs-body`, My CV included). The current section is marked by its underline, never by weight. My CV is a soft `--land-1` pill that turns teal on hover, as tall as the toggle, so the page keeps its one solid button. The short version and the theme toggle are two round icon buttons with a hairline, side by side, because both change how the site is shown. No third one |
+| Row on the land | `.plot`: `.plot-art` with a `card-art.html` poster, `.plot-lead`, then `.plot-more`, `.path` or `.life-list` | The land pages only: Things I'm building, Personal and About (see The land pages) |
 | Section heading | `{% include section-way.html key="work" id="…" %}` | Home only, at the start of each of the four sections. The section's menu name and an arrow, then the heading if there is one, all one link to its page |
 | Hill | `details.hill` in `index.html` | Home only, one per Work story (see Landscape) |
 | Ground | `_includes/ground.html` | The foot of every page: the contact line, Email me, my links, the small print. A page can set its own line with `talk:`. No other contact band |
@@ -276,7 +276,7 @@ Added 16 Dec 2026. The site is calm, so motion is rare and slow.
 Added 25 Dec 2026, when Prakhar asked whether any transitions would be meaningful and picked three. Each one shows a visitor where they went. If a movement doesn't do that, leave it out.
 
 - **A story opens out of its Work card, and Back closes it onto the same card.** The card shows the end of the story's scene, so its picture widens to the whole scene and the landmark goes to its own step. The headline and the result fade, because words that travel cross the sun.
-- **Between Work, Building, About and Personal the land stays.** The old landmark sinks behind the hill and the next one rises. On phones the landmark is off the side of the screen, so only the words and the land change.
+- **Between Work, Building, Personal and About the land stays.** The old landmark sinks behind the hill and the next one rises. On phones the landmark is off the side of the screen, so only the words and the land change.
 - **A hill on home opens smoothly** and pushes the ones below it down. A second tap turns it around from where it is.
 - **Every other link is instant.** That includes home to a story, one story to the next, and Back from further down a story, where the picture is already off the screen.
 - One speed: `--move` (0.7 seconds) and `--move-ease`. The hill takes a little less. Nothing bounces, and nothing waits for the movement to finish.

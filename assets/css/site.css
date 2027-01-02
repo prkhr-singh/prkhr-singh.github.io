@@ -824,20 +824,20 @@ body:has(.project-head) :is(.card-art, .art-defs) {
 @media (max-width: 1400px) { .project-head { padding-bottom: calc(1.4 * var(--horizon)); } }   /* the illustration goes under the words */
 @media (max-width: 820px) { .project-head { --horizon: 120px; } }
 
-/* ---------- The land pages: Things I'm building, About and Personal tell home's layer in full ----------
+/* ---------- The land pages: Things I'm building, Personal and About tell home's layer in full ----------
    The near hill of the page head is the layer itself (--lay), and it runs down to the ground. A .plot is
    one row: an illustration standing on the land, what it stands for, and the smaller things beside it. */
 .gold-page { --lay: var(--gold); --ink: var(--on-gold); --ink-2: var(--on-gold); --mark: var(--on-gold); --rule: color-mix(in srgb, var(--on-gold) 35%, var(--lay)); }
-.path-page { --lay: var(--land-6); --ink: var(--on-deep); --ink-2: var(--on-deep-muted); --mark: var(--on-deep-muted); --rule: color-mix(in srgb, var(--on-deep) 22%, var(--lay)); }
-.life-page { --lay: var(--land-7); --ink: var(--on-deep); --ink-2: var(--on-deep-muted); --mark: var(--on-deep-muted); --rule: color-mix(in srgb, var(--on-deep) 22%, var(--lay)); }
+.path-page { --lay: var(--land-7); --ink: var(--on-deep); --ink-2: var(--on-deep-muted); --mark: var(--on-deep-muted); --rule: color-mix(in srgb, var(--on-deep) 22%, var(--lay)); }
+.life-page { --lay: var(--land-6); --ink: var(--on-deep); --ink-2: var(--on-deep-muted); --mark: var(--on-deep-muted); --rule: color-mix(in srgb, var(--on-deep) 22%, var(--lay)); }
 .land-page { --bg: var(--lay); }
 .land-page .page-head { margin-bottom: 0; }
 .land-page .horizon-near + .ridge-lines { color: var(--ink); }
 .gold-page .foot-far, .gold-page .foothills .land-things { fill: var(--land-4); }
 .gold-page .foot-mid { fill: var(--land-5); }
-.path-page .foot-far, .path-page .foothills .land-things { fill: var(--land-5); }
-.path-page .foot-mid { fill: var(--land-5); }
-.life-page .foothills { display: none; }
+.life-page .foot-far, .life-page .foothills .land-things { fill: var(--land-5); }
+.life-page .foot-mid { fill: var(--land-5); }
+.path-page .foothills { display: none; }
 .field { position: relative; padding-bottom: 2rem; color: var(--ink); }
 .field :focus-visible { outline-color: var(--ink); }
 .field :is(h2, h3, p) { margin: 0; color: inherit; }
@@ -876,14 +876,14 @@ body:has(.project-head) :is(.card-art, .art-defs) {
 .plot-trail path { fill: none; stroke: var(--sun); stroke-width: 4; stroke-dasharray: .1 13; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .path-page .path { --text: var(--on-deep); --muted: var(--on-deep-muted); --accent: var(--sun); --line: color-mix(in srgb, var(--on-deep) 14%, var(--lay)); --line-strong: var(--on-deep-muted); --faint: var(--on-deep-muted); border-top: 0; }
 
-/* Personal: home's photo, then the ground */
+/* Personal: home's photo, then its layer */
 .life-page .horizon-near { fill: var(--land-1); }
 .life-page .horizon .ridge-lines path:last-child { display: none; }
 .vista-in { position: relative; width: 100vw; margin-left: calc(50% - 50vw); }
 .vista-in img { display: block; width: 100%; height: clamp(18rem, 42vw, 42rem); object-fit: cover; object-position: 50% 62%; background: var(--land-5); }
 .vista-in svg { position: absolute; left: 0; width: 100%; }
 .vista-top { top: -1px; height: max(60px, 4.17vw); fill: var(--land-1); }
-.vista-foot { bottom: -1px; height: max(120px, 8.33vw); fill: var(--land-7); }
+.vista-foot { bottom: -1px; height: max(120px, 8.33vw); fill: var(--lay); }
 .life-list { display: grid; gap: .75rem; align-content: start; margin: 0; padding: 0; list-style: none; }
 .life-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .25rem 1rem; margin: 0; }
 .life-list span { color: var(--ink-2); font-size: var(--fs-small); }

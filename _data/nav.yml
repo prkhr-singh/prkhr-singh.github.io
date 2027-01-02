@@ -2,5 +2,5 @@
 # The same names and pages label the sections on home (_includes/section-way.html).
 - { key: work, title: Work, url: /work/ }
 - { key: ai, title: Building, url: /ai/ }
-- { key: about, title: About, url: /about/ }
 - { key: personal, title: Personal, url: /personal/ }
+- { key: about, title: About, url: /about/ }

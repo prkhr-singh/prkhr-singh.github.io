@@ -8,7 +8,7 @@
 
 /* ---------- Layers ---------- */
 .lay { position: relative; padding: 3rem 0 var(--ridge-room); background: var(--lay); }
-.lay :is(h2, h3) { margin: 0; color: inherit; }
+:is(.lay, .ground-path) :is(h2, h3) { margin: 0; color: inherit; }
 .ridge { position: absolute; left: 0; top: calc(-1 * var(--ridge-up)); width: 100%; height: var(--ridge-h); pointer-events: none; overflow: visible; }
 .ridge-fill { fill: var(--lay); }
 .lay a { color: inherit; text-decoration-color: currentColor; }
@@ -27,7 +27,6 @@
 /* ---------- Section headings: the menu name and an arrow, all one link to the full page ---------- */
 .lay:has(.way) { padding-top: 1.5rem; }
 .home .way { margin: 0; color: inherit; font-size: var(--fs-h1); line-height: 1.08; }
-.ground .way { margin-bottom: .5rem; }
 .way a, .way a:hover { display: inline-block; background: none; color: inherit; text-decoration: none; }
 .way-name { display: flex; align-items: center; gap: .5rem; min-height: 2.75rem; font-family: var(--sans); font-size: var(--fs-body); font-weight: 600; letter-spacing: 0; line-height: 1.2; }
 .way-title { display: block; }
@@ -71,7 +70,7 @@
 .how li { margin: 0; line-height: 1.5; }
 .how b { display: block; margin-bottom: .25rem; font-family: var(--serif); font-size: var(--fs-lead); }
 .hill-part { max-width: 46em; margin: 2rem 0 0; }
-.lay .go { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; font-weight: 600; text-decoration: none; }
+:is(.lay, .ground-path) .go { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; font-weight: 600; text-decoration: none; }
 .lay .go:hover { text-decoration: underline; text-underline-offset: .3em; }
 .lay .go:hover .icon { transform: translateX(4px); }
 .hill-open .go { margin-top: .5rem; }
@@ -85,8 +84,9 @@
 .builds h3 { margin-top: .25rem; font-size: var(--fs-h3); line-height: 1.2; }
 .builds .go { margin-top: .25rem; }
 
-/* ---------- The path, a photo, and the links on the ground ---------- */
-.lay-6 { padding-bottom: 6rem; }
+/* ---------- A photo, the Personal links, and the path on the ground ---------- */
+.lay-gold { padding-bottom: 6rem; }   /* the photo starts under it, so no room for a hill */
+.ground-path { margin-bottom: 6rem; }
 .trail { display: block; width: 100%; height: 7.5rem; margin-top: 1rem; overflow: visible; }
 .trail path { fill: none; stroke: var(--sun); stroke-width: 4; stroke-dasharray: .1 13; stroke-linecap: round; }
 .trail-down { display: none; }
@@ -95,10 +95,10 @@
 .chapters-row .years { display: block; color: var(--sun); font-weight: 600; }
 .chapters-row h3 { margin-top: .25rem; font-size: var(--fs-h3); line-height: 1.2; }
 .chapters-row p { margin: .5rem 0 0; color: var(--on-deep-muted); }
-.lay-6 .go, .lay-gold .wrap > .go { margin-top: 1.5rem; }
+.ground-path .go, .lay-gold .wrap > .go { margin-top: 1.5rem; }
 .vista { position: relative; }
 .vista img { display: block; background: var(--land-5); width: 100%; height: clamp(16rem, 46vw, 46rem); object-fit: cover; object-position: 50% 40%; }
-.outside { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem 2rem; margin: 0 0 6rem; padding: 0; list-style: none; }
+.outside { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem 2rem; margin: .5rem 0 0; padding: 0; list-style: none; }
 .outside li { margin: 0; }
 .outside a { display: block; text-decoration: none; }
 .outside b { display: block; font-family: var(--serif); font-size: var(--fs-h2); line-height: 1.1; }
@@ -117,7 +117,6 @@
 @media (max-width: 820px) {
   .lay { padding-top: 1.5rem; }
   .lay:has(.way) { padding-top: .5rem; }
-  .ground .way { margin-bottom: 0; }
   .way-name:has(+ .way-title) { min-height: 2rem; }
   .sky { padding: 1rem 0 calc(var(--ridge-room) * .8); }
   .sky-in { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
@@ -133,8 +132,9 @@
 
   .builds { grid-template-columns: minmax(0, 1fr); gap: 1rem; margin-top: 1.5rem; }
 
-  .lay-6 { padding-bottom: 3rem; }
-  .lay-6 .go, .lay-gold .wrap > .go { margin-top: 1rem; }
+  .lay-gold { padding-bottom: 3rem; }
+  .ground-path { margin-bottom: 3rem; }
+  .ground-path .go, .lay-gold .wrap > .go { margin-top: 1rem; }
   .trail { display: none; }
   .trail-down { display: block; position: absolute; left: 0; top: .25rem; width: 4px; height: calc(100% + 1rem); overflow: visible; }
   .trail-down line { fill: none; stroke: var(--sun); stroke-width: 4; stroke-dasharray: .1 11; stroke-linecap: round; }
@@ -142,7 +142,7 @@
   .chapters-row li { padding-left: 1.5rem; }
   .chapters-row p { display: none; }        /* the About page tells it, the titles carry the story here */
   .vista img { height: 14rem; }
-  .outside { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 2rem; }
+  .outside { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 0; }
   .outside span { margin-top: .25rem; }
 }
 
