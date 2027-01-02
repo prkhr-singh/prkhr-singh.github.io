@@ -19,6 +19,7 @@ const CARDS = [
   { out: 'reading', from: '/personal/', poster: 'read', hue: 'personal', eyebrow: 'Personal', title: 'Reading and listening', line: 'Books, podcasts and columns, mostly as audio and always long-form.' },
   { out: 'always-on-the-next-thing', from: '/personal/', poster: 'write', hue: 'personal', eyebrow: 'Writing', title: 'Always on the next thing', line: '2026 was a weird year for me.' },
   { out: 'ai-did-not-make-my-job-faster', from: '/personal/', poster: 'write', hue: 'personal', eyebrow: 'Writing', title: 'AI did not make my job faster', line: 'It changed what the job is.' },
+  { out: 'i-keep-changing-my-mind-about-ai', from: '/personal/', poster: 'write', hue: 'personal', eyebrow: 'Writing', title: 'I keep changing my mind about AI', line: 'I use it more than ever, and worry more about where it leads.' },
   { out: 'sukoon', from: '/ai/', poster: 'house-pins', hue: 'ai', eyebrow: 'Building', title: 'Sukoon: a memory for every home', line: 'Every home inspection report, turned into a plan for the house.' },
   { out: 'how-i-ai', from: '/ai/', poster: 'steps', hue: 'ai', eyebrow: 'Building', title: 'How I AI: a self-audit', line: 'Eight leadership jobs, redesigned around AI. Re-issued monthly.' },
   { out: 'after-ai', from: '/ai/', poster: 'telescope', hue: 'ai', eyebrow: 'Building', title: 'After AI: reasoning from history', line: 'What comes after AI, reasoned from past revolutions.' },
