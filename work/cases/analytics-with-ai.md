@@ -3,10 +3,10 @@ layout: case
 width: home
 title: "Settling the numbers: one view, built with AI"
 permalink: /work/cases/analytics-with-ai/
-description: "Every team builds its own report, then debates whose number is right. How do you free them to act? I built one view of five markets with AI. Then we changed the promotions."
+description: "Every team builds reports, then debates the numbers. How do you give them one base to act from? I built one base with AI. Deeper analysis on it changed promotions in five markets."
 image: /assets/og/case-analytics-with-ai.jpg
 eyebrow: "Work · Uber · 2026"
-lede: "I built one view of five markets with AI. Then we changed the promotions."
+lede: "I built one base with AI. Deeper analysis on it changed promotions in five markets."
 stat: "5 markets"
 stat_label: "on one set of numbers, with millions of dollars in promotions freed"
 next_story: apac-membership

@@ -113,10 +113,10 @@
 - slug: analytics-with-ai
   cases: [C80, C81, C82]
   title: "Settling the numbers: one view, built with AI"
-  hook: Every team builds its own report, then debates whose number is right. How do you free them to act?
+  hook: Every team builds reports, then debates the numbers. How do you give them one base to act from?
   catch: "The catch: fixing it was nobody’s job."
   meta: Uber · 2026
-  line: I built one view of five markets with AI. Then we changed the promotions.
+  line: I built one base with AI. Deeper analysis on it changed promotions in five markets.
   stat: 5 markets
   stat_label: on one set of numbers, with millions of dollars in promotions freed
   film:
@@ -143,7 +143,7 @@
       strength: Building with AI
     - ask: What do we change?
       label: Act on the answer
-      text: One baseline let us compare promotions. We changed who gets them, which ones we run, and the limits.
+      text: With one base, we could dig deeper into promotions. We changed who gets them, which ones we run, and the limits.
       strength: Commercial judgement
   record: "The problem is a known one. In 2021, Uber’s engineers <a href=\"https://www.uber.com/us/en/blog/umetric/\">wrote about the same metric</a> showing different numbers in different tools."
   results:
